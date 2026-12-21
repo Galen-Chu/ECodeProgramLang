@@ -7,6 +7,7 @@ import { PROG_DIALECT_SYMBOLS } from './symbolsProgDialects';
 import { EXPANSION_SYMBOLS } from './symbolsExpansion';
 import { PROG_EXTENDED_SYMBOLS } from './symbolsProgExtended';
 import { PROG_PART_C_SYMBOLS } from './symbolsProgPartC';
+import { PROG_WAVE2_SYMBOLS } from './symbolsProgWave2';
 import { MARKUP_SYMBOLS } from './symbolsMarkup';
 import { MARKUP_EXTENDED_SYMBOLS } from './symbolsMarkupExtended';
 import { SEMIFORMAL_SYMBOLS } from './symbolsSemiformal';
@@ -17,6 +18,7 @@ import { LOGIC_MATH_READING_PATTERNS } from './readingPatternsLogicMath';
 import { PART_C_READING_PATTERNS } from './readingPatternsPartC';
 import { SEMIFORMAL_READING_PATTERNS } from './readingPatternsSemiformal';
 import { DEEPENING_READING_PATTERNS } from './readingPatternsDeepening';
+import { WAVE2_READING_PATTERNS } from './readingPatternsWave2';
 import type { ReadingPattern, SymbolItem } from '../types/learning';
 
 export { PLATFORMS, LINES, LINE_MAP } from './lines';
@@ -35,6 +37,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   ...PART_C_READING_PATTERNS,
   ...SEMIFORMAL_READING_PATTERNS,
   ...DEEPENING_READING_PATTERNS,
+  ...WAVE2_READING_PATTERNS,
 ];
 
 export const ALL_SYMBOLS: SymbolItem[] = [
@@ -47,6 +50,7 @@ export const ALL_SYMBOLS: SymbolItem[] = [
   ...EXPANSION_SYMBOLS,
   ...PROG_EXTENDED_SYMBOLS,
   ...PROG_PART_C_SYMBOLS,
+  ...PROG_WAVE2_SYMBOLS,
   ...MARKUP_SYMBOLS,
   ...MARKUP_EXTENDED_SYMBOLS,
   ...SEMIFORMAL_SYMBOLS,

@@ -32,7 +32,7 @@ export const PROG_SYSTEMS: ProgSystemMeta[] = [
     enName: 'Systems, Firmware & Verified Computing',
     originSummary: '源自馮紐曼架構與 Unix 需求：從組合語言、C/C++ 零開銷控制，演進至 Go 並發、Rust 記憶體安全，再到 Lean 4 與 Rattle 形式驗證。',
     accent: 'orange',
-    lineageFlow: 'ASM (1949) → C/C++ (1972) → Go (2009) → Rust (2010) → Lean 4 (2021) → Rattle (2026)',
+    lineageFlow: 'ASM (1949) → C/C++ (1972) → Go (2009) → Rust (2010) → Lean (2013/2021) → Zig (2016) → Rattle (2026)',
   },
   {
     id: 'oop',
@@ -41,7 +41,7 @@ export const PROG_SYSTEMS: ProgSystemMeta[] = [
     enName: 'Object-Oriented & Modern App Platforms',
     originSummary: '融合 Simula 類別建模、Smalltalk 物件訊息與 C 語法外觀，涵蓋 Ruby 優雅表達、Java/C# 企業虛擬機，以及 Kotlin/Swift 現代空值安全。',
     accent: 'sky',
-    lineageFlow: 'Simula / Smalltalk → Ruby (1995) ｜ Java/C# (1995/2000) → Kotlin (2011) → Swift (2014)',
+    lineageFlow: 'Simula / Smalltalk → Ruby (1995) ｜ Java/C# (1995/2000) → Kotlin / Dart (2011) → Swift (2014)',
   },
   {
     id: 'functional',
@@ -50,7 +50,7 @@ export const PROG_SYSTEMS: ProgSystemMeta[] = [
     enName: 'Functional & Lambda-Calculus Lineage',
     originSummary: '直接誕生自丘奇 λ-演算與型別論，涵蓋動態括號同像派（Lisp）、高並發 Actor 派（Erlang/Elixir）與靜態純函數派（ML → Haskell）。',
     accent: 'fuchsia',
-    lineageFlow: 'λ-演算 (1936) → Lisp (1958) ｜ Erlang/Elixir (1986/2011) ｜ ML → Haskell (1990)',
+    lineageFlow: 'λ-演算 (1936) → Lisp (1958) ｜ Erlang/Elixir (1986/2011) ｜ ML → Haskell (1990) / OCaml·F# (1996/2005)',
   },
   {
     id: 'scripting',
@@ -59,7 +59,7 @@ export const PROG_SYSTEMS: ProgSystemMeta[] = [
     enName: 'High-Level Scripting, Web & Data Science',
     originSummary: '將焦點從機器算力轉向工程師可讀性、統計探索、瀏覽器互動與高效能科學計算。',
     accent: 'cyan',
-    lineageFlow: 'Python (1991) ｜ R (1993) ｜ JS/TS (1995/2012) ｜ Julia (2012)',
+    lineageFlow: 'Python (1991) ｜ Lua / R (1993) ｜ PHP / JS·TS (1995/2012) ｜ Julia (2012)',
   },
   {
     id: 'declarative',
@@ -515,6 +515,41 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     crossInfluences: ['APL (向量化廣播思維)'],
     motive: '終結科學計算界的「雙語言問題」（先用 Python/R 寫原型，跑太慢再重寫成 C/Fortran），同時具備動態可讀性與接近 C 的執行速度。',
     symbolEvolution: '全面原生擁抱 2番線數學符號（支援輸入 α、∈、÷、√ 與隱式係數 2x），發明點號廣播 sin.(x) 將任意純量函式瞬間向量化，並以 <: 宣告型別階層。',
+  },
+  pr23: {
+    year: '2016',
+    creators: 'Andrew Kelley & Zig Software Foundation',
+    ancestors: ['C (極簡底層控制與 ABI 無縫互通)', 'Rust (顯式錯誤聯合與安全切片)'],
+    motive: '希望成為「比 C 更安全現代、但比 C++ 與 Rust 更直白無隱藏控制流」的系統語言，連 C 巨集前處理器與泛型都直接用統一的 comptime 取代！',
+    symbolEvolution: '以 !T 表達錯誤聯合、?T 搭配 orelse 處理空值、.{} 匿名結構實字省略重複型別名，並以 [*]T / []T / *T 嚴格區分單一指標、多項指標與帶長度切片。',
+  },
+  pr24: {
+    year: '2011',
+    creators: 'Lars Bak & Kasper Lund @ Google',
+    ancestors: ['Java / C# (類別與介面模型)', 'Smalltalk (級聯操作靈感)', 'JavaScript (Web 與非同步語法)'],
+    motive: '原本為取代瀏覽器 JS 而生，後來憑藉 AOT 編譯效能與熱重載成為 Flutter 跨 iOS / Android / Web / 桌面單一程式碼庫引擎的靈魂語言。',
+    symbolEvolution: '借鑑 Smalltalk 發明極具特色的雙點級聯 .. 與空安全級聯 ?..，以底線 _var 取代 private 關鍵字，並以 ...? 空安全展開讓宣告式 UI Widget 樹寫起來極度精簡。',
+  },
+  pr25: {
+    year: '1996 (OCaml) / 2005 (F#)',
+    creators: 'Xavier Leroy @ INRIA (OCaml) / Don Syme @ Microsoft Research (F#)',
+    ancestors: ['ML (1973 Robin Milner)', 'Caml (1985)'],
+    motive: '相較於純惰性嚴格的 Haskell，OCaml 與 F# 走「務實嚴格求值」路線：兼顧 Hindley-Milner 型別推論、超快原生編譯與極簡工業工程實用性（金融交易與編譯器最愛）。',
+    symbolEvolution: '保留經典單引號多型 \'a -> \'b 與 match | ->，OCaml 以 +. / *. 嚴格區分浮點與整數避免隱式轉型；F# 與 OCaml 更聯手將正向管線 |> 推成現代跨語言典範！',
+  },
+  pr26: {
+    year: '1993',
+    creators: 'Roberto Ierusalimschy, Luiz Henrique de Figueiredo, Waldemar Celes @ PUC-Rio',
+    ancestors: ['SOL / DEL (資料描述語言)', 'Scheme (一級函式與閉包)', 'Modula'],
+    motive: '為巴西石油與工程軟體打造超輕量、僅數百 KB、可輕鬆嵌入任何 C 宿主程式的腳本引擎，從此稱霸遊戲腳本（Roblox / 魔獸世界）、Neovim、Redis 與 OpenResty！',
+    symbolEvolution: '極簡主義到只留一種萬能資料結構 Table {}，刻意以 ~= 表不等於、.. 串接字串、#t 取長度，並以 obj:method() 冒號語法自動把自身作為第一個 self 參數傳入。',
+  },
+  pr27: {
+    year: '1995',
+    creators: 'Rasmus Lerdorf（及 Zend / PHP 8 現代化社群）',
+    ancestors: ['Perl (變數錢號 $ 與快速網頁膠水)', 'C / Java (大括號與現代 OOP 型別)'],
+    motive: '最初為快速動態產生個人首頁 HTML 模板而寫的 CGI 工具，後來演進成支援強型別、JIT 與現代框架（Laravel / Symfony）的全球主流 Web 後端語言。',
+    symbolEvolution: '承襲 Perl 用 $var 區分變數與常數、用點號 . 做字串串接（因此物件成員存取沿用 C++ 風格箭頭 -> 與 PHP 8 空安全 ?->），並保留關聯陣列胖箭頭 =>。',
   },
   mk06: {
     year: '1959 (BNF) / 1977 (EBNF)',

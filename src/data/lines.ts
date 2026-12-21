@@ -409,8 +409,27 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr16',
+    id: 'pr23',
     code: 'PR08',
+    yearBadge: '2016',
+    platformId: 'programming',
+    subGroup: 'dialect',
+    progSystemId: 'systems',
+    name: 'Zig 零隱藏控制系統線',
+    enName: 'Zig Explicit Systems Language',
+    tagline: '錯誤聯合 !T、try / catch、可選 ?T / orelse、編譯期 comptime、匿名結構 .{} 與指標 [*]T',
+    badgeGlyph: '!T',
+    accent: 'amber',
+    mascot: {
+      emoji: '🦎',
+      name: '零開銷變色龍',
+      greeting: '沒有隱藏記憶體配置、沒有巨集黑盒！用 !T、orelse 與 comptime 精準掌控每一行機器碼。',
+    },
+    defaultRenderMode: 'code',
+  },
+  {
+    id: 'pr16',
+    code: 'PR09',
     yearBadge: '2026',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -428,10 +447,10 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
 
-  // --- 系統三：物件導向與現代應用系（1995 → 1995/2000 → 2011 → 2014） ---
+  // --- 系統三：物件導向與現代應用系（1995 → 1995/2000 → 2011 → 2011 → 2014） ---
   {
     id: 'pr18',
-    code: 'PR09',
+    code: 'PR10',
     yearBadge: '1995',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -450,7 +469,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr11',
-    code: 'PR10',
+    code: 'PR11',
     yearBadge: '1995 / 2000',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -469,7 +488,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr19',
-    code: 'PR11',
+    code: 'PR12',
     yearBadge: '2011',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -487,8 +506,27 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
+    id: 'pr24',
+    code: 'PR13',
+    yearBadge: '2011',
+    platformId: 'programming',
+    subGroup: 'dialect',
+    progSystemId: 'oop',
+    name: 'Dart / Flutter 跨平台應用線',
+    enName: 'Dart & Flutter UI Language',
+    tagline: '級聯運算子 .. / ?..、私有底線 _var、空安全展開 ...?、空合併 ??= 與單行箭頭 =>',
+    badgeGlyph: '..?',
+    accent: 'sky',
+    mascot: {
+      emoji: '🐦',
+      name: '級聯藍鳥',
+      greeting: '驅動 Flutter 跨平台 UI 的現代語言！掌握雙點級聯 .. 與空安全展開 ...? 寫介面超俐落！',
+    },
+    defaultRenderMode: 'code',
+  },
+  {
     id: 'pr15',
-    code: 'PR12',
+    code: 'PR14',
     yearBadge: '2014',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -506,10 +544,10 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
 
-  // --- 系統四：函數式與數理邏輯系（1958 → 1986/2011 → 1990） ---
+  // --- 系統四：函數式與數理邏輯系（1958 → 1986/2011 → 1990 → 1996/2005） ---
   {
     id: 'pr12',
-    code: 'PR13',
+    code: 'PR15',
     yearBadge: '1958 / 1975',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -528,7 +566,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr20',
-    code: 'PR14',
+    code: 'PR16',
     yearBadge: '1986 / 2011',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -547,7 +585,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr04',
-    code: 'PR15',
+    code: 'PR17',
     yearBadge: '1990',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -564,11 +602,30 @@ export const LINES: LineConfig[] = [
     },
     defaultRenderMode: 'code',
   },
+  {
+    id: 'pr25',
+    code: 'PR18',
+    yearBadge: '1996 / 2005',
+    platformId: 'programming',
+    subGroup: 'dialect',
+    progSystemId: 'functional',
+    name: 'OCaml / F# ML 務實函數線',
+    enName: 'OCaml & F# Pragmatic ML',
+    tagline: '正向管線 |>、多型 \'a -> \'b、浮點運算 +. *.、match | ->、參考 ! / := 與 ;;',
+    badgeGlyph: "'a->'b",
+    accent: 'orange',
+    mascot: {
+      emoji: '🐪',
+      name: '單峰駱駝型別師',
+      greeting: '直接承襲 1973 ML 血統！也是 Rust 編譯器最初的誕生搖籃與正向管線 |> 的推手。',
+    },
+    defaultRenderMode: 'code',
+  },
 
-  // --- 系統五：高階腳本・Web 與資料分析系（嚴格依年份：1991 → 1993 → 1995/2012） ---
+  // --- 系統五：高階腳本・Web 與資料分析系（嚴格依年份：1991 → 1993 → 1993 → 1995 → 1995/2012 → 2012） ---
   {
     id: 'pr01',
-    code: 'PR16',
+    code: 'PR19',
     yearBadge: '1991',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -586,8 +643,27 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
+    id: 'pr26',
+    code: 'PR20',
+    yearBadge: '1993',
+    platformId: 'programming',
+    subGroup: 'dialect',
+    progSystemId: 'scripting',
+    name: 'Lua 嵌入式輕量腳本線',
+    enName: 'Lua Embedded Scripting',
+    tagline: '不等於 ~=、字串串接 ..、取表長度 #t、方法冒號 obj:m()、萬能表 {} 與註解 --',
+    badgeGlyph: '~=',
+    accent: 'indigo',
+    mascot: {
+      emoji: '🌙',
+      name: '衛星月亮貓頭鷹',
+      greeting: '遊戲引擎、Neovim 與 Redis 最愛嵌入的極輕量語言！用一張萬能表 {} 統治所有資料結構。',
+    },
+    defaultRenderMode: 'code',
+  },
+  {
     id: 'pr14',
-    code: 'PR17',
+    code: 'PR21',
     yearBadge: '1993',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -605,8 +681,27 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
+    id: 'pr27',
+    code: 'PR22',
+    yearBadge: '1995',
+    platformId: 'programming',
+    subGroup: 'dialect',
+    progSystemId: 'scripting',
+    name: 'PHP 現代 Web 後端線',
+    enName: 'PHP Web Backend Language',
+    tagline: '變數錢號 $var、字串串接 . / .=、物件箭頭 -> / ?->、靜態 ::、陣列鍵值 => 與 ??',
+    badgeGlyph: '$->',
+    accent: 'violet',
+    mascot: {
+      emoji: '🐘',
+      name: '網頁大象工程師',
+      greeting: '撐起全球龐大 Web 生態與 Laravel！分清點號 .（串字串）與箭頭 ->（取物件成員）就上手。',
+    },
+    defaultRenderMode: 'code',
+  },
+  {
     id: 'pr02',
-    code: 'PR18',
+    code: 'PR23',
     yearBadge: '1995 / 2012',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -625,7 +720,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr22',
-    code: 'PR19',
+    code: 'PR24',
     yearBadge: '2012',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -646,7 +741,7 @@ export const LINES: LineConfig[] = [
   // --- 系統六：宣告式查詢・邏輯推論與管線系（嚴格依年份：1972 → 1974 → 1979/1989） ---
   {
     id: 'pr13',
-    code: 'PR20',
+    code: 'PR25',
     yearBadge: '1972',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -665,7 +760,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr07',
-    code: 'PR21',
+    code: 'PR26',
     yearBadge: '1974',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -684,7 +779,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr08',
-    code: 'PR22',
+    code: 'PR27',
     yearBadge: '1979 / 1989',
     platformId: 'programming',
     subGroup: 'dialect',
