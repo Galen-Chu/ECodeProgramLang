@@ -1,0 +1,48 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (and other AI coding assistants) when working with the **SymboLine 符號車站 (`ECodeProgramLang`)** repository.
+
+## Project Overview
+
+SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal and semi-formal symbolic systems** inspired by `jh-learn.web.app`. It covers 5 platforms, 50 lines, and 250+ graded symbols across:
+1. **1番線 Philosophical Logic** (`lg00`–`lg04`)
+2. **2番線 Mathematical Notation** (`ma01`–`ma07`)
+3. **3番線 Programming Languages** (`pr00` universal core + 6 evolutionary systems `pr01`–`pr22`)
+4. **4番線 Domain-Specific Formal Languages** (`mk01`–`mk10`: BNF, Make/Docker, LaTeX, HTML/XML, DOT/SVG/Mermaid, URL, CSS, XPath/JSONPath, YAML/MD/Cron, Protobuf/GraphQL)
+5. **5番線 Semi-Formal Specialized Notations** (`nf01`–`nf05`: Music, Chemistry, Chess PGN, IPA, Labanotation)
+
+## Tech Stack & Commands
+
+- **Framework**: React 19 + TypeScript (`strict: true`) + Vite 6 + Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Rendering**: KaTeX (`katex.renderToString`), `JetBrains Mono` monospace ligatures, and custom inline SVG (`LabanSvgGlyph.tsx`)
+- **Persistence**: Client-side `localStorage` (`symboline_progress_v1`) via `src/hooks/useProgress.ts`
+
+```bash
+npm install
+npm run dev      # Start dev server on http://localhost:5173
+npm run build    # Strict tsc -b && vite build (required before finishing edits)
+npm run preview  # Preview dist/ bundle
+```
+
+> **Windows Note**: In Windows PowerShell with restricted script execution policies, invoke `npm.cmd` instead of `npm`.
+
+## Directory Structure
+
+- `src/types/learning.ts` — Core TypeScript interfaces (`PlatformId`, `ProgSystemId`, `LineConfig`, `SymbolItem`, `ReadingPattern`, `LineHistory`, `HistoricalAncestor`, `UserProgress`).
+- `src/data/` — All curriculum datasets (pure TypeScript modules, zero runtime fetches):
+  - `lines.ts` — `PLATFORMS` and chronologically ordered `LINES` (`LINE_MAP`).
+  - `lineage.ts` — `PROG_SYSTEMS`, 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 50 lines.
+  - `symbols*.ts` — Graded (`L1`/`L2`/`L3`) symbol banks split cleanly by platform/wave.
+  - `readingPatterns*.ts` — Multi-symbol expression breakdowns ("句型拆解").
+  - `index.ts` — Aggregates `ALL_SYMBOLS`, `SYMBOL_MAP`, and `READING_PATTERNS`.
+- `src/components/` — UI views (`StationHub`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
+- `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`).
+- `src/utils/` — `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API).
+
+## Invariants & Conventions
+
+1. **Chronological Ordering**: Every platform and every programming evolutionary system in `src/data/lines.ts` MUST remain strictly ordered by historical origin year (except `ma01` Set Theory, which sits first on Platform 2 as the Bourbaki foundational grammar and documents this explicitly in `LINE_HISTORY.ma01`, and `pr00` Universal Core at the head of Platform 3). Every `LineConfig` must include a `yearBadge` and a matching entry in `LINE_HISTORY`.
+2. **Stable Line IDs**: Never change existing `line.id` values (e.g. `lg01`, `ma03`, `mk04`) because `SymbolItem.lineId`, `confusables[].targetId`, and users' `localStorage` mastery data reference them. Use `line.code` for display numbering (`LG01`, `MA05`, `MK06`).
+3. **Tailwind v4 Safety**: Never construct dynamic Tailwind classes like ``bg-${accent}-500``. Always read static class bundles from `ACCENT_STYLES` in `src/utils/accent.ts`.
+4. **KaTeX Safety**: Every `latex` string and KaTeX `example.expr` must render cleanly with KaTeX (`0` `.katex-error` nodes). Note that KaTeX does not bundle `mhchem` (`\ce{}`), so chemical equations use standard `\mathrm{...}`, `\xrightleftharpoons`, and `{}^A_Z`.
+5. **No `eval` in Labs**: `src/utils/logicParser.ts` uses an explicit tokenizer + recursive-descent AST evaluator; keep all user-input parsers sandboxed and bounded (max 4 propositional variables = 16 rows; Regex loop guards against zero-length matches).

@@ -1,0 +1,546 @@
+import { useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Flame,
+  RotateCcw,
+  Sparkles,
+  Trophy,
+  XCircle,
+} from 'lucide-react';
+import { ALL_SYMBOLS, LINES, SYMBOL_MAP } from '../data';
+import {
+  LEVEL_META,
+  type DifficultyLevel,
+  type LineConfig,
+  type SymbolItem,
+  type UserProgress,
+} from '../types/learning';
+import { ACCENT_STYLES } from '../utils/accent';
+import { SymbolDisplay } from './SymbolDisplay';
+
+type QuizMode =
+  | 'symbol-to-meaning'
+  | 'meaning-to-symbol'
+  | 'confusable-trap'
+  | 'mistake-monster';
+
+interface QuizQuestion {
+  target: SymbolItem;
+  mode: 'symbol-to-meaning' | 'meaning-to-symbol';
+  options: SymbolItem[];
+}
+
+interface QuizViewProps {
+  line: LineConfig;
+  symbols: SymbolItem[];
+  progress: UserProgress;
+  onCompleteQuiz: (
+    correctIds: string[],
+    wrongIds: string[],
+    isPerfect: boolean
+  ) => void;
+}
+
+function shuffleArray<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildQuestions(
+  pool: SymbolItem[],
+  distractorPool: SymbolItem[],
+  mode: QuizMode,
+  maxCount = 8
+): QuizQuestion[] {
+  const selected = shuffleArray(pool).slice(0, Math.min(maxCount, pool.length));
+  return selected.map((target) => {
+    let prioritized: SymbolItem[] = [];
+    if (mode === 'confusable-trap' && target.confusables) {
+      prioritized = target.confusables
+        .map((c) => (c.targetId ? SYMBOL_MAP[c.targetId] : undefined))
+        .filter(
+          (s): s is SymbolItem =>
+            s !== undefined && s.id !== target.id && s.symbol !== target.symbol
+        );
+    }
+
+    const usedIds = new Set<string>([target.id, ...prioritized.map((s) => s.id)]);
+    const fallback = shuffleArray(
+      distractorPool.filter((s) => !usedIds.has(s.id) && s.symbol !== target.symbol)
+    );
+    const others = [...prioritized, ...fallback].slice(0, 3);
+
+    const actualMode: 'symbol-to-meaning' | 'meaning-to-symbol' =
+      mode === 'confusable-trap'
+        ? 'meaning-to-symbol'
+        : mode === 'mistake-monster'
+          ? Math.random() > 0.5
+            ? 'symbol-to-meaning'
+            : 'meaning-to-symbol'
+          : mode;
+    return {
+      target,
+      mode: actualMode,
+      options: shuffleArray([target, ...others]),
+    };
+  });
+}
+
+export function QuizView({
+  line,
+  symbols,
+  progress,
+  onCompleteQuiz,
+}: QuizViewProps) {
+  const [selectedLevel, setSelectedLevel] = useState<'ALL' | DifficultyLevel>('ALL');
+  const [quizMode, setQuizMode] = useState<QuizMode>('symbol-to-meaning');
+  const [questions, setQuestions] = useState<QuizQuestion[] | null>(null);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const [correctIds, setCorrectIds] = useState<string[]>([]);
+  const [wrongIds, setWrongIds] = useState<string[]>([]);
+  const [finished, setFinished] = useState(false);
+
+  const accent = ACCENT_STYLES[line.accent];
+
+  const lineMistakeSymbols = useMemo(
+    () => symbols.filter((s) => progress.mistakeIds.includes(s.id)),
+    [symbols, progress.mistakeIds]
+  );
+
+  // Use same-platform symbols as fallback distractors so we always have 4 great options
+  const platformDistractorPool = useMemo(() => {
+    const samePlatformLineIds = new Set(
+      LINES.filter((l) => l.platformId === line.platformId).map((l) => l.id)
+    );
+    return ALL_SYMBOLS.filter((s) => samePlatformLineIds.has(s.lineId));
+  }, [line.platformId]);
+
+  const confusableSymbols = useMemo(
+    () => symbols.filter((s) => s.confusables && s.confusables.length > 0),
+    [symbols]
+  );
+
+  const startQuiz = (mode: QuizMode) => {
+    const pool =
+      mode === 'mistake-monster'
+        ? lineMistakeSymbols
+        : mode === 'confusable-trap'
+          ? confusableSymbols.length > 0
+            ? confusableSymbols
+            : symbols
+          : selectedLevel === 'ALL'
+            ? symbols
+            : symbols.filter((s) => s.level === selectedLevel);
+
+    if (pool.length === 0) return;
+
+    const distractorSource =
+      mode === 'confusable-trap'
+        ? ALL_SYMBOLS
+        : symbols.length >= 4
+          ? symbols
+          : platformDistractorPool;
+    const qs = buildQuestions(pool, distractorSource, mode, 8);
+
+    setQuizMode(mode);
+    setQuestions(qs);
+    setCurrentIdx(0);
+    setPickedId(null);
+    setCorrectIds([]);
+    setWrongIds([]);
+    setFinished(false);
+  };
+
+  const handleSelectOption = (optionId: string) => {
+    if (!questions || pickedId !== null) return;
+    const q = questions[currentIdx];
+    setPickedId(optionId);
+    if (optionId === q.target.id) {
+      setCorrectIds((prev) => [...prev, q.target.id]);
+    } else {
+      setWrongIds((prev) => [...prev, q.target.id]);
+    }
+  };
+
+  const handleNextQuestion = () => {
+    if (!questions) return;
+    if (currentIdx + 1 >= questions.length) {
+      setFinished(true);
+      const isPerfect = wrongIds.length === 0 && correctIds.length === questions.length;
+      onCompleteQuiz(correctIds, wrongIds, isPerfect);
+    } else {
+      setCurrentIdx((i) => i + 1);
+      setPickedId(null);
+    }
+  };
+
+  // Setup Screen
+  if (!questions) {
+    const levelPoolCount =
+      selectedLevel === 'ALL'
+        ? symbols.length
+        : symbols.filter((s) => s.level === selectedLevel).length;
+
+    return (
+      <div className="mx-auto max-w-3xl space-y-6">
+        {/* Level selector */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h3 className="text-base font-extrabold text-slate-900">
+            1. 選擇測驗難度範圍
+          </h3>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(['ALL', 'L1', 'L2', 'L3'] as const).map((lvl) => {
+              const count =
+                lvl === 'ALL'
+                  ? symbols.length
+                  : symbols.filter((s) => s.level === lvl).length;
+              if (lvl !== 'ALL' && count === 0) return null;
+              return (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => setSelectedLevel(lvl)}
+                  className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                    selectedLevel === lvl
+                      ? accent.pillActive
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  {lvl === 'ALL' ? '全級別綜合' : LEVEL_META[lvl].label} ({count} 題庫)
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mode cards */}
+        <div className="grid gap-4 sm:grid-cols-3">
+          <button
+            type="button"
+            disabled={levelPoolCount === 0}
+            onClick={() => startQuiz('symbol-to-meaning')}
+            className={`group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${accent.hoverBorder}`}
+          >
+            <div>
+              <span
+                className={`inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${accent.softBg} ${accent.text}`}
+              >
+                模式 A
+              </span>
+              <h4 className="mt-3 text-base font-extrabold text-slate-900">
+                看符號 → 選名稱與意義
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                訓練閱讀文獻與程式碼的即時辨識能力，看到符號立刻反應語意。
+              </p>
+            </div>
+            <div className={`mt-4 inline-flex items-center gap-1 text-xs font-bold ${accent.text}`}>
+              開始挑戰 ({Math.min(8, levelPoolCount)} 題)
+              <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+            </div>
+          </button>
+
+          <button
+            type="button"
+            disabled={levelPoolCount === 0}
+            onClick={() => startQuiz('meaning-to-symbol')}
+            className={`group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${accent.hoverBorder}`}
+          >
+            <div>
+              <span
+                className={`inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${accent.softBg} ${accent.text}`}
+              >
+                模式 B
+              </span>
+              <h4 className="mt-3 text-base font-extrabold text-slate-900">
+                看讀法與意義 → 選符號
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                訓練精準寫作：根據白話定義與口語讀法挑出唯一正確的形式符號。
+              </p>
+            </div>
+            <div className={`mt-4 inline-flex items-center gap-1 text-xs font-bold ${accent.text}`}>
+              開始挑戰 ({Math.min(8, levelPoolCount)} 題)
+              <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+            </div>
+          </button>
+
+          <button
+            type="button"
+            disabled={confusableSymbols.length === 0}
+            onClick={() => startQuiz('confusable-trap')}
+            className="group flex flex-col justify-between rounded-2xl border-2 border-amber-200 bg-amber-50/40 p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md disabled:opacity-50"
+          >
+            <div>
+              <span className="inline-block rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-bold text-white">
+                模式 C・專項陷阱
+              </span>
+              <h4 className="mt-3 text-base font-extrabold text-slate-900">
+                易混淆近親符號辨識
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                故意把長相最像的近親符號（跨線對照）放進選項，徹底根除混淆！
+              </p>
+            </div>
+            <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-amber-800">
+              挑戰陷阱 ({Math.min(8, confusableSymbols.length)} 題)
+              <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+            </div>
+          </button>
+        </div>
+
+        {/* Mistake Monster Card */}
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-rose-200 bg-gradient-to-r from-rose-50 via-white to-amber-50/40 p-5 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-2xl">
+              👾
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h4 className="text-base font-extrabold text-slate-900">
+                  錯題怪獸特訓池
+                </h4>
+                <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">
+                  本線 {lineMistakeSymbols.length} 題
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-slate-600">
+                {lineMistakeSymbols.length > 0
+                  ? '怪獸吃掉了你在這條線答錯的符號！再次答對即可把牠們從怪獸肚子裡救出來。'
+                  : '太棒了！這條線目前沒有任何未消滅的錯題，保持下去！'}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={lineMistakeSymbols.length === 0}
+            onClick={() => startQuiz('mistake-monster')}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          >
+            <Flame className="h-4 w-4" />
+            消滅錯題怪獸
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Summary Screen
+  if (finished) {
+    const total = questions.length;
+    const score = correctIds.length;
+    const isPerfect = score === total;
+
+    return (
+      <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+          <Trophy className="h-8 w-8" />
+        </div>
+        <h3 className="text-2xl font-extrabold text-slate-900">
+          {isPerfect ? '滿分通關！太神啦！' : '測驗完成！'}
+        </h3>
+        <p className="mt-2 text-sm text-slate-600">
+          本次答對 <span className="font-extrabold text-emerald-600">{score}</span> / {total} 題，獲得{' '}
+          <span className="font-extrabold text-amber-600">
+            +{score * 10 + (isPerfect ? 30 : 0)} XP
+          </span>
+        </p>
+
+        {wrongIds.length > 0 && (
+          <div className="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-left text-xs text-rose-800">
+            👾 有 {wrongIds.length} 個符號已被收進「錯題怪獸特訓池」，隨時回來複習打倒牠們！
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setQuestions(null)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
+          >
+            切換模式
+          </button>
+          <button
+            type="button"
+            onClick={() => startQuiz(quizMode)}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-bold ${accent.solidBg}`}
+          >
+            <RotateCcw className="h-4 w-4" />
+            再測一次
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Active Question
+  const q = questions[currentIdx];
+  const isAnswered = pickedId !== null;
+  const isCorrect = pickedId === q.target.id;
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-5">
+      {/* Progress bar */}
+      <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+        <span>
+          {quizMode === 'mistake-monster'
+            ? '👾 錯題怪獸特訓'
+            : quizMode === 'confusable-trap'
+              ? '⚔️ 易混淆專項陷阱'
+              : '限時無壓測驗'}
+          ・第 {currentIdx + 1} / {questions.length} 題
+        </span>
+        <span className="text-emerald-600">目前答對 {correctIds.length} 題</span>
+      </div>
+      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+        <div
+          className={`h-full rounded-full transition-all ${accent.bar}`}
+          style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
+        />
+      </div>
+
+      {/* Question Card */}
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="mb-3 flex items-center justify-between">
+          <span
+            className={`rounded-md border px-2 py-0.5 text-xs font-bold ${LEVEL_META[q.target.level].badgeClass}`}
+          >
+            {LEVEL_META[q.target.level].shortLabel}
+          </span>
+          <span className="text-xs font-semibold text-slate-400">
+            {q.mode === 'symbol-to-meaning'
+              ? '請問這個符號的意義是？'
+              : '哪個符號符合下列描述？'}
+          </span>
+        </div>
+
+        <div className="my-6 flex flex-col items-center justify-center text-center">
+          {q.mode === 'symbol-to-meaning' ? (
+            <div className="rounded-2xl bg-slate-50 px-8 py-5 ring-1 ring-slate-200">
+              <SymbolDisplay
+                value={q.target.symbol}
+                latex={q.target.latex}
+                svgKey={q.target.svgKey}
+                renderMode={q.target.renderMode}
+                size="hero"
+              />
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <div className="text-xl font-extrabold text-slate-900">
+                {q.target.nameZh}
+              </div>
+              <p className="max-w-lg text-sm text-slate-600">{q.target.summary}</p>
+              <div className="text-xs font-semibold text-slate-400">
+                口語讀法：{q.target.spokenZh}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Options */}
+        <div className="grid gap-3 sm:grid-cols-2">
+          {q.options.map((opt) => {
+            const isPicked = pickedId === opt.id;
+            const isRightOption = opt.id === q.target.id;
+            let stateStyle =
+              'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50';
+            if (isAnswered) {
+              if (isRightOption) {
+                stateStyle =
+                  'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
+              } else if (isPicked) {
+                stateStyle =
+                  'border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500';
+              } else {
+                stateStyle = 'border-slate-200 bg-slate-50 opacity-55';
+              }
+            }
+
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={isAnswered}
+                onClick={() => handleSelectOption(opt.id)}
+                className={`flex min-h-20 flex-col items-start justify-center rounded-2xl border-2 p-4 text-left transition ${stateStyle}`}
+              >
+                {q.mode === 'symbol-to-meaning' ? (
+                  <>
+                    <div className="text-sm font-extrabold text-slate-900">
+                      {opt.nameZh}
+                    </div>
+                    <div className="mt-1 line-clamp-2 text-xs text-slate-600">
+                      {opt.summary}
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex w-full items-center justify-center py-1 text-slate-900">
+                    <SymbolDisplay
+                      value={opt.symbol}
+                      latex={opt.latex}
+                      svgKey={opt.svgKey}
+                      renderMode={opt.renderMode}
+                      size="tile"
+                    />
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Feedback Box */}
+        {isAnswered && (
+          <div
+            className={`mt-5 rounded-2xl border p-4 ${
+              isCorrect
+                ? 'border-emerald-200 bg-emerald-50'
+                : 'border-rose-200 bg-rose-50'
+            }`}
+          >
+            <div className="flex items-center gap-2 text-sm font-extrabold">
+              {isCorrect ? (
+                <>
+                  <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                  <span className="text-emerald-900">答對了！已標記為精熟符號</span>
+                </>
+              ) : (
+                <>
+                  <XCircle className="h-5 w-5 text-rose-600" />
+                  <span className="text-rose-900">
+                    差一點！正確答案是「{q.target.nameZh}」（{q.target.symbol}）
+                  </span>
+                </>
+              )}
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-slate-700">
+              {q.target.explanation}
+            </p>
+            <div className="mt-3 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                讀法：{q.target.spokenZh} ({q.target.spokenEn})
+              </span>
+              <button
+                type="button"
+                onClick={handleNextQuestion}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold ${accent.solidBg}`}
+              >
+                {currentIdx + 1 >= questions.length ? '查看結算' : '下一題'}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

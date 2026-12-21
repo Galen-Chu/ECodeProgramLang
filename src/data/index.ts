@@ -1,0 +1,52 @@
+import { LOGIC_SYMBOLS } from './symbolsLogic';
+import { LOGIC_EXTENDED_SYMBOLS } from './symbolsLogicExtended';
+import { MATH_SYMBOLS } from './symbolsMath';
+import { MATH_EXTENDED_SYMBOLS } from './symbolsMathExtended';
+import { PROG_UNIVERSAL_SYMBOLS } from './symbolsProgUniversal';
+import { PROG_DIALECT_SYMBOLS } from './symbolsProgDialects';
+import { EXPANSION_SYMBOLS } from './symbolsExpansion';
+import { PROG_EXTENDED_SYMBOLS } from './symbolsProgExtended';
+import { PROG_PART_C_SYMBOLS } from './symbolsProgPartC';
+import { MARKUP_SYMBOLS } from './symbolsMarkup';
+import { MARKUP_EXTENDED_SYMBOLS } from './symbolsMarkupExtended';
+import { SEMIFORMAL_SYMBOLS } from './symbolsSemiformal';
+import { READING_PATTERNS as BASE_PATTERNS } from './readingPatterns';
+import { EXTENDED_READING_PATTERNS } from './readingPatternsExtended';
+import { LOGIC_MATH_READING_PATTERNS } from './readingPatternsLogicMath';
+import { PART_C_READING_PATTERNS } from './readingPatternsPartC';
+import { SEMIFORMAL_READING_PATTERNS } from './readingPatternsSemiformal';
+import type { ReadingPattern, SymbolItem } from '../types/learning';
+
+export { PLATFORMS, LINES, LINE_MAP } from './lines';
+export { PROG_SYSTEMS, HISTORICAL_ANCESTORS, LINE_HISTORY } from './lineage';
+
+export const READING_PATTERNS: ReadingPattern[] = [
+  ...BASE_PATTERNS,
+  ...EXTENDED_READING_PATTERNS,
+  ...LOGIC_MATH_READING_PATTERNS,
+  ...PART_C_READING_PATTERNS,
+  ...SEMIFORMAL_READING_PATTERNS,
+];
+
+export const ALL_SYMBOLS: SymbolItem[] = [
+  ...LOGIC_SYMBOLS,
+  ...LOGIC_EXTENDED_SYMBOLS,
+  ...MATH_SYMBOLS,
+  ...MATH_EXTENDED_SYMBOLS,
+  ...PROG_UNIVERSAL_SYMBOLS,
+  ...PROG_DIALECT_SYMBOLS,
+  ...EXPANSION_SYMBOLS,
+  ...PROG_EXTENDED_SYMBOLS,
+  ...PROG_PART_C_SYMBOLS,
+  ...MARKUP_SYMBOLS,
+  ...MARKUP_EXTENDED_SYMBOLS,
+  ...SEMIFORMAL_SYMBOLS,
+];
+
+export const SYMBOL_MAP: Record<string, SymbolItem> = Object.fromEntries(
+  ALL_SYMBOLS.map((s) => [s.id, s])
+);
+
+export function getSymbolsByLine(lineId: string): SymbolItem[] {
+  return ALL_SYMBOLS.filter((s) => s.lineId === lineId);
+}

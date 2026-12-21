@@ -1,0 +1,40 @@
+# AGENTS.md
+
+Operational guide for autonomous coding agents working on **SymboLine 符號車站 (`ECodeProgramLang`)**.
+
+## Quick Orientation
+
+- **Goal**: Maintain and extend a zero-backend, static-deployable formal & semi-formal language learning web app in Traditional Chinese (`zh-Hant`).
+- **Entry points**: `index.html` → `src/main.tsx` → `src/App.tsx`.
+- **Single source of truth for content**: `src/data/index.ts` re-exports all platforms, lines, symbols, reading patterns, and historical lineage metadata.
+
+## How to Add New Content Safely
+
+### Adding a New Learning Line
+1. Add the `LineConfig` entry to `src/data/lines.ts` in **strict chronological position** within its platform (and `progSystemId` if on Platform 3), with a unique stable `id`, sequential `code`, and accurate `yearBadge`.
+2. Add its historical card to `LINE_HISTORY` in `src/data/lineage.ts`.
+3. Author graded (`L1`/`L2`/`L3`) symbols in the appropriate `src/data/symbols*.ts` file (with `spokenZh`, `spokenEn`, `explanation`, `example`, and `confusables` where applicable) and at least one `ReadingPattern` in `src/data/readingPatterns*.ts`.
+4. If adding a custom visual notation (e.g., music/dance/diagram glyphs not well served by Unicode/KaTeX), add a renderer case to `src/components/LabanSvgGlyph.tsx` (or a dedicated SVG component wired into `src/components/SymbolDisplay.tsx`) and reference it via `svgKey`.
+5. Ensure `src/data/index.ts` exports any newly created data module.
+
+### Adding a New Platform (Future Roadmap)
+- Planned future platforms documented in `LanguageAtlasView.tsx`:
+  - **6番線 人工自然語言月台** (Conlangs: Lojban, Esperanto, Toki Pona)
+  - **自然語言語系館** (Genealogical families × Typology × Writing systems)
+- Update `PlatformId` in `src/types/learning.ts`, add the platform config to `PLATFORMS` in `src/data/lines.ts`, update contextual lab routing in `src/components/LineClassroom.tsx`, and flip its status badge in `src/components/LanguageAtlasView.tsx`.
+
+## Required Verification Checklist
+
+Before concluding any code change:
+1. Run `npm run build` (Windows PowerShell: `npm.cmd run build`) and confirm `tsc -b` + `vite build` exit with code `0`.
+2. Visually verify modified routes in a live browser (`npm run dev` on `http://localhost:5173/`):
+   - Zero console errors and zero failed network requests.
+   - Zero `.katex-error` nodes on any newly added KaTeX symbols or reading patterns.
+   - Chronological ordering and `yearBadge` continuity remain intact on the Station Hub.
+   - Custom SVGs and modals render cleanly without horizontal clipping on mobile (`~600px`) and desktop viewports.
+
+## Guardrails
+
+- Do not rename existing `SymbolItem.id` or `LineConfig.id` keys without migrating `confusables[].targetId` and `localStorage` keys.
+- Keep all data strictly client-side unless the user explicitly asks to introduce a backend (e.g., Firebase Auth / Firestore sync).
+- Keep all Tailwind color utilities statically declared in `src/utils/accent.ts`.

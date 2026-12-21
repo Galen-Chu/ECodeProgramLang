@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  body {
+    font-family: 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  code,
+  pre,
+  .font-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-ligatures: contextual;
+  }
+
+  .font-math {
+    font-family: 'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;
+  }
+}
+
+/* Smooth ticker animation for station broadcast bar */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Make KaTeX inherit crisp sizing inside cards */
+.katex-inline .katex {
+  font-size: 1.08em;
+}
+
+.katex-tile .katex {
+  font-size: 1.65rem;
+}
+
+.katex-hero .katex {
+  font-size: 3rem;
+}

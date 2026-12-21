@@ -1,0 +1,48 @@
+# SymboLine Architecture & Curriculum Design
+
+## 1. Conceptual Framework: The Four-Layer Language Spectrum
+
+SymboLine organizes human symbolic communication along an evolutionary continuum documented inside the in-app **Language Evolution Atlas** (`src/components/LanguageAtlasView.tsx`):
+
+| Layer | Category | Classification Axes | Status in SymboLine |
+| :--- | :--- | :--- | :--- |
+| **Layer 1** | Informal Natural Languages | Genealogical family × Typology × Writing system | Documented as evolutionary substrate / metalanguage |
+| **Layer 2** | Semi-Formal Specialized Notations | Domain prescriptive notation (Nelson Goodman, *Languages of Art*, 1968) | **Live — Platform 5 (`5番線`)** |
+| **Layer 3** | Constructed Human Languages (Conlangs) | Engineered grammar for human speech (Esperanto, Lojban) | Planned — Future Platform 6 |
+| **Layer 4** | Formal Languages | Zero-ambiguity alphabet + grammar + formal semantics | **Live — Platforms 1–4 (`1番線`–`4番線`)** |
+
+## 2. Chronological Curriculum Model
+
+Every platform is ordered chronologically so learners absorb **why** a symbol was invented before memorizing **what** it means:
+- **Platform 1 (Logic)**: Aristotelian Syllogisms (`c.350 BCE`) → Frege First-Order Logic (`1879`) → Modal/Deontic/Temporal (`1918–1963`) → Proof Theory & Curry-Howard (`1934–1969`) → Fuzzy, Counterfactual & Linear Resource Logic (`1965–1987`).
+- **Platform 2 (Math)**: Set Theory foundational grammar (`1874`) → Analysis & Calculus (`1684–1861`) → Geometry, Topology & Vector Fields (`1880s–1914`) → Abstract Algebra & Number Theory (`1832–1921`) → Probability & Matrices (`1858–1933`) → Quantum Dirac & Integral Transforms (`1916–1939`) → Category Theory, Graphs & Complexity (`1945–1976`).
+- **Platform 3 (Programming)**: Cross-language Universal Core (`PR00`) followed by **6 Evolutionary Systems** (Hardware HDL, Systems/Firmware/Verification, Managed OOP, Functional/λ-Calculus, High-Level Scripting/Web/Data, Declarative Query/Logic/Pipelines), supplemented by a 12-milestone visual timeline (`1936` Turing/Church → `1987` Perl).
+- **Platform 4 (Domain Formal Languages)**: Strictly non-Turing-complete formal grammars ordered `1959` (BNF/EBNF) → `2015` (Protobuf/GraphQL).
+- **Platform 5 (Semi-Formal Notations)**: Music Staff (`c.1025`) → Chemistry (`1813`) → Chess PGN (`1843`) → IPA (`1888`) → Labanotation (`1928`).
+
+## 3. Component & Rendering Pipeline
+
+```text
+App.tsx (view state: hub | line | progress | labs | atlas + activeSymbol modal)
+ ├── StationHub.tsx          — Platform/line directory, global symbol search, broadcast ticker
+ ├── LanguageAtlasView.tsx   — Spectrum guide, 1936–1987 EvolutionTreePanel, Platform 4 inventory
+ ├── LabsHubView.tsx         — TruthTableLab, RegexTesterLab, ConfusableDuelLab
+ ├── ProgressView.tsx        — XP, level titles, streaks, badges, Mistake Monster pool
+ ├── LineClassroom.tsx       — 6-tab classroom per line:
+ │    ├── Home               — Mascot, LineHistoryCard, Daily Symbol, L1/L2/L3 mastery bars
+ │    ├── SymbolTable        — Categorized grid with 3-dot practice meters & audio buttons
+ │    ├── FlashcardsView     — Bidirectional flip cards with deterministic shuffle
+ │    ├── ReadingGuideView   — Token-by-token breakdown of full multi-symbol expressions
+ │    ├── QuizView           — Mode A/B, Mode C (Confusable Traps), Mistake Monster drill
+ │    └── Contextual Lab     — TruthTable (Logic), Regex (Prog/Markup), ConfusableDuel (Math/Semi)
+ └── SymbolModal.tsx         — Copy Unicode/LaTeX, Web Speech TTS, clickable confusable jumps
+```
+
+### Three-Engine Symbol Rendering (`src/components/SymbolDisplay.tsx`)
+1. **SVG Mode (`svgKey`)**: Custom crisp vector graphics (`LabanSvgGlyph.tsx`) for multi-dimensional notations like Labanotation.
+2. **KaTeX Mode (`renderMode: 'katex'`)**: Server-free synchronous rendering via `katex.renderToString(..., { throwOnError: false })` with bundled KaTeX math fonts.
+3. **Code Mode (`renderMode: 'code'`)**: `JetBrains Mono` with contextual ligatures for programming operators, Regex, markup, IPA, music, and algebraic chess moves.
+
+## 4. State Persistence
+
+`src/hooks/useProgress.ts` persists `UserProgress` under `localStorage["symboline_progress_v1"]`, tracking per-symbol 3-dot practice counts, mastered IDs, manual memorized flags, read reading-patterns, Mistake Monster IDs, XP, quiz totals, and daily activity streaks.
