@@ -1,0 +1,67 @@
+import type { ReadingPattern } from '../types/learning';
+
+export const DEEPENING_READING_PATTERNS: ReadingPattern[] = [
+  {
+    id: 'pat-mk06-2',
+    lineId: 'mk06',
+    level: 'L2',
+    category: 'ABNF 網路標準規格',
+    title: '讀懂 RFC 3986 的 URI 頂層 ABNF 文法',
+    expr: 'URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]',
+    renderMode: 'code',
+    readingZh: '合法 URI 定義為：協定名接冒號與階層主體，後方可選接 ? 查詢字串，以及可選接 # 頁內錨點。',
+    tokens: [
+      { part: 'scheme ":" hier-part', role: '必填骨架', meaning: '每個 URI 必定有協定與主體' },
+      { part: '[ "?" query ]', role: '可選區塊 1', meaning: '方括號表示查詢字串可有可無' },
+      { part: '[ "#" fragment ]', role: '可選區塊 2', meaning: '頁內片段錨點同樣可選' },
+    ],
+    tip: '學會讀 ABNF 後，全球 IETF 網際網路標準 RFC 文件對你來說就完全透明了！',
+  },
+  {
+    id: 'pat-mk07-2',
+    lineId: 'mk07',
+    level: 'L2',
+    category: 'LaTeX 多行推導對齊',
+    title: '用 align* 環境與 & 對齊等號',
+    expr: '\\begin{align*}\n  (a + b)^2 &= a^2 + 2ab + b^2 \\\\\n            &\\ge 4ab\n\\end{align*}',
+    renderMode: 'code',
+    readingZh: '開啟不編號的多行對齊環境 align*，兩行分別在 &= 與 &\\ge 處對齊符號，並用 \\\\ 換行。',
+    tokens: [
+      { part: '\\begin{align*}', role: '無編號對齊環境', meaning: '加星號 * 省略右側公式編號 (1)(2)' },
+      { part: '&= / &\\ge', role: '對齊定位點', meaning: '讓每一行的關係符號垂直排成一條直線' },
+      { part: '\\\\', role: '列分隔符', meaning: '結束本行進入下一行推導' },
+    ],
+    tip: '多行證明只要記住「在每行等號前面放一個 &」，排出來的公式就會像教科書一樣工整！',
+  },
+  {
+    id: 'pat-pr21-2',
+    lineId: 'pr21',
+    level: 'L2',
+    category: 'Lean 4 數學歸納證明',
+    title: '用 induction 策略證明自然數加法定理',
+    expr: 'theorem zero_add (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ k ih => simp [Nat.add_succ, ih]',
+    renderMode: 'code',
+    readingZh: '對自然數 n 做數學歸納：當 n=0 由自反性證畢；歸納步假設 0+k=k（ih），套用化簡策略即證出 0+(k+1)=k+1！',
+    tokens: [
+      { part: 'induction n with', role: '歸納策略', meaning: '依 Nat 的兩個歸納構造子拆成兩個子目標' },
+      { part: '| zero => rfl', role: '基底情況', meaning: '直接計算驗證 0 + 0 = 0' },
+      { part: '| succ k ih =>', role: '歸納假設 ih', meaning: '自動引入歸納假設 ih : 0 + k = k 供化簡使用' },
+    ],
+    tip: '你剛讀完的這 4 行，就是現代數學形式化與 AI 定理證明最標準的結構！',
+  },
+  {
+    id: 'pat-nf04-2',
+    lineId: 'nf04',
+    level: 'L2',
+    category: '煉金術到現代化學式對照',
+    title: '從煉金密記翻譯為現代平衡化學方程式',
+    expr: '☉(金) + 3 HCl + HNO₃ → HAuCl₄ + NO↑ + 2 H₂O  (王水溶金)',
+    renderMode: 'code',
+    readingZh: '歷史上煉金術士用太陽符號 ☉ 代表黃金，現代化學式則精確寫出金與王水反應生成氯金酸、一氧化氮氣體與水的原子守恆比例。',
+    tokens: [
+      { part: '☉ → Au', role: '符號演進', meaning: '從天體象形演變為拉丁文 Aurum 縮寫 Au' },
+      { part: 'NO↑', role: '氣體逸出', meaning: '反應中冒出無色氣體（遇空氣變紅棕 NO₂）' },
+    ],
+    tip: '對照煉金圖像與現代字母公式，就能一眼感受 1813 年貝采利烏斯記法帶來的量化革命！',
+  },
+];

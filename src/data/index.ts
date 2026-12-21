@@ -10,15 +10,23 @@ import { PROG_PART_C_SYMBOLS } from './symbolsProgPartC';
 import { MARKUP_SYMBOLS } from './symbolsMarkup';
 import { MARKUP_EXTENDED_SYMBOLS } from './symbolsMarkupExtended';
 import { SEMIFORMAL_SYMBOLS } from './symbolsSemiformal';
+import { DEEPENING_SYMBOLS } from './symbolsCurriculumDeepening';
 import { READING_PATTERNS as BASE_PATTERNS } from './readingPatterns';
 import { EXTENDED_READING_PATTERNS } from './readingPatternsExtended';
 import { LOGIC_MATH_READING_PATTERNS } from './readingPatternsLogicMath';
 import { PART_C_READING_PATTERNS } from './readingPatternsPartC';
 import { SEMIFORMAL_READING_PATTERNS } from './readingPatternsSemiformal';
+import { DEEPENING_READING_PATTERNS } from './readingPatternsDeepening';
 import type { ReadingPattern, SymbolItem } from '../types/learning';
 
 export { PLATFORMS, LINES, LINE_MAP } from './lines';
 export { PROG_SYSTEMS, HISTORICAL_ANCESTORS, LINE_HISTORY } from './lineage';
+export {
+  LEARNING_TRACKS,
+  LINE_PREREQUISITES,
+  getLineDepthBadge,
+  type LearningTrack,
+} from './learningTracks';
 
 export const READING_PATTERNS: ReadingPattern[] = [
   ...BASE_PATTERNS,
@@ -26,6 +34,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   ...LOGIC_MATH_READING_PATTERNS,
   ...PART_C_READING_PATTERNS,
   ...SEMIFORMAL_READING_PATTERNS,
+  ...DEEPENING_READING_PATTERNS,
 ];
 
 export const ALL_SYMBOLS: SymbolItem[] = [
@@ -41,6 +50,7 @@ export const ALL_SYMBOLS: SymbolItem[] = [
   ...MARKUP_SYMBOLS,
   ...MARKUP_EXTENDED_SYMBOLS,
   ...SEMIFORMAL_SYMBOLS,
+  ...DEEPENING_SYMBOLS,
 ];
 
 export const SYMBOL_MAP: Record<string, SymbolItem> = Object.fromEntries(

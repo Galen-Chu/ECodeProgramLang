@@ -15,6 +15,7 @@ interface SymbolTableProps {
   line: LineConfig;
   symbols: SymbolItem[];
   progress: UserProgress;
+  initialLevel?: 'ALL' | DifficultyLevel;
   onSelectSymbol: (sym: SymbolItem) => void;
   onPractice: (id: string) => void;
 }
@@ -23,10 +24,11 @@ export function SymbolTable({
   line,
   symbols,
   progress,
+  initialLevel = 'ALL',
   onSelectSymbol,
   onPractice,
 }: SymbolTableProps) {
-  const [selectedLevel, setSelectedLevel] = useState<'ALL' | DifficultyLevel>('ALL');
+  const [selectedLevel, setSelectedLevel] = useState<'ALL' | DifficultyLevel>(initialLevel);
   const [query, setQuery] = useState('');
   const [onlyUnlearned, setOnlyUnlearned] = useState(false);
 

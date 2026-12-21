@@ -2,15 +2,26 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  CheckCircle2,
+  Compass,
   FlaskConical,
   Gamepad2,
   Grid2x2,
   Home,
   Layers,
+  Target,
   TrainFront,
   Volume2,
 } from 'lucide-react';
-import { LINE_HISTORY, LINES, READING_PATTERNS, getSymbolsByLine } from '../data';
+import {
+  LINE_HISTORY,
+  LINE_MAP,
+  LINE_PREREQUISITES,
+  LINES,
+  READING_PATTERNS,
+  getLineDepthBadge,
+  getSymbolsByLine,
+} from '../data';
 import {
   LEVEL_META,
   type DifficultyLevel,
@@ -61,8 +72,16 @@ export function LineClassroom({
   onCompleteQuiz,
   onEarnXp,
 }: LineClassroomProps) {
-  const [tab, setTab] = useState<ClassroomTab>('symbols');
+  const [tab, setTab] = useState<ClassroomTab>('home');
+  const [symbolLevelPreset, setSymbolLevelPreset] = useState<
+    'ALL' | DifficultyLevel
+  >('ALL');
   const accent = ACCENT_STYLES[line.accent];
+
+  const openSymbolsAtLevel = (lvl: 'ALL' | DifficultyLevel) => {
+    setSymbolLevelPreset(lvl);
+    setTab('symbols');
+  };
 
   const symbols = useMemo(() => getSymbolsByLine(line.id), [line.id]);
   const patterns = useMemo(
@@ -97,6 +116,79 @@ export function LineClassroom({
         : '易混淆對決';
 
   const lineHistory = LINE_HISTORY[line.id];
+  const depthBadge = getLineDepthBadge(symbols.length);
+  const prereqLines = (LINE_PREREQUISITES[line.id] ?? [])
+    .map((id) => LINE_MAP[id])
+    .filter(Boolean);
+
+  const l1Syms = symbols.filter((s) => s.level === 'L1');
+  const l2Syms = symbols.filter((s) => s.level === 'L2');
+  const l3Syms = symbols.filter((s) => s.level === 'L3');
+  const isSymDone = (id: string) =>
+    progress.masteredIds.includes(id) || progress.memorizedIds.includes(id);
+  const l1Done = l1Syms.filter((s) => isSymDone(s.id)).length;
+  const l2Done = l2Syms.filter((s) => isSymDone(s.id)).length;
+  const l3Done = l3Syms.filter((s) => isSymDone(s.id)).length;
+  const patDone = patterns.filter((p) =>
+    progress.readPatternIds.includes(p.id)
+  ).length;
+
+  const roadmapSteps = [
+    ...(l1Syms.length > 0
+      ? [
+          {
+            title: '掌握 L1 入門基礎符號',
+            statusText: `${l1Done}/${l1Syms.length}`,
+            done: l1Done === l1Syms.length,
+            action: () => openSymbolsAtLevel('L1'),
+            cta: '前往 L1',
+          },
+        ]
+      : []),
+    ...(l2Syms.length > 0
+      ? [
+          {
+            title: '進階 L2 核心符號',
+            statusText: `${l2Done}/${l2Syms.length}`,
+            done: l2Done === l2Syms.length,
+            action: () => openSymbolsAtLevel('L2'),
+            cta: '前往 L2',
+          },
+        ]
+      : []),
+    ...(patterns.length > 0
+      ? [
+          {
+            title: '完成整句句型拆解實戰',
+            statusText: `${patDone}/${patterns.length}`,
+            done: patDone === patterns.length,
+            action: () => setTab('patterns'),
+            cta: '看拆解',
+          },
+        ]
+      : []),
+    ...(l3Syms.length > 0
+      ? [
+          {
+            title: '挑戰 L3 專業進階符號',
+            statusText: `${l3Done}/${l3Syms.length}`,
+            done: l3Done === l3Syms.length,
+            action: () => openSymbolsAtLevel('L3'),
+            cta: '前往 L3',
+          },
+        ]
+      : []),
+    {
+      title: '字卡複習並通過路線測驗',
+      statusText:
+        lineMistakeCount > 0
+          ? `待消滅 ${lineMistakeCount} 錯題`
+          : `${doneCount}/${symbols.length}`,
+      done: symbols.length > 0 && doneCount === symbols.length && lineMistakeCount === 0,
+      action: () => setTab('quiz'),
+      cta: '去測驗',
+    },
+  ];
 
   const tabs: { id: ClassroomTab; label: string; icon: typeof Home; badge?: number }[] = [
     { id: 'home', label: '首頁導覽', icon: Home },
@@ -163,7 +255,10 @@ export function LineClassroom({
                 <button
                   key={t.id}
                   type="button"
-                  onClick={() => setTab(t.id)}
+                  onClick={() => {
+                    if (t.id === 'symbols') setSymbolLevelPreset('ALL');
+                    setTab(t.id);
+                  }}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     active
                       ? accent.pillActive
@@ -237,7 +332,79 @@ export function LineClassroom({
               </div>
             </section>
 
-            {/* Evolution History Card (Programming & Markup lines) */}
+            {/* Interactive Guided Lesson Roadmap */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                <div className="flex items-center gap-2">
+                  <Target className={`h-5 w-5 ${accent.text}`} />
+                  <h3 className="text-base font-extrabold text-slate-900">
+                    本線闖關學習路徑（依序完成即達精熟）
+                  </h3>
+                  <span
+                    className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${depthBadge.badgeClass}`}
+                  >
+                    {depthBadge.label}（{symbols.length} 符號・{patterns.length} 拆解）
+                  </span>
+                </div>
+
+                {prereqLines.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="inline-flex items-center gap-1 font-bold text-slate-500">
+                      <Compass className="h-3.5 w-3.5" />
+                      建議先修：
+                    </span>
+                    {prereqLines.map((pre) => (
+                      <button
+                        key={pre.id}
+                        type="button"
+                        onClick={() => onSwitchLine(pre.id)}
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-700 transition hover:border-slate-400 hover:bg-white"
+                      >
+                        {pre.code} {pre.name.split(' ')[0]}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+                {roadmapSteps.map((step, idx) => (
+                  <button
+                    key={step.title}
+                    type="button"
+                    onClick={step.action}
+                    className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-xs ${
+                      step.done
+                        ? 'border-emerald-300 bg-emerald-50/60'
+                        : 'border-slate-200 bg-slate-50/70 hover:border-slate-400 hover:bg-white'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-[11px] font-extrabold text-slate-400">
+                          STEP {idx + 1}
+                        </span>
+                        {step.done ? (
+                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                        ) : (
+                          <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-600 ring-1 ring-slate-200">
+                            {step.statusText}
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-1.5 text-xs font-extrabold text-slate-900">
+                        {step.title}
+                      </div>
+                    </div>
+                    <div className={`mt-2.5 text-[11px] font-bold ${accent.text}`}>
+                      {step.done ? '已完成・可複習 →' : `${step.cta} →`}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* Evolution History Card (All lines) */}
             {lineHistory && (
               <LineHistoryCard history={lineHistory} accent={line.accent} />
             )}
@@ -392,9 +559,11 @@ export function LineClassroom({
 
         {tab === 'symbols' && (
           <SymbolTable
+            key={symbolLevelPreset}
             line={line}
             symbols={symbols}
             progress={progress}
+            initialLevel={symbolLevelPreset}
             onSelectSymbol={onSelectSymbol}
             onPractice={onPractice}
           />

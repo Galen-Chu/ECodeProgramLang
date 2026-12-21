@@ -4,6 +4,7 @@ import { useProgress } from './hooks/useProgress';
 import type { SymbolItem } from './types/learning';
 import { LanguageAtlasView, type AtlasTab } from './components/LanguageAtlasView';
 import { LabsHubView, type LabTabId } from './components/LabsHubView';
+import { LearningTracksView } from './components/LearningTracksView';
 import { LineClassroom } from './components/LineClassroom';
 import { ProgressView } from './components/ProgressView';
 import { StationHub } from './components/StationHub';
@@ -14,7 +15,8 @@ type AppView =
   | { type: 'line'; lineId: string }
   | { type: 'progress' }
   | { type: 'labs'; tab: LabTabId }
-  | { type: 'atlas'; tab: AtlasTab };
+  | { type: 'atlas'; tab: AtlasTab }
+  | { type: 'tracks' };
 
 export default function App() {
   const [view, setView] = useState<AppView>({ type: 'hub' });
@@ -53,7 +55,22 @@ export default function App() {
             setView({ type: 'atlas', tab });
             window.scrollTo(0, 0);
           }}
+          onOpenTracks={() => {
+            setView({ type: 'tracks' });
+            window.scrollTo(0, 0);
+          }}
           onSelectGlobalSymbol={(sym) => setActiveSymbol(sym)}
+        />
+      )}
+
+      {view.type === 'tracks' && (
+        <LearningTracksView
+          progress={progress}
+          onBackToHub={() => {
+            setView({ type: 'hub' });
+            window.scrollTo(0, 0);
+          }}
+          onSelectLine={handleOpenLine}
         />
       )}
 
