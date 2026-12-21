@@ -37,7 +37,7 @@
 `MK01` BNF/EBNF (`1959`) → `MK02` Makefile/Dockerfile (`1976/2013`) → `MK03` TeX/LaTeX (`1978/1984`) → `MK04` HTML/XML (`1991/1998`) → `MK05` DOT/SVG/Mermaid (`1991–2014`) → `MK06` URL/URI/Glob/CIDR (`1994`) → `MK07` CSS (`1996`) → `MK08` XPath/JSONPath (`1999/2007`) → `MK09` YAML/Markdown/Cron (`2001/2004`) → `MK10` Protobuf/GraphQL (`2008/2015`)
 
 ### 5番線｜半形式與領域記譜月台（5 條・`c.1025` → `1928`）
-`NF01` 西洋音樂五線譜與和聲 (`c.1025–17C`) → `NF02` 化學式與反應方程式 (`1813`) → `NF03` 棋譜代數 PGN (`1843/1993`) → `NF04` 國際音標 IPA (`1888`) → `NF05` 拉邦舞譜 Labanotation (`1928`，附向量幾何 SVG 圖形)
+`NF01` 西洋音樂五線譜與和聲 (`c.1025–17C`) → `NF02` 化學式・週期表與煉金術前身 (`1813/1869`) → `NF03` 棋譜代數 PGN (`1843/1993`) → `NF04` 國際音標 IPA (`1888`) → `NF05` 拉邦舞譜 Labanotation (`1928`，附向量幾何 SVG 圖形)
 
 ---
 
@@ -70,6 +70,18 @@ npm run build
 
 # 預覽正式打包結果
 npm run preview
+```
+
+## 部署至 Firebase Hosting（Spark 免費方案即可）
+
+專案已內建 [firebase.json](./firebase.json)（對應 `dist/` 打包目錄與 SPA 路由重寫）：
+
+```bash
+npm install -g firebase-tools
+firebase login
+firebase use --add    # 綁定您的 Firebase 專案 ID
+npm run build
+firebase deploy --only hosting
 ```
 
 更多架構與協作規範請參考 [ARCHITECTURE.md](./ARCHITECTURE.md)、[CLAUDE.md](./CLAUDE.md) 與 [AGENTS.md](./AGENTS.md)。

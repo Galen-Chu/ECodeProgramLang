@@ -252,6 +252,55 @@ export function LanguageAtlasView({
                 ))}
               </div>
             </section>
+
+            {/* Semiotic Boundary: Reproducible Notation vs Cultural/Ritual Symbols */}
+            <section className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/60 via-white to-rose-50/40 p-5 shadow-xs sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-md bg-amber-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
+                    符號學邊界與延伸專館
+                  </span>
+                  <h3 className="text-base font-extrabold text-slate-900">
+                    文化象徵、古文字與儀式書寫（Emblematic Icons &amp; Scriptology）
+                  </h3>
+                </div>
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                  🔮 獨立於 5番線之未來文化專館構想
+                </span>
+              </div>
+
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
+                為何 <strong>5番線</strong> 收錄了煉金術原型（作為化學史前身）、元素週期表、五線譜、IPA 與拉邦舞譜，卻<strong>不直接混入宗教圖騰、符咒或秘契印記</strong>？
+                關鍵在哲學家古德曼（1968）的「<strong>可再現記譜標準</strong>」：記譜系統具備明確組合文法，讓跨國學習者還原一致的動作、音高或物質守恆；而文化與儀式符號承載的是歷史記憶、認同與隱喻，應以獨立的符號學與文字學視角研究：
+              </p>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
+                  <div className="font-extrabold text-slate-900">
+                    宗教與哲學表徵（✝ ☸ ☯ ☪ ✡ ॐ）
+                  </div>
+                  <p className="mt-1 leading-relaxed text-slate-600">
+                    高度多義的文化圖騰與宇宙觀凝縮；特例是<strong>易經八卦（☰–☷）</strong>具備嚴格二進位組合結構，曾深刻啟發萊布尼茲！
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
+                  <div className="font-extrabold text-slate-900">
+                    儀式與秘傳書寫（符籙・盧恩・Sigils）
+                  </div>
+                  <p className="mt-1 leading-relaxed text-slate-600">
+                    道教符籙融合「符頭＋雲篆變體漢字＋符膽」複合構字；北歐盧恩（Runes）原本是古日耳曼實用字母表，是研究文字變形與社群加密的珍貴材料。
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
+                  <div className="font-extrabold text-slate-900">
+                    給學習者的元符號素養
+                  </div>
+                  <p className="mt-1 leading-relaxed text-slate-600">
+                    清楚區分「追求零歧義驗證的工具符號（1～5番線）」與「承載文化認同的象徵符號」，破除陌生文字恐懼並建立跨領域拆解力。
+                  </p>
+                </div>
+              </div>
+            </section>
           </div>
         )}
 

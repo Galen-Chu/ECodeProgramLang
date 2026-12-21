@@ -179,6 +179,49 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
       readingZh: '硝酸銀與氯化鈉水溶液混合，生成白色氯化銀沉澱 ↓。',
     },
   },
+  {
+    id: 'nf04-alchemy',
+    lineId: 'nf04',
+    symbol: '🜁 🜂 🜃 🜄 / ☉ ☽ ☿',
+    unicode: 'U+1F701–U+1F704 / U+2609',
+    renderMode: 'code',
+    nameZh: '煉金術原型符號（四元素與七行星金屬）',
+    nameEn: 'Alchemical Proto-Chemistry Symbols',
+    spokenZh: '風 🜁・火 🜂・土 🜃・水 🜄；太陽金 ☉・月亮銀 ☽・水星汞 ☿',
+    spokenEn: 'air / fire / earth / water; gold / silver / mercury',
+    level: 'L2',
+    category: '化學符號歷史前身（煉金術）',
+    summary: '現代字母化學式誕生前的「前科學圖像記譜」：把金屬與行星對應，以正倒三角組合代表四元素（Unicode 專屬區塊 U+1F700）。',
+    explanation:
+      '包含牛頓在內的早期自然哲學家都曾用這套符號當作實驗密記；直到 1813 年貝采利烏斯改用拉丁字母（Au、Ag、Hg）取代難以印刷且各派分歧的圖像，才真正誕生全球統一的現代化學語言！',
+    example: {
+      expr: '☉ → Au (金)  |  ☽ → Ag (銀)  |  ☿ → Hg (汞)  |  🜍 → S (硫)  |  🜂 火 / 🜄 水',
+      renderMode: 'code',
+      readingZh: '從象形天體與三角圖像，演進為精簡可印刷的國際化學元素字母符號。',
+    },
+  },
+  {
+    id: 'nf04-periodic',
+    lineId: 'nf04',
+    symbol: 's·p·d·f / 1–18 族',
+    latex: '[\\mathrm{s},\\mathrm{p},\\mathrm{d},\\mathrm{f}]_{1\\text{--}18}',
+    unicode: 'U+0073',
+    renderMode: 'katex',
+    nameZh: '元素週期表空間座標（族・週期・軌域區塊）',
+    nameEn: 'Periodic Table Spatial Matrix (Groups, Periods & Blocks)',
+    spokenZh: '縱行「族」決定價電子與化學性質；橫列「週期」決定電子層數；s/p/d/f 標記最外層軌域',
+    spokenEn: 'group / period / s-p-d-f orbital blocks',
+    level: 'L1',
+    category: '分子結構與核種',
+    summary: '門得列夫（1869）把化學元素排成二維空間編碼矩陣——光看元素落在哪一格座標，就能直接預測它的化合價與反應活性！',
+    explanation:
+      '週期表堪稱人類科學史上最成功的視覺化形式分類表：門得列夫甚至大膽在空格處預言了當時尚未發現的鎵（Ga）、鍺（Ge）之原子量與性質，後來全數應驗。',
+    example: {
+      expr: '{}_{6}\\mathrm{C}:\\; 1s^2 2s^2 2p^2 \\;\\Rightarrow\\; \\text{第 2 週期、第 14 族 (p 區)}',
+      renderMode: 'katex',
+      readingZh: '碳原子的電子組態直接映射到週期表第 2 橫列、第 14 縱行，屬於 p 區非金屬元素。',
+    },
+  },
 
   // ==================== nf05 (NF03): 棋譜代數記譜線 ====================
   {

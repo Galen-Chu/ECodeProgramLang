@@ -211,7 +211,7 @@ export function SymbolTable({
                     </div>
 
                     {/* Center Symbol Glyph */}
-                    <div className="my-4 flex min-h-12 items-center justify-center text-center text-slate-900">
+                    <div className="my-4 flex min-h-12 w-full max-w-full items-center justify-center overflow-x-auto text-center text-slate-900">
                       <SymbolDisplay
                         value={sym.symbol}
                         latex={sym.latex}
