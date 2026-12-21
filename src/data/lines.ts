@@ -275,7 +275,7 @@ export const LINES: LineConfig[] = [
   // --- 系統一：硬體描述與數位電路系（1983 → 1984/2005） ---
   {
     id: 'pr17',
-    code: 'PR17',
+    code: 'PR01',
     yearBadge: '1983',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -294,7 +294,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr09',
-    code: 'PR09',
+    code: 'PR02',
     yearBadge: '1984 / 2005',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -315,7 +315,7 @@ export const LINES: LineConfig[] = [
   // --- 系統二：系統底層・韌體與形式驗證系（嚴格依年份：1949 → 1972 → 2009 → 2010 → 2026） ---
   {
     id: 'pr10',
-    code: 'PR10',
+    code: 'PR03',
     yearBadge: '1949 / 1970s',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -334,7 +334,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr05',
-    code: 'PR05',
+    code: 'PR04',
     yearBadge: '1972 / 1983',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -353,7 +353,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr06',
-    code: 'PR06',
+    code: 'PR05',
     yearBadge: '2009',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -372,7 +372,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr03',
-    code: 'PR03',
+    code: 'PR06',
     yearBadge: '2010–2015',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -391,7 +391,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr21',
-    code: 'PR21',
+    code: 'PR07',
     yearBadge: '2013 / 2021',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -410,7 +410,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr16',
-    code: 'PR16',
+    code: 'PR08',
     yearBadge: '2026',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -431,7 +431,7 @@ export const LINES: LineConfig[] = [
   // --- 系統三：物件導向與現代應用系（1995 → 1995/2000 → 2011 → 2014） ---
   {
     id: 'pr18',
-    code: 'PR18',
+    code: 'PR09',
     yearBadge: '1995',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -450,7 +450,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr11',
-    code: 'PR11',
+    code: 'PR10',
     yearBadge: '1995 / 2000',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -469,7 +469,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr19',
-    code: 'PR19',
+    code: 'PR11',
     yearBadge: '2011',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -488,7 +488,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr15',
-    code: 'PR15',
+    code: 'PR12',
     yearBadge: '2014',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -509,7 +509,7 @@ export const LINES: LineConfig[] = [
   // --- 系統四：函數式與數理邏輯系（1958 → 1986/2011 → 1990） ---
   {
     id: 'pr12',
-    code: 'PR12',
+    code: 'PR13',
     yearBadge: '1958 / 1975',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -528,7 +528,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr20',
-    code: 'PR20',
+    code: 'PR14',
     yearBadge: '1986 / 2011',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -547,7 +547,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr04',
-    code: 'PR04',
+    code: 'PR15',
     yearBadge: '1990',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -568,7 +568,7 @@ export const LINES: LineConfig[] = [
   // --- 系統五：高階腳本・Web 與資料分析系（嚴格依年份：1991 → 1993 → 1995/2012） ---
   {
     id: 'pr01',
-    code: 'PR01',
+    code: 'PR16',
     yearBadge: '1991',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -587,7 +587,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr14',
-    code: 'PR14',
+    code: 'PR17',
     yearBadge: '1993',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -606,7 +606,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr02',
-    code: 'PR02',
+    code: 'PR18',
     yearBadge: '1995 / 2012',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -625,7 +625,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr22',
-    code: 'PR22',
+    code: 'PR19',
     yearBadge: '2012',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -646,7 +646,7 @@ export const LINES: LineConfig[] = [
   // --- 系統六：宣告式查詢・邏輯推論與管線系（嚴格依年份：1972 → 1974 → 1979/1989） ---
   {
     id: 'pr13',
-    code: 'PR13',
+    code: 'PR20',
     yearBadge: '1972',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -665,7 +665,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr07',
-    code: 'PR07',
+    code: 'PR21',
     yearBadge: '1974',
     platformId: 'programming',
     subGroup: 'dialect',
@@ -684,7 +684,7 @@ export const LINES: LineConfig[] = [
   },
   {
     id: 'pr08',
-    code: 'PR08',
+    code: 'PR22',
     yearBadge: '1979 / 1989',
     platformId: 'programming',
     subGroup: 'dialect',
