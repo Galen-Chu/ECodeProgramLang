@@ -23,13 +23,14 @@ Every platform is ordered chronologically so learners absorb **why** a symbol wa
 ## 3. Component & Rendering Pipeline
 
 ```text
-App.tsx (view state: hub | line | progress | labs | atlas + activeSymbol modal)
+App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbol modal)
  ├── StationHub.tsx          — Platform/line directory, global symbol search, broadcast ticker
+ ├── LearningTracksView.tsx  — 6 cross-platform curated tracks (data: src/data/learningTracks.ts)
  ├── LanguageAtlasView.tsx   — Spectrum guide, 1936–1987 EvolutionTreePanel, Platform 4 inventory
  ├── LabsHubView.tsx         — TruthTableLab, RegexTesterLab, ConfusableDuelLab
  ├── ProgressView.tsx        — XP, level titles, streaks, badges, Mistake Monster pool
  ├── LineClassroom.tsx       — 6-tab classroom per line:
- │    ├── Home               — Mascot, LineHistoryCard, Daily Symbol, L1/L2/L3 mastery bars
+ │    ├── Home               — Mascot, LineHistoryCard, 5-step lesson roadmap, Daily Symbol, L1/L2/L3 mastery bars
  │    ├── SymbolTable        — Categorized grid with 3-dot practice meters & audio buttons
  │    ├── FlashcardsView     — Bidirectional flip cards with deterministic shuffle
  │    ├── ReadingGuideView   — Token-by-token breakdown of full multi-symbol expressions

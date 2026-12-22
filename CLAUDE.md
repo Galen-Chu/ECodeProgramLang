@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (and other AI coding assistants) when
 
 ## Project Overview
 
-SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal and semi-formal symbolic systems** inspired by `jh-learn.web.app`. It covers 5 platforms, 50 lines, and 250+ graded symbols across:
+SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal and semi-formal symbolic systems** inspired by `jh-learn.web.app`. It covers 5 platforms, 55 lines, 335 graded symbols (L1 145 / L2 136 / L3 54), and 64 reading patterns across:
 1. **1番線 Philosophical Logic** (`lg00`–`lg04`)
 2. **2番線 Mathematical Notation** (`ma01`–`ma07`)
-3. **3番線 Programming Languages** (`pr00` universal core + 6 evolutionary systems `pr01`–`pr22`)
+3. **3番線 Programming Languages** (28 lines: `pr00` universal core + 6 evolutionary systems `pr01`–`pr27`; display codes `PR00`–`PR27` follow chronological position, not id order)
 4. **4番線 Domain-Specific Formal Languages** (`mk01`–`mk10`: BNF, Make/Docker, LaTeX, HTML/XML, DOT/SVG/Mermaid, URL, CSS, XPath/JSONPath, YAML/MD/Cron, Protobuf/GraphQL)
 5. **5番線 Semi-Formal Specialized Notations** (`nf01`–`nf05`: Music, Chemistry, Chess PGN, IPA, Labanotation)
 
@@ -31,11 +31,12 @@ npm run preview  # Preview dist/ bundle
 - `src/types/learning.ts` — Core TypeScript interfaces (`PlatformId`, `ProgSystemId`, `LineConfig`, `SymbolItem`, `ReadingPattern`, `LineHistory`, `HistoricalAncestor`, `UserProgress`).
 - `src/data/` — All curriculum datasets (pure TypeScript modules, zero runtime fetches):
   - `lines.ts` — `PLATFORMS` and chronologically ordered `LINES` (`LINE_MAP`).
-  - `lineage.ts` — `PROG_SYSTEMS`, 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 50 lines.
+  - `lineage.ts` — `PROG_SYSTEMS`, 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 55 lines.
+  - `learningTracks.ts` — `LEARNING_TRACKS` (6 cross-platform curated tracks), `LINE_PREREQUISITES`, `getLineDepthBadge`.
   - `symbols*.ts` — Graded (`L1`/`L2`/`L3`) symbol banks split cleanly by platform/wave.
   - `readingPatterns*.ts` — Multi-symbol expression breakdowns ("句型拆解").
   - `index.ts` — Aggregates `ALL_SYMBOLS`, `SYMBOL_MAP`, and `READING_PATTERNS`.
-- `src/components/` — UI views (`StationHub`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
+- `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
 - `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`).
 - `src/utils/` — `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API).
 
