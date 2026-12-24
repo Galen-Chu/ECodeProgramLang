@@ -376,7 +376,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     creators: 'John McCarthy @ MIT / Guy Steele & Gerald Sussman',
     ancestors: ['Alonzo Church λ-演算 (1936)'],
     motive: '最早為人工智慧符號推論發明，追求極致統一的「程式碼即資料（同像性 Homoiconicity）」，讓程式可以像操作串列一樣自由轉換自身語法樹。',
-    symbolEvolution: '完全捨棄中綴優先級表，全面採用前綴 S-運算式括號 (+ 1 2)，並衍生出 \' 引用、\` 準引用、, 反引用與 ,@ 展開巨集等獨特符號。',
+    symbolEvolution: '完全捨棄中綴優先級表，全面採用前綴 S-運算式括號 (+ 1 2)，並衍生出 \' 引用、` 準引用、, 反引用與 ,@ 展開巨集等獨特符號。',
     crossPlatformLink: '歷史第二古老的高階語言（僅次 Fortran 一年），是動態函數式與巨集系統的鼻祖。',
   },
   pr04: {

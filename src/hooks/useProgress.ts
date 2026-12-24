@@ -182,6 +182,10 @@ export function useProgress() {
     setProgress(fresh);
   }, []);
 
+  const importProgress = useCallback((data: UserProgress) => {
+    setProgress({ ...DEFAULT_PROGRESS, ...data });
+  }, []);
+
   return {
     progress,
     recordPractice,
@@ -190,5 +194,6 @@ export function useProgress() {
     recordQuizOutcome,
     addXp,
     resetProgress,
+    importProgress,
   };
 }

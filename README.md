@@ -1,5 +1,9 @@
 # SymboLine 符號車站（ECodeProgramLang）
 
+[![CI](https://github.com/Galen-Chu/ECodeProgramLang/actions/workflows/ci.yml/badge.svg)](https://github.com/Galen-Chu/ECodeProgramLang/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![線上版](https://img.shields.io/badge/線上版-GitHub%20Pages-10b981.svg)](https://galen-chu.github.io/ECodeProgramLang/)
+
 一款受到 [史貝爾的學習天地 (jh-learn.web.app)](https://jh-learn.web.app/) 啟發的**形式與半形式語言分級互動學習 Web App**。以「鐵道車站與演化譜系」為主軸，系統化整理**哲學邏輯、數學語言、程式語言（六大演化系統）、標記／樣式／查詢／定址語法，以及半形式領域記譜（五線譜・化學・棋譜・IPA・拉邦舞譜）**。
 
 ---
@@ -71,11 +75,16 @@ npm run build
 
 # 預覽正式打包結果
 npm run preview
+
+# 程式碼檢查（ESLint）與單元／資料完整性測試（Vitest）
+npm run lint
+npm test
 ```
 
-## 部署至 Firebase Hosting（Spark 免費方案即可）
+## 部署
 
-專案已內建 [firebase.json](./firebase.json)（對應 `dist/` 打包目錄與 SPA 路由重寫）：
+- **GitHub Pages（主要，自動）**：`main` 分支 CI 全綠後由 GitHub Actions 自動部署至 <https://galen-chu.github.io/ECodeProgramLang/>。打包採相對路徑（`vite base: './'`）＋ hash 路由，子路徑下可直接運行。
+- **Firebase Hosting（備援，手動）**：專案已內建 [firebase.json](./firebase.json)（對應 `dist/` 打包目錄與 SPA 路由重寫）：
 
 ```bash
 npm install -g firebase-tools
@@ -86,3 +95,7 @@ firebase deploy --only hosting
 ```
 
 更多架構與協作規範請參考 [ARCHITECTURE.md](./ARCHITECTURE.md)、[CLAUDE.md](./CLAUDE.md) 與 [AGENTS.md](./AGENTS.md)。
+
+## 授權
+
+[MIT](./LICENSE) © 2026 Galen Chu

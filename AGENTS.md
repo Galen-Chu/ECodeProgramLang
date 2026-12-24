@@ -26,7 +26,7 @@ Operational guide for autonomous coding agents working on **SymboLine 符號車�
 ## Required Verification Checklist
 
 Before concluding any code change:
-1. Run `npm run build` (Windows PowerShell: `npm.cmd run build`) and confirm `tsc -b` + `vite build` exit with code `0`.
+1. Run `npm run lint && npm test && npm run build` (Windows PowerShell: `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run build`) and confirm each exits with code `0`. `npm test` (Vitest) covers the logic parser, progress hook, and data-integrity guards (symbol counts vs. docs — update README/CLAUDE.md counts and `src/data/integrity.spec.ts` together when curriculum content changes).
 2. Visually verify modified routes in a live browser (`npm run dev` on `http://localhost:5173/`):
    - Zero console errors and zero failed network requests.
    - Zero `.katex-error` nodes on any newly added KaTeX symbols or reading patterns.

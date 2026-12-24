@@ -20,6 +20,8 @@ SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web applicat
 ```bash
 npm install
 npm run dev      # Start dev server on http://localhost:5173
+npm run lint     # ESLint (required before finishing edits)
+npm test         # Vitest unit + data-integrity tests (required before finishing edits)
 npm run build    # Strict tsc -b && vite build (required before finishing edits)
 npm run preview  # Preview dist/ bundle
 ```

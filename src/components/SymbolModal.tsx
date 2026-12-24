@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRightLeft,
@@ -57,9 +57,20 @@ export function SymbolModal({
     onPractice(symbol.id);
   };
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-xs sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${symbol.nameZh}（${symbol.symbol}）符號詳解`}
       onClick={onClose}
     >
       <div
