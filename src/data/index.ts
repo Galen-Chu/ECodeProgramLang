@@ -16,6 +16,7 @@ import { CONLANG_SYMBOLS } from './symbolsConlang';
 import { COMMUNICATION_SYMBOLS } from './symbolsCommunication';
 import { ARRAY_SYMBOLS } from './symbolsArray';
 import { ASIAN_SYMBOLS } from './symbolsAsian';
+import { L3_MASTERY_SYMBOLS } from './symbolsL3Mastery';
 import { READING_PATTERNS as BASE_PATTERNS } from './readingPatterns';
 import { EXTENDED_READING_PATTERNS } from './readingPatternsExtended';
 import { LOGIC_MATH_READING_PATTERNS } from './readingPatternsLogicMath';
@@ -27,6 +28,7 @@ import { CONLANG_READING_PATTERNS } from './readingPatternsConlang';
 import { COMMUNICATION_READING_PATTERNS } from './readingPatternsCommunication';
 import { ARRAY_READING_PATTERNS } from './readingPatternsArray';
 import { ASIAN_READING_PATTERNS } from './readingPatternsAsian';
+import { DEEPENING2_READING_PATTERNS } from './readingPatternsDeepening2';
 import type { ReadingPattern, SymbolItem } from '../types/learning';
 
 export { PLATFORMS, LINES, LINE_MAP } from './lines';
@@ -50,6 +52,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   ...COMMUNICATION_READING_PATTERNS,
   ...ARRAY_READING_PATTERNS,
   ...ASIAN_READING_PATTERNS,
+  ...DEEPENING2_READING_PATTERNS,
 ];
 
 export const ALL_SYMBOLS: SymbolItem[] = [
@@ -71,6 +74,7 @@ export const ALL_SYMBOLS: SymbolItem[] = [
   ...COMMUNICATION_SYMBOLS,
   ...ARRAY_SYMBOLS,
   ...ASIAN_SYMBOLS,
+  ...L3_MASTERY_SYMBOLS,
 ];
 
 export const SYMBOL_MAP: Record<string, SymbolItem> = Object.fromEntries(
