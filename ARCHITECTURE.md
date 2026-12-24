@@ -18,7 +18,7 @@ Every platform is ordered chronologically so learners absorb **why** a symbol wa
 - **Platform 2 (Math)**: Set Theory foundational grammar (`1874`) → Analysis & Calculus (`1684–1861`) → Geometry, Topology & Vector Fields (`1880s–1914`) → Abstract Algebra & Number Theory (`1832–1921`) → Probability & Matrices (`1858–1933`) → Quantum Dirac & Integral Transforms (`1916–1939`) → Category Theory, Graphs & Complexity (`1945–1976`).
 - **Platform 3 (Programming)**: Cross-language Universal Core (`PR00`) followed by **7 Evolutionary Systems** (Hardware HDL, Systems/Firmware/Verification, Managed OOP, Functional/λ-Calculus, High-Level Scripting/Web/Data, Declarative Query/Logic/Pipelines, Array & Symbolic Notation), supplemented by a 12-milestone visual timeline (`1936` Turing/Church → `1987` Perl).
 - **Platform 4 (Domain Formal Languages)**: Strictly non-Turing-complete formal grammars ordered `1959` (BNF/EBNF) → `2015` (Protobuf/GraphQL).
-- **Platform 5 (Semi-Formal Notations)**: Music Staff (`c.1025`) → Chemistry (`1813`) → Braille (`1824–1837`) → Morse (`1838`) → Railway Signalling (`1841→1920s`) → Chess PGN (`1843`) → IPA (`1888`) → Labanotation (`1928`).
+- **Platform 5 (Semi-Formal Notations)**: Music Staff (`c.1025`) → Chemistry (`1813`) → Braille (`1824–1837`) → Morse (`1838`) → Railway Signalling (`1841→1920s`) → Chess PGN (`1843`) → IPA (`1888`) → Labanotation (`1928`) → Jianpu (`1742→1900s`) → Xiangqi Notation (`13C→1956`).
 - **Platform 6 (Conlangs)**: Esperanto regular morphology (`1887`) → Lojban predicate grammar (`1955/1987`) → Toki Pona minimalist syntax (`2001`).
 
 ## 3. Component & Rendering Pipeline

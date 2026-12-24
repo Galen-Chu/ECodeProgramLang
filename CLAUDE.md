@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (and other AI coding assistants) when
 
 ## Project Overview
 
-SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 63 lines, 399 graded symbols (L1 172 / L2 162 / L3 65), and 72 reading patterns across:
+SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 413 graded symbols (L1 181 / L2 166 / L3 66), and 74 reading patterns across:
 1. **1番線 Philosophical Logic** (`lg00`–`lg04`)
 2. **2番線 Mathematical Notation** (`ma01`–`ma07`)
 3. **3番線 Programming Languages** (30 lines: `pr00` universal core + 7 evolutionary systems `pr01`–`pr29`; display codes `PR00`–`PR29` follow array order, not id order)
 4. **4番線 Domain-Specific Formal Languages** (`mk01`–`mk10`: BNF, Make/Docker, LaTeX, HTML/XML, DOT/SVG/Mermaid, URL, CSS, XPath/JSONPath, YAML/MD/Cron, Protobuf/GraphQL)
-5. **5番線 Semi-Formal Specialized Notations** (`nf01`–`nf08`: Music, Chemistry, Braille, Morse, Railway Signalling, Chess PGN, IPA, Labanotation)
+5. **5番線 Semi-Formal Specialized Notations** (`nf01`–`nf10`: Music, Chemistry, Braille, Morse, Railway Signalling, Chess PGN, IPA, Labanotation, Jianpu Numbered Notation, Xiangqi Notation)
 6. **6番線 Constructed Human Languages** (`cl01`–`cl03`: Esperanto regular word-building, Lojban predicate grammar, Toki Pona minimalist syntax)
 
 ## Tech Stack & Commands
