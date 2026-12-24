@@ -8,7 +8,7 @@ SymboLine organizes human symbolic communication along an evolutionary continuum
 | :--- | :--- | :--- | :--- |
 | **Layer 1** | Informal Natural Languages | Genealogical family × Typology × Writing system | Documented as evolutionary substrate / metalanguage |
 | **Layer 2** | Semi-Formal Specialized Notations | Domain prescriptive notation (Nelson Goodman, *Languages of Art*, 1968) | **Live — Platform 5 (`5番線`)** |
-| **Layer 3** | Constructed Human Languages (Conlangs) | Engineered grammar for human speech (Esperanto, Lojban) | Planned — Future Platform 6 |
+| **Layer 3** | Constructed Human Languages (Conlangs) | Engineered grammar for human speech (Esperanto, Lojban) | **Live — Platform 6 (`6番線`)** |
 | **Layer 4** | Formal Languages | Zero-ambiguity alphabet + grammar + formal semantics | **Live — Platforms 1–4 (`1番線`–`4番線`)** |
 
 ## 2. Chronological Curriculum Model
@@ -19,6 +19,7 @@ Every platform is ordered chronologically so learners absorb **why** a symbol wa
 - **Platform 3 (Programming)**: Cross-language Universal Core (`PR00`) followed by **6 Evolutionary Systems** (Hardware HDL, Systems/Firmware/Verification, Managed OOP, Functional/λ-Calculus, High-Level Scripting/Web/Data, Declarative Query/Logic/Pipelines), supplemented by a 12-milestone visual timeline (`1936` Turing/Church → `1987` Perl).
 - **Platform 4 (Domain Formal Languages)**: Strictly non-Turing-complete formal grammars ordered `1959` (BNF/EBNF) → `2015` (Protobuf/GraphQL).
 - **Platform 5 (Semi-Formal Notations)**: Music Staff (`c.1025`) → Chemistry (`1813`) → Chess PGN (`1843`) → IPA (`1888`) → Labanotation (`1928`).
+- **Platform 6 (Conlangs)**: Esperanto regular morphology (`1887`) → Lojban predicate grammar (`1955/1987`) → Toki Pona minimalist syntax (`2001`).
 
 ## 3. Component & Rendering Pipeline
 

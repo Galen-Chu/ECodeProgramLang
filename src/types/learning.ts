@@ -1,4 +1,10 @@
-export type PlatformId = 'logic' | 'math' | 'programming' | 'markup' | 'semiformal';
+export type PlatformId =
+  | 'logic'
+  | 'math'
+  | 'programming'
+  | 'markup'
+  | 'semiformal'
+  | 'conlang';
 
 export type ProgSystemId =
   | 'hardware'

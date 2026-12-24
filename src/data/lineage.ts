@@ -624,4 +624,28 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: '音樂有五線譜能流傳數百年，但舞蹈長期只能靠舞者口傳身授而失傳；拉邦結合幾何空間分析，發明了跨舞種通用的人體運動時空記譜系統。',
     symbolEvolution: '以由下往上閱讀的垂直中線對映人體左右部位，用「幾何多邊形」編碼 27 個三維空間方向、「三種網底」編碼高／中／低高度、「符號長度」編碼持續拍數——獲分析哲學家古德曼高度推崇為嚴格記譜系統！',
   },
+  cl01: {
+    year: '1887（第一書 Unua Libro）',
+    creators: 'L. L. Zamenhof（柴門霍夫，筆名「希望者博士 Doktoro Esperanto」）',
+    ancestors: ['歐洲語言混合詞根（羅曼・日耳曼・斯拉夫）', '印歐語構詞傳統'],
+    motive: '柴門霍夫生於多族群混居的比亞維斯托克，親眼見證語言藩籬造成的猜忌與衝突，畢生推動一套易學中立的橋樑語言，讓「族群」不再等於「敵我」。',
+    symbolEvolution: '詞根＋詞尾的積木構詞（-o/-a/-e/-i 四大詞類）、反義前綴 mal-、相關詞 5×9 矩陣、帽子字母 ĉĝĥĵŝŭ——每個音獨占一個字母，看字讀音零例外。',
+    crossPlatformLink: '相關詞矩陣是「表驅動構詞」的教科書示範；Lojban 的功能詞分類與程式語言的命名空間設計，都看得到它的影子。',
+  },
+  cl02: {
+    year: '1955 Loglan → 1987 Lojban（LLG 標準化）',
+    creators: 'James Cooke Brown（Loglan 原型）；Logical Language Group（Lojban 社群標準化）',
+    ancestors: ['一階述詞邏輯', 'Lambda 演算語法傳統', '世界語構詞啟發'],
+    motive: '布朗想驗證語言影響思維的沙皮爾—沃夫假設，設計一套文化中立、文法無歧義且可被電腦完整解析的人類語言；1987 年社群獨立標準化為 Lojban。',
+    symbolEvolution: '五字母詞根 gismu（CVCCV/CCVCV 模板）、功能詞 cmavo（cu、lo、fa、se…）、縮合形 rafsi、顯式終止詞（ku/kei/vau）與抽象詞（nu/duʼu）——句句可映射為述詞邏輯式。',
+    crossPlatformLink: 'bridi 述詞句直接對應 1番線的一階述詞邏輯 P(x,y)；其 YACC 可解析文法掛在 3番線編譯器譜系；態度詞（.ui/.ie）則是語用學的符號化。',
+  },
+  cl03: {
+    year: '2001（官方書 pu 於 2014 出版）',
+    creators: 'Sonja Lang（加拿大語言學家）',
+    ancestors: ['皮欽語與極簡核心詞彙研究', '道家極簡哲學'],
+    motive: '用極小詞彙（初版約 120 詞）測試人類思維的最小充分集合；面對資訊過載的現代心，試著「把話說少、把意思說清楚」。',
+    symbolEvolution: '全開音節小詞＋四個結構小詞（li/e/la/pi）＋五介詞；2014 年後另有原生表意文字 sitelen pona（每詞一字）——極簡到連文字都一筆畫。',
+    crossPlatformLink: '「以極少產生式組合出無限表達」正是 4番線 BNF 的精神；pi 的修飾語結合順序則是運算思維裡的優先級括號。',
+  },
 };

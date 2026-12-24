@@ -19,8 +19,9 @@ Operational guide for autonomous coding agents working on **SymboLine 符號車�
 
 ### Adding a New Platform (Future Roadmap)
 - Planned future platforms documented in `LanguageAtlasView.tsx`:
-  - **6番線 人工自然語言月台** (Conlangs: Lojban, Esperanto, Toki Pona)
   - **自然語言語系館** (Genealogical families × Typology × Writing systems)
+
+  （6番線 人工自然語言月台——Esperanto／Lojban／Toki Pona——已於 2026-12 上線，內容在 `src/data/symbolsConlang.ts`。）
 - Update `PlatformId` in `src/types/learning.ts`, add the platform config to `PLATFORMS` in `src/data/lines.ts`, update contextual lab routing in `src/components/LineClassroom.tsx`, and flip its status badge in `src/components/LanguageAtlasView.tsx`.
 
 ## Required Verification Checklist

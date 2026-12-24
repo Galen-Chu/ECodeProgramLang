@@ -53,11 +53,11 @@ const SPECTRUM_LAYERS = [
     title: '人工自然語言（Conlangs）',
     en: 'Constructed Human Languages',
     examples: '世界語 (Esperanto)、邏輯語 (Lojban)、道本語 (Toki Pona)',
-    status: '🔮 未來可擴充月台（規劃中）',
-    statusStyle: 'bg-violet-100 text-violet-900',
+    status: '★ 已上線（6番線 3 條路線）',
+    statusStyle: 'bg-violet-600 text-white',
     desc: '人為設計但供人類口說溝通的語言。其中「邏輯語 Lojban」甚至直接以一階述詞邏輯為文法，是非形式與形式之間最迷人的橋樑！',
     axes: [
-      '未來可新增「6番線 人工自然語言月台」：探索 Lojban 述詞結構與 Esperanto 規則構詞',
+      '已上線「6番線 人工自然語言月台」：Esperanto 規則構詞 → Lojban 述詞文法 → Toki Pona 極簡思維',
     ],
   },
   {
@@ -174,8 +174,8 @@ export function LanguageAtlasView({
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">
                 非形式自然語言是人類文明的母體與終極元語言；形式與半形式符號系統則是從中提煉出的精密工具。
-                本站現已上線「<strong>1～4 番線形式語言</strong>」與「<strong>5番線 半形式領域記譜（五線譜・化學・棋譜・IPA・拉邦舞譜）</strong>」，並預留架構供未來延伸至
-                <strong>人工自然語言（Lojban／Esperanto）</strong>與自然語系館！
+                本站現已上線「<strong>1～4 番線形式語言</strong>」、「<strong>5番線 半形式領域記譜（五線譜・化學・棋譜・IPA・拉邦舞譜）</strong>」與「<strong>6番線 人工自然語言（世界語・邏輯語・道本語）</strong>」，並預留架構供未來延伸至
+                <strong>自然語系館</strong>！
               </p>
             </section>
 

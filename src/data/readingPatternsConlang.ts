@@ -1,0 +1,58 @@
+import type { ReadingPattern } from '../types/learning';
+
+export const CONLANG_READING_PATTERNS: ReadingPattern[] = [
+  {
+    id: 'cl01-pattern-sentence',
+    lineId: 'cl01',
+    level: 'L2',
+    category: '規則構詞應用',
+    title: '世界語句子拆解：詞尾如何扛起新語序',
+    expr: 'La malgranda knabo legas la grandan libron.',
+    renderMode: 'code',
+    readingZh: '那位小男孩讀那本大書。',
+    tokens: [
+      { part: 'La', role: '定冠詞', meaning: '唯一的冠詞 la，不隨性數格變化' },
+      { part: 'mal·grand·a', role: '形容詞組', meaning: '反義前綴 mal（→小）＋詞根 grand＋形容詞尾 -a' },
+      { part: 'knab·o', role: '名詞（主格）', meaning: '詞根 knab＋名詞尾 -o；無 -n 故為主詞' },
+      { part: 'leg·as', role: '動詞（現在式）', meaning: '詞根 leg＋現在式詞尾 -as；無人稱變化' },
+      { part: 'la grand·an libr·on', role: '名詞組（受格）', meaning: '形容詞與名詞同步戴 -j/-n 帽：grand·an、libr·on' },
+    ],
+    tip: '整句沒有一個「不可拆」的生詞——全部詞根＋詞尾即拆即懂。把字序整句倒過來 Libron legas la knabo. 意思依然不變，因為受格 -n 已經標明誰被讀。',
+  },
+  {
+    id: 'cl02-pattern-bridi',
+    lineId: 'cl02',
+    level: 'L2',
+    category: '述詞結構應用',
+    title: 'Lojban 句子拆解：述詞邏輯的口語化',
+    expr: 'mi nelci lo nu do viska le melbi sinxa',
+    renderMode: 'code',
+    readingZh: '我喜歡你看見那美麗符號（這件事）。',
+    tokens: [
+      { part: 'mi', role: 'x₁ 論元', meaning: '我（述詞 nelci 的第一論元：感受者）' },
+      { part: 'nelci', role: 'selbri（述詞）', meaning: '喜愛；定義 x₁ 喜愛 x₂' },
+      { part: 'lo', role: '真值描述詞', meaning: '之後的片語必須真為其義（「真的是…的事件」）' },
+      { part: 'nu', role: '事件抽象詞', meaning: '把整句打包成名詞：「…的這件事」' },
+      { part: 'do viska le melbi sinxa', role: '抽象句內部', meaning: '你看見那美麗的符號；le 為慣常指稱描述詞' },
+    ],
+    tip: '英文要說 "I like that you see the beautiful sign"，Lojban 用 nu 把「你看見符號」整句變成 x₂ 論元——一階述詞邏輯的 nesting 直接開口說。省略的終止詞（kei、ku、vau）在此全靠解析器腦補。',
+  },
+  {
+    id: 'cl03-pattern-utterance',
+    lineId: 'cl03',
+    level: 'L2',
+    category: '極簡句法應用',
+    title: '道本語句子拆解：五個小詞撐起一句話',
+    expr: 'ona li moku e kili lon tenpo pini',
+    renderMode: 'code',
+    readingZh: '他在過去的時間吃了水果。',
+    tokens: [
+      { part: 'ona', role: '主詞', meaning: '他／她／它（第三人稱單複數同形）' },
+      { part: 'li', role: '謂語標記', meaning: '主詞非 mi/sina，故 li 必須現身' },
+      { part: 'moku', role: '謂語', meaning: '吃／食物——位置決定它是動詞' },
+      { part: 'e kili', role: '受詞組', meaning: 'e 引出承受者：水果' },
+      { part: 'lon tenpo pini', role: '時空語境', meaning: 'lon（在）＋tenpo（時間）＋pini（過去）＝在過去' },
+    ],
+    tip: '「時態」不是動詞變化而是時間狀語：把 pini 換成 kama（未來）、ni（現在）即改時態。極簡到沒有「動詞變位」這個概念——時間、地點、方式全部用小詞片語掛上去。',
+  },
+];
