@@ -12,7 +12,8 @@ export type ProgSystemId =
   | 'oop'
   | 'functional'
   | 'scripting'
-  | 'declarative';
+  | 'declarative'
+  | 'array';
 
 export type DifficultyLevel = 'L1' | 'L2' | 'L3';
 

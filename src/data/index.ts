@@ -14,6 +14,7 @@ import { SEMIFORMAL_SYMBOLS } from './symbolsSemiformal';
 import { DEEPENING_SYMBOLS } from './symbolsCurriculumDeepening';
 import { CONLANG_SYMBOLS } from './symbolsConlang';
 import { COMMUNICATION_SYMBOLS } from './symbolsCommunication';
+import { ARRAY_SYMBOLS } from './symbolsArray';
 import { READING_PATTERNS as BASE_PATTERNS } from './readingPatterns';
 import { EXTENDED_READING_PATTERNS } from './readingPatternsExtended';
 import { LOGIC_MATH_READING_PATTERNS } from './readingPatternsLogicMath';
@@ -23,6 +24,7 @@ import { DEEPENING_READING_PATTERNS } from './readingPatternsDeepening';
 import { WAVE2_READING_PATTERNS } from './readingPatternsWave2';
 import { CONLANG_READING_PATTERNS } from './readingPatternsConlang';
 import { COMMUNICATION_READING_PATTERNS } from './readingPatternsCommunication';
+import { ARRAY_READING_PATTERNS } from './readingPatternsArray';
 import type { ReadingPattern, SymbolItem } from '../types/learning';
 
 export { PLATFORMS, LINES, LINE_MAP } from './lines';
@@ -44,6 +46,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   ...WAVE2_READING_PATTERNS,
   ...CONLANG_READING_PATTERNS,
   ...COMMUNICATION_READING_PATTERNS,
+  ...ARRAY_READING_PATTERNS,
 ];
 
 export const ALL_SYMBOLS: SymbolItem[] = [
@@ -63,6 +66,7 @@ export const ALL_SYMBOLS: SymbolItem[] = [
   ...DEEPENING_SYMBOLS,
   ...CONLANG_SYMBOLS,
   ...COMMUNICATION_SYMBOLS,
+  ...ARRAY_SYMBOLS,
 ];
 
 export const SYMBOL_MAP: Record<string, SymbolItem> = Object.fromEntries(

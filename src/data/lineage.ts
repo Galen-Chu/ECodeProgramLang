@@ -70,6 +70,15 @@ export const PROG_SYSTEMS: ProgSystemMeta[] = [
     accent: 'emerald',
     lineageFlow: '一階邏輯 → Prolog (1972) ｜ 集合論 → SQL (1974) ｜ Unix sh → Bash (1989)',
   },
+  {
+    id: 'array',
+    order: '系統七',
+    name: '陣列與符號互動系',
+    enName: 'Array & Symbolic Notation Languages',
+    originSummary: '把「數學記法本身」當成程式語言來設計的終極嘗試：APL 以專用符號動詞一次操作整個陣列；Wolfram 以串列、模式與規則重寫承載符號數學。',
+    accent: 'fuchsia',
+    lineageFlow: 'Iverson《A Programming Language》(1962) → APL\\360 (1966) → J／K 家族 → Mathematica (1988) → Wolfram Language (2013)',
+  },
 ];
 
 export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
@@ -671,5 +680,21 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: '用極小詞彙（初版約 120 詞）測試人類思維的最小充分集合；面對資訊過載的現代心，試著「把話說少、把意思說清楚」。',
     symbolEvolution: '全開音節小詞＋四個結構小詞（li/e/la/pi）＋五介詞；2014 年後另有原生表意文字 sitelen pona（每詞一字）——極簡到連文字都一筆畫。',
     crossPlatformLink: '「以極少產生式組合出無限表達」正是 4番線 BNF 的精神；pi 的修飾語結合順序則是運算思維裡的優先級括號。',
+  },
+  pr28: {
+    year: '1962（專書）→ 1966（APL\\360 實作）',
+    creators: 'Kenneth E. Iverson（艾佛森）；Adin Falkoff 與 IBM 團隊實作',
+    ancestors: ['Iverson 的數學記法論文', '希臘字母與 overstrike 印字技術'],
+    motive: '艾佛森相信「記法即思考工具」（Notation as a Tool of Thought）：為陣列運算設計一套比傳統數學更統一精確的符號，而且直接可執行。',
+    symbolEvolution: '⍳ ⍴ ⌽ ⍉ 等專用動詞＋運算子（/ 折疊、¨ 逐個、∘. 外積）＋由右至左求值；需要特殊鍵盤與字型，是「為符號重新發明輸入法」的語言。',
+    crossPlatformLink: '⌊⌈ 與 2番線數學同名同義；reduce／map／each 是函數式系高階函數的符號先聲。',
+  },
+  pr29: {
+    year: '1988（Mathematica 1.0）→ 2013（更名 Wolfram Language）',
+    creators: 'Stephen Wolfram；符號運算傳統承自 Macsyma／Reduce',
+    ancestors: ['Macsyma／Reduce 符號代數系統', 'Lisp 串列結構', 'APL 陣列思想'],
+    motive: '讓電腦直接操作「數學式本身」而不只是數值——積分、化簡、求解都能符號推理；一切表達式都是串列，一切運算都是規則重寫。',
+    symbolEvolution: '方括號呼叫 f[x]、串列 {a,b,c}、模式 x_、規則 lhs → rhs 與取代 /.、純函數 # &、延遲定義 :=、前綴 @／後綴 // 語法糖。',
+    crossPlatformLink: '規則重寫同 4番線 BNF 的產生式思想；模式匹配呼應函數式系的模式定義。',
   },
 };
