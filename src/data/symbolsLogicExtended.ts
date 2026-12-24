@@ -1,10 +1,10 @@
 import type { SymbolItem } from '../types/learning';
 
 export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
-  // ==================== lg00 (LG01): 傳統三段論與對當方陣線 ====================
+  // = syllogism (LG01): 傳統三段論與對當方陣線 ====================
   {
-    id: 'lg00-aeio',
-    lineId: 'lg00',
+    id: 'syllogism-aeio',
+    lineId: 'syllogism',
     symbol: 'A / E / I / O',
     latex: '\\mathbf{A},\\;\\mathbf{E},\\;\\mathbf{I},\\;\\mathbf{O}',
     unicode: 'U+0041',
@@ -25,8 +25,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg00-spm',
-    lineId: 'lg00',
+    id: 'syllogism-spm',
+    lineId: 'syllogism',
     symbol: 'M / S / P',
     latex: 'M,\\; S,\\; P',
     unicode: 'U+004D',
@@ -47,8 +47,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg00-square',
-    lineId: 'lg00',
+    id: 'syllogism-square',
+    lineId: 'syllogism',
     symbol: 'A ⋈ O / E ⋈ I',
     latex: '\\mathbf{A} \\leftrightarrow \\neg\\mathbf{O},\\quad \\mathbf{E} \\leftrightarrow \\neg\\mathbf{I}',
     unicode: 'U+22C8',
@@ -69,8 +69,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg00-because',
-    lineId: 'lg00',
+    id: 'syllogism-because',
+    lineId: 'syllogism',
     symbol: '∵ / ∴',
     latex: '\\because \\;\\dots\\; \\therefore',
     unicode: 'U+2235 / U+2234',
@@ -91,10 +91,10 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== lg03 (LG04): 證明論・自然演繹與型別邏輯線 ====================
+  // = proof-theory (LG04): 證明論・自然演繹與型別邏輯線 ====================
   {
-    id: 'lg03-infer-bar',
-    lineId: 'lg03',
+    id: 'proof-theory-infer-bar',
+    lineId: 'proof-theory',
     symbol: 'A, B / C',
     latex: '\\dfrac{P \\quad P \\to Q}{Q}',
     unicode: 'U+2500',
@@ -115,8 +115,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg03-discharge',
-    lineId: 'lg03',
+    id: 'proof-theory-discharge',
+    lineId: 'proof-theory',
     symbol: '[P]¹',
     latex: '\\dfrac{\\begin{matrix}[P]^1 \\\\ \\vdots \\\\ Q\\end{matrix}}{P \\to Q}\\;(\\to\\!I, 1)',
     unicode: 'U+005B U+005D',
@@ -137,8 +137,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg03-sequent',
-    lineId: 'lg03',
+    id: 'proof-theory-sequent',
+    lineId: 'proof-theory',
     symbol: 'Γ ⇒ Δ',
     latex: '\\Gamma \\Rightarrow \\Delta',
     unicode: 'U+21D2',
@@ -159,8 +159,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg03-typing',
-    lineId: 'lg03',
+    id: 'proof-theory-typing',
+    lineId: 'proof-theory',
     symbol: 'Γ ⊢ e : τ',
     latex: '\\Gamma \\vdash e : \\tau',
     unicode: 'U+22A2',
@@ -186,8 +186,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg03-beta-red',
-    lineId: 'lg03',
+    id: 'proof-theory-beta-red',
+    lineId: 'proof-theory',
     symbol: '→β / =α',
     latex: '(\\lambda x.\\, e)\\, v \\to_\\beta e[v/x]',
     unicode: 'U+2192 U+03B2',
@@ -208,8 +208,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg03-godel',
-    lineId: 'lg03',
+    id: 'proof-theory-godel',
+    lineId: 'proof-theory',
     symbol: '⌜φ⌝',
     latex: '\\ulcorner \\varphi \\urcorner',
     unicode: 'U+231C U+231D',
@@ -230,8 +230,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg03-forcing',
-    lineId: 'lg03',
+    id: 'proof-theory-forcing',
+    lineId: 'proof-theory',
     symbol: 'p ⊩ φ / ℳ ≺ 𝒩',
     latex: 'p \\Vdash \\varphi,\\quad \\mathcal{M} \\prec \\mathcal{N}',
     unicode: 'U+22A9 / U+227A',
@@ -251,14 +251,14 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '條件 p 力迫「φ 且 ψ」，若且唯若 p 同時力迫 φ 並力迫 ψ。',
     },
     confusables: [
-      { symbol: '⊢ / ⊨', targetId: 'lg01-turnstile', diff: '⊢ 單豎單橫（語法可證）；⊨ 單豎雙橫（語意滿足）；⊩ 雙豎單橫（集合論力迫法）。' },
+      { symbol: '⊢ / ⊨', targetId: 'fol-turnstile', diff: '⊢ 單豎單橫（語法可證）；⊨ 單豎雙橫（語意滿足）；⊩ 雙豎單橫（集合論力迫法）。' },
     ],
   },
 
-  // ==================== lg04 (LG05): 模糊・反事實與線性資源邏輯線 ====================
+  // = fuzzy-linear (LG05): 模糊・反事實與線性資源邏輯線 ====================
   {
-    id: 'lg04-lollipop',
-    lineId: 'lg04',
+    id: 'fuzzy-linear-lollipop',
+    lineId: 'fuzzy-linear',
     symbol: 'A ⊸ B',
     latex: 'A \\multimap B',
     unicode: 'U+22B8',
@@ -278,12 +278,12 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '投入並消耗一枚硬幣，換取一杯咖啡（硬幣不能重複使用）。',
     },
     confusables: [
-      { symbol: '→', targetId: 'lg01-implies', diff: '古典條件 → 允許前提無限次重複使用；線性 ⊸ 嚴格要求恰好消耗一次。' },
+      { symbol: '→', targetId: 'fol-implies', diff: '古典條件 → 允許前提無限次重複使用；線性 ⊸ 嚴格要求恰好消耗一次。' },
     ],
   },
   {
-    id: 'lg04-linear-ops',
-    lineId: 'lg04',
+    id: 'fuzzy-linear-linear-ops',
+    lineId: 'fuzzy-linear',
     symbol: 'A ⊗ B vs A & B',
     latex: 'A \\otimes B \\quad\\text{vs}\\quad A \\& B',
     unicode: 'U+2297',
@@ -304,8 +304,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg04-bang',
-    lineId: 'lg04',
+    id: 'fuzzy-linear-bang',
+    lineId: 'fuzzy-linear',
     symbol: '!A',
     latex: '!A',
     unicode: 'U+0021',
@@ -326,8 +326,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg04-counterfactual',
-    lineId: 'lg04',
+    id: 'fuzzy-linear-counterfactual',
+    lineId: 'fuzzy-linear',
     symbol: 'P □→ Q',
     latex: 'P \\mathbin{\\Box\\!\\!\\to} Q',
     unicode: 'U+25A1 U+2192',
@@ -348,8 +348,8 @@ export const LOGIC_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg04-fuzzy',
-    lineId: 'lg04',
+    id: 'fuzzy-linear-fuzzy',
+    lineId: 'fuzzy-linear',
     symbol: 'μ(x) ∈ [0, 1]',
     latex: '\\mu_A(x) \\in [0, 1]',
     unicode: 'U+03BC',

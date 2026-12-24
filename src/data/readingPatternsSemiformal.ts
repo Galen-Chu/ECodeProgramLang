@@ -3,7 +3,7 @@ import type { ReadingPattern } from '../types/learning';
 export const SEMIFORMAL_READING_PATTERNS: ReadingPattern[] = [
   {
     id: 'pat-ma07-1',
-    lineId: 'ma07',
+    lineId: 'math-physics',
     level: 'L2',
     category: '量子力學期望值公式',
     title: '讀懂狄拉克三明治 ⟨ψ|Â|ψ⟩ 與愛因斯坦求和',
@@ -19,7 +19,7 @@ export const SEMIFORMAL_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-nf02-1',
-    lineId: 'nf02',
+    lineId: 'staff-notation',
     level: 'L1',
     category: '爵士和聲進行閱讀',
     title: '解構一組經典 ii–V–I 和弦進行',
@@ -35,7 +35,7 @@ export const SEMIFORMAL_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-nf04-1',
-    lineId: 'nf04',
+    lineId: 'chemistry',
     level: 'L1',
     category: '完整化學平衡方程式',
     title: '讀懂相態、可逆箭頭與熱力學標記',
@@ -51,7 +51,7 @@ export const SEMIFORMAL_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-nf05-1',
-    lineId: 'nf05',
+    lineId: 'chess-notation',
     level: 'L1',
     category: 'PGN 實戰棋步拆解',
     title: '一口氣讀懂含吃子、易位、將軍與評註的棋譜',
@@ -67,7 +67,7 @@ export const SEMIFORMAL_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-nf01-1',
-    lineId: 'nf01',
+    lineId: 'ipa',
     level: 'L2',
     category: 'IPA 嚴式標音拆解',
     title: '同時讀懂送氣、重音、長音與五度聲調',
@@ -83,7 +83,7 @@ export const SEMIFORMAL_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-nf03-1',
-    lineId: 'nf03',
+    lineId: 'labanotation',
     level: 'L1',
     category: '拉邦舞譜四維讀法',
     title: '像讀程式碼一樣拆解單一拉邦舞譜方塊',

@@ -70,8 +70,8 @@ describe('路線與歷史檔案完整性', () => {
   it('月台內首位例外維持不變（ma01 基石語法、pr00 通用核心）', () => {
     const math = LINES.filter((l) => l.platformId === 'math');
     const prog = LINES.filter((l) => l.platformId === 'programming');
-    expect(math[0]?.id).toBe('ma01');
-    expect(prog[0]?.id).toBe('pr00');
+    expect(math[0]?.id).toBe('set-theory');
+    expect(prog[0]?.id).toBe('prog-universal');
   });
 });
 

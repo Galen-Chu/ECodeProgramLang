@@ -2,8 +2,8 @@ import type { ReadingPattern } from '../types/learning';
 
 export const CONLANG_READING_PATTERNS: ReadingPattern[] = [
   {
-    id: 'cl01-pattern-sentence',
-    lineId: 'cl01',
+    id: 'esperanto-pattern-sentence',
+    lineId: 'esperanto',
     level: 'L2',
     category: '規則構詞應用',
     title: '世界語句子拆解：詞尾如何扛起新語序',
@@ -20,8 +20,8 @@ export const CONLANG_READING_PATTERNS: ReadingPattern[] = [
     tip: '整句沒有一個「不可拆」的生詞——全部詞根＋詞尾即拆即懂。把字序整句倒過來 Libron legas la knabo. 意思依然不變，因為受格 -n 已經標明誰被讀。',
   },
   {
-    id: 'cl02-pattern-bridi',
-    lineId: 'cl02',
+    id: 'lojban-pattern-bridi',
+    lineId: 'lojban',
     level: 'L2',
     category: '述詞結構應用',
     title: 'Lojban 句子拆解：述詞邏輯的口語化',
@@ -38,8 +38,8 @@ export const CONLANG_READING_PATTERNS: ReadingPattern[] = [
     tip: '英文要說 "I like that you see the beautiful sign"，Lojban 用 nu 把「你看見符號」整句變成 x₂ 論元——一階述詞邏輯的 nesting 直接開口說。省略的終止詞（kei、ku、vau）在此全靠解析器腦補。',
   },
   {
-    id: 'cl03-pattern-utterance',
-    lineId: 'cl03',
+    id: 'toki-pona-pattern-utterance',
+    lineId: 'toki-pona',
     level: 'L2',
     category: '極簡句法應用',
     title: '道本語句子拆解：五個小詞撐起一句話',

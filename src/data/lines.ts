@@ -54,7 +54,7 @@ export const PLATFORMS: PlatformConfig[] = [
 export const LINES: LineConfig[] = [
   // ==================== 1番線 哲學邏輯月台（嚴格依演化年份排序：5 條） ====================
   {
-    id: 'lg00',
+    id: 'syllogism',
     code: 'LG01',
     yearBadge: 'c.350 BCE',
     platformId: 'logic',
@@ -71,7 +71,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'lg01',
+    id: 'fol',
     code: 'LG02',
     yearBadge: '1879',
     platformId: 'logic',
@@ -88,7 +88,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'lg02',
+    id: 'modal',
     code: 'LG03',
     yearBadge: '1918–1963',
     platformId: 'logic',
@@ -105,7 +105,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'lg03',
+    id: 'proof-theory',
     code: 'LG04',
     yearBadge: '1934–1969',
     platformId: 'logic',
@@ -122,7 +122,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'lg04',
+    id: 'fuzzy-linear',
     code: 'LG05',
     yearBadge: '1965–1987',
     platformId: 'logic',
@@ -141,7 +141,7 @@ export const LINES: LineConfig[] = [
 
   // ==================== 2番線 數學語言月台（地基＋公理化年代順序：6 條） ====================
   {
-    id: 'ma01',
+    id: 'set-theory',
     code: 'MA01',
     yearBadge: '1874 基石',
     platformId: 'math',
@@ -158,7 +158,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'ma02',
+    id: 'analysis',
     code: 'MA02',
     yearBadge: '1684–1861',
     platformId: 'math',
@@ -175,7 +175,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'ma05',
+    id: 'geometry',
     code: 'MA03',
     yearBadge: '1880s–1914',
     platformId: 'math',
@@ -192,7 +192,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'ma04',
+    id: 'algebra',
     code: 'MA04',
     yearBadge: '1832–1921',
     platformId: 'math',
@@ -209,7 +209,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'ma03',
+    id: 'prob-stat',
     code: 'MA05',
     yearBadge: '1858–1933',
     platformId: 'math',
@@ -226,7 +226,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'ma07',
+    id: 'math-physics',
     code: 'MA06',
     yearBadge: '1916–1939',
     platformId: 'math',
@@ -243,7 +243,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'ma06',
+    id: 'category',
     code: 'MA07',
     yearBadge: '1945–1976',
     platformId: 'math',
@@ -262,7 +262,7 @@ export const LINES: LineConfig[] = [
 
   // ==================== 3番線 程式語言月台（公約＋六大系統皆依誕生年代排序） ====================
   {
-    id: 'pr00',
+    id: 'prog-universal',
     code: 'PR00',
     yearBadge: '1957–2020s',
     platformId: 'programming',
@@ -282,7 +282,7 @@ export const LINES: LineConfig[] = [
 
   // --- 系統一：硬體描述與數位電路系（1983 → 1984/2005） ---
   {
-    id: 'pr17',
+    id: 'vhdl',
     code: 'PR01',
     yearBadge: '1983',
     platformId: 'programming',
@@ -301,7 +301,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr09',
+    id: 'verilog',
     code: 'PR02',
     yearBadge: '1984 / 2005',
     platformId: 'programming',
@@ -322,7 +322,7 @@ export const LINES: LineConfig[] = [
 
   // --- 系統二：系統底層・韌體與形式驗證系（嚴格依年份：1949 → 1972 → 2009 → 2010 → 2026） ---
   {
-    id: 'pr10',
+    id: 'assembly',
     code: 'PR03',
     yearBadge: '1949 / 1970s',
     platformId: 'programming',
@@ -341,7 +341,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr05',
+    id: 'cpp',
     code: 'PR04',
     yearBadge: '1972 / 1983',
     platformId: 'programming',
@@ -360,7 +360,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr06',
+    id: 'go',
     code: 'PR05',
     yearBadge: '2009',
     platformId: 'programming',
@@ -379,7 +379,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr03',
+    id: 'rust',
     code: 'PR06',
     yearBadge: '2010–2015',
     platformId: 'programming',
@@ -398,7 +398,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr21',
+    id: 'lean',
     code: 'PR07',
     yearBadge: '2015 / 2023',
     platformId: 'programming',
@@ -417,7 +417,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr23',
+    id: 'zig',
     code: 'PR08',
     yearBadge: '2016',
     platformId: 'programming',
@@ -436,7 +436,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr16',
+    id: 'rattle',
     code: 'PR09',
     yearBadge: '2026',
     platformId: 'programming',
@@ -457,7 +457,7 @@ export const LINES: LineConfig[] = [
 
   // --- 系統三：物件導向與現代應用系（1995 → 1995/2000 → 2011 → 2011 → 2014） ---
   {
-    id: 'pr18',
+    id: 'ruby',
     code: 'PR10',
     yearBadge: '1995',
     platformId: 'programming',
@@ -476,7 +476,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr11',
+    id: 'java-csharp',
     code: 'PR11',
     yearBadge: '1995 / 2000',
     platformId: 'programming',
@@ -495,7 +495,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr19',
+    id: 'kotlin',
     code: 'PR12',
     yearBadge: '2011',
     platformId: 'programming',
@@ -514,7 +514,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr24',
+    id: 'dart',
     code: 'PR13',
     yearBadge: '2011',
     platformId: 'programming',
@@ -533,7 +533,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr15',
+    id: 'swift',
     code: 'PR14',
     yearBadge: '2014',
     platformId: 'programming',
@@ -554,7 +554,7 @@ export const LINES: LineConfig[] = [
 
   // --- 系統四：函數式與數理邏輯系（1958 → 1986/2011 → 1990 → 1996/2005） ---
   {
-    id: 'pr12',
+    id: 'lisp',
     code: 'PR15',
     yearBadge: '1958 / 1975',
     platformId: 'programming',
@@ -573,7 +573,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr20',
+    id: 'erlang-elixir',
     code: 'PR16',
     yearBadge: '1986 / 2011',
     platformId: 'programming',
@@ -592,7 +592,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr04',
+    id: 'haskell',
     code: 'PR17',
     yearBadge: '1990',
     platformId: 'programming',
@@ -611,7 +611,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr25',
+    id: 'ocaml-fsharp',
     code: 'PR18',
     yearBadge: '1996 / 2005',
     platformId: 'programming',
@@ -632,7 +632,7 @@ export const LINES: LineConfig[] = [
 
   // --- 系統五：高階腳本・Web 與資料分析系（嚴格依年份：1991 → 1993 → 1993 → 1995 → 1995/2012 → 2012） ---
   {
-    id: 'pr01',
+    id: 'python',
     code: 'PR19',
     yearBadge: '1991',
     platformId: 'programming',
@@ -651,7 +651,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr26',
+    id: 'lua',
     code: 'PR20',
     yearBadge: '1993',
     platformId: 'programming',
@@ -670,7 +670,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr14',
+    id: 'r-lang',
     code: 'PR21',
     yearBadge: '1993',
     platformId: 'programming',
@@ -689,7 +689,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr27',
+    id: 'php',
     code: 'PR22',
     yearBadge: '1995',
     platformId: 'programming',
@@ -708,7 +708,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr02',
+    id: 'typescript',
     code: 'PR23',
     yearBadge: '1995 / 2012',
     platformId: 'programming',
@@ -727,7 +727,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr22',
+    id: 'julia',
     code: 'PR24',
     yearBadge: '2012',
     platformId: 'programming',
@@ -748,7 +748,7 @@ export const LINES: LineConfig[] = [
 
   // --- 系統六：宣告式查詢・邏輯推論與管線系（嚴格依年份：1972 → 1974 → 1979/1989） ---
   {
-    id: 'pr13',
+    id: 'prolog',
     code: 'PR25',
     yearBadge: '1972',
     platformId: 'programming',
@@ -767,7 +767,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr07',
+    id: 'sql',
     code: 'PR26',
     yearBadge: '1974',
     platformId: 'programming',
@@ -786,7 +786,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr08',
+    id: 'shell',
     code: 'PR27',
     yearBadge: '1979 / 1989',
     platformId: 'programming',
@@ -805,7 +805,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr28',
+    id: 'apl',
     code: 'PR28',
     yearBadge: '1962 / 1966',
     platformId: 'programming',
@@ -824,7 +824,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'pr29',
+    id: 'wolfram',
     code: 'PR29',
     yearBadge: '1988',
     platformId: 'programming',
@@ -845,7 +845,7 @@ export const LINES: LineConfig[] = [
 
   // ==================== 4番線 標記・樣式與定址語法月台（嚴格依誕生年份排序：10 條） ====================
   {
-    id: 'mk06',
+    id: 'bnf',
     code: 'MK01',
     yearBadge: '1959',
     platformId: 'markup',
@@ -862,7 +862,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk10',
+    id: 'make-docker',
     code: 'MK02',
     yearBadge: '1976 / 2013',
     platformId: 'markup',
@@ -879,7 +879,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk07',
+    id: 'tex',
     code: 'MK03',
     yearBadge: '1978 / 1984',
     platformId: 'markup',
@@ -896,7 +896,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk01',
+    id: 'html-xml',
     code: 'MK04',
     yearBadge: '1991 / 1998',
     platformId: 'markup',
@@ -913,7 +913,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk08',
+    id: 'graph-syntax',
     code: 'MK05',
     yearBadge: '1991–2014',
     platformId: 'markup',
@@ -930,7 +930,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk04',
+    id: 'url',
     code: 'MK06',
     yearBadge: '1994',
     platformId: 'markup',
@@ -947,7 +947,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk02',
+    id: 'css',
     code: 'MK07',
     yearBadge: '1996',
     platformId: 'markup',
@@ -964,7 +964,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk03',
+    id: 'xpath',
     code: 'MK08',
     yearBadge: '1999 / 2007',
     platformId: 'markup',
@@ -981,7 +981,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk05',
+    id: 'yaml-markdown',
     code: 'MK09',
     yearBadge: '2001 / 2004',
     platformId: 'markup',
@@ -998,7 +998,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'mk09',
+    id: 'schema-contract',
     code: 'MK10',
     yearBadge: '2008 / 2015',
     platformId: 'markup',
@@ -1017,7 +1017,7 @@ export const LINES: LineConfig[] = [
 
   // ==================== 5番線 半形式與領域記譜月台（嚴格依誕生年份排序：5 條） ====================
   {
-    id: 'nf02',
+    id: 'staff-notation',
     code: 'NF01',
     yearBadge: 'c.1025–17C',
     platformId: 'semiformal',
@@ -1034,7 +1034,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf04',
+    id: 'chemistry',
     code: 'NF02',
     yearBadge: '1813 / 1869',
     platformId: 'semiformal',
@@ -1051,7 +1051,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'katex',
   },
   {
-    id: 'nf06',
+    id: 'braille',
     code: 'NF03',
     yearBadge: '1824–1837',
     platformId: 'semiformal',
@@ -1068,7 +1068,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf07',
+    id: 'morse',
     code: 'NF04',
     yearBadge: '1838',
     platformId: 'semiformal',
@@ -1085,7 +1085,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf08',
+    id: 'railway-signalling',
     code: 'NF05',
     yearBadge: '1841→1920s',
     platformId: 'semiformal',
@@ -1102,7 +1102,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf05',
+    id: 'chess-notation',
     code: 'NF06',
     yearBadge: '1843 / 1993',
     platformId: 'semiformal',
@@ -1119,7 +1119,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf01',
+    id: 'ipa',
     code: 'NF07',
     yearBadge: '1888',
     platformId: 'semiformal',
@@ -1136,7 +1136,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf03',
+    id: 'labanotation',
     code: 'NF08',
     yearBadge: '1928',
     platformId: 'semiformal',
@@ -1153,7 +1153,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf09',
+    id: 'jianpu',
     code: 'NF09',
     yearBadge: '1742→1900s',
     platformId: 'semiformal',
@@ -1170,7 +1170,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'nf10',
+    id: 'xiangqi',
     code: 'NF10',
     yearBadge: '13C→1956',
     platformId: 'semiformal',
@@ -1187,7 +1187,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'cl01',
+    id: 'esperanto',
     code: 'CL01',
     yearBadge: '1887',
     platformId: 'conlang',
@@ -1204,7 +1204,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'cl02',
+    id: 'lojban',
     code: 'CL02',
     yearBadge: '1955/1987',
     platformId: 'conlang',
@@ -1221,7 +1221,7 @@ export const LINES: LineConfig[] = [
     defaultRenderMode: 'code',
   },
   {
-    id: 'cl03',
+    id: 'toki-pona',
     code: 'CL03',
     yearBadge: '2001',
     platformId: 'conlang',

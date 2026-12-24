@@ -11,7 +11,7 @@ Operational guide for autonomous coding agents working on **SymboLine 符號車�
 ## How to Add New Content Safely
 
 ### Adding a New Learning Line
-1. Add the `LineConfig` entry to `src/data/lines.ts` in **strict chronological position** within its platform (and `progSystemId` if on Platform 3), with a unique stable `id`, sequential `code`, and accurate `yearBadge`.
+1. Add the `LineConfig` entry to `src/data/lines.ts` in **strict chronological position** within its platform (and `progSystemId` if on Platform 3), with a unique stable semantic-slug `id` (e.g. `lean`, `jianpu` — never positional numbers), sequential `code`, and accurate `yearBadge`.
 2. Add its historical card to `LINE_HISTORY` in `src/data/lineage.ts`.
 3. Author graded (`L1`/`L2`/`L3`) symbols in the appropriate `src/data/symbols*.ts` file (with `spokenZh`, `spokenEn`, `explanation`, `example`, and `confusables` where applicable) and at least one `ReadingPattern` in `src/data/readingPatterns*.ts`.
 4. If adding a custom visual notation (e.g., music/dance/diagram glyphs not well served by Unicode/KaTeX), add a renderer case to `src/components/LabanSvgGlyph.tsx` (or a dedicated SVG component wired into `src/components/SymbolDisplay.tsx`) and reference it via `svgKey`.

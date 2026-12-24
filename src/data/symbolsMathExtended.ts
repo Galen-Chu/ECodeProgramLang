@@ -1,10 +1,10 @@
 import type { SymbolItem } from '../types/learning';
 
 export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
-  // ==================== ma05 (MA03): 幾何・拓撲與向量場線 ====================
+  // = geometry (MA03): 幾何・拓撲與向量場線 ====================
   {
-    id: 'ma05-geom',
-    lineId: 'ma05',
+    id: 'geometry-geom',
+    lineId: 'geometry',
     symbol: '∥ / ⊥ / ∠',
     latex: '\\ell_1 \\parallel \\ell_2,\\quad \\ell_1 \\perp \\ell_2',
     unicode: 'U+2225 / U+22A5',
@@ -25,8 +25,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma05-topo-closure',
-    lineId: 'ma05',
+    id: 'geometry-topo-closure',
+    lineId: 'geometry',
     symbol: 'A° / Ā / ∂A',
     latex: 'A^\\circ,\\; \\overline{A},\\; \\partial A',
     unicode: 'U+00B0 / U+2202',
@@ -46,13 +46,13 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '集合 A 的邊界，等於 A 的閉包扣除 A 的內部。',
     },
     confusables: [
-      { symbol: '∂ (微積分)', targetId: 'ma02-partial', diff: '∂f/∂x 是偏導數；∂A（接集合或流形）是拓撲邊界。' },
+      { symbol: '∂ (微積分)', targetId: 'analysis-partial', diff: '∂f/∂x 是偏導數；∂A（接集合或流形）是拓撲邊界。' },
       { symbol: 'z̄ (複數)', diff: '上橫線放在複數上方表「共軛複數」、放在統計變數上方表「樣本平均 x̄」、放在集合上方表「拓撲閉包或補集」。' },
     ],
   },
   {
-    id: 'ma05-div-curl',
-    lineId: 'ma05',
+    id: 'geometry-div-curl',
+    lineId: 'geometry',
     symbol: '∇·F / ∇×F',
     latex: '\\nabla \\cdot \\mathbf{F},\\quad \\nabla \\times \\mathbf{F}',
     unicode: 'U+2207',
@@ -73,8 +73,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma05-oint-wedge',
-    lineId: 'ma05',
+    id: 'geometry-oint-wedge',
+    lineId: 'geometry',
     symbol: '∮ / dx ∧ dy',
     latex: '\\oint_C \\mathbf{F} \\cdot d\\mathbf{r},\\quad dx \\wedge dy',
     unicode: 'U+222E / U+2227',
@@ -94,14 +94,14 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '廣義斯托克斯定理：外微分 dω 在流形 M 內的積分，等於原形式 ω 在邊界 ∂M 上的積分。',
     },
     confusables: [
-      { symbol: '∧ (邏輯)', targetId: 'lg01-and', diff: '邏輯中 ∧ 是命題合取（對稱）；外代數中 ∧ 是反對稱楔積（dx ∧ dy = -dy ∧ dx）。' },
+      { symbol: '∧ (邏輯)', targetId: 'fol-and', diff: '邏輯中 ∧ 是命題合取（對稱）；外代數中 ∧ 是反對稱楔積（dx ∧ dy = -dy ∧ dx）。' },
     ],
   },
 
-  // ==================== ma04 (MA04): 抽象代數與數論線 ====================
+  // = algebra (MA04): 抽象代數與數論線 ====================
   {
-    id: 'ma04-divides',
-    lineId: 'ma04',
+    id: 'algebra-divides',
+    lineId: 'algebra',
     symbol: 'a ∣ b / a ∤ b',
     latex: 'a \\mid b,\\quad a \\nmid b',
     unicode: 'U+2223 / U+2224',
@@ -122,12 +122,12 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
     confusables: [
       { symbol: 'a / b', diff: '正斜線 / 是除法運算（算出一個數）；直豎線 ∣ 是「整除關係」（真或假）。' },
-      { symbol: 'P(A|B)', targetId: 'ma03-cond-prob', diff: '機率論中豎線念作「給定／已知」(given)。' },
+      { symbol: 'P(A|B)', targetId: 'prob-stat-cond-prob', diff: '機率論中豎線念作「給定／已知」(given)。' },
     ],
   },
   {
-    id: 'ma04-quotient',
-    lineId: 'ma04',
+    id: 'algebra-quotient',
+    lineId: 'algebra',
     symbol: 'ℤ/nℤ',
     altSymbols: ['G/N'],
     latex: '\\mathbb{Z}/n\\mathbb{Z}',
@@ -149,8 +149,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma04-normal-iso',
-    lineId: 'ma04',
+    id: 'algebra-normal-iso',
+    lineId: 'algebra',
     symbol: 'N ◁ G / G ≅ H',
     latex: 'N \\trianglelefteq G,\\quad G \\cong H',
     unicode: 'U+22B4 / U+2245',
@@ -170,12 +170,12 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '群 G 商去同態 φ 的核，必同構於 φ 的像（第一同構定理）。',
     },
     confusables: [
-      { symbol: '≈', targetId: 'ma01-approx', diff: '≈ 是數值近似；≅（波浪下加等號）是嚴格結構同構或幾何全等。' },
+      { symbol: '≈', targetId: 'set-theory-approx', diff: '≈ 是數值近似；≅（波浪下加等號）是嚴格結構同構或幾何全等。' },
     ],
   },
   {
-    id: 'ma04-euler-phi',
-    lineId: 'ma04',
+    id: 'algebra-euler-phi',
+    lineId: 'algebra',
     symbol: 'φ(n)',
     latex: '\\varphi(n)',
     unicode: 'U+03C6',
@@ -196,10 +196,10 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== ma06 (MA06): 範疇論・圖論與演算法複雜度線 ====================
+  // = category (MA06): 範疇論・圖論與演算法複雜度線 ====================
   {
-    id: 'ma06-big-o',
-    lineId: 'ma06',
+    id: 'category-big-o',
+    lineId: 'category',
     symbol: 'O(n) / Ω(n) / Θ(n)',
     latex: 'O(n),\\; \\Omega(n),\\; \\Theta(n)',
     unicode: 'U+0398',
@@ -219,12 +219,12 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: 'f 是 g 的緊確界 Θ，若且唯若 f 同時以 g 為上界 O 且為下界 Ω。',
     },
     confusables: [
-      { symbol: 'O (義務邏輯)', targetId: 'lg02-deontic-o', diff: '義務邏輯的 Oφ 表示「應當」；演算法中的 O(n log n) 是漸近上界。' },
+      { symbol: 'O (義務邏輯)', targetId: 'modal-deontic-o', diff: '義務邏輯的 Oφ 表示「應當」；演算法中的 O(n log n) 是漸近上界。' },
     ],
   },
   {
-    id: 'ma06-graph',
-    lineId: 'ma06',
+    id: 'category-graph',
+    lineId: 'category',
     symbol: 'G = (V, E)',
     latex: 'G = (V, E),\\quad \\deg(v)',
     unicode: 'U+0047',
@@ -245,8 +245,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma06-functor-nat',
-    lineId: 'ma06',
+    id: 'category-functor-nat',
+    lineId: 'category',
     symbol: 'F: 𝒞 → 𝒟 / η: F ⇒ G',
     latex: 'F: \\mathcal{C} \\to \\mathcal{D},\\quad \\eta: F \\Rightarrow G',
     unicode: 'U+21D2',
@@ -270,8 +270,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma06-adjoint',
-    lineId: 'ma06',
+    id: 'category-adjoint',
+    lineId: 'category',
     symbol: 'F ⊣ G',
     latex: 'F \\dashv G',
     unicode: 'U+22A3',
@@ -291,14 +291,14 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: 'F ⊣ G 意指從 F(A) 到 B 的態射集合，自然同構於從 A 到 G(B) 的態射集合。',
     },
     confusables: [
-      { symbol: '⊢', targetId: 'lg01-turnstile', diff: '豎線在左的 ⊢ 是邏輯推導；豎線在右的 ⊣ 是範疇論左伴隨函子。' },
+      { symbol: '⊢', targetId: 'fol-turnstile', diff: '豎線在左的 ⊢ 是邏輯推導；豎線在右的 ⊣ 是範疇論左伴隨函子。' },
     ],
   },
 
-  // ==================== ma07 (MA06): 物理數學・量子狄拉克與訊號變換線 ====================
+  // = math-physics (MA06): 物理數學・量子狄拉克與訊號變換線 ====================
   {
-    id: 'ma07-braket',
-    lineId: 'ma07',
+    id: 'math-physics-braket',
+    lineId: 'math-physics',
     symbol: '⟨ψ|φ⟩',
     altSymbols: ['|ψ⟩', '⟨ψ|'],
     latex: '\\langle \\psi \\mid \\varphi \\rangle',
@@ -320,8 +320,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma07-commutator',
-    lineId: 'ma07',
+    id: 'math-physics-commutator',
+    lineId: 'math-physics',
     symbol: '[Â, B̂]',
     altSymbols: ['{Â, B̂}'],
     latex: '[\\hat{A}, \\hat{B}] = \\hat{A}\\hat{B} - \\hat{B}\\hat{A}',
@@ -343,8 +343,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma07-einstein',
-    lineId: 'ma07',
+    id: 'math-physics-einstein',
+    lineId: 'math-physics',
     symbol: 'Tᵘᵥ / δᵢⱼ / εᵢⱼₖ',
     latex: 'T^{\\mu}{}_{\\nu}\\,v^{\\nu},\\quad \\delta_{ij},\\quad \\varepsilon_{ijk}',
     unicode: 'U+03B4',
@@ -365,8 +365,8 @@ export const MATH_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma07-fourier-conv',
-    lineId: 'ma07',
+    id: 'math-physics-fourier-conv',
+    lineId: 'math-physics',
     symbol: 'ℱ{f} / (f * g)',
     altSymbols: ['ℒ{f}'],
     latex: '\\mathcal{F}\\{f\\}(\\omega),\\quad (f * g)(t)',

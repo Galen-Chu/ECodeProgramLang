@@ -3,8 +3,8 @@ import type { SymbolItem } from '../types/learning';
 export const MARKUP_SYMBOLS: SymbolItem[] = [
   // ==================== MK01: HTML / XML 標記結構線 ====================
   {
-    id: 'mk01-tags',
-    lineId: 'mk01',
+    id: 'html-xml-tags',
+    lineId: 'html-xml',
     symbol: '<tag> ... </tag>',
     altSymbols: ['<br />'],
     unicode: 'U+003C U+003E',
@@ -25,8 +25,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk01-entity',
-    lineId: 'mk01',
+    id: 'html-xml-entity',
+    lineId: 'html-xml',
     symbol: '&lt; / &amp; / &nbsp;',
     unicode: 'U+0026 U+003B',
     renderMode: 'code',
@@ -46,8 +46,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk01-comment-cdata',
-    lineId: 'mk01',
+    id: 'html-xml-comment-cdata',
+    lineId: 'html-xml',
     symbol: '<!-- ... --> / <![CDATA[...]]>',
     unicode: 'U+003C U+0021',
     renderMode: 'code',
@@ -67,8 +67,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk01-xmlns',
-    lineId: 'mk01',
+    id: 'html-xml-xmlns',
+    lineId: 'html-xml',
     symbol: 'xmlns:prefix',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -90,8 +90,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
 
   // ==================== MK02: CSS 選擇器與樣式線 ====================
   {
-    id: 'mk02-id-class',
-    lineId: 'mk02',
+    id: 'css-id-class',
+    lineId: 'css',
     symbol: '#id / .class / *',
     unicode: 'U+0023 / U+002E',
     renderMode: 'code',
@@ -111,8 +111,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk02-combinators',
-    lineId: 'mk02',
+    id: 'css-combinators',
+    lineId: 'css',
     symbol: '> / + / ~',
     unicode: 'U+003E / U+002B / U+007E',
     renderMode: 'code',
@@ -132,8 +132,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk02-pseudo',
-    lineId: 'mk02',
+    id: 'css-pseudo',
+    lineId: 'css',
     symbol: ':hover / ::before',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -153,8 +153,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk02-var-attr',
-    lineId: 'mk02',
+    id: 'css-var-attr',
+    lineId: 'css',
     symbol: '--var / [attr^="..."] / @',
     unicode: 'U+002D U+002D',
     renderMode: 'code',
@@ -176,8 +176,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
 
   // ==================== MK03: XPath / JSONPath 查詢線 ====================
   {
-    id: 'mk03-slash',
-    lineId: 'mk03',
+    id: 'xpath-slash',
+    lineId: 'xpath',
     symbol: '/ vs //',
     unicode: 'U+002F',
     renderMode: 'code',
@@ -197,8 +197,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk03-attr-pred',
-    lineId: 'mk03',
+    id: 'xpath-attr-pred',
+    lineId: 'xpath',
     symbol: '@attr / [predicate]',
     unicode: 'U+0040',
     renderMode: 'code',
@@ -218,8 +218,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk03-jsonpath',
-    lineId: 'mk03',
+    id: 'xpath-jsonpath',
+    lineId: 'xpath',
     symbol: '$..key / [*]',
     unicode: 'U+0024',
     renderMode: 'code',
@@ -241,8 +241,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
 
   // ==================== MK04: URL / URI 與網路定址線 ====================
   {
-    id: 'mk04-scheme-auth',
-    lineId: 'mk04',
+    id: 'url-scheme-auth',
+    lineId: 'url',
     symbol: 'scheme://host:port',
     unicode: 'U+003A U+002F U+002F',
     renderMode: 'code',
@@ -262,8 +262,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk04-query-hash',
-    lineId: 'mk04',
+    id: 'url-query-hash',
+    lineId: 'url',
     symbol: '?k=v&k2=v2#hash',
     unicode: 'U+003F / U+0026 / U+0023',
     renderMode: 'code',
@@ -283,8 +283,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk04-percent',
-    lineId: 'mk04',
+    id: 'url-percent',
+    lineId: 'url',
     symbol: '%20 / %E4%B8%AD',
     unicode: 'U+0025',
     renderMode: 'code',
@@ -304,8 +304,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk04-glob-cidr',
-    lineId: 'mk04',
+    id: 'url-glob-cidr',
+    lineId: 'url',
     symbol: '**/*.ts / 192.168.1.0/24',
     unicode: 'U+002A U+002A',
     renderMode: 'code',
@@ -327,8 +327,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
 
   // ==================== MK05: YAML・Markdown 與 Cron 線 ====================
   {
-    id: 'mk05-yaml-block',
-    lineId: 'mk05',
+    id: 'yaml-markdown-yaml-block',
+    lineId: 'yaml-markdown',
     symbol: '| vs > (YAML)',
     unicode: 'U+007C / U+003E',
     renderMode: 'code',
@@ -348,8 +348,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk05-yaml-anchor',
-    lineId: 'mk05',
+    id: 'yaml-markdown-yaml-anchor',
+    lineId: 'yaml-markdown',
     symbol: '&anchor / *alias / <<: *',
     unicode: 'U+0026 / U+002A',
     renderMode: 'code',
@@ -369,8 +369,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk05-markdown',
-    lineId: 'mk05',
+    id: 'yaml-markdown-markdown',
+    lineId: 'yaml-markdown',
     symbol: '# / ** / ` / [txt](url)',
     unicode: 'U+0023 / U+0060',
     renderMode: 'code',
@@ -390,8 +390,8 @@ export const MARKUP_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk05-cron',
-    lineId: 'mk05',
+    id: 'yaml-markdown-cron',
+    lineId: 'yaml-markdown',
     symbol: '*/5 9-18 * * 1-5',
     unicode: 'U+002A U+002F',
     renderMode: 'code',

@@ -3,8 +3,8 @@ import type { SymbolItem } from '../types/learning';
 export const EXPANSION_SYMBOLS: SymbolItem[] = [
   // ==================== MA03: 機率統計與矩陣線 ====================
   {
-    id: 'ma03-cond-prob',
-    lineId: 'ma03',
+    id: 'prob-stat-cond-prob',
+    lineId: 'prob-stat',
     symbol: 'P(A|B)',
     latex: 'P(A \\mid B)',
     unicode: 'U+007C',
@@ -29,8 +29,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma03-expectation',
-    lineId: 'ma03',
+    id: 'prob-stat-expectation',
+    lineId: 'prob-stat',
     symbol: 'E[X]',
     altSymbols: ['μ'],
     latex: '\\mathbb{E}[X]',
@@ -51,12 +51,12 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '離散隨機變數 X 的期望值，等於每個可能值 x 乘上其機率的總和。',
     },
     confusables: [
-      { symbol: '∃', targetId: 'lg01-exists', diff: '開口向左的 ∃ 是邏輯存在量詞；黑板粗體 𝔼[X] 是統計期望值。' },
+      { symbol: '∃', targetId: 'fol-exists', diff: '開口向左的 ∃ 是邏輯存在量詞；黑板粗體 𝔼[X] 是統計期望值。' },
     ],
   },
   {
-    id: 'ma03-dist',
-    lineId: 'ma03',
+    id: 'prob-stat-dist',
+    lineId: 'prob-stat',
     symbol: '~',
     latex: '\\sim',
     unicode: 'U+223C',
@@ -76,12 +76,12 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '樣本 X₁ 到 Xₙ 彼此獨立且同樣服從平均為 μ、變異數為 σ² 的常態分佈。',
     },
     confusables: [
-      { symbol: '≈', targetId: 'ma01-approx', diff: '雙波浪 ≈ 是數值「約等於」；單波浪 ~ 在統計表「服從分佈」，在邏輯有時表「否定」。' },
+      { symbol: '≈', targetId: 'set-theory-approx', diff: '雙波浪 ≈ 是數值「約等於」；單波浪 ~ 在統計表「服從分佈」，在邏輯有時表「否定」。' },
     ],
   },
   {
-    id: 'ma03-indep',
-    lineId: 'ma03',
+    id: 'prob-stat-indep',
+    lineId: 'prob-stat',
     symbol: '⊥⊥',
     latex: 'X \\perp\\!\\!\\!\\perp Y',
     unicode: 'U+2AEB',
@@ -101,12 +101,12 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: 'X 與 Y 統計獨立，若且唯若兩者的聯合機率等於各自機率的乘積。',
     },
     confusables: [
-      { symbol: '⊥', targetId: 'lg01-bot', diff: '單個 ⊥ 在邏輯表矛盾、在幾何表向量垂直；雙重 ⊥⊥ 在機率論專表統計獨立。' },
+      { symbol: '⊥', targetId: 'fol-bot', diff: '單個 ⊥ 在邏輯表矛盾、在幾何表向量垂直；雙重 ⊥⊥ 在機率論專表統計獨立。' },
     ],
   },
   {
-    id: 'ma03-prop',
-    lineId: 'ma03',
+    id: 'prob-stat-prop',
+    lineId: 'prob-stat',
     symbol: '∝',
     latex: '\\propto',
     unicode: 'U+221D',
@@ -130,8 +130,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma03-transpose',
-    lineId: 'ma03',
+    id: 'prob-stat-transpose',
+    lineId: 'prob-stat',
     symbol: 'Aᵀ',
     altSymbols: ['A*', 'Aᴴ'],
     latex: 'A^{\\mathsf{T}}',
@@ -157,8 +157,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma03-inner',
-    lineId: 'ma03',
+    id: 'prob-stat-inner',
+    lineId: 'prob-stat',
     symbol: '⟨u, v⟩',
     altSymbols: ['u · v'],
     latex: '\\langle \\mathbf{u}, \\mathbf{v} \\rangle',
@@ -180,8 +180,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma03-tensor',
-    lineId: 'ma03',
+    id: 'prob-stat-tensor',
+    lineId: 'prob-stat',
     symbol: '⊗',
     latex: '\\otimes',
     unicode: 'U+2297',
@@ -201,15 +201,15 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '將單量子位元態 |0⟩ 與 |1⟩ 做張量積，構成雙量子位元複合態 |01⟩。',
     },
     confusables: [
-      { symbol: '⊕', targetId: 'lg01-xor', diff: '⊕（圈加）是向量空間直和或邏輯 XOR；⊗（圈乘）是張量積。' },
+      { symbol: '⊕', targetId: 'fol-xor', diff: '⊕（圈加）是向量空間直和或邏輯 XOR；⊗（圈乘）是張量積。' },
       { symbol: '⊙', diff: '⊙（圈點）常用於深度學習表示「逐元素哈達瑪乘積」(Hadamard product)。' },
     ],
   },
 
   // ==================== PR06: Go 並發語法線 ====================
   {
-    id: 'pr06-short-decl',
-    lineId: 'pr06',
+    id: 'go-short-decl',
+    lineId: 'go',
     symbol: ':=',
     unicode: 'U+003A U+003D',
     renderMode: 'code',
@@ -228,13 +228,13 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '同時宣告並接收函式回傳的多個值 user 與 err，型別由編譯器自動推斷。',
     },
     confusables: [
-      { symbol: '= (賦值)', targetId: 'pr00-assign', diff: ':= 會建立新變數；= 只覆寫已存在變數的值。' },
-      { symbol: ':= (Python)', targetId: 'pr01-walrus', diff: 'Python 的 := 是海象運算式；Go 的 := 是標準短變數宣告陳述句。' },
+      { symbol: '= (賦值)', targetId: 'prog-universal-assign', diff: ':= 會建立新變數；= 只覆寫已存在變數的值。' },
+      { symbol: ':= (Python)', targetId: 'python-walrus', diff: 'Python 的 := 是海象運算式；Go 的 := 是標準短變數宣告陳述句。' },
     ],
   },
   {
-    id: 'pr06-chan-arrow',
-    lineId: 'pr06',
+    id: 'go-chan-arrow',
+    lineId: 'go',
     symbol: '<-',
     unicode: 'U+003C U+002D',
     renderMode: 'code',
@@ -257,8 +257,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr06-blank',
-    lineId: 'pr06',
+    id: 'go-blank',
+    lineId: 'go',
     symbol: '_',
     unicode: 'U+005F',
     renderMode: 'code',
@@ -281,8 +281,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr06-variadic',
-    lineId: 'pr06',
+    id: 'go-variadic',
+    lineId: 'go',
     symbol: '...T / s...',
     unicode: 'U+002E U+002E U+002E',
     renderMode: 'code',
@@ -301,12 +301,12 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '宣告接收任意個 int 的 sum，呼叫時將 slice 加上後綴 ... 展開傳入。',
     },
     confusables: [
-      { symbol: '...x (JS/TS)', targetId: 'pr02-spread', diff: 'JS/TS 展開寫在變數前面 (...arr)；Go 展開寫在切片後面 (arr...)。' },
+      { symbol: '...x (JS/TS)', targetId: 'typescript-spread', diff: 'JS/TS 展開寫在變數前面 (...arr)；Go 展開寫在切片後面 (arr...)。' },
     ],
   },
   {
-    id: 'pr06-struct-tag',
-    lineId: 'pr06',
+    id: 'go-struct-tag',
+    lineId: 'go',
     symbol: '`json:"..."`',
     unicode: 'U+0060',
     renderMode: 'code',
@@ -328,8 +328,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR07: SQL 資料查詢線 ====================
   {
-    id: 'pr07-neq',
-    lineId: 'pr07',
+    id: 'sql-neq',
+    lineId: 'sql',
     symbol: '<>',
     altSymbols: ['!='],
     unicode: 'U+003C U+003E',
@@ -349,13 +349,13 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '查詢狀態不等於 banned 且刪除時間為空值的所有使用者。',
     },
     confusables: [
-      { symbol: '!=', targetId: 'pr00-eq', diff: '多數資料庫也相容 !=，但 <> 是最標準跨資料庫的 ANSI SQL 寫法。' },
+      { symbol: '!=', targetId: 'prog-universal-eq', diff: '多數資料庫也相容 !=，但 <> 是最標準跨資料庫的 ANSI SQL 寫法。' },
       { symbol: '<> (Haskell)', diff: '在 Haskell 中 <> 是 Semigroup 的合併運算子（mappend），不是不等於！' },
     ],
   },
   {
-    id: 'pr07-like-wildcards',
-    lineId: 'pr07',
+    id: 'sql-like-wildcards',
+    lineId: 'sql',
     symbol: '% / _',
     unicode: 'U+0025 / U+005F',
     renderMode: 'code',
@@ -374,12 +374,12 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '篩選結尾為 @edu.tw 的信箱，且代碼為 A 開頭、中間任意一字元、結尾 01。',
     },
     confusables: [
-      { symbol: '% (算術)', targetId: 'pr00-mod', diff: '在數值運算中 % 是取餘數；放在 LIKE 字串裡則是萬用字元。' },
+      { symbol: '% (算術)', targetId: 'prog-universal-mod', diff: '在數值運算中 % 是取餘數；放在 LIKE 字串裡則是萬用字元。' },
     ],
   },
   {
-    id: 'pr07-concat',
-    lineId: 'pr07',
+    id: 'sql-concat',
+    lineId: 'sql',
     symbol: '||',
     unicode: 'U+007C U+007C',
     renderMode: 'code',
@@ -398,12 +398,12 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '將名、空白與姓串接起來，命名為 full_name 欄位。',
     },
     confusables: [
-      { symbol: '|| (JS/C/Rust)', targetId: 'pr00-or', diff: '在主流程式語言中 || 是邏輯 OR；在標準 SQL 中 || 是字串串接。' },
+      { symbol: '|| (JS/C/Rust)', targetId: 'prog-universal-or', diff: '在主流程式語言中 || 是邏輯 OR；在標準 SQL 中 || 是字串串接。' },
     ],
   },
   {
-    id: 'pr07-cast',
-    lineId: 'pr07',
+    id: 'sql-cast',
+    lineId: 'sql',
     symbol: '::',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -423,8 +423,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr07-json-arrow',
-    lineId: 'pr07',
+    id: 'sql-json-arrow',
+    lineId: 'sql',
     symbol: '-> / ->>',
     unicode: 'U+002D U+003E',
     renderMode: 'code',
@@ -446,8 +446,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR08: Shell / Bash 腳本線 ====================
   {
-    id: 'pr08-pipe',
-    lineId: 'pr08',
+    id: 'shell-pipe',
+    lineId: 'shell',
     symbol: '|',
     unicode: 'U+007C',
     renderMode: 'code',
@@ -466,12 +466,12 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
       readingZh: '列出檔案清單，過濾出檔名含 .ts 的項目，最後計算共有幾行。',
     },
     confusables: [
-      { symbol: '|| (Shell)', targetId: 'pr08-chain', diff: '單豎線 | 是傳遞資料流；雙豎線 || 是「前一個失敗才執行下一個」。' },
+      { symbol: '|| (Shell)', targetId: 'shell-chain', diff: '單豎線 | 是傳遞資料流；雙豎線 || 是「前一個失敗才執行下一個」。' },
     ],
   },
   {
-    id: 'pr08-redirect',
-    lineId: 'pr08',
+    id: 'shell-redirect',
+    lineId: 'shell',
     symbol: '> / >>',
     unicode: 'U+003E',
     renderMode: 'code',
@@ -491,8 +491,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr08-stderr-merge',
-    lineId: 'pr08',
+    id: 'shell-stderr-merge',
+    lineId: 'shell',
     symbol: '2>&1',
     unicode: 'U+0032 U+003E U+0026 U+0031',
     renderMode: 'code',
@@ -512,8 +512,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr08-chain',
-    lineId: 'pr08',
+    id: 'shell-chain',
+    lineId: 'shell',
     symbol: '&& / || / ;',
     unicode: 'U+0026 U+0026',
     renderMode: 'code',
@@ -533,8 +533,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr08-cmd-sub',
-    lineId: 'pr08',
+    id: 'shell-cmd-sub',
+    lineId: 'shell',
     symbol: '$(cmd) / $VAR',
     unicode: 'U+0024 U+0028',
     renderMode: 'code',
@@ -554,8 +554,8 @@ export const EXPANSION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr08-bg',
-    lineId: 'pr08',
+    id: 'shell-bg',
+    lineId: 'shell',
     symbol: 'cmd &',
     unicode: 'U+0026',
     renderMode: 'code',

@@ -4,8 +4,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
   // ==================== PR00: 跨語言通用符號線 ====================
   // --- 賦值與比較 (L1) ---
   {
-    id: 'pr00-assign',
-    lineId: 'pr00',
+    id: 'prog-universal-assign',
+    lineId: 'prog-universal',
     symbol: '=',
     altSymbols: [':='],
     unicode: 'U+003D',
@@ -25,8 +25,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
       readingZh: '把 count 目前的值加 1 後，重新存回 count。',
     },
     confusables: [
-      { symbol: '==', targetId: 'pr00-eq', diff: '= 是動作（把值存進去）；== 是提問（左右是否相等，回傳布林值）。' },
-      { symbol: ':=', targetId: 'pr01-walrus', diff: ':= 在 Python 是海象賦值運算式，在 Go 是短變數宣告，在數學是「定義為」。' },
+      { symbol: '==', targetId: 'prog-universal-eq', diff: '= 是動作（把值存進去）；== 是提問（左右是否相等，回傳布林值）。' },
+      { symbol: ':=', targetId: 'python-walrus', diff: ':= 在 Python 是海象賦值運算式，在 Go 是短變數宣告，在數學是「定義為」。' },
     ],
     crossLang: [
       { lang: 'C / Python / JS / Rust', syntax: 'x = 10' },
@@ -35,8 +35,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr00-eq',
-    lineId: 'pr00',
+    id: 'prog-universal-eq',
+    lineId: 'prog-universal',
     symbol: '==',
     altSymbols: ['!=', '==='],
     unicode: 'U+003D U+003D',
@@ -56,8 +56,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
       readingZh: '如果 status 的值等於 200，就把 ok 設為 true。',
     },
     confusables: [
-      { symbol: '=', targetId: 'pr00-assign', diff: '少打一個等號會把比較變成賦值，在 C/JS 中是經典 Bug 來源。' },
-      { symbol: '===', targetId: 'pr02-strict-eq', diff: 'JS/TS/PHP 的 === 會同時檢查型別與值，不做隱式轉型。' },
+      { symbol: '=', targetId: 'prog-universal-assign', diff: '少打一個等號會把比較變成賦值，在 C/JS 中是經典 Bug 來源。' },
+      { symbol: '===', targetId: 'typescript-strict-eq', diff: 'JS/TS/PHP 的 === 會同時檢查型別與值，不做隱式轉型。' },
     ],
     crossLang: [
       { lang: 'Python / Rust / C++', syntax: 'a == b / a != b' },
@@ -67,8 +67,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr00-mod',
-    lineId: 'pr00',
+    id: 'prog-universal-mod',
+    lineId: 'prog-universal',
     symbol: '%',
     unicode: 'U+0025',
     renderMode: 'code',
@@ -95,8 +95,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
 
   // --- 邏輯與布林運算 (L1) ---
   {
-    id: 'pr00-and',
-    lineId: 'pr00',
+    id: 'prog-universal-and',
+    lineId: 'prog-universal',
     symbol: '&&',
     altSymbols: ['and'],
     unicode: 'U+0026 U+0026',
@@ -116,7 +116,7 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
       readingZh: '先確認 user 不是空的，才進一步檢查他的角色是否為管理員。',
     },
     confusables: [
-      { symbol: '&', targetId: 'pr00-bit-and', diff: '單個 & 是「位元且」（逐位運算），不具短路特性；在 C/Rust 還代表取址／借用！' },
+      { symbol: '&', targetId: 'prog-universal-bit-and', diff: '單個 & 是「位元且」（逐位運算），不具短路特性；在 C/Rust 還代表取址／借用！' },
     ],
     crossLang: [
       { lang: 'C / JS / TS / Rust / Go', syntax: 'a && b' },
@@ -125,8 +125,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr00-or',
-    lineId: 'pr00',
+    id: 'prog-universal-or',
+    lineId: 'prog-universal',
     symbol: '||',
     altSymbols: ['or'],
     unicode: 'U+007C U+007C',
@@ -147,12 +147,12 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     },
     confusables: [
       { symbol: '|', diff: '單豎線 | 在運算式是位元 OR，在型別系統是聯合型別（Union Type），在 Shell 是管線（Pipe）。' },
-      { symbol: '??', targetId: 'pr02-nullish', diff: '|| 會把 0、""、false 都當無效；?? 只針對 null / undefined。' },
+      { symbol: '??', targetId: 'typescript-nullish', diff: '|| 會把 0、""、false 都當無效；?? 只針對 null / undefined。' },
     ],
   },
   {
-    id: 'pr00-bit-and',
-    lineId: 'pr00',
+    id: 'prog-universal-bit-and',
+    lineId: 'prog-universal',
     symbol: '&',
     altSymbols: ['|', '~'],
     unicode: 'U+0026',
@@ -172,13 +172,13 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
       readingZh: '二進位 1101 與 0101 逐位取且，只保留共同為 1 的位元，得到 0101。',
     },
     confusables: [
-      { symbol: '&&', targetId: 'pr00-and', diff: '&& 判斷整個運算式的布林真假；& 逐個二進位位元運算。' },
-      { symbol: '&x', targetId: 'pr05-addr', diff: '作為「一元前綴」放在變數前時，在 C/C++ 是取記憶體位址，在 Rust 是建立不可變借用。' },
+      { symbol: '&&', targetId: 'prog-universal-and', diff: '&& 判斷整個運算式的布林真假；& 逐個二進位位元運算。' },
+      { symbol: '&x', targetId: 'cpp-addr', diff: '作為「一元前綴」放在變數前時，在 C/C++ 是取記憶體位址，在 Rust 是建立不可變借用。' },
     ],
   },
   {
-    id: 'pr00-bit-xor',
-    lineId: 'pr00',
+    id: 'prog-universal-bit-xor',
+    lineId: 'prog-universal',
     symbol: '^',
     unicode: 'U+005E',
     renderMode: 'code',
@@ -197,13 +197,13 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
       readingZh: '相同位元互斥或全部消去為 0，可用於陣列中快速找出唯一落單的數字。',
     },
     confusables: [
-      { symbol: '**', targetId: 'pr01-pow', diff: 'Python / JS 中次方是 **；^ 是位元 XOR。' },
-      { symbol: '^ (Regex)', targetId: 'pr00-regex-anchors', diff: '在正規表達式中，^ 代表「字串開頭」或字元集內部的「否定」。' },
+      { symbol: '**', targetId: 'python-pow', diff: 'Python / JS 中次方是 **；^ 是位元 XOR。' },
+      { symbol: '^ (Regex)', targetId: 'prog-universal-regex-anchors', diff: '在正規表達式中，^ 代表「字串開頭」或字元集內部的「否定」。' },
     ],
   },
   {
-    id: 'pr00-shift',
-    lineId: 'pr00',
+    id: 'prog-universal-shift',
+    lineId: 'prog-universal',
     symbol: '<< / >>',
     unicode: 'U+003C U+003C',
     renderMode: 'code',
@@ -222,14 +222,14 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
       readingZh: '將 1 往左移 4 個位元，快速得到 2⁴ = 16。',
     },
     confusables: [
-      { symbol: '<< (C++)', targetId: 'pr05-stream', diff: '在 C++ iostream 中，cout << "Hi" 是串流插入運算子，而非位元左移。' },
+      { symbol: '<< (C++)', targetId: 'cpp-stream', diff: '在 C++ iostream 中，cout << "Hi" 是串流插入運算子，而非位元左移。' },
     ],
   },
 
   // --- 正規表達式 Regex (L2-L3) ---
   {
-    id: 'pr00-regex-anchors',
-    lineId: 'pr00',
+    id: 'prog-universal-regex-anchors',
+    lineId: 'prog-universal',
     symbol: '^ ... $',
     unicode: 'U+005E / U+0024',
     renderMode: 'code',
@@ -252,8 +252,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr00-regex-quant',
-    lineId: 'pr00',
+    id: 'prog-universal-regex-quant',
+    lineId: 'prog-universal',
     symbol: '* / + / ?',
     unicode: 'U+002A / U+002B / U+003F',
     renderMode: 'code',
@@ -276,8 +276,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr00-regex-lookahead',
-    lineId: 'pr00',
+    id: 'prog-universal-regex-lookahead',
+    lineId: 'prog-universal',
     symbol: '(?=...) / (?!...)',
     unicode: 'U+0028 U+003F U+003D',
     renderMode: 'code',
@@ -299,8 +299,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
 
   // --- 型別、泛型與管線 (L2-L3) ---
   {
-    id: 'pr00-generics',
-    lineId: 'pr00',
+    id: 'prog-universal-generics',
+    lineId: 'prog-universal',
     symbol: '<T>',
     altSymbols: ['[T]'],
     unicode: 'U+003C U+0054 U+003E',
@@ -326,8 +326,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr00-pipe',
-    lineId: 'pr00',
+    id: 'prog-universal-pipe',
+    lineId: 'prog-universal',
     symbol: '|>',
     unicode: 'U+007C U+003E',
     renderMode: 'code',
@@ -352,8 +352,8 @@ export const PROG_UNIVERSAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr00-ternary',
-    lineId: 'pr00',
+    id: 'prog-universal-ternary',
+    lineId: 'prog-universal',
     symbol: '? :',
     unicode: 'U+003F U+003A',
     renderMode: 'code',

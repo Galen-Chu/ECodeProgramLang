@@ -5,8 +5,8 @@ import type { SymbolItem } from '../types/learning';
 export const ARRAY_SYMBOLS: SymbolItem[] = [
   // ---------- pr28 (PR28): APL 陣列符號語言線 ----------
   {
-    id: 'pr28-iota',
-    lineId: 'pr28',
+    id: 'apl-iota',
+    lineId: 'apl',
     symbol: '⍳',
     unicode: 'U+2373',
     renderMode: 'code',
@@ -29,8 +29,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr28-rho',
-    lineId: 'pr28',
+    id: 'apl-rho',
+    lineId: 'apl',
     symbol: '⍴',
     unicode: 'U+2374',
     renderMode: 'code',
@@ -53,8 +53,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr28-reduce',
-    lineId: 'pr28',
+    id: 'apl-reduce',
+    lineId: 'apl',
     symbol: '+/ 、 ⌿',
     unicode: 'U+2195（⌿ 為 U+233F）',
     renderMode: 'code',
@@ -77,8 +77,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr28-floor-ceil',
-    lineId: 'pr28',
+    id: 'apl-floor-ceil',
+    lineId: 'apl',
     symbol: '⌊X ⌈X',
     unicode: 'U+230A / U+2308',
     renderMode: 'code',
@@ -101,8 +101,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr28-assign',
-    lineId: 'pr28',
+    id: 'apl-assign',
+    lineId: 'apl',
     symbol: '←',
     unicode: 'U+2190',
     renderMode: 'code',
@@ -125,8 +125,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr28-outer',
-    lineId: 'pr28',
+    id: 'apl-outer',
+    lineId: 'apl',
     symbol: '∘.×',
     unicode: 'U+2218 / U+00D7',
     renderMode: 'code',
@@ -146,8 +146,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr28-rotate',
-    lineId: 'pr28',
+    id: 'apl-rotate',
+    lineId: 'apl',
     symbol: '⌽ 、 ⍉',
     unicode: 'U+233D / U+2349',
     renderMode: 'code',
@@ -167,8 +167,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr28-each',
-    lineId: 'pr28',
+    id: 'apl-each',
+    lineId: 'apl',
     symbol: '¨',
     unicode: 'U+00A8',
     renderMode: 'code',
@@ -188,8 +188,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr28-tacit',
-    lineId: 'pr28',
+    id: 'apl-tacit',
+    lineId: 'apl',
     symbol: '(+/÷≢)',
     renderMode: 'code',
     nameZh: '無點組合（Tacit Train）：avg←(+/÷≢)',
@@ -210,8 +210,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
 
   // ---------- pr29 (PR29): Wolfram／Mathematica 符號計算線 ----------
   {
-    id: 'pr29-list',
-    lineId: 'pr29',
+    id: 'wolfram-list',
+    lineId: 'wolfram',
     symbol: '{1, 2, 3}',
     renderMode: 'code',
     nameZh: '串列 {…}：萬物皆串列',
@@ -230,8 +230,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr29-call',
-    lineId: 'pr29',
+    id: 'wolfram-call',
+    lineId: 'wolfram',
     symbol: 'f[x]',
     renderMode: 'code',
     nameZh: '方括號呼叫 f[x]',
@@ -253,8 +253,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr29-pure',
-    lineId: 'pr29',
+    id: 'wolfram-pure',
+    lineId: 'wolfram',
     symbol: '#1 + #2 &',
     renderMode: 'code',
     nameZh: '純函數：# 代名與 & 收尾',
@@ -276,8 +276,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr29-map-apply',
-    lineId: 'pr29',
+    id: 'wolfram-map-apply',
+    lineId: 'wolfram',
     symbol: '/@ 、 @@',
     renderMode: 'code',
     nameZh: 'Map /@ 與 Apply @@',
@@ -296,8 +296,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr29-rule',
-    lineId: 'pr29',
+    id: 'wolfram-rule',
+    lineId: 'wolfram',
     symbol: 'x /. x→3',
     unicode: 'U+2192（→ 為 Rule）',
     renderMode: 'code',
@@ -317,8 +317,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr29-setdelay',
-    lineId: 'pr29',
+    id: 'wolfram-setdelay',
+    lineId: 'wolfram',
     symbol: ':= vs =',
     renderMode: 'code',
     nameZh: 'SetDelay := 與 Set =',
@@ -337,8 +337,8 @@ export const ARRAY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr29-sugar',
-    lineId: 'pr29',
+    id: 'wolfram-sugar',
+    lineId: 'wolfram',
     symbol: '@ 、 // 、 ~',
     renderMode: 'code',
     nameZh: '語法糖三兄弟：前綴 @、後綴 //、中綴 ~',

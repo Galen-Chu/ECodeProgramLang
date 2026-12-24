@@ -3,8 +3,8 @@ import type { SymbolItem } from '../types/learning';
 export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
   // ==================== PR17: VHDL 硬體描述線 ====================
   {
-    id: 'pr17-sig-var',
-    lineId: 'pr17',
+    id: 'vhdl-sig-var',
+    lineId: 'vhdl',
     symbol: '<= vs :=',
     unicode: 'U+003C U+003D',
     renderMode: 'code',
@@ -23,12 +23,12 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
       readingZh: '第一行對實體訊號 q 排程賦值；第二行立即計算局部變數 tmp。',
     },
     confusables: [
-      { symbol: '<= (Verilog)', targetId: 'pr09-nonblocking', diff: '兩者在硬體裡都用於同步訊號賦值，但 VHDL 以 := 取代 Verilog 的阻塞 =。' },
+      { symbol: '<= (Verilog)', targetId: 'verilog-nonblocking', diff: '兩者在硬體裡都用於同步訊號賦值，但 VHDL 以 := 取代 Verilog 的阻塞 =。' },
     ],
   },
   {
-    id: 'pr17-port-map',
-    lineId: 'pr17',
+    id: 'vhdl-port-map',
+    lineId: 'vhdl',
     symbol: '=> / downto',
     unicode: 'U+003D U+003E',
     renderMode: 'code',
@@ -48,8 +48,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr17-neq-concat',
-    lineId: 'pr17',
+    id: 'vhdl-neq-concat',
+    lineId: 'vhdl',
     symbol: '/= / & / --',
     unicode: 'U+002F U+003D',
     renderMode: 'code',
@@ -71,8 +71,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR18: Ruby 優雅物件線 ====================
   {
-    id: 'pr18-block',
-    lineId: 'pr18',
+    id: 'ruby-block',
+    lineId: 'ruby',
     symbol: 'do |x| ... end',
     altSymbols: ['{ |x| ... }'],
     unicode: 'U+007C',
@@ -93,8 +93,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr18-symbol',
-    lineId: 'pr18',
+    id: 'ruby-symbol',
+    lineId: 'ruby',
     symbol: ':symbol',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -114,8 +114,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr18-spaceship',
-    lineId: 'pr18',
+    id: 'ruby-spaceship',
+    lineId: 'ruby',
     symbol: '<=> / =~',
     unicode: 'U+003C U+003D U+003E',
     renderMode: 'code',
@@ -135,8 +135,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr18-pred-bang',
-    lineId: 'pr18',
+    id: 'ruby-pred-bang',
+    lineId: 'ruby',
     symbol: 'empty? / save!',
     unicode: 'U+003F / U+0021',
     renderMode: 'code',
@@ -158,8 +158,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR19: Kotlin 現代 JVM 線 ====================
   {
-    id: 'pr19-elvis',
-    lineId: 'pr19',
+    id: 'kotlin-elvis',
+    lineId: 'kotlin',
     symbol: '?:',
     unicode: 'U+003F U+003A',
     renderMode: 'code',
@@ -178,12 +178,12 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
       readingZh: '若 name 為空長度取 0；若找不到使用者就直接拋出例外中止。',
     },
     confusables: [
-      { symbol: 'a ? b : c', targetId: 'pr00-ternary', diff: 'Kotlin 沒有三元運算子 ? :（改用 if/else 表達式），連寫的 ?: 是貓王空值補預設！' },
+      { symbol: 'a ? b : c', targetId: 'prog-universal-ternary', diff: 'Kotlin 沒有三元運算子 ? :（改用 if/else 表達式），連寫的 ?: 是貓王空值補預設！' },
     ],
   },
   {
-    id: 'pr19-bang-as',
-    lineId: 'pr19',
+    id: 'kotlin-bang-as',
+    lineId: 'kotlin',
     symbol: '!! / as?',
     unicode: 'U+0021 U+0021',
     renderMode: 'code',
@@ -203,8 +203,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr19-it-range',
-    lineId: 'pr19',
+    id: 'kotlin-it-range',
+    lineId: 'kotlin',
     symbol: 'it / .. / ..<',
     unicode: 'U+002E U+002E',
     renderMode: 'code',
@@ -226,8 +226,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR20: Erlang / Elixir 並發函數線 ====================
   {
-    id: 'pr20-pipe-match',
-    lineId: 'pr20',
+    id: 'erlang-elixir-pipe-match',
+    lineId: 'erlang-elixir',
     symbol: '|> / = / ^x',
     unicode: 'U+007C U+003E',
     renderMode: 'code',
@@ -247,8 +247,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr20-binary',
-    lineId: 'pr20',
+    id: 'erlang-elixir-binary',
+    lineId: 'erlang-elixir',
     symbol: '<<a::4, b::4, rest::binary>>',
     unicode: 'U+003C U+003C',
     renderMode: 'code',
@@ -268,8 +268,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr20-capture-actor',
-    lineId: 'pr20',
+    id: 'erlang-elixir-capture-actor',
+    lineId: 'erlang-elixir',
     symbol: '&1 / pid ! msg',
     unicode: 'U+0026 U+0031',
     renderMode: 'code',
@@ -291,8 +291,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR21: Lean 4 定理證明與依賴型別線 ====================
   {
-    id: 'pr21-by-tactic',
-    lineId: 'pr21',
+    id: 'lean-by-tactic',
+    lineId: 'lean',
     symbol: 'theorem ... := by',
     unicode: 'U+003A U+003D',
     renderMode: 'code',
@@ -312,8 +312,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr21-unicode-logic',
-    lineId: 'pr21',
+    id: 'lean-unicode-logic',
+    lineId: 'lean',
     symbol: '∀ / ∃ / → / ⊢',
     unicode: 'U+2200',
     renderMode: 'code',
@@ -333,8 +333,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr21-anon-ctor',
-    lineId: 'pr21',
+    id: 'lean-anon-ctor',
+    lineId: 'lean',
     symbol: '⟨a, b⟩ / ▸',
     unicode: 'U+27E8 U+27E9',
     renderMode: 'code',
@@ -356,8 +356,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR22: Julia 高效科學計算線 ====================
   {
-    id: 'pr22-broadcast',
-    lineId: 'pr22',
+    id: 'julia-broadcast',
+    lineId: 'julia',
     symbol: 'sin.(x) / .+',
     unicode: 'U+002E',
     renderMode: 'code',
@@ -377,8 +377,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr22-math-unicode',
-    lineId: 'pr22',
+    id: 'julia-math-unicode',
+    lineId: 'julia',
     symbol: 'α / ∈ / ÷ / 2x',
     unicode: 'U+00F7',
     renderMode: 'code',
@@ -398,8 +398,8 @@ export const PROG_PART_C_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr22-subtype',
-    lineId: 'pr22',
+    id: 'julia-subtype',
+    lineId: 'julia',
     symbol: 'T <: Real / A\'',
     unicode: 'U+003C U+003A',
     renderMode: 'code',

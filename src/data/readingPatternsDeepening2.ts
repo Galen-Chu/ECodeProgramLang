@@ -4,8 +4,8 @@ import type { ReadingPattern } from '../types/learning';
 
 export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
   {
-    id: 'pr00-pattern-optional-chain',
-    lineId: 'pr00',
+    id: 'prog-universal-pattern-optional-chain',
+    lineId: 'prog-universal',
     level: 'L2',
     category: '跨語言慣用式',
     title: '現代防禦式讀值：可選鏈＋空值合併',
@@ -21,8 +21,8 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tip: '為何不用 ||？因為空字串、0、false 都會被 || 吞掉，而 ?? 只攔 null/undefined——「合法的空」與「缺席」是兩回事。',
   },
   {
-    id: 'pr17-pattern-vhdl-delay',
-    lineId: 'pr17',
+    id: 'vhdl-pattern-vhdl-delay',
+    lineId: 'vhdl',
     level: 'L2',
     category: '硬體慣用式',
     title: 'VHDL 訊號指定與傳播延遲',
@@ -37,8 +37,8 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tip: 'VHDL 的 := 與 <= 是兩個世界：:= 是變數立即賦值、<= 是訊號延遲賦值——搞混會看到「明明改了卻沒生效」的經典模擬陷阱。',
   },
   {
-    id: 'pr09-pattern-verilog-assign',
-    lineId: 'pr09',
+    id: 'verilog-pattern-verilog-assign',
+    lineId: 'verilog',
     level: 'L2',
     category: '硬體慣用式',
     title: 'Verilog 連續指定與位元組合',
@@ -48,13 +48,13 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tokens: [
       { part: 'assign', role: '連續指定', meaning: '右側任何變化即刻反映到左側線網' },
       { part: '& / |', role: '位元運算', meaning: '單一符號是位元級（1bit）；&&/|| 才是邏輯值' },
-      { part: '~c', role: '逐位反相', meaning: '波狀號是位元反��；! 是邏輯否定——硬體人的第一個坑' },
+      { part: '~c', role: '逐位反相', meaning: '波狀號是位元反相；! 是邏輯否定——硬體人的第一個坑' },
     ],
     tip: '對照 C 語系：Verilog 的 ~ 對 C 的 ~（位元）、! 對 !（邏輯），但 & | 單雙符號的位元／邏輯之分在硬體描述裡事關綜合結果。',
   },
   {
-    id: 'pr10-pattern-addressing',
-    lineId: 'pr10',
+    id: 'assembly-pattern-addressing',
+    lineId: 'assembly',
     level: 'L2',
     category: '系統底層慣用式',
     title: '組合語言記憶體定址：基底＋位移',
@@ -69,8 +69,8 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tip: '方括號是「住址」與「屋內物品」之別：rbp-8 是地址、[rbp-8] 是屋裡的值——一層方括號一次解參考，組語版的 dereference。',
   },
   {
-    id: 'pr05-pattern-pointer-idiom',
-    lineId: 'pr05',
+    id: 'cpp-pattern-pointer-idiom',
+    lineId: 'cpp',
     level: 'L2',
     category: '系統底層慣用式',
     title: 'C 陣列長度慣用式與指標三件套',
@@ -85,8 +85,8 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tip: '陣列傳入函式後會退化成指標、sizeof 只剩指標大小——此咒語只在「看得到陣列本體」的作用域內靈驗，跨函式要用（指標, 長度）兩參數傳遞。',
   },
   {
-    id: 'pr06-pattern-error-wrapping',
-    lineId: 'pr06',
+    id: 'go-pattern-error-wrapping',
+    lineId: 'go',
     level: 'L2',
     category: '現代系統慣用式',
     title: 'Go 錯誤包裝：if err != nil 與 %w',
@@ -101,8 +101,8 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tip: '%w 與 %v 一字之差決定錯誤鏈存亡：用 %w，上層才能以 errors.Is(err, ErrNotFound) 精準比對根源——這是 Go 1.13 後的錯誤處理正字標記。',
   },
   {
-    id: 'pr03-pattern-iterator-chain',
-    lineId: 'pr03',
+    id: 'rust-pattern-iterator-chain',
+    lineId: 'rust',
     level: 'L2',
     category: '現代系統慣用式',
     title: 'Rust 迭代器鏈：零成本抽象的日常',
@@ -118,8 +118,8 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tip: '閉包語法 |b| expr 的豎線像是「輸入槽」；整條鏈是零成本抽象——編譯器把它攤平成機器碼級迴圈，優雅與效能兼得。',
   },
   {
-    id: 'pr21-pattern-lean-proof',
-    lineId: 'pr21',
+    id: 'lean-pattern-lean-proof',
+    lineId: 'lean',
     level: 'L3',
     category: '形式驗證慣用式',
     title: 'Lean 4 定義理論與 rfl 證明',
@@ -135,8 +135,8 @@ export const DEEPENING2_READING_PATTERNS: ReadingPattern[] = [
     tip: 'Curry–Howard 的活體展示：命題是型別、證明是程式。rfl 是最便宜的證明（機器直接展開比對）；撐不住時才升級到 induction、rw 等重武器。',
   },
   {
-    id: 'pr23-pattern-zig-try',
-    lineId: 'pr23',
+    id: 'zig-pattern-zig-try',
+    lineId: 'zig',
     level: 'L2',
     category: '現代系統慣用式',
     title: 'Zig 錯誤聯集與 try 傳播',

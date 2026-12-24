@@ -4,8 +4,8 @@ import type { SymbolItem } from '../types/learning';
 
 export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
   {
-    id: 'lg01-denotation-brackets',
-    lineId: 'lg01',
+    id: 'fol-denotation-brackets',
+    lineId: 'fol',
     symbol: '⟦φ⟧',
     unicode: 'U+27E6 / U+27E7',
     renderMode: 'katex',
@@ -26,8 +26,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg02-until-operator',
-    lineId: 'lg02',
+    id: 'modal-until-operator',
+    lineId: 'modal',
     symbol: 'φ U ψ',
     renderMode: 'katex',
     latex: '\\varphi \\, U \\, \\psi',
@@ -50,8 +50,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg03-epsilon-zero',
-    lineId: 'lg03',
+    id: 'proof-theory-epsilon-zero',
+    lineId: 'proof-theory',
     symbol: 'ε₀',
     renderMode: 'katex',
     latex: '\\varepsilon_0',
@@ -71,8 +71,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma03-d-separation',
-    lineId: 'ma03',
+    id: 'prob-stat-d-separation',
+    lineId: 'prob-stat',
     symbol: 'X ⊥ Y | Z',
     renderMode: 'katex',
     latex: 'X \\perp Y \\mid Z',
@@ -92,8 +92,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma07-functional-derivative',
-    lineId: 'ma07',
+    id: 'math-physics-functional-derivative',
+    lineId: 'math-physics',
     symbol: 'δS / δφ',
     renderMode: 'katex',
     latex: '\\frac{\\delta S}{\\delta \\varphi}',
@@ -113,8 +113,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma06-yoneda-embedding',
-    lineId: 'ma06',
+    id: 'category-yoneda-embedding',
+    lineId: 'category',
     symbol: 'よ: A ↦ Hom(A, −)',
     renderMode: 'katex',
     latex: '\\text{よ}(A) = \\mathrm{Hom}(A, -)',
@@ -134,8 +134,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr21-lean3-to-lean4',
-    lineId: 'pr21',
+    id: 'lean-lean3-to-lean4',
+    lineId: 'lean',
     symbol: 'Lean 3 ⇄ Lean 4',
     renderMode: 'code',
     nameZh: 'Lean 3 與 Lean 4 的世代差異',

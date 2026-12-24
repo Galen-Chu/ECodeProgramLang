@@ -3,7 +3,7 @@ import type { ReadingPattern } from '../types/learning';
 export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   {
     id: 'pat-pr17-1',
-    lineId: 'pr17',
+    lineId: 'vhdl',
     level: 'L2',
     category: 'VHDL 實體接線與進程',
     title: '同時看懂埠映射 => 與訊號賦值 <=',
@@ -19,7 +19,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr18-1',
-    lineId: 'pr18',
+    lineId: 'ruby',
     level: 'L1',
     category: 'Ruby 區塊與符號慣用語',
     title: '讀懂 Ruby 鍊式集合處理',
@@ -34,7 +34,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr19-1',
-    lineId: 'pr19',
+    lineId: 'kotlin',
     level: 'L2',
     category: 'Kotlin 空值防禦與 it 管線',
     title: '結合 ?.、?: 貓王與 it 精簡防禦',
@@ -49,7 +49,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr20-1',
-    lineId: 'pr20',
+    lineId: 'erlang-elixir',
     level: 'L2',
     category: 'Elixir 管線＋二進位比對',
     title: '讀懂 Elixir 資料清洗管線',
@@ -64,7 +64,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr21-1',
-    lineId: 'pr21',
+    lineId: 'lean',
     level: 'L3',
     category: 'Lean 4 互動定理證明',
     title: '讀懂 Lean 4 的全稱定理與策略腳本',
@@ -80,7 +80,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr22-1',
-    lineId: 'pr22',
+    lineId: 'julia',
     level: 'L2',
     category: 'Julia 數學式程式碼',
     title: '直接用數學公式寫出高速向量計算',
@@ -95,7 +95,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk06-1',
-    lineId: 'mk06',
+    lineId: 'bnf',
     level: 'L1',
     category: 'EBNF 官方規格閱讀',
     title: '讀懂 JSON 陣列的 EBNF 文法定義',
@@ -111,7 +111,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk10-1',
-    lineId: 'mk10',
+    lineId: 'make-docker',
     level: 'L2',
     category: 'Makefile 模式規則',
     title: '看懂萬用編譯規則與自動變數',
@@ -127,7 +127,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk07-1',
-    lineId: 'mk07',
+    lineId: 'tex',
     level: 'L1',
     category: 'LaTeX 分數與極限公式',
     title: '反推自己也能手寫出專業論文公式',
@@ -142,7 +142,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk08-1',
-    lineId: 'mk08',
+    lineId: 'graph-syntax',
     level: 'L1',
     category: 'Mermaid 架構流程圖',
     title: '用純文字宣告帶條件分支的狀態圖',
@@ -157,7 +157,7 @@ export const PART_C_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk09-1',
-    lineId: 'mk09',
+    lineId: 'schema-contract',
     level: 'L2',
     category: 'GraphQL 型別與查詢對應',
     title: '看懂非空陣列與 Fragment 展開',

@@ -4,8 +4,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
   // ==================== LG01: 命題與一階邏輯線 ====================
   // --- 命題連接詞 (L1) ---
   {
-    id: 'lg01-neg',
-    lineId: 'lg01',
+    id: 'fol-neg',
+    lineId: 'fol',
     symbol: '¬',
     altSymbols: ['~', '!'],
     latex: '\\neg',
@@ -36,8 +36,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-and',
-    lineId: 'lg01',
+    id: 'fol-and',
+    lineId: 'fol',
     symbol: '∧',
     altSymbols: ['&', '·'],
     latex: '\\land',
@@ -58,8 +58,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '若 P 且 Q 成立，則 P 必成立（合取消去規則）。',
     },
     confusables: [
-      { symbol: '∩', targetId: 'ma01-cap', diff: '∩ 是「集合交集」（對象是集合）；∧ 是「命題合取」（對象是真假命題）。' },
-      { symbol: '^', targetId: 'pr00-bit-xor', diff: '鍵盤上的 ^ 在多數程式語言是位元 XOR，而非邏輯且。' },
+      { symbol: '∩', targetId: 'set-theory-cap', diff: '∩ 是「集合交集」（對象是集合）；∧ 是「命題合取」（對象是真假命題）。' },
+      { symbol: '^', targetId: 'prog-universal-bit-xor', diff: '鍵盤上的 ^ 在多數程式語言是位元 XOR，而非邏輯且。' },
     ],
     crossLang: [
       { lang: 'C / JS / Rust', syntax: 'p && q' },
@@ -68,8 +68,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-or',
-    lineId: 'lg01',
+    id: 'fol-or',
+    lineId: 'fol',
     symbol: '∨',
     altSymbols: ['+'],
     latex: '\\lor',
@@ -90,8 +90,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: 'P 或非 P 必居其一（排中律 Law of Excluded Middle）。',
     },
     confusables: [
-      { symbol: '⊕', targetId: 'lg01-xor', diff: '⊕ 是「互斥或」，兩者同時為真時為假；∨ 允許同時為真。' },
-      { symbol: '∪', targetId: 'ma01-cup', diff: '∪ 用於集合聯集；∨ 用於命題析取。' },
+      { symbol: '⊕', targetId: 'fol-xor', diff: '⊕ 是「互斥或」，兩者同時為真時為假；∨ 允許同時為真。' },
+      { symbol: '∪', targetId: 'set-theory-cup', diff: '∪ 用於集合聯集；∨ 用於命題析取。' },
     ],
     crossLang: [
       { lang: 'C / JS / Rust', syntax: 'p || q' },
@@ -99,8 +99,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-implies',
-    lineId: 'lg01',
+    id: 'fol-implies',
+    lineId: 'fol',
     symbol: '→',
     altSymbols: ['⊃'],
     latex: '\\to',
@@ -121,8 +121,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '「若 P 則 Q」邏輯等價於「非 P，或者 Q」。',
     },
     confusables: [
-      { symbol: '⇒', targetId: 'lg01-double-implies', diff: '→ 常作為物件語言的連接詞；⇒ 常作為元語言的「邏輯蘊涵」或推論箭頭。' },
-      { symbol: '⊢', targetId: 'lg01-turnstile', diff: '⊢ 表示「形式系統內可推導出」，層級高於命題內的 →。' },
+      { symbol: '⇒', targetId: 'fol-double-implies', diff: '→ 常作為物件語言的連接詞；⇒ 常作為元語言的「邏輯蘊涵」或推論箭頭。' },
+      { symbol: '⊢', targetId: 'fol-turnstile', diff: '⊢ 表示「形式系統內可推導出」，層級高於命題內的 →。' },
     ],
     crossLang: [
       { lang: '哲學傳統記法', syntax: 'P ⊃ Q (馬蹄鐵符號)' },
@@ -130,8 +130,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-iff',
-    lineId: 'lg01',
+    id: 'fol-iff',
+    lineId: 'fol',
     symbol: '↔',
     altSymbols: ['≡', '⇔'],
     latex: '\\leftrightarrow',
@@ -156,8 +156,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-xor',
-    lineId: 'lg01',
+    id: 'fol-xor',
+    lineId: 'fol',
     symbol: '⊕',
     altSymbols: ['⊻'],
     latex: '\\oplus',
@@ -178,7 +178,7 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: 'P 互斥或 Q，等價於「P 或 Q，但並非兩者皆真」。',
     },
     confusables: [
-      { symbol: '∨', targetId: 'lg01-or', diff: '∨ 允許兩邊同時為真；⊕ 要求真假相異。' },
+      { symbol: '∨', targetId: 'fol-or', diff: '∨ 允許兩邊同時為真；⊕ 要求真假相異。' },
       { symbol: '⊕', diff: '線性代數中 ⊕ 也用來表示向量空間的「直和」(direct sum)。' },
     ],
     crossLang: [
@@ -186,8 +186,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-top',
-    lineId: 'lg01',
+    id: 'fol-top',
+    lineId: 'fol',
     symbol: '⊤',
     latex: '\\top',
     unicode: 'U+22A4',
@@ -208,12 +208,12 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     },
     confusables: [
       { symbol: 'T', diff: '大寫字母 T 易與命題變數或轉置矩陣混淆，形式邏輯偏好使用 ⊤。' },
-      { symbol: '⊥', targetId: 'lg01-bot', diff: '倒過來的 ⊥ 代表恆假／矛盾。' },
+      { symbol: '⊥', targetId: 'fol-bot', diff: '倒過來的 ⊥ 代表恆假／矛盾。' },
     ],
   },
   {
-    id: 'lg01-bot',
-    lineId: 'lg01',
+    id: 'fol-bot',
+    lineId: 'fol',
     symbol: '⊥',
     latex: '\\bot',
     unicode: 'U+22A5',
@@ -243,8 +243,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
 
   // --- 一階述詞與量詞 (L1-L2) ---
   {
-    id: 'lg01-forall',
-    lineId: 'lg01',
+    id: 'fol-forall',
+    lineId: 'fol',
     symbol: '∀',
     latex: '\\forall',
     unicode: 'U+2200',
@@ -265,7 +265,7 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       note: '若誤寫成 ∀x (Human(x) ∧ Mortal(x))，意思會變成「宇宙萬物都是人且必死」。',
     },
     confusables: [
-      { symbol: '∃', targetId: 'lg01-exists', diff: '∃ 只需「至少一個」成立；∀ 要求論域內「全部」成立。' },
+      { symbol: '∃', targetId: 'fol-exists', diff: '∃ 只需「至少一個」成立；∀ 要求論域內「全部」成立。' },
     ],
     crossLang: [
       { lang: 'Python', syntax: 'all(P(x) for x in domain)' },
@@ -273,8 +273,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-exists',
-    lineId: 'lg01',
+    id: 'fol-exists',
+    lineId: 'fol',
     symbol: '∃',
     latex: '\\exists',
     unicode: 'U+2203',
@@ -294,8 +294,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '至少存在一個 x，x 是哲學家而且 x 是快樂的。',
     },
     confusables: [
-      { symbol: '∃!', targetId: 'lg01-exists-unique', diff: '∃ 表示「至少一個」（可能多個）；∃! 嚴格要求「恰有一個」。' },
-      { symbol: '∈', targetId: 'ma01-in', diff: '∈ 是集合「屬於」，方向開口向右；∃ 開口向左。' },
+      { symbol: '∃!', targetId: 'fol-exists-unique', diff: '∃ 表示「至少一個」（可能多個）；∃! 嚴格要求「恰有一個」。' },
+      { symbol: '∈', targetId: 'set-theory-in', diff: '∈ 是集合「屬於」，方向開口向右；∃ 開口向左。' },
     ],
     crossLang: [
       { lang: 'Python', syntax: 'any(P(x) for x in domain)' },
@@ -303,8 +303,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg01-exists-unique',
-    lineId: 'lg01',
+    id: 'fol-exists-unique',
+    lineId: 'fol',
     symbol: '∃!',
     latex: '\\exists!',
     unicode: 'U+2203 U+0021',
@@ -324,14 +324,14 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '對任意實數 x，存在且唯一一個實數 y，使得 x + y = 0（加法反元素唯一）。',
     },
     confusables: [
-      { symbol: '∃', targetId: 'lg01-exists', diff: '∃ 不限制上限，可能有很多個；∃! 精確要求數量等於 1。' },
+      { symbol: '∃', targetId: 'fol-exists', diff: '∃ 不限制上限，可能有很多個；∃! 精確要求數量等於 1。' },
     ],
   },
 
   // --- 元邏輯與推論符號 (L2-L3) ---
   {
-    id: 'lg01-double-implies',
-    lineId: 'lg01',
+    id: 'fol-double-implies',
+    lineId: 'fol',
     symbol: '⇒',
     latex: '\\Rightarrow',
     unicode: 'U+21D2',
@@ -351,13 +351,13 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '由 x 大於 2 可推出 x 平方大於 4（但反向不成立）。',
     },
     confusables: [
-      { symbol: '→', targetId: 'lg01-implies', diff: '→ 形成複合命題；⇒ 常宣告「前者必然導出後者」。' },
-      { symbol: '=>', targetId: 'pr02-arrow', diff: '在 JS/TS 與 Rust 中，=> 是箭頭函數或模式比對分支符號。' },
+      { symbol: '→', targetId: 'fol-implies', diff: '→ 形成複合命題；⇒ 常宣告「前者必然導出後者」。' },
+      { symbol: '=>', targetId: 'typescript-arrow', diff: '在 JS/TS 與 Rust 中，=> 是箭頭函數或模式比對分支符號。' },
     ],
   },
   {
-    id: 'lg01-turnstile',
-    lineId: 'lg01',
+    id: 'fol-turnstile',
+    lineId: 'fol',
     symbol: '⊢',
     latex: '\\vdash',
     unicode: 'U+22A2',
@@ -377,13 +377,13 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '由前提 P 與 P → Q，可經由肯定前件規則（Modus Ponens）語法推導出 Q。',
     },
     confusables: [
-      { symbol: '⊨', targetId: 'lg01-double-turnstile', diff: '⊢ 是「語法可證性」（規則操作）；⊨ 是「語意後承」（所有模型皆為真）。完備性定理說的正是 ⊨ 蘊涵 ⊢！' },
-      { symbol: '⊥', targetId: 'lg01-bot', diff: '⊥ 橫槓在下，代表矛盾；⊢ 豎線在左，代表推導。' },
+      { symbol: '⊨', targetId: 'fol-double-turnstile', diff: '⊢ 是「語法可證性」（規則操作）；⊨ 是「語意後承」（所有模型皆為真）。完備性定理說的正是 ⊨ 蘊涵 ⊢！' },
+      { symbol: '⊥', targetId: 'fol-bot', diff: '⊥ 橫槓在下，代表矛盾；⊢ 豎線在左，代表推導。' },
     ],
   },
   {
-    id: 'lg01-double-turnstile',
-    lineId: 'lg01',
+    id: 'fol-double-turnstile',
+    lineId: 'fol',
     symbol: '⊨',
     latex: '\\models',
     unicode: 'U+22A8',
@@ -403,12 +403,12 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '可靠性（→）與完備性（←）：語法可證恰與語意蘊涵完全一致。',
     },
     confusables: [
-      { symbol: '⊢', targetId: 'lg01-turnstile', diff: '單橫槓 ⊢ 看「證明步數（語法）」；雙橫槓 ⊨ 看「真值表／模型（語意）」。' },
+      { symbol: '⊢', targetId: 'fol-turnstile', diff: '單橫槓 ⊢ 看「證明步數（語法）」；雙橫槓 ⊨ 看「真值表／模型（語意）」。' },
     ],
   },
   {
-    id: 'lg01-therefore',
-    lineId: 'lg01',
+    id: 'fol-therefore',
+    lineId: 'fol',
     symbol: '∴',
     latex: '\\therefore',
     unicode: 'U+2234',
@@ -434,8 +434,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
 
   // ==================== LG02: 模態與非古典邏輯線 ====================
   {
-    id: 'lg02-box',
-    lineId: 'lg02',
+    id: 'modal-box',
+    lineId: 'modal',
     symbol: '□',
     altSymbols: ['L'],
     latex: '\\Box',
@@ -456,13 +456,13 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '若 P 必然為真，則 P 在現實世界為真（公理 T，對應自反框架）。',
     },
     confusables: [
-      { symbol: '◇', targetId: 'lg02-diamond', diff: '□ 是「必然」（類似 ∀）；◇ 是「可能」（類似 ∃）。' },
+      { symbol: '◇', targetId: 'modal-diamond', diff: '□ 是「必然」（類似 ∀）；◇ 是「可能」（類似 ∃）。' },
       { symbol: '∎', diff: '實心方塊 ∎ 或 □ 放在數學證明最尾端時代表 Q.E.D.（證畢）。' },
     ],
   },
   {
-    id: 'lg02-diamond',
-    lineId: 'lg02',
+    id: 'modal-diamond',
+    lineId: 'modal',
     symbol: '◇',
     altSymbols: ['M'],
     latex: '\\Diamond',
@@ -483,12 +483,12 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '「P 可能為真」等價於「並非必然非 P」。',
     },
     confusables: [
-      { symbol: '□', targetId: 'lg02-box', diff: '□ 要求所有可達世界皆真；◇ 只需至少一個可達世界為真。' },
+      { symbol: '□', targetId: 'modal-box', diff: '□ 要求所有可達世界皆真；◇ 只需至少一個可達世界為真。' },
     ],
   },
   {
-    id: 'lg02-strict-imp',
-    lineId: 'lg02',
+    id: 'modal-strict-imp',
+    lineId: 'modal',
     symbol: '⥽',
     altSymbols: ['≺'],
     latex: '\\prec',
@@ -509,12 +509,12 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: 'P 嚴格蘊涵 Q，定義為「必然若 P 則 Q」。',
     },
     confusables: [
-      { symbol: '→', targetId: 'lg01-implies', diff: 'P → Q 只看當前世界的真假；嚴格蘊涵要求所有可能世界都不出現「前真後假」。' },
+      { symbol: '→', targetId: 'fol-implies', diff: 'P → Q 只看當前世界的真假；嚴格蘊涵要求所有可能世界都不出現「前真後假」。' },
     ],
   },
   {
-    id: 'lg02-deontic-o',
-    lineId: 'lg02',
+    id: 'modal-deontic-o',
+    lineId: 'modal',
     symbol: 'O',
     latex: '\\mathbf{O}',
     unicode: 'U+004F',
@@ -538,8 +538,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg02-deontic-p',
-    lineId: 'lg02',
+    id: 'modal-deontic-p',
+    lineId: 'modal',
     symbol: 'P',
     latex: '\\mathbf{P}',
     unicode: 'U+0050',
@@ -563,8 +563,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg02-epistemic-k',
-    lineId: 'lg02',
+    id: 'modal-epistemic-k',
+    lineId: 'modal',
     symbol: 'Kₐ',
     latex: 'K_a',
     unicode: 'U+004B',
@@ -588,8 +588,8 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg02-temporal-g',
-    lineId: 'lg02',
+    id: 'modal-temporal-g',
+    lineId: 'modal',
     symbol: 'G',
     altSymbols: ['□ (LTL)'],
     latex: '\\mathbf{G}',
@@ -610,12 +610,12 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '永遠如此：每當出現請求（request），未來終將獲得核准（F grant）。',
     },
     confusables: [
-      { symbol: 'F', targetId: 'lg02-temporal-f', diff: 'G 是「未來每刻都真」(Globally)；F 是「未來某刻終將為真」(Finally)。' },
+      { symbol: 'F', targetId: 'modal-temporal-f', diff: 'G 是「未來每刻都真」(Globally)；F 是「未來某刻終將為真」(Finally)。' },
     ],
   },
   {
-    id: 'lg02-temporal-f',
-    lineId: 'lg02',
+    id: 'modal-temporal-f',
+    lineId: 'modal',
     symbol: 'F',
     altSymbols: ['◇ (LTL)'],
     latex: '\\mathbf{F}',
@@ -636,7 +636,7 @@ export const LOGIC_SYMBOLS: SymbolItem[] = [
       readingZh: '無論走到哪個時間點，未來終將再次出現心跳訊號（即「無限次發生」）。',
     },
     confusables: [
-      { symbol: 'G', targetId: 'lg02-temporal-g', diff: 'G 要求全程持續為真；F 只要求未來至少出現一次。' },
+      { symbol: 'G', targetId: 'modal-temporal-g', diff: 'G 要求全程持續為真；F 只要求未來至少出現一次。' },
     ],
   },
 ];

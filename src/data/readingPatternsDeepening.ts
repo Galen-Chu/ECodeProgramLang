@@ -3,7 +3,7 @@ import type { ReadingPattern } from '../types/learning';
 export const DEEPENING_READING_PATTERNS: ReadingPattern[] = [
   {
     id: 'pat-mk06-2',
-    lineId: 'mk06',
+    lineId: 'bnf',
     level: 'L2',
     category: 'ABNF 網路標準規格',
     title: '讀懂 RFC 3986 的 URI 頂層 ABNF 文法',
@@ -19,7 +19,7 @@ export const DEEPENING_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk07-2',
-    lineId: 'mk07',
+    lineId: 'tex',
     level: 'L2',
     category: 'LaTeX 多行推導對齊',
     title: '用 align* 環境與 & 對齊等號',
@@ -35,7 +35,7 @@ export const DEEPENING_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr21-2',
-    lineId: 'pr21',
+    lineId: 'lean',
     level: 'L2',
     category: 'Lean 4 數學歸納證明',
     title: '用 induction 策略證明自然數加法定理',
@@ -51,7 +51,7 @@ export const DEEPENING_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-nf04-2',
-    lineId: 'nf04',
+    lineId: 'chemistry',
     level: 'L2',
     category: '煉金術到現代化學式對照',
     title: '從煉金密記翻譯為現代平衡化學方程式',

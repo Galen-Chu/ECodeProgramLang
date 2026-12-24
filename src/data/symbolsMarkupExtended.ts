@@ -1,10 +1,10 @@
 import type { SymbolItem } from '../types/learning';
 
 export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
-  // ==================== mk06 (MK01): BNF / EBNF 元語法線 ====================
+  // = bnf (MK01): BNF / EBNF 元語法線 ====================
   {
-    id: 'mk06-bnf-def',
-    lineId: 'mk06',
+    id: 'bnf-bnf-def',
+    lineId: 'bnf',
     symbol: '::= / <rule> / |',
     unicode: 'U+003A U+003A U+003D',
     renderMode: 'code',
@@ -24,8 +24,8 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk06-ebnf-quant',
-    lineId: 'mk06',
+    id: 'bnf-ebnf-quant',
+    lineId: 'bnf',
     symbol: '[ ... ] / { ... }',
     unicode: 'U+005B U+007B',
     renderMode: 'code',
@@ -45,10 +45,10 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk10 (MK02): Makefile 與 Dockerfile 建置線 ====================
+  // = make-docker (MK02): Makefile 與 Dockerfile 建置線 ====================
   {
-    id: 'mk10-target',
-    lineId: 'mk10',
+    id: 'make-docker-target',
+    lineId: 'make-docker',
     symbol: 'target: deps',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -68,8 +68,8 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk10-auto-vars',
-    lineId: 'mk10',
+    id: 'make-docker-auto-vars',
+    lineId: 'make-docker',
     symbol: '$@ / $< / $^',
     unicode: 'U+0024 U+0040',
     renderMode: 'code',
@@ -89,8 +89,8 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk10-docker',
-    lineId: 'mk10',
+    id: 'make-docker-docker',
+    lineId: 'make-docker',
     symbol: 'FROM ... AS / RUN ... \\',
     unicode: 'U+005C',
     renderMode: 'code',
@@ -110,10 +110,10 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk07 (MK03): TeX / LaTeX 數學排版線 ====================
+  // = tex (MK03): TeX / LaTeX 數學排版線 ====================
   {
-    id: 'mk07-cmd-math',
-    lineId: 'mk07',
+    id: 'tex-cmd-math',
+    lineId: 'tex',
     symbol: '\\cmd{arg} / $...$',
     unicode: 'U+005C',
     renderMode: 'code',
@@ -133,8 +133,8 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk07-sub-sup',
-    lineId: 'mk07',
+    id: 'tex-sub-sup',
+    lineId: 'tex',
     symbol: '_{sub} / ^{sup}',
     unicode: 'U+005F / U+005E',
     renderMode: 'code',
@@ -154,8 +154,8 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk07-align-env',
-    lineId: 'mk07',
+    id: 'tex-align-env',
+    lineId: 'tex',
     symbol: '& / \\\\ / \\begin{...}',
     unicode: 'U+0026',
     renderMode: 'code',
@@ -175,10 +175,10 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk08 (MK05): DOT・SVG Path 與 Mermaid 圖表線 ====================
+  // = graph-syntax (MK05): DOT・SVG Path 與 Mermaid 圖表線 ====================
   {
-    id: 'mk08-graph-arrows',
-    lineId: 'mk08',
+    id: 'graph-syntax-graph-arrows',
+    lineId: 'graph-syntax',
     symbol: '--> / -.-> / ==> / --',
     unicode: 'U+2192',
     renderMode: 'code',
@@ -198,8 +198,8 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk08-svg-path',
-    lineId: 'mk08',
+    id: 'graph-syntax-svg-path',
+    lineId: 'graph-syntax',
     symbol: 'M / L / C / Z (SVG d)',
     unicode: 'U+004D',
     renderMode: 'code',
@@ -219,10 +219,10 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk09 (MK10): Protobuf 與 GraphQL 契約線 ====================
+  // = schema-contract (MK10): Protobuf 與 GraphQL 契約線 ====================
   {
-    id: 'mk09-proto-tag',
-    lineId: 'mk09',
+    id: 'schema-contract-proto-tag',
+    lineId: 'schema-contract',
     symbol: 'string name = 1; / repeated',
     unicode: 'U+003D',
     renderMode: 'code',
@@ -242,8 +242,8 @@ export const MARKUP_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk09-gql-bang',
-    lineId: 'mk09',
+    id: 'schema-contract-gql-bang',
+    lineId: 'schema-contract',
     symbol: 'ID! / [Tag!]! / ...Frag / @dir',
     unicode: 'U+0021',
     renderMode: 'code',

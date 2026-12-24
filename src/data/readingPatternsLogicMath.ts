@@ -3,7 +3,7 @@ import type { ReadingPattern } from '../types/learning';
 export const LOGIC_MATH_READING_PATTERNS: ReadingPattern[] = [
   {
     id: 'pat-lg00-1',
-    lineId: 'lg00',
+    lineId: 'syllogism',
     level: 'L1',
     category: '古典三段論標準式',
     title: '拆解經典 Barbara (AAA-1) 演繹論證',
@@ -19,7 +19,7 @@ export const LOGIC_MATH_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-lg03-1',
-    lineId: 'lg03',
+    lineId: 'proof-theory',
     level: 'L2',
     category: '柯里—霍華德同構',
     title: '同時用「邏輯」與「程式」兩種眼光讀懂同一條規則',
@@ -35,7 +35,7 @@ export const LOGIC_MATH_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-lg04-1',
-    lineId: 'lg04',
+    lineId: 'fuzzy-linear',
     level: 'L3',
     category: '線性資源交換律',
     title: '讀懂結合 ⊗ 與 ⊸ 的資源消耗公式',
@@ -51,7 +51,7 @@ export const LOGIC_MATH_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-ma05-1',
-    lineId: 'ma05',
+    lineId: 'geometry',
     level: 'L2',
     category: '向量微積分斯托克斯定理',
     title: '將環積分與旋度面積分連成一句話',
@@ -67,7 +67,7 @@ export const LOGIC_MATH_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-ma04-1',
-    lineId: 'ma04',
+    lineId: 'algebra',
     level: 'L3',
     category: '群論第一同構定理',
     title: '拆解抽象代數最核心的結構定理',
@@ -83,7 +83,7 @@ export const LOGIC_MATH_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-ma06-1',
-    lineId: 'ma06',
+    lineId: 'category',
     level: 'L2',
     category: '演算法複雜度分析',
     title: '看懂比較排序的下界與最佳演算法緊確界',

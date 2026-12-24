@@ -5,8 +5,8 @@ import type { SymbolItem } from '../types/learning';
 export const ASIAN_SYMBOLS: SymbolItem[] = [
   // ---------- nf09 (NF09): 簡譜（數字記譜）線 ----------
   {
-    id: 'nf09-scale',
-    lineId: 'nf09',
+    id: 'jianpu-scale',
+    lineId: 'jianpu',
     symbol: '1 2 3 4 5 6 7',
     renderMode: 'code',
     nameZh: '數字唱名：do re mi fa sol la si',
@@ -28,8 +28,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf09-octave-dots',
-    lineId: 'nf09',
+    id: 'jianpu-octave-dots',
+    lineId: 'jianpu',
     symbol: '5̇ 與 5̣（上下加點）',
     renderMode: 'code',
     nameZh: '八度點：高音上點、低音下點',
@@ -48,8 +48,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf09-duration',
-    lineId: 'nf09',
+    id: 'jianpu-duration',
+    lineId: 'jianpu',
     symbol: '5 – 與 5̲（短線與底線）',
     renderMode: 'code',
     nameZh: '時值記號：右邊短線加長、底下底線減半',
@@ -68,8 +68,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf09-rest',
-    lineId: 'nf09',
+    id: 'jianpu-rest',
+    lineId: 'jianpu',
     symbol: '0',
     renderMode: 'code',
     nameZh: '休止符 0 與休止線',
@@ -88,8 +88,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf09-key',
-    lineId: 'nf09',
+    id: 'jianpu-key',
+    lineId: 'jianpu',
     symbol: '1 = C',
     renderMode: 'code',
     nameZh: '調號宣告：1 = 基準音',
@@ -108,8 +108,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf09-accidentals',
-    lineId: 'nf09',
+    id: 'jianpu-accidentals',
+    lineId: 'jianpu',
     symbol: '♯4 與 ♭7',
     renderMode: 'code',
     nameZh: '臨時升降記號',
@@ -131,8 +131,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf09-barlines',
-    lineId: 'nf09',
+    id: 'jianpu-barlines',
+    lineId: 'jianpu',
     symbol: '| 與 ‖ :‖',
     renderMode: 'code',
     nameZh: '小節線、反復與段落記號',
@@ -153,8 +153,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
 
   // ---------- nf10 (NF10): 象棋中文棋譜線 ----------
   {
-    id: 'nf10-pieces',
-    lineId: 'nf10',
+    id: 'xiangqi-pieces',
+    lineId: 'xiangqi',
     symbol: '帥仕相車馬炮兵／將士象卒',
     renderMode: 'code',
     nameZh: '紅黑雙方棋子命名',
@@ -173,8 +173,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf10-files',
-    lineId: 'nf10',
+    id: 'xiangqi-files',
+    lineId: 'xiangqi',
     symbol: '一～九 與 1～9',
     renderMode: 'code',
     nameZh: '縱線編號：紅中文、黑數字',
@@ -193,8 +193,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf10-moves',
-    lineId: 'nf10',
+    id: 'xiangqi-moves',
+    lineId: 'xiangqi',
     symbol: '進・退・平',
     renderMode: 'code',
     nameZh: '三動詞：進、退、平',
@@ -213,8 +213,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf10-opening-read',
-    lineId: 'nf10',
+    id: 'xiangqi-opening-read',
+    lineId: 'xiangqi',
     symbol: '炮二平五 馬8進7',
     renderMode: 'code',
     nameZh: '開局定式判讀：中炮對屏風馬',
@@ -233,8 +233,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf10-ambiguity',
-    lineId: 'nf10',
+    id: 'xiangqi-ambiguity',
+    lineId: 'xiangqi',
     symbol: '前馬進七 / 後炮平4',
     renderMode: 'code',
     nameZh: '前後消歧義：同線雙子',
@@ -256,8 +256,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf10-special-moves',
-    lineId: 'nf10',
+    id: 'xiangqi-special-moves',
+    lineId: 'xiangqi',
     symbol: '象走田・馬走日・士斜行',
     renderMode: 'code',
     nameZh: '走法口訣與記譜對應',
@@ -276,8 +276,8 @@ export const ASIAN_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf10-numeric',
-    lineId: 'nf10',
+    id: 'xiangqi-numeric',
+    lineId: 'xiangqi',
     symbol: 'h2e2 / b0c2',
     renderMode: 'code',
     nameZh: '國際座標記法（WXF 風格）',

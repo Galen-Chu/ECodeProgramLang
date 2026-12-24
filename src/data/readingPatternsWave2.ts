@@ -3,7 +3,7 @@ import type { ReadingPattern } from '../types/learning';
 export const WAVE2_READING_PATTERNS: ReadingPattern[] = [
   {
     id: 'pat-pr23-1',
-    lineId: 'pr23',
+    lineId: 'zig',
     level: 'L2',
     category: 'Zig 錯誤聯合與匿名實字',
     title: '讀懂零隱藏開銷的 Zig 函式與負載捕獲',
@@ -19,7 +19,7 @@ export const WAVE2_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr24-1',
-    lineId: 'pr24',
+    lineId: 'dart',
     level: 'L1',
     category: 'Flutter 宣告式 UI＋級聯',
     title: '同時讀懂 Dart 級聯 .. 與空安全展開 ...?',
@@ -35,7 +35,7 @@ export const WAVE2_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr25-1',
-    lineId: 'pr25',
+    lineId: 'ocaml-fsharp',
     level: 'L2',
     category: 'OCaml 管線＋浮點運算',
     title: '拆解 OCaml 嚴格型別與正向管線',
@@ -51,7 +51,7 @@ export const WAVE2_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr26-1',
-    lineId: 'pr26',
+    lineId: 'lua',
     level: 'L1',
     category: 'Lua 冒號方法與字串拼接',
     title: '看懂 Lua 1-based 索引、~= 與冒號 self',
@@ -67,7 +67,7 @@ export const WAVE2_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr27-1',
-    lineId: 'pr27',
+    lineId: 'php',
     level: 'L1',
     category: 'PHP 8 現代查詢鏈',
     title: '同時區分靜態 ::、空安全 ?-> 與串接點號 .',

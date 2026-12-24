@@ -90,7 +90,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'functional',
     motive: '為回答希爾伯特「判定性問題」而誕生的兩種等價可計算數學模型，從此開啟整個計算機科學的兩大演化路徑：狀態機（指令式）與函數套用（函數式）！',
     legacySymbols: ['λx. e (匿名函式抽象)', '→β (函數代入歸約)', '狀態轉移表 δ(q, s)'],
-    descendantLineIds: ['pr12', 'pr04', 'pr10', 'lg03'],
+    descendantLineIds: ['lisp', 'haskell', 'assembly', 'proof-theory'],
     note: '邱奇—圖靈論題指出兩者計算能力完全等價，這也是為何 1番線邏輯與 3番線程式本是同源。',
   },
   {
@@ -101,7 +101,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'systems',
     motive: '史上第一個成功的高階語言（Formula Translation），讓科學家不必手寫組合語言就能把數學公式翻成高效機器碼。',
     legacySymbols: ['** (次方，傳承至 Python/JS)', '.EQ. / .NE. / .AND. (打孔卡時代邏輯符號)', '/= (Fortran 90，後為 Haskell/VHDL 沿用)', 'A(1:10:2) (陣列切片鼻祖)'],
-    descendantLineIds: ['pr05', 'pr01', 'pr14', 'pr22'],
+    descendantLineIds: ['cpp', 'python', 'r-lang', 'julia'],
     note: '至今仍在超級電腦、氣象與物理數值模擬領域活躍，是整個高階語言史的起點。',
   },
   {
@@ -112,7 +112,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'systems',
     motive: '制定跨廠商、可讀性高的國際演算法發表標準，催生了結構化區塊作用域、詞法作用域與遞迴函式，以及定義文法的 BNF！',
     legacySymbols: ['::= (BNF 元語法定義)', ':= (刻意區分賦值與等於)', 'begin ... end (區塊結構，傳承至 Verilog/Ruby)'],
-    descendantLineIds: ['mk06', 'pr05', 'pr01', 'pr06'],
+    descendantLineIds: ['bnf', 'cpp', 'python', 'go'],
     note: '雖然本身未稱霸商業市場，但幾乎所有現代指令式語言都流著 ALGOL 的語法血液。',
   },
   {
@@ -123,7 +123,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'oop',
     motive: '讓企業與銀行主管不必懂數學符號就能直接閱讀程式碼，刻意採全英文句子風格（如 ADD A TO B GIVING C）。',
     legacySymbols: ['ADD A TO B GIVING C (去符號化極端對照)', 'PIC 9(5)V99 (定點小數格式)', 'PERFORM ... UNTIL'],
-    descendantLineIds: ['pr07', 'pr01'],
+    descendantLineIds: ['sql', 'python'],
     note: '至今仍支撐全球大量銀行核心系統；它也成為「完全放棄數學符號反而冗長難讀」的經典歷史對照組。',
   },
   {
@@ -134,7 +134,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'scripting',
     motive: '與 COBOL 走向完全相反的極致：設計一套純數學陣列符號記法，用寥寥數個專用鍵盤符號就能一行完成矩陣與統計運算！',
     legacySymbols: ['← (賦值箭頭，直接傳承給 S 與 R 的 <-)', '⍴ (陣列形狀 reshape)', '⍳ (產生數列 1..n)', '+/ (陣列摺疊求和，啟發 reduce)'],
-    descendantLineIds: ['pr14', 'pr22', 'pr01'],
+    descendantLineIds: ['r-lang', 'julia', 'python'],
     note: '艾弗森憑此獲圖靈獎！現代 R、NumPy、Julia 的整套向量化與廣播思維都源自 APL。',
   },
   {
@@ -145,7 +145,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'systems',
     motive: '在記憶體極小的 PDP-7 上開發早期 Unix，極度精簡語法以減少輸入字數並直接對應機器字組（word）。',
     legacySymbols: ['++ / -- (遞增遞減)', '/* 註解 */', '=+ (複合賦值，到了 C 為避開 x = +5 歧義改為 +=)', '= 賦值 / == 比較'],
-    descendantLineIds: ['pr05', 'pr10', 'pr06', 'pr03'],
+    descendantLineIds: ['cpp', 'assembly', 'go', 'rust'],
     note: '因為 B 的符號幾乎全數被 C 繼承並加上型別系統，它成為整個「大括號家族」的直接橋樑。',
   },
   {
@@ -156,7 +156,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'oop',
     motive: 'Simula 為離散系統模擬發明「類別與物件」；Smalltalk 進一步提出「萬物皆物件、透過訊息傳遞溝通、跨平台虛擬機」。',
     legacySymbols: ['obj.method() (物件訊息傳遞)', ':= (賦值符號)', '^ (Smalltalk 回傳符號)', '[ :x | x + 1 ] (區塊閉包，影響 Ruby |x|)'],
-    descendantLineIds: ['pr18', 'pr11', 'pr19', 'pr15'],
+    descendantLineIds: ['ruby', 'java-csharp', 'kotlin', 'swift'],
     note: 'Simula 啟發了 C++，而 Smalltalk 的虛擬機與物件理念則塑造了 Ruby、Java、C#、Kotlin 與 Swift。',
   },
   {
@@ -167,7 +167,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'hardware',
     motive: 'Pascal 推動嚴謹結構化程式設計教學；美國國防部委製的 Ada 則為飛彈、航太等零容錯系統設計出極嚴格強型別與並發規格。',
     legacySymbols: [':= (嚴格賦值)', '/= (不等於，傳承給 VHDL)', '=> (具名參數與埠映射)', 'range 0..7 (子界型別)'],
-    descendantLineIds: ['pr17', 'pr06', 'pr03'],
+    descendantLineIds: ['vhdl', 'go', 'rust'],
     note: 'VHDL 直接繼承 Ada 的嚴謹語法與強型別精神，成為軍工與航太硬體設計標準。',
   },
   {
@@ -178,7 +178,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'functional',
     motive: '原本是為了撰寫自動定理證明器 LCF 的「元語言」，卻意外催生了現代最強大的 Hindley-Milner 靜態型別推論與代數資料型別！',
     legacySymbols: ['a -> b (函式型別箭頭)', 'Option / Some / None (空值安全始祖)', 'match 模式比對', "'a (多型型別參數)"],
-    descendantLineIds: ['pr04', 'pr03', 'pr15', 'pr21', 'pr16'],
+    descendantLineIds: ['haskell', 'rust', 'swift', 'lean', 'rattle'],
     note: '現代 Rust、Swift、Kotlin、TypeScript 與 Lean 4 的型別安全特性幾乎全都有 ML 的基因！',
   },
   {
@@ -189,7 +189,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'scripting',
     motive: '讓統計學家能以互動式、向量化的方式探索資料與繪圖，而不必每次都寫 Fortran 副程式。',
     legacySymbols: ['<- (源自 APL 鍵盤的賦值箭頭)', '~ (統計模型公式符號)', '$ (欄位存取)'],
-    descendantLineIds: ['pr14'],
+    descendantLineIds: ['r-lang'],
     note: 'R 語言正是 S 語言的開源繼承者，並融合了 Scheme（Lisp 家族）的詞法作用域。',
   },
   {
@@ -200,7 +200,7 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'markup',
     motive: '將「文件的語意結構」與「排版顯示外觀」分離，讓文件跨軟硬體長期保存。',
     legacySymbols: ['<tag>...</tag>', '<!DOCTYPE ...>', '&entity;'],
-    descendantLineIds: ['mk01', 'mk02', 'mk03'],
+    descendantLineIds: ['html-xml', 'css', 'xpath'],
     note: 'Tim Berners-Lee 簡化 SGML 造出 HTML，W3C 再造出精簡嚴格的 XML，催生整個 Web 標記生態。',
   },
   {
@@ -211,21 +211,21 @@ export const HISTORICAL_ANCESTORS: HistoricalAncestor[] = [
     systemId: 'scripting',
     motive: '結合 Unix Shell、sed、awk 與 C 的文字處理王者，奉行「條條大路通羅馬（TIMTOWTDI）」，讓正規表達式成為一級語法！',
     legacySymbols: ['$ / @ / % (變數型別印記 Sigils)', '=~ / !~ (原生 Regex 比對，傳承至 Ruby)', '$_ (預設主題變數)', 'PCRE 正規表達式標準'],
-    descendantLineIds: ['pr00', 'pr18', 'pr01'],
+    descendantLineIds: ['prog-universal', 'ruby', 'python'],
     note: '今天 Python、JS、Rust、Java 用的現代 Regex 語法（如 (?=...)、\\d）幾乎全源自 Perl 5！',
   },
 ];
 
 export const LINE_HISTORY: Record<string, LineHistory> = {
   // 1番線 哲學邏輯月台演化史
-  lg00: {
+  syllogism: {
     year: 'c. 350 BCE → 中世紀',
     creators: '亞里斯多德（Aristotle）→ 波愛修斯（Boethius）',
     ancestors: ['古希臘自然語言辯證法'],
     motive: '亞里斯多德在《前分析篇》首度把論證的「形式結構」與「具體內容」抽離，用字母變數 S、P、M 研究哪些三段論必然保真。',
     symbolEvolution: '中世紀邏輯學家取拉丁文 AffIrmo（肯定）與 nEgO（否定）的母音，定型出 A、E、I、O 四種直言命題符號與對當方陣，統治西方邏輯學長達兩千年。',
   },
-  lg01: {
+  fol: {
     year: '1879 → 1910',
     creators: 'Gottlob Frege（弗雷格）、Giuseppe Peano、Bertrand Russell',
     ancestors: ['亞里斯多德三段論', '1854 布爾代數 (George Boole)'],
@@ -233,14 +233,14 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '皮亞諾與羅素整理出 ¬、∧、∨、→、↔、∃；1935 年根岑補上倒寫 A（∀），並以單／雙轉門 ⊢、⊨ 嚴格劃分「語法可證」與「模型為真」。',
     crossPlatformLink: '直接催生 3番線 Prolog (1972) 與現代程式的布林運算子 && / || / !。',
   },
-  lg02: {
+  modal: {
     year: '1918 → 1963',
     creators: 'C. I. Lewis、G. H. von Wright、Arthur Prior、Saul Kripke',
     ancestors: ['古典命題與一階邏輯 (1879)'],
     motive: '古典邏輯只能表達「真或假」，無法刻畫「必然 vs 可能」、「應當 vs 允許」、「知道 vs 相信」或「過去／未來」等哲學與系統驗證核心概念。',
     symbolEvolution: '以方塊 □（必然）與菱形 ◇（可能）作為對偶算子；克里普克 1963 年提出可能世界語意，讓義務 O/P、知識 Kₐ 與電腦驗證時態 G/F 統整在同一數學框架下。',
   },
-  lg03: {
+  'proof-theory': {
     year: '1934 → 1969',
     creators: 'Gerhard Gentzen、Alonzo Church、Haskell Curry、William Howard',
     ancestors: ['希爾伯特證明論綱領', '一階邏輯 (1879)'],
@@ -248,7 +248,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '建立推論橫線、假設撤銷 [P]¹、雙向序列 Γ ⇒ Δ 與型別判斷 Γ ⊢ e : τ，開啟了「命題即型別、證明即程式」（Curry-Howard 同構）的現代革命。',
     crossPlatformLink: '直接構成 3番線 Haskell、Rust 型別系統與 2026 Rattle / AnTT 證明輔助器的理論核心！',
   },
-  lg04: {
+  'fuzzy-linear': {
     year: '1965 → 1987',
     creators: 'Lotfi Zadeh（模糊）、David Lewis（反事實）、Jean-Yves Girard（線性邏輯）',
     ancestors: ['直覺主義邏輯 (Brouwer/Heyting 1930)', '模態可能世界語意 (1963)'],
@@ -258,7 +258,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
   },
 
   // 2番線 數學語言月台演化史
-  ma01: {
+  'set-theory': {
     year: '1874 → 1908（現代數學共同地基）',
     creators: 'Georg Cantor（康托爾）、Giuseppe Peano、Ernst Zermelo',
     ancestors: ['1801 高斯數論同餘', '19 世紀實分析嚴格化需求'],
@@ -266,28 +266,28 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '皮亞諾創造 ∈（取自希臘文 ἐστί「是」）與 ∪ / ∩；布爾巴基引入空集合 ∅ 與黑板粗體 ℕ ℤ ℚ ℝ ℂ，並以 → 與 ↦ 嚴格區分集合映射與元素對應。',
     crossPlatformLink: '直接衍生 3番線 SQL 關聯代數與 TypeScript 聯合／交叉型別！',
   },
-  ma02: {
+  analysis: {
     year: '1684 → 1861',
     creators: 'Gottfried Leibniz、Leonhard Euler、Karl Weierstrass、W. R. Hamilton',
     ancestors: ['古希臘窮竭法', '笛卡兒解析幾何 (1637)'],
     motive: '物理運動、天體力學與變化率研究需要一套能精確計算無窮小變化與連續累積的符號系統。',
     symbolEvolution: '萊布尼茲 1684 年拉長 Summa 首字母造出 ∫ 與 dx；歐拉 1755 年定型 ∑；魏爾斯特拉斯 1861 年以 ε-δ 徹底消除無窮小歧義，把微積分奠基在邏輯量詞之上。',
   },
-  ma05: {
+  geometry: {
     year: '前 300 年 → 1880s → 1914',
     creators: '歐幾里得、J. W. Gibbs（向量分析）、Felix Hausdorff（一般拓撲）、Élie Cartan',
     ancestors: ['歐氏幾何', '微積分與電磁學場論 (Maxwell)'],
     motive: '19 世紀電磁學與廣義相對論推動向量場論；20 世紀數學家進一步抽離「距離與角度」，改用「開集」研究橡皮膜般連續變形下不變的拓撲性質。',
     symbolEvolution: '吉布斯確立 ∇·F（散度）與 ∇×F（旋度）；豪斯多夫定型內部 A°、閉包 Ā 與邊界 ∂A；嘉當的外微積分則用楔積 dx ∧ dy 統一了所有高維度微積分基本定理！',
   },
-  ma04: {
+  algebra: {
     year: '1832 → 1921',
     creators: 'Évariste Galois（伽羅瓦）、Richard Dedekind、Emmy Noether（諾特）',
     ancestors: ['高次多項式求根問題', '高斯數論 (1801)'],
     motive: '為了解決「五次方程為何無根式解」，伽羅瓦發明「群」來衡量對稱性；20 世紀初埃米・諾特更以純公理化重塑環、理想與模，開創現代抽象代數。',
     symbolEvolution: '以 a∣b 表整除、ℤ/nℤ 與 G/N 表商結構、N ◁ G 表正規子群、≅ 表結構同構，並用 ker(φ) 與 im(φ) 精確描述代數映射的資訊壓縮。',
   },
-  ma03: {
+  'prob-stat': {
     year: '1858 → 1933',
     creators: 'Arthur Cayley（矩陣）、Thomas Bayes、Andrey Kolmogorov（機率公理）',
     ancestors: ['17 世紀賭博問題 (帕斯卡＆費馬)', '線性方程組求解'],
@@ -295,14 +295,14 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '發展出條件機率 P(A|B)、期望值 E[X]、分佈記號 ~、統計獨立 ⊥⊥、正比 ∝，以及矩陣轉置 Aᵀ、內積 ⟨u,v⟩ 與張量積 ⊗。',
     crossPlatformLink: '直接對接 3番線 R 語言統計公式 ~ 與 Python NumPy 矩陣乘法 @。',
   },
-  ma07: {
+  'math-physics': {
     year: '1916 → 1939',
     creators: 'Albert Einstein（張量約定）、Paul Dirac（Bra-Ket）、Joseph Fourier',
     ancestors: ['線性代數內積空間', '微積分與廣義相對論'],
     motive: '面對廣義相對論的 4 維彎曲時空與量子力學的無限維希爾伯特空間，傳統座標寫法滿紙 ∑ 令人眼花撩亂，物理學家發明極致濃縮的指標與括號記法。',
     symbolEvolution: '愛因斯坦直接省略成對上下指標的求和符號 ∑；狄拉克將內積 ⟨ψ, φ⟩ 拆成左矢 ⟨ψ|（Bra）與右矢 |φ⟩（Ket），讓量子態疊加與測量優雅無比；訊號工程則用 * 表卷積與 ℱ/ℒ 表頻域變換。',
   },
-  ma06: {
+  category: {
     year: '1945 → 1976',
     creators: 'Samuel Eilenberg & Saunders Mac Lane（範疇論）、Donald Knuth（複雜度符號）',
     ancestors: ['抽象代數與代數拓撲', '圖靈計算理論 (1936)'],
@@ -311,14 +311,14 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     crossPlatformLink: '範疇論直接啟發 Haskell 的 Functor (<$>) 與 Monad (>>=)。',
   },
 
-  pr00: {
+  'prog-universal': {
     year: '1957–2020s',
     creators: '跨學派漸進形成之工程公約',
     ancestors: ['Fortran (1957)', 'ALGOL (1958)', 'C (1972)', 'Kleene 正規語言 (1956)'],
     motive: '隨著軟體工程跨語言協作普及，運算子、短路邏輯、位元遮罩、Regex 與泛型角括號逐漸收斂成 80% 主流語言的共通語彙。',
     symbolEvolution: '把數學等號 = 讓給賦值（改以 == 比較），將邏輯 ∧/∨ 轉寫為 ASCII 鍵盤好打的 &&/||，並引入 Kleene Star (* / + / ?) 成為跨語言 Regex 標準。',
   },
-  pr09: {
+  verilog: {
     year: '1984 / 2005',
     creators: 'Phil Moorby (Verilog) / IEEE SystemVerilog',
     ancestors: ['布林代數與數位邏輯閘', 'C 語法外觀'],
@@ -326,21 +326,21 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '雖借用 C 的括號外觀，但執行模型是「硬體並行」：<= 不是小於等於而是時脈同步的非阻塞賦值，4\'b1010 精確指定位元寬度，=== 支援四值邏輯 (0/1/X/Z)。',
     crossPlatformLink: '直接對應 1番線哲學邏輯的布林真值表與邏輯閘。',
   },
-  pr10: {
+  assembly: {
     year: '1949–1980s',
     creators: 'Kathleen Booth (Assembly) / 嵌入式 C 社群',
     ancestors: ['機器碼 (ISA)', 'C (1972)'],
     motive: '微控制器（MCU）、驅動程式與作業系統核心必須直接讀寫實體記憶體暫存器、精準控制每個單一位元與時脈週期。',
     symbolEvolution: '組合語言用 [R0, #4]、0x4000、label: 直接映射 CPU 指令與記憶體定址；韌體 C 則以 |=、&= ~、^=、<< 構成無分支、零開銷的暫存器操作慣用語。',
   },
-  pr05: {
+  cpp: {
     year: '1972 (C) / 1983 (C++)',
     creators: 'Dennis Ritchie (C) / Bjarne Stroustrup (C++)',
     ancestors: ['BCPL', 'B 語言 (1969)', 'Simula 67 (對 C++ 之影響)'],
     motive: 'C 為了以可移植高階語言重寫 Unix 核心；C++ 為了在維持 C 零成本抽象效能的同時，支援大型系統的類別與泛型封裝。',
     symbolEvolution: 'C 確立了 *p / &x / p->field 的記憶體位址語法；C++ 擴充 :: 命名空間、重載 << / >> 為串流，並在 C++11 加入 T&& 解決深拷貝效能瓶頸。',
   },
-  pr03: {
+  rust: {
     year: '2010–2015 (1.0)',
     creators: 'Graydon Hoare & Mozilla 團隊',
     ancestors: ['C++ (零成本抽象)', 'ML / Haskell (代數型別與模式比對)'],
@@ -348,14 +348,14 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: '業界超過 70% 嚴重資安漏洞源自 C/C++ 的記憶體錯誤與資料競爭；Rust 目標在「沒有垃圾回收器（GC）」前提下於編譯期徹底杜絕這類錯誤。',
     symbolEvolution: '把 C 的裸取址 & 升級為受借用檢查器約束的 & / &mut，發明 \'a 生命週期標註、錯誤傳遞 ?、渦輪魚 ::<>，並用 ! 區分編譯期巨集。',
   },
-  pr06: {
+  go: {
     year: '2009',
     creators: 'Robert Griesemer, Rob Pike, Ken Thompson @ Google',
     ancestors: ['C (語法骨架)', 'Pascal / Oberon (宣告語法)', 'Hoare CSP (1978 並發理論)'],
     motive: 'Google 面對百萬行 C++ 編譯極慢與多核心並發複雜度，設計出極簡語法、秒級編譯、原生輕量協程（Goroutine）的雲端系統語言。',
     symbolEvolution: '刻意刪減繼承與運算子重載，引入簡潔短宣告 :=、直覺表達資料流向的通道箭頭 <-，以及防呆空白識別字 _。',
   },
-  pr16: {
+  rattle: {
     year: '2026',
     creators: 'Anthropic 開源研究團隊',
     ancestors: ['Rust (所有權與系統語法)', 'AnTT 依賴型別證明輔助器', 'Hoare 邏輯 (1969)'],
@@ -364,7 +364,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '承襲 Rust 的 & / &mut 與泛型，並把形式邏輯的前置條件 requires、後置條件 ensures 與證明區塊直接升級為編譯期必檢語法。',
     crossPlatformLink: '完美合流 1番線哲學邏輯、2番線數學型別論與 3番線系統程式！',
   },
-  pr11: {
+  'java-csharp': {
     year: '1995 (Java) / 2000 (C#)',
     creators: 'James Gosling @ Sun / Anders Hejlsberg @ Microsoft',
     ancestors: ['C / C++ (語法外觀)', 'Smalltalk (虛擬機與物件模型)'],
@@ -372,7 +372,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: '解決 C++ 跨平台困難與記憶體洩漏問題，以「虛擬機（JVM / .NET）＋ 自動垃圾回收 ＋ 嚴格介面封裝」支撐超大型企業團隊開發。',
     symbolEvolution: '拔除裸指標，改發展出 @Annotation / [Attribute] 中繼標記、Class::method 方法參考、? extends T 泛型邊界、-> / => Lambda 與 ??= 空值賦值。',
   },
-  pr15: {
+  swift: {
     year: '2014',
     creators: 'Chris Lattner & Apple 團隊',
     ancestors: ['Objective-C (Smalltalk + C)'],
@@ -380,7 +380,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: '取代語法古老且容易因空指標崩潰的 Objective-C，打造兼具高效能（LLVM 編譯）與現代安全表現力的應用程式語言。',
     symbolEvolution: '將空值安全直接刻進型別符號（T?、?.、??、!），用 ... / ..< 區分全閉與半開區間，並發明超精簡閉包簡寫參數 $0 / $1。',
   },
-  pr12: {
+  lisp: {
     year: '1958 (Lisp) / 1975 (Scheme)',
     creators: 'John McCarthy @ MIT / Guy Steele & Gerald Sussman',
     ancestors: ['Alonzo Church λ-演算 (1936)'],
@@ -388,7 +388,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '完全捨棄中綴優先級表，全面採用前綴 S-運算式括號 (+ 1 2)，並衍生出 \' 引用、` 準引用、, 反引用與 ,@ 展開巨集等獨特符號。',
     crossPlatformLink: '歷史第二古老的高階語言（僅次 Fortran 一年），是動態函數式與巨集系統的鼻祖。',
   },
-  pr04: {
+  haskell: {
     year: '1990',
     creators: 'Simon Peyton Jones, Paul Hudak, Philip Wadler 等委員會',
     ancestors: ['λ-演算 (1936)', 'ML (1973)', 'Miranda (1985)'],
@@ -397,7 +397,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '最貼近數學與邏輯符號：:: 宣告型別、=> 表約束、-> 表柯里化函式、. 對應數學合成 ∘，並用 <$> 與 >>= 在純函數世界優雅封裝副作用。',
     crossPlatformLink: '直接銜接 2番線數學函數合成 ∘ 與 λ-演算。',
   },
-  pr01: {
+  python: {
     year: '1991',
     creators: 'Guido van Rossum',
     ancestors: ['ABC 教學語言', 'Modula-3', 'C (底層擴充介面)'],
@@ -405,7 +405,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: '在 C（開發慢）與 Shell（難維護）之間打造一門「像閱讀偽代碼一樣清晰」的通用膠水語言，後來成為 AI 與資料科學霸主。',
     symbolEvolution: '刻意以英文 and/or/not 與縮排取代括號與 &&/||，保留高度凝練的 [a:b:c] 切片、*args/**kwargs 解包，並隨科學計算與現代化加入 @（裝飾器／矩陣乘）與 := 海象運算子。',
   },
-  pr02: {
+  typescript: {
     year: '1995 (JS) / 2012 (TS)',
     creators: 'Brendan Eich (JS) / Anders Hejlsberg @ Microsoft (TS)',
     ancestors: ['Scheme (一級函式)', 'Self (原型繼承)', 'Java (語法外觀)'],
@@ -413,7 +413,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: 'JS 原為瀏覽器 10 天打造的輕量腳本語言，隨著前端演變為大型工程，TS 在其上疊加編譯期結構型別系統以確保可維護性。',
     symbolEvolution: '為修補早期弱型別包袱，演化出嚴格相等 ===、安全取值 ?. 與空值合併 ??；TS 更直接借用集合論直覺引入聯合 A | B、交叉 A & B 與非空斷言 x!。',
   },
-  pr14: {
+  'r-lang': {
     year: '1993',
     creators: 'Ross Ihaka & Robert Gentleman @ 奧克蘭大學',
     ancestors: ['S 語言 (1976)', 'Scheme / Lisp (詞法作用域與延遲求值)'],
@@ -422,7 +422,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '完整保留統計學家的筆紙習慣：<- 區分賦值與等號、y ~ x1 + x2 表迴歸模型公式、%*% 矩陣相乘、$ 取資料框欄位、|> 與 %>% 串接資料分析管線。',
     crossPlatformLink: '與 2番線 MA03 機率統計分佈符號 ~ 一脈相承。',
   },
-  pr07: {
+  sql: {
     year: '1974 (SEQUEL → SQL)',
     creators: 'Donald Chamberlin & Raymond Boyce @ IBM',
     ancestors: ['E. F. Codd 關聯式模型 (1970)', '集合論與關聯代數'],
@@ -430,7 +430,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '以 <> 表不等於、% / _ 做模糊比對、|| 做字串串接（而非邏輯 OR）；現代 PostgreSQL 等更演化出 :: 快速轉型與 -> / ->> 深入查詢半結構 JSON。',
     crossPlatformLink: '直接對應 2番線 MA01 集合運算（交集／聯集／篩選）。',
   },
-  pr13: {
+  prolog: {
     year: '1972',
     creators: 'Alain Colmerauer & Robert Kowalski',
     ancestors: ['一階述詞邏輯 (Horn 子句)', 'Robinson 歸結定理證明 (1965)'],
@@ -438,77 +438,77 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '把 1番線邏輯符號直接變成可執行程式：:- 是逆向蘊涵（若…則…）、逗號 , 是邏輯且 ∧、分號 ; 是邏輯或 ∨、?- 發起查詢、! 是回溯剪枝。',
     crossPlatformLink: '最直接將 1番線哲學邏輯（一階邏輯）變成程式語言的代表！',
   },
-  pr08: {
+  shell: {
     year: '1979 (Bourne sh) / 1989 (Bash)',
     creators: 'Stephen Bourne @ Bell Labs / Brian Fox (GNU Bash)',
     ancestors: ['Unix 管線哲學 (Doug McIlroy)', 'Thompson Shell (1971)'],
     motive: '落實「每個小程式只做好一件事，透過純文字串流自由組合」的作業系統操作與自動化膠水層。',
     symbolEvolution: '一切圍繞標準輸入(0)／輸出(1)／錯誤(2)與退出碼：| 串接管線、> / >> 重導向存檔、2>&1 合併錯誤流、$(cmd) 嵌入指令結果、&& / || 依成敗接續。',
   },
-  mk01: {
+  'html-xml': {
     year: '1991 (HTML) / 1998 (XML)',
     creators: 'Tim Berners-Lee (HTML) / W3C (XML)',
     ancestors: ['SGML (1986)'],
     motive: '以純文字描述超連結文件結構（HTML）與跨系統樹狀資料交換格式（XML），屬於非圖靈完備的「標記語言」。',
     symbolEvolution: '以尖括號成對標籤 <tag>...</tag> 形成嚴格樹狀 DOM，搭配 <!-- --> 註解、&lt; / &amp; 實體跳脫與 xmlns: 命名空間防衝突。',
   },
-  mk02: {
+  css: {
     year: '1996',
     creators: 'Håkon Wium Lie & Bert Bos @ W3C',
     ancestors: ['文件排版系統', '宣告式規則引擎'],
     motive: '將網頁的「視覺樣式」徹底從 HTML 結構中抽離，讓同一份文件能響應式呈現在各種螢幕與媒體上。',
     symbolEvolution: '演化出高密度的樹狀組合選擇器（#id、.class、> 子代、+ 相鄰兄弟、~ 通用兄弟）、偽類 :hover、偽元素 ::before 與自訂屬性 --var。',
   },
-  mk03: {
+  xpath: {
     year: '1999 (XPath) / 2007 (JSONPath)',
     creators: 'W3C (XPath) / Stefan Gössner (JSONPath)',
     ancestors: ['Unix 檔案路徑語法', 'SQL 宣告式查詢'],
     motive: '為 XML / HTML DOM 樹與巢狀 JSON 資料提供精簡的路徑導航與條件過濾查詢語言，廣泛用於爬蟲、自動化測試與 API 轉換。',
     symbolEvolution: '借用檔案系統 / 與 .. 導航父子節點，擴充出 // 跨層遞迴搜尋、@attr 鎖定屬性、[條件] 述詞篩選，以及 JSONPath 的 $ 根節點與 [*]。',
   },
-  mk04: {
+  url: {
     year: '1994 (RFC 1738) / 2005 (RFC 3986)',
     creators: 'Tim Berners-Lee & IETF',
     ancestors: ['Unix 路徑慣例', '網際網路定址規格'],
     motive: '為全球網際網路上的每一份資源建立唯一、無歧義、可跨協定解析的標準定址微語法。',
     symbolEvolution: '用精確保留分隔符切分每個區段：:// 分隔協定、@ 與 : 分隔憑證與埠號、? 與 & 攜帶鍵值查詢參數、# 定位頁內錨點、%XX 進行位元組安全編碼。',
   },
-  mk05: {
+  'yaml-markdown': {
     year: '2001 (JSON/YAML) / 2004 (Markdown) / 1975 (Cron)',
     creators: 'Douglas Crockford / Clark Evans / John Gruber / Ken Thompson',
     ancestors: ['JS 物件實字 (JSON)', '純文字郵件慣例 (Markdown)', 'Unix 排程 (Cron)'],
     motive: '解決工程日常中最頻繁的「資料序列化、設定檔、技術文件與週期排程」，以極少符號達成高可讀性與機器可解析性。',
     symbolEvolution: 'YAML 用縮排、- 清單、| / > 多行區塊與 &/* 錨點取代括號；Markdown 用 # / ** / ` / []() 表達排版；Cron 僅靠 5 格 * / */n / - / , 描述任意排程。',
   },
-  pr17: {
+  vhdl: {
     year: '1983 (IEEE 1076)',
     creators: '美國國防部 VHSIC 計畫團隊',
     ancestors: ['Ada (1983 強型別語法)', '布林數位邏輯'],
     motive: '為超高速積體電路（VHSIC）建立嚴格強型別的硬體描述與文件標準，在航太、國防與歐洲 FPGA 工程界佔主導地位。',
     symbolEvolution: '嚴格區分實體訊號賦值 <= 與即時局部變數賦值 :=，繼承 Ada 的不等於 /= 與埠連接箭頭 =>，並以 & 做位元串接（不同於 Verilog 的 {a, b}）。',
   },
-  pr18: {
+  ruby: {
     year: '1995',
     creators: '松本行弘（Yukihiro Matsumoto, Matz）',
     ancestors: ['Smalltalk (純粹物件與區塊)', 'Perl (文字與 Regex 表現力)', 'Lisp'],
     motive: '設計一門「優先考量人類開發者感受，而非機器效率」的純物件導向動態語言，後因 Ruby on Rails 掀起現代 Web 框架革命。',
     symbolEvolution: '承襲 Smalltalk 區塊衍生出 |x| 參數、吸收 Perl 的 =~ 正規比對，並首創 :symbol 不可變符號、<=> 太空船比較與 empty? / save! 語意尾碼慣例。',
   },
-  pr19: {
+  kotlin: {
     year: '2011',
     creators: 'JetBrains 團隊（Andrey Breslav）',
     ancestors: ['Java (100% JVM 互通)', 'C# / Scala / Groovy'],
     motive: '保留龐大 Java 生態與 JVM 效能，同時消除冗長樣板碼與令人頭痛的 NullPointerException（十億美元錯誤），成為 Android 官方首選語言。',
     symbolEvolution: '把空值安全刻入型別 T?，以貓王運算子 ?: 給預設值、?. 安全呼叫、!! 明確強制解包、as? 安全轉型，並用單參數隱式名稱 it 讓 Lambda 極致精簡。',
   },
-  pr20: {
+  'erlang-elixir': {
     year: '1986 (Erlang) / 2011 (Elixir)',
     creators: 'Joe Armstrong @ Ericsson / José Valim (Elixir)',
     ancestors: ['Prolog (Erlang 模式比對語法)', 'Actor 並發模型 (1973)', 'Ruby (Elixir 語法外觀)'],
     motive: 'Erlang 為電信交換機打造「九個 9 可用率（99.9999999%）、熱更新不停機」的分散式 Actor 系統；Elixir 在同個 BEAM 虛擬機上披上現代優雅語法與巨集。',
     symbolEvolution: '把 = 定義為「模式比對」（沿襲 Prolog 風格），新增 ^x 釘選既有變數、<<...>> 直接逐位元拆解網路封包，更將管線運算子 |> 推向全世界！',
   },
-  pr21: {
+  lean: {
     year: '2015 (Lean 首次公開) / 2023 (Lean 4.0)',
     creators: 'Leonardo de Moura @ Microsoft Research / Lean FRO',
     ancestors: ['依賴型別論 (Calculus of Inductive Constructions)', 'Coq / Agda / Haskell'],
@@ -517,7 +517,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '直接擁抱 Unicode 邏輯數學符號（∀、∃、→、⊢、⟨a, b⟩），用 := by 切換進互動策略證明模式，成為 2020s 數學形式化與 Rattle (2026) 之前驅。Lean 3 → 4 是不留相容性的斷代重寫：編譯器由 C++ 改為用 Lean 自舉、巨集系統由外部擴充改為語言內建衛生巨集、leanpkg 讓位給 lake，mathlib 於 2022–2023 全面遷移後 Lean 3 功成身退。',
     crossPlatformLink: '直接貫通 1番線證明論、2番線現代數學與 3番線程式驗證！',
   },
-  pr22: {
+  julia: {
     year: '2012',
     creators: 'Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman @ MIT',
     ancestors: ['Fortran / C (原生 LLVM 編譯速度)', 'Python / R / MATLAB (高階語法)', 'Lisp (巨集與多重分派)'],
@@ -525,70 +525,70 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     motive: '終結科學計算界的「雙語言問題」（先用 Python/R 寫原型，跑太慢再重寫成 C/Fortran），同時具備動態可讀性與接近 C 的執行速度。',
     symbolEvolution: '全面原生擁抱 2番線數學符號（支援輸入 α、∈、÷、√ 與隱式係數 2x），發明點號廣播 sin.(x) 將任意純量函式瞬間向量化，並以 <: 宣告型別階層。',
   },
-  pr23: {
+  zig: {
     year: '2016',
     creators: 'Andrew Kelley & Zig Software Foundation',
     ancestors: ['C (極簡底層控制與 ABI 無縫互通)', 'Rust (顯式錯誤聯合與安全切片)'],
     motive: '希望成為「比 C 更安全現代、但比 C++ 與 Rust 更直白無隱藏控制流」的系統語言，連 C 巨集前處理器與泛型都直接用統一的 comptime 取代！',
     symbolEvolution: '以 !T 表達錯誤聯合、?T 搭配 orelse 處理空值、.{} 匿名結構實字省略重複型別名，並以 [*]T / []T / *T 嚴格區分單一指標、多項指標與帶長度切片。',
   },
-  pr24: {
+  dart: {
     year: '2011',
     creators: 'Lars Bak & Kasper Lund @ Google',
     ancestors: ['Java / C# (類別與介面模型)', 'Smalltalk (級聯操作靈感)', 'JavaScript (Web 與非同步語法)'],
     motive: '原本為取代瀏覽器 JS 而生，後來憑藉 AOT 編譯效能與熱重載成為 Flutter 跨 iOS / Android / Web / 桌面單一程式碼庫引擎的靈魂語言。',
     symbolEvolution: '借鑑 Smalltalk 發明極具特色的雙點級聯 .. 與空安全級聯 ?..，以底線 _var 取代 private 關鍵字，並以 ...? 空安全展開讓宣告式 UI Widget 樹寫起來極度精簡。',
   },
-  pr25: {
+  'ocaml-fsharp': {
     year: '1996 (OCaml) / 2005 (F#)',
     creators: 'Xavier Leroy @ INRIA (OCaml) / Don Syme @ Microsoft Research (F#)',
     ancestors: ['ML (1973 Robin Milner)', 'Caml (1985)'],
     motive: '相較於純惰性嚴格的 Haskell，OCaml 與 F# 走「務實嚴格求值」路線：兼顧 Hindley-Milner 型別推論、超快原生編譯與極簡工業工程實用性（金融交易與編譯器最愛）。',
     symbolEvolution: '保留經典單引號多型 \'a -> \'b 與 match | ->，OCaml 以 +. / *. 嚴格區分浮點與整數避免隱式轉型；F# 與 OCaml 更聯手將正向管線 |> 推成現代跨語言典範！',
   },
-  pr26: {
+  lua: {
     year: '1993',
     creators: 'Roberto Ierusalimschy, Luiz Henrique de Figueiredo, Waldemar Celes @ PUC-Rio',
     ancestors: ['SOL / DEL (資料描述語言)', 'Scheme (一級函式與閉包)', 'Modula'],
     motive: '為巴西石油與工程軟體打造超輕量、僅數百 KB、可輕鬆嵌入任何 C 宿主程式的腳本引擎，從此稱霸遊戲腳本（Roblox / 魔獸世界）、Neovim、Redis 與 OpenResty！',
     symbolEvolution: '極簡主義到只留一種萬能資料結構 Table {}，刻意以 ~= 表不等於、.. 串接字串、#t 取長度，並以 obj:method() 冒號語法自動把自身作為第一個 self 參數傳入。',
   },
-  pr27: {
+  php: {
     year: '1995',
     creators: 'Rasmus Lerdorf（及 Zend / PHP 8 現代化社群）',
     ancestors: ['Perl (變數錢號 $ 與快速網頁膠水)', 'C / Java (大括號與現代 OOP 型別)'],
     motive: '最初為快速動態產生個人首頁 HTML 模板而寫的 CGI 工具，後來演進成支援強型別、JIT 與現代框架（Laravel / Symfony）的全球主流 Web 後端語言。',
     symbolEvolution: '承襲 Perl 用 $var 區分變數與常數、用點號 . 做字串串接（因此物件成員存取沿用 C++ 風格箭頭 -> 與 PHP 8 空安全 ?->），並保留關聯陣列胖箭頭 =>。',
   },
-  mk06: {
+  bnf: {
     year: '1959 (BNF) / 1977 (EBNF)',
     creators: 'John Backus, Peter Naur / Niklaus Wirth',
     ancestors: ['Noam Chomsky 上下文無關文法 (1956)', 'ALGOL 60 規格書'],
     motive: '以零歧義的數學方式精確定義「什麼才是一段合法的程式或資料格式」，從此成為所有語言標準與 IETF RFC 的共通元語法。',
     symbolEvolution: '以 ::= 讀作「定義為」、尖括號 <rule> 標示非終端規則、| 表選擇；Wirth 的 EBNF 再補上 [...] 可選與 {...} 重複，跟 Regex 完美呼應。',
   },
-  mk07: {
+  tex: {
     year: '1978 (TeX) / 1984 (LaTeX)',
     creators: 'Donald Knuth（高德納）/ Leslie Lamport',
     ancestors: ['金屬活字印刷數學排版規則'],
     motive: '高德納因不滿《計算機程式設計藝術》新版的粗糙排版，乾脆親自打造出史上最精確的數位排版引擎 TeX；Lamport 加上結構化巨集成為學術界唯一標準 LaTeX。',
     symbolEvolution: '以反斜線 \\ 開啟指令、{...} 界定參數、$...$ 進入數學模式、_ / ^ 控上下標、& 對齊矩陣欄位、\\\\ 換行，至今仍是 KaTeX 與全球論文的共同語言。',
   },
-  mk08: {
+  'graph-syntax': {
     year: '1991 (DOT) / 1999 (SVG) / 2014 (Mermaid)',
     creators: 'AT&T Research / W3C / Knut Sveidqvist',
     ancestors: ['2番線 圖論記法 G=(V,E)', '幾何貝茲曲線'],
     motive: '讓工程師用純文字與版本控制（Git）撰寫架構圖、狀態機與向量圖形，而不必手工拉扯滑鼠對齊方塊。',
     symbolEvolution: 'DOT 與 Mermaid 把圖論有向／無向邊寫成 ->、--、-->、-.->；SVG Path 則用極精簡單字母微語法 M(移筆)、L(直線)、C(貝茲曲線)、Z(閉合) 描繪任意幾何輪廓。',
   },
-  mk09: {
+  'schema-contract': {
     year: '2008 (Protobuf 開源) / 2015 (GraphQL)',
     creators: 'Google (Protobuf) / Meta Facebook (GraphQL)',
     ancestors: ['CORBA / ASN.1 介面描述語言', '靜態型別系統'],
     motive: '微服務與前後端分離時代，需要跨語言中立的「資料契約（IDL）」同時自動產生各語言程式碼並防止資料欄位對不上。',
     symbolEvolution: 'Protobuf 以 = 1 / = 2 給每個欄位永久二進位編號確保前後相容；GraphQL SDL 則用驚嘆號 ! 表必填非空、...Fragment 重用查詢與 @directive 宣告中繼行為。',
   },
-  mk10: {
+  'make-docker': {
     year: '1976 (Make) / 2013 (Docker)',
     creators: 'Stuart Feldman @ Bell Labs / Solomon Hykes',
     ancestors: ['有向無環圖 (DAG) 依賴分析', 'Unix Shell 腳本'],
@@ -597,21 +597,21 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
   },
 
   // 5番線 半形式與領域記譜月台演化史
-  nf02: {
+  'staff-notation': {
     year: 'c. 1025 → 17 世紀',
     creators: 'Guido of Arezzo（四線譜）→ 巴洛克現代五線譜定型',
     ancestors: ['中世紀紐姆譜 (Neumes)', '畢達哥拉斯音律比例'],
     motive: '中世紀修道院合唱團無法僅靠口耳相傳記住數百首聖歌的精確音高，桂多發明水平譜線把「聽覺音高」映射成「視覺上下位置」。',
     symbolEvolution: '演化出譜號 𝄞/𝄢 錨定基準音、升降記號 ♯/♭/♮ 調整半音、符頭與符尾編碼精確拍值，並在爵士與流行樂發展出高度凝練的代數和弦記號 Cmaj7；哲學家古德曼稱之為半形式記譜典範。',
   },
-  nf04: {
+  chemistry: {
     year: '煉金術 → 1813 → 1869 週期表',
     creators: 'Jöns Jacob Berzelius（字母化學式）→ Dmitri Mendeleev（元素週期表）',
     ancestors: ['煉金術行星與四元素符號 (☉ ☽ ☿ 🜂)', '道耳頓原子圓圈記法 (1808)'],
     motive: '煉金術圖像各派混亂且難以印刷，貝采利烏斯改以拉丁字母配下標統一化學式；1869 年門得列夫更以二維空間座標（族×週期）將元素性質編碼成週期律矩陣！',
     symbolEvolution: '從象形圖像（☉ 金、☿ 汞）演進為字母符號與 s/p/d/f 週期區塊，再結合 ⇌ 動態平衡、↑/↓ 氣體沉澱、—/=/≡ 共價鍵與核種四角上下標。',
   },
-  nf06: {
+  braille: {
     year: '1824（原型）→ 1829／1837（定版）',
     creators: 'Louis Braille（路易・布萊葉），改良 Charles Barbier 的軍用「夜間書寫」',
     ancestors: ['巴比耶十二點夜間書寫 (1815)', 'Valentin Haüy 凸字書籍傳統'],
@@ -619,7 +619,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '六點細胞 64 圖樣＋前綴切換（數字號 ⠼／大寫號 ⠠）＋二級縮寫壓縮＋八點細胞進入電腦時代；Unicode U+2800 區塊的碼位本身就是點位位元罩。',
     crossPlatformLink: '前綴切換與 Huffman 式縮寫，是 4番線編碼概念的觸覺先聲。',
   },
-  nf07: {
+  morse: {
     year: '1838（編碼）→ 1844（華盛頓—巴爾的摩商線）',
     creators: 'Samuel F. B. Morse 與 Alfred Vail',
     ancestors: ['電磁電報實驗（Henry、Ampère）', '印刷廠活字頻率統計'],
@@ -627,7 +627,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '·／— 兩元素＋1／3／7 單位間距語法＋頻率驅動變長碼＋程序信號（SOS／CQ／AR）；1871 年中文電碼再以四位數收編近萬漢字。',
     crossPlatformLink: '變長碼與字首性質直通 2番線的資訊理論（Huffman）；「間距即語法」同 4番線 BNF 的 delimiter 概念。',
   },
-  nf08: {
+  'railway-signalling': {
     year: '1841（臂木）→ 1920s（色燈）→ 2000s（ETCS）',
     creators: '英國早期鐵路公司（臂木號誌）；John Saxby（1856 機械聯鎖）；各國鐵路局（色燈與 ATP）',
     ancestors: ['海軍旗語與港口信號桅', '電報閉塞 (1840s–1876)'],
@@ -635,14 +635,14 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '臂木角度→色燈組合→閉塞區間→聯鎖（非法進路物理上不可排）→連續式 ATP 與 ERTMS 移動閉塞。',
     crossPlatformLink: '「讓非法狀態無法表示」與程式語言型別系統完全同構；燈位組合編碼是 4番線的組合語法。',
   },
-  nf05: {
+  'chess-notation': {
     year: '1737 / 1843 → 1993 (PGN)',
     creators: 'Philipp Stamma（座標制）→ FIDE 標準代數記譜 / PGN',
     ancestors: ['早期描述式棋譜 (如 P-K4)'],
     motive: '需要一套跨語言、超短且零歧義的純文字記法來記錄整盤棋局的離散狀態轉換，供棋書出版、賽事轉播與電腦引擎（PGN）解析。',
     symbolEvolution: '捨棄依賴英語字彙的描述式，統一以「棋子大寫＋座標格」（Nf3）搭配吃子 x、易位 O-O、將軍 +、將殺 # 與棋評符號 ! / ? / !?，成為極純粹的狀態機記譜。',
   },
-  nf01: {
+  ipa: {
     year: '1888（持續修訂至今）',
     creators: 'Paul Passy、Otto Jespersen 等國際語音學學會（IPA）',
     ancestors: ['拉丁與希臘字母', '生理發音學分類表'],
@@ -650,14 +650,14 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '將聲道解剖座標化成子音／母音矩陣，用斜線 /.../ 表音位、方括號 [...] 表精確發音，附加符號 ʰ（送氣）、ː（長音）、ˈ（重音）與趙元任 1930 年發明的五度聲調符號 ˥˧˩。',
     crossPlatformLink: '未來若擴充自然語言語系館（如日語、台語、南島語），IPA 就是共通的發音地基！',
   },
-  nf03: {
+  labanotation: {
     year: '1928 (Kinetography Laban)',
     creators: 'Rudolf Laban（魯道夫・拉邦）與 Ann Hutchinson Guest',
     ancestors: ['1700 博尚—費耶舞譜 (Beauchamp-Feuillet)'],
     motive: '音樂有五線譜能流傳數百年，但舞蹈長期只能靠舞者口傳身授而失傳；拉邦結合幾何空間分析，發明了跨舞種通用的人體運動時空記譜系統。',
     symbolEvolution: '以由下往上閱讀的垂直中線對映人體左右部位，用「幾何多邊形」編碼 27 個三維空間方向、「三種網底」編碼高／中／低高度、「符號長度」編碼持續拍數——獲分析哲學家古德曼高度推崇為嚴格記譜系統！',
   },
-  cl01: {
+  esperanto: {
     year: '1887（第一書 Unua Libro）',
     creators: 'L. L. Zamenhof（柴門霍夫，筆名「希望者博士 Doktoro Esperanto」）',
     ancestors: ['歐洲語言混合詞根（羅曼・日耳曼・斯拉夫）', '印歐語構詞傳統'],
@@ -665,7 +665,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '詞根＋詞尾的積木構詞（-o/-a/-e/-i 四大詞類）、反義前綴 mal-、相關詞 5×9 矩陣、帽子字母 ĉĝĥĵŝŭ——每個音獨占一個字母，看字讀音零例外。',
     crossPlatformLink: '相關詞矩陣是「表驅動構詞」的教科書示範；Lojban 的功能詞分類與程式語言的命名空間設計，都看得到它的影子。',
   },
-  cl02: {
+  lojban: {
     year: '1955 Loglan → 1987 Lojban（LLG 標準化）',
     creators: 'James Cooke Brown（Loglan 原型）；Logical Language Group（Lojban 社群標準化）',
     ancestors: ['一階述詞邏輯', 'Lambda 演算語法傳統', '世界語構詞啟發'],
@@ -673,7 +673,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '五字母詞根 gismu（CVCCV/CCVCV 模板）、功能詞 cmavo（cu、lo、fa、se…）、縮合形 rafsi、顯式終止詞（ku/kei/vau）與抽象詞（nu/duʼu）——句句可映射為述詞邏輯式。',
     crossPlatformLink: 'bridi 述詞句直接對應 1番線的一階述詞邏輯 P(x,y)；其 YACC 可解析文法掛在 3番線編譯器譜系；態度詞（.ui/.ie）則是語用學的符號化。',
   },
-  cl03: {
+  'toki-pona': {
     year: '2001（官方書 pu 於 2014 出版）',
     creators: 'Sonja Lang（加拿大語言學家）',
     ancestors: ['皮欽語與極簡核心詞彙研究', '道家極簡哲學'],
@@ -681,7 +681,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '全開音節小詞＋四個結構小詞（li/e/la/pi）＋五介詞；2014 年後另有原生表意文字 sitelen pona（每詞一字）——極簡到連文字都一筆畫。',
     crossPlatformLink: '「以極少產生式組合出無限表達」正是 4番線 BNF 的精神；pi 的修飾語結合順序則是運算思維裡的優先級括號。',
   },
-  pr28: {
+  apl: {
     year: '1962（專書）→ 1966（APL\\360 實作）',
     creators: 'Kenneth E. Iverson（艾佛森）；Adin Falkoff 與 IBM 團隊實作',
     ancestors: ['Iverson 的數學記法論文', '希臘字母與 overstrike 印字技術'],
@@ -689,7 +689,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '⍳ ⍴ ⌽ ⍉ 等專用動詞＋運算子（/ 折疊、¨ 逐個、∘. 外積）＋由右至左求值；需要特殊鍵盤與字型，是「為符號重新發明輸入法」的語言。',
     crossPlatformLink: '⌊⌈ 與 2番線數學同名同義；reduce／map／each 是函數式系高階函數的符號先聲。',
   },
-  pr29: {
+  wolfram: {
     year: '1988（Mathematica 1.0）→ 2013（更名 Wolfram Language）',
     creators: 'Stephen Wolfram；符號運算傳統承自 Macsyma／Reduce',
     ancestors: ['Macsyma／Reduce 符號代數系統', 'Lisp 串列結構', 'APL 陣列思想'],
@@ -697,7 +697,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '方括號呼叫 f[x]、串列 {a,b,c}、模式 x_、規則 lhs → rhs 與取代 /.、純函數 # &、延遲定義 :=、前綴 @／後綴 // 語法糖。',
     crossPlatformLink: '規則重寫同 4番線 BNF 的產生式思想；模式匹配呼應函數式系的模式定義。',
   },
-  nf09: {
+  jianpu: {
     year: '1742（盧梭提案）→ 19C（Galin–Paris–Chevé 定型）→ 1900s（學堂樂歌傳入華語圈）',
     creators: 'Jean-Jacques Rousseau（提案）；Émile Chevé 系統化；沈心工、李叔同等引進中國',
     ancestors: ['Guido 唱名法（do re mi）', '法國數字視唱傳統'],
@@ -705,7 +705,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '數字 1–7 唱名＋八度點＋右線延拍／底線切半＋休止 0＋調號 1=C；20 世紀在華語圈與流行音樂共生，成為流行歌譜的通用格式。',
     crossPlatformLink: '與 NF01 五線譜構成「絕對音高 vs 調內音級」的對照組；調號的「預設值＋例外覆寫」結構同程式設計的繼承與覆寫。',
   },
-  nf10: {
+  xiangqi: {
     year: '13C（《事林廣記》棋勢）→ 1632《橘中秘》→ 1956（中國象棋競賽規則統一記譜）',
     creators: '歷代棋人；中國象棋協會（現代規則與記譜標準）',
     ancestors: ['宋元棋譜文獻', '《橘中秘》《梅花譜》古典棋書'],

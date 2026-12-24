@@ -5,8 +5,8 @@ import type { SymbolItem } from '../types/learning';
 export const CONLANG_SYMBOLS: SymbolItem[] = [
   // ---------- cl01 (CL01): 世界語（Esperanto）規則構詞線 ----------
   {
-    id: 'cl01-word-classes',
-    lineId: 'cl01',
+    id: 'esperanto-word-classes',
+    lineId: 'esperanto',
     symbol: '-o / -a / -e / -i',
     renderMode: 'code',
     nameZh: '詞類詞尾：名詞 -o、形容詞 -a、副詞 -e、不定式 -i',
@@ -28,8 +28,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'cl01-tense-endings',
-    lineId: 'cl01',
+    id: 'esperanto-tense-endings',
+    lineId: 'esperanto',
     symbol: '-as / -is / -os / -us / -u',
     renderMode: 'code',
     nameZh: '動詞時態詞尾：現在・過去・未來・條件・命令',
@@ -51,8 +51,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'cl01-j-n',
-    lineId: 'cl01',
+    id: 'esperanto-j-n',
+    lineId: 'esperanto',
     symbol: '-j / -n',
     renderMode: 'code',
     nameZh: '複數 -j 與受格（賓格）-n',
@@ -71,8 +71,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl01-mal',
-    lineId: 'cl01',
+    id: 'esperanto-mal',
+    lineId: 'esperanto',
     symbol: 'mal-',
     renderMode: 'code',
     nameZh: '反義前綴 mal-',
@@ -91,8 +91,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl01-supersignoj',
-    lineId: 'cl01',
+    id: 'esperanto-supersignoj',
+    lineId: 'esperanto',
     symbol: 'ĉ ĝ ĥ ĵ ŝ / ŭ',
     unicode: 'U+0109 / U+011D / U+0125 / U+0135 / U+015D / U+016D',
     renderMode: 'code',
@@ -115,8 +115,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'cl01-correlatives',
-    lineId: 'cl01',
+    id: 'esperanto-correlatives',
+    lineId: 'esperanto',
     symbol: 'kiu / tiu / ĉiu / neniu',
     renderMode: 'code',
     nameZh: '相關詞矩陣（Korelativoj）',
@@ -135,8 +135,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl01-ig-igh',
-    lineId: 'cl01',
+    id: 'esperanto-ig-igh',
+    lineId: 'esperanto',
     symbol: '-ig / -iĝ',
     renderMode: 'code',
     nameZh: '使役 -ig 與「成為」-iĝ',
@@ -155,8 +155,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl01-deriv-suffix',
-    lineId: 'cl01',
+    id: 'esperanto-deriv-suffix',
+    lineId: 'esperanto',
     symbol: '-ul / -ej / -ar / -aĵ',
     renderMode: 'code',
     nameZh: '語義後綴：人 -ul、場所 -ej、集合 -ar、具體物 -aĵ',
@@ -175,8 +175,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl01-compound',
-    lineId: 'cl01',
+    id: 'esperanto-compound',
+    lineId: 'esperanto',
     symbol: 'vort·far·ad·o',
     renderMode: 'code',
     nameZh: '複合構詞（Vortfarado）',
@@ -197,8 +197,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
 
   // ---------- cl02 (CL02): 邏輯語（Lojban）述詞結構線 ----------
   {
-    id: 'cl02-bridi',
-    lineId: 'cl02',
+    id: 'lojban-bridi',
+    lineId: 'lojban',
     symbol: 'selbri(x₁, x₂, …)',
     renderMode: 'code',
     nameZh: '述詞句 bridi：selbri ＋ sumti',
@@ -220,8 +220,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'cl02-cu',
-    lineId: 'cl02',
+    id: 'lojban-cu',
+    lineId: 'lojban',
     symbol: 'cu',
     renderMode: 'code',
     nameZh: '謂語分隔詞 cu',
@@ -240,8 +240,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-connectives',
-    lineId: 'cl02',
+    id: 'lojban-connectives',
+    lineId: 'lojban',
     symbol: '.e / .a / .o / .u',
     renderMode: 'code',
     nameZh: '邏輯連接詞 A 系：且・或・若且唯若・無論是否',
@@ -260,8 +260,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-attitudinal',
-    lineId: 'cl02',
+    id: 'lojban-attitudinal',
+    lineId: 'lojban',
     symbol: ".ui / .a'u / .ie",
     renderMode: 'code',
     nameZh: '態度詞（Attitudinals）',
@@ -280,8 +280,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-lo-le',
-    lineId: 'cl02',
+    id: 'lojban-lo-le',
+    lineId: 'lojban',
     symbol: 'lo / le',
     renderMode: 'code',
     nameZh: '描述詞（冠詞）：lo 真值描述、le 慣常指稱',
@@ -300,8 +300,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-fa',
-    lineId: 'cl02',
+    id: 'lojban-fa',
+    lineId: 'lojban',
     symbol: 'fa / fe / fi / fo / fu',
     renderMode: 'code',
     nameZh: '論元位標記 fa 系',
@@ -320,8 +320,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-se',
-    lineId: 'cl02',
+    id: 'lojban-se',
+    lineId: 'lojban',
     symbol: 'se / te / ve / xe',
     renderMode: 'code',
     nameZh: '轉換詞 se 系（論元交換）',
@@ -340,8 +340,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-gismu',
-    lineId: 'cl02',
+    id: 'lojban-gismu',
+    lineId: 'lojban',
     symbol: 'CVCCV / CCVCV',
     renderMode: 'code',
     nameZh: '詞根 gismu 與縮合形 rafsi',
@@ -360,8 +360,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-terminators',
-    lineId: 'cl02',
+    id: 'lojban-terminators',
+    lineId: 'lojban',
     symbol: "ku / kei / ku'o / vau",
     renderMode: 'code',
     nameZh: '顯式終止詞（Terminators）',
@@ -380,8 +380,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl02-abstractions',
-    lineId: 'cl02',
+    id: 'lojban-abstractions',
+    lineId: 'lojban',
     symbol: "nu / du'u / sedu / ka",
     renderMode: 'code',
     nameZh: '抽象詞：事件 nu、命題 duʼu、本質 sedu、性質 ka',
@@ -402,8 +402,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
 
   // ---------- cl03 (CL03): 道本語（Toki Pona）極簡思維線 ----------
   {
-    id: 'cl03-li',
-    lineId: 'cl03',
+    id: 'toki-pona-li',
+    lineId: 'toki-pona',
     symbol: 'li',
     renderMode: 'code',
     nameZh: '謂語標記 li',
@@ -422,8 +422,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-e',
-    lineId: 'cl03',
+    id: 'toki-pona-e',
+    lineId: 'toki-pona',
     symbol: 'e',
     renderMode: 'code',
     nameZh: '受詞標記 e',
@@ -442,8 +442,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-ala',
-    lineId: 'cl03',
+    id: 'toki-pona-ala',
+    lineId: 'toki-pona',
     symbol: 'ala',
     renderMode: 'code',
     nameZh: '否定詞 ala 與是非問句「X ala X」',
@@ -462,8 +462,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-seme',
-    lineId: 'cl03',
+    id: 'toki-pona-seme',
+    lineId: 'toki-pona',
     symbol: 'seme',
     renderMode: 'code',
     nameZh: '疑問代詞 seme',
@@ -482,8 +482,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-la',
-    lineId: 'cl03',
+    id: 'toki-pona-la',
+    lineId: 'toki-pona',
     symbol: 'la',
     renderMode: 'code',
     nameZh: '語境標記 la',
@@ -502,8 +502,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-taso',
-    lineId: 'cl03',
+    id: 'toki-pona-taso',
+    lineId: 'toki-pona',
     symbol: 'taso',
     renderMode: 'code',
     nameZh: '轉折／限定詞 taso',
@@ -522,8 +522,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-prepositions',
-    lineId: 'cl03',
+    id: 'toki-pona-prepositions',
+    lineId: 'toki-pona',
     symbol: 'lon / kepeken / tawa / sama / tan',
     renderMode: 'code',
     nameZh: '核心介詞：在・用・向・如・從',
@@ -542,8 +542,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-kin-en',
-    lineId: 'cl03',
+    id: 'toki-pona-kin-en',
+    lineId: 'toki-pona',
     symbol: 'kin / en',
     renderMode: 'code',
     nameZh: '語氣詞 kin 與主語並列 en',
@@ -562,8 +562,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-pi',
-    lineId: 'cl03',
+    id: 'toki-pona-pi',
+    lineId: 'toki-pona',
     symbol: 'pi',
     renderMode: 'code',
     nameZh: '片語修飾詞 pi',
@@ -582,8 +582,8 @@ export const CONLANG_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'cl03-nanpa',
-    lineId: 'cl03',
+    id: 'toki-pona-nanpa',
+    lineId: 'toki-pona',
     symbol: 'nanpa',
     renderMode: 'code',
     nameZh: '序數標記 nanpa',

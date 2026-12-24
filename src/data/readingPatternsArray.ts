@@ -2,8 +2,8 @@ import type { ReadingPattern } from '../types/learning';
 
 export const ARRAY_READING_PATTERNS: ReadingPattern[] = [
   {
-    id: 'pr28-pattern-apl',
-    lineId: 'pr28',
+    id: 'apl-pattern-apl',
+    lineId: 'apl',
     level: 'L2',
     category: '陣列式解讀',
     title: 'APL 一行流解讀：從 ⍳ 到逐欄總和',
@@ -20,8 +20,8 @@ export const ARRAY_READING_PATTERNS: ReadingPattern[] = [
     tip: '整段程式一個英文字都沒有——符號從右到左依序作用：⍳12 先算，⍴ 重塑，⌿ 折疊。APL 的閱讀規則只有一條：右側先完成，再輪到左邊的動詞。',
   },
   {
-    id: 'pr29-pattern-wolfram',
-    lineId: 'pr29',
+    id: 'wolfram-pattern-wolfram',
+    lineId: 'wolfram',
     level: 'L2',
     category: '符號式解讀',
     title: 'Mathematica 定義與映射解讀',

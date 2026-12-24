@@ -4,8 +4,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
   // ==================== MA01: 集合・數系與關係線 ====================
   // --- 集合基本關係 ---
   {
-    id: 'ma01-in',
-    lineId: 'ma01',
+    id: 'set-theory-in',
+    lineId: 'set-theory',
     symbol: '∈',
     altSymbols: ['∉'],
     latex: '\\in',
@@ -26,8 +26,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: '3 屬於集合 {1, 2, 3}，而 4 不屬於此集合。',
     },
     confusables: [
-      { symbol: '⊆', targetId: 'ma01-subseteq', diff: '∈ 連接「元素與集合」（3 ∈ {1,2,3}）；⊆ 連接「集合與集合」（{3} ⊆ {1,2,3}）。' },
-      { symbol: 'ε', targetId: 'ma02-epsilon', diff: '希臘字母 ε 常表示極小正數，不是集合屬於符號。' },
+      { symbol: '⊆', targetId: 'set-theory-subseteq', diff: '∈ 連接「元素與集合」（3 ∈ {1,2,3}）；⊆ 連接「集合與集合」（{3} ⊆ {1,2,3}）。' },
+      { symbol: 'ε', targetId: 'analysis-epsilon', diff: '希臘字母 ε 常表示極小正數，不是集合屬於符號。' },
     ],
     crossLang: [
       { lang: 'Python', syntax: '3 in {1, 2, 3}' },
@@ -35,8 +35,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma01-subseteq',
-    lineId: 'ma01',
+    id: 'set-theory-subseteq',
+    lineId: 'set-theory',
     symbol: '⊆',
     altSymbols: ['⊂', '⊊'],
     latex: '\\subseteq',
@@ -57,13 +57,13 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: '自然數是整數的子集，整數是有理數的子集，有理數是實數的子集。',
     },
     confusables: [
-      { symbol: '∈', targetId: 'ma01-in', diff: '⊆ 兩側都是集合；∈ 左側是元素、右側是集合。' },
+      { symbol: '∈', targetId: 'set-theory-in', diff: '⊆ 兩側都是集合；∈ 左側是元素、右側是集合。' },
       { symbol: '⊇', diff: '⊇ 是超集（包含），開口朝左：A ⊇ B 等價於 B ⊆ A。' },
     ],
   },
   {
-    id: 'ma01-cup',
-    lineId: 'ma01',
+    id: 'set-theory-cup',
+    lineId: 'set-theory',
     symbol: '∪',
     latex: '\\cup',
     unicode: 'U+222A',
@@ -83,16 +83,16 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: 'A 聯集 B，是所有滿足「x 屬於 A 或 x 屬於 B」的元素構成的集合。',
     },
     confusables: [
-      { symbol: '∩', targetId: 'ma01-cap', diff: '∪（開口向上）取全部聯集；∩（開口向下）只取共同交集。' },
-      { symbol: '∨', targetId: 'lg01-or', diff: '∨ 用於命題之間；∪ 用於集合之間。' },
+      { symbol: '∩', targetId: 'set-theory-cap', diff: '∪（開口向上）取全部聯集；∩（開口向下）只取共同交集。' },
+      { symbol: '∨', targetId: 'fol-or', diff: '∨ 用於命題之間；∪ 用於集合之間。' },
     ],
     crossLang: [
       { lang: 'Python', syntax: 'A | B 或 A.union(B)' },
     ],
   },
   {
-    id: 'ma01-cap',
-    lineId: 'ma01',
+    id: 'set-theory-cap',
+    lineId: 'set-theory',
     symbol: '∩',
     latex: '\\cap',
     unicode: 'U+2229',
@@ -112,15 +112,15 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: '{1, 2, 3} 與 {2, 3, 4} 的交集為 {2, 3}。',
     },
     confusables: [
-      { symbol: '∪', targetId: 'ma01-cup', diff: '∩ 取共同部分；∪ 取合併全部。' },
+      { symbol: '∪', targetId: 'set-theory-cup', diff: '∩ 取共同部分；∪ 取合併全部。' },
     ],
     crossLang: [
       { lang: 'Python', syntax: 'A & B 或 A.intersection(B)' },
     ],
   },
   {
-    id: 'ma01-emptyset',
-    lineId: 'ma01',
+    id: 'set-theory-emptyset',
+    lineId: 'set-theory',
     symbol: '∅',
     altSymbols: ['{}'],
     latex: '\\emptyset',
@@ -146,8 +146,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma01-setminus',
-    lineId: 'ma01',
+    id: 'set-theory-setminus',
+    lineId: 'set-theory',
     symbol: '∖',
     latex: '\\setminus',
     unicode: 'U+2216',
@@ -171,8 +171,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma01-powerset',
-    lineId: 'ma01',
+    id: 'set-theory-powerset',
+    lineId: 'set-theory',
     symbol: '𝒫(A)',
     altSymbols: ['2^A'],
     latex: '\\mathcal{P}(A)',
@@ -196,8 +196,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
 
   // --- 黑板粗體數系 ---
   {
-    id: 'ma01-naturals',
-    lineId: 'ma01',
+    id: 'set-theory-naturals',
+    lineId: 'set-theory',
     symbol: 'ℕ',
     latex: '\\mathbb{N}',
     unicode: 'U+2115',
@@ -218,8 +218,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma01-integers',
-    lineId: 'ma01',
+    id: 'set-theory-integers',
+    lineId: 'set-theory',
     symbol: 'ℤ',
     latex: '\\mathbb{Z}',
     unicode: 'U+2124',
@@ -240,8 +240,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma01-rationals',
-    lineId: 'ma01',
+    id: 'set-theory-rationals',
+    lineId: 'set-theory',
     symbol: 'ℚ',
     latex: '\\mathbb{Q}',
     unicode: 'U+211A',
@@ -262,8 +262,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma01-reals',
-    lineId: 'ma01',
+    id: 'set-theory-reals',
+    lineId: 'set-theory',
     symbol: 'ℝ',
     latex: '\\mathbb{R}',
     unicode: 'U+211D',
@@ -284,8 +284,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma01-complex',
-    lineId: 'ma01',
+    id: 'set-theory-complex',
+    lineId: 'set-theory',
     symbol: 'ℂ',
     latex: '\\mathbb{C}',
     unicode: 'U+2102',
@@ -308,8 +308,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
 
   // --- 函數與關係 ---
   {
-    id: 'ma01-mapsto',
-    lineId: 'ma01',
+    id: 'set-theory-mapsto',
+    lineId: 'set-theory',
     symbol: '↦',
     latex: '\\mapsto',
     unicode: 'U+21A6',
@@ -329,12 +329,12 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: '函數 f 從實數映至實數，將每個元素 x 映射到 x² + 1。',
     },
     confusables: [
-      { symbol: '→', targetId: 'lg01-implies', diff: '→ 寫在集合之間（A → B）；↦ 寫在具體元素之間（x ↦ x²）。' },
+      { symbol: '→', targetId: 'fol-implies', diff: '→ 寫在集合之間（A → B）；↦ 寫在具體元素之間（x ↦ x²）。' },
     ],
   },
   {
-    id: 'ma01-compose',
-    lineId: 'ma01',
+    id: 'set-theory-compose',
+    lineId: 'set-theory',
     symbol: '∘',
     latex: '\\circ',
     unicode: 'U+2218',
@@ -359,8 +359,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma01-congruent',
-    lineId: 'ma01',
+    id: 'set-theory-congruent',
+    lineId: 'set-theory',
     symbol: '≡',
     latex: '\\equiv',
     unicode: 'U+2261',
@@ -380,13 +380,13 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: '17 與 2 在模 5 之下同餘（兩者除以 5 都餘 2）。',
     },
     confusables: [
-      { symbol: '===', targetId: 'pr02-strict-eq', diff: '在 JS/TS 中 === 是「嚴格相等（不轉型別）」；數學中 ≡ 是恆等或同餘。' },
-      { symbol: '≈', targetId: 'ma01-approx', diff: '≈ 是數值近似；≡ 是嚴格恆等或同餘。' },
+      { symbol: '===', targetId: 'typescript-strict-eq', diff: '在 JS/TS 中 === 是「嚴格相等（不轉型別）」；數學中 ≡ 是恆等或同餘。' },
+      { symbol: '≈', targetId: 'set-theory-approx', diff: '≈ 是數值近似；≡ 是嚴格恆等或同餘。' },
     ],
   },
   {
-    id: 'ma01-approx',
-    lineId: 'ma01',
+    id: 'set-theory-approx',
+    lineId: 'set-theory',
     symbol: '≈',
     latex: '\\approx',
     unicode: 'U+2248',
@@ -413,8 +413,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
   // ==================== MA02: 分析・線代與離散線 ====================
   // --- 級數與微積分 ---
   {
-    id: 'ma02-sum',
-    lineId: 'ma02',
+    id: 'analysis-sum',
+    lineId: 'analysis',
     symbol: '∑',
     latex: '\\sum',
     unicode: 'U+2211',
@@ -434,7 +434,7 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: '索引 i 從 1 到 n 的總和（1 + 2 + … + n）等於 n(n+1)/2。',
     },
     confusables: [
-      { symbol: '∏', targetId: 'ma02-prod', diff: '∑ 是全部「相加」；∏ 是全部「相乘」。' },
+      { symbol: '∏', targetId: 'analysis-prod', diff: '∑ 是全部「相加」；∏ 是全部「相乘」。' },
       { symbol: 'σ', diff: '小寫 σ（sigma）在統計學代表標準差，非求和。' },
     ],
     crossLang: [
@@ -442,8 +442,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma02-prod',
-    lineId: 'ma02',
+    id: 'analysis-prod',
+    lineId: 'analysis',
     symbol: '∏',
     latex: '\\prod',
     unicode: 'U+220F',
@@ -467,8 +467,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma02-int',
-    lineId: 'ma02',
+    id: 'analysis-int',
+    lineId: 'analysis',
     symbol: '∫',
     latex: '\\int',
     unicode: 'U+222B',
@@ -492,8 +492,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma02-partial',
-    lineId: 'ma02',
+    id: 'analysis-partial',
+    lineId: 'analysis',
     symbol: '∂',
     latex: '\\partial',
     unicode: 'U+2202',
@@ -517,8 +517,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma02-nabla',
-    lineId: 'ma02',
+    id: 'analysis-nabla',
+    lineId: 'analysis',
     symbol: '∇',
     latex: '\\nabla',
     unicode: 'U+2207',
@@ -544,8 +544,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
 
   // --- 線代、離散與希臘字母 ---
   {
-    id: 'ma02-norm',
-    lineId: 'ma02',
+    id: 'analysis-norm',
+    lineId: 'analysis',
     symbol: '‖v‖',
     latex: '\\|\\mathbf{v}\\|',
     unicode: 'U+2016',
@@ -566,12 +566,12 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     },
     confusables: [
       { symbol: '|x|', diff: '單豎線 |x| 用於純量絕對值、集合元素個數（基數）或矩陣行列式；雙豎線 ‖v‖ 專指範數。' },
-      { symbol: '||', targetId: 'pr00-or', diff: '程式語言中的 || 是邏輯或運算子。' },
+      { symbol: '||', targetId: 'prog-universal-or', diff: '程式語言中的 || 是邏輯或運算子。' },
     ],
   },
   {
-    id: 'ma02-floor',
-    lineId: 'ma02',
+    id: 'analysis-floor',
+    lineId: 'analysis',
     symbol: '⌊x⌋',
     altSymbols: ['⌈x⌉'],
     latex: '\\lfloor x \\rfloor',
@@ -597,8 +597,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma02-binom',
-    lineId: 'ma02',
+    id: 'analysis-binom',
+    lineId: 'analysis',
     symbol: 'C(n,k)',
     altSymbols: ['(n k)'],
     latex: '\\binom{n}{k}',
@@ -623,8 +623,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma02-epsilon',
-    lineId: 'ma02',
+    id: 'analysis-epsilon',
+    lineId: 'analysis',
     symbol: 'ε',
     latex: '\\varepsilon',
     unicode: 'U+03B5',
@@ -644,12 +644,12 @@ export const MATH_SYMBOLS: SymbolItem[] = [
       readingZh: '對任意大於零的微小誤差 ε，都存在對應的 δ 大於零。',
     },
     confusables: [
-      { symbol: '∈', targetId: 'ma01-in', diff: '∈ 是集合「屬於」，字形較寬且對稱；ε 是希臘小寫字母。' },
+      { symbol: '∈', targetId: 'set-theory-in', diff: '∈ 是集合「屬於」，字形較寬且對稱；ε 是希臘小寫字母。' },
     ],
   },
   {
-    id: 'ma02-lambda',
-    lineId: 'ma02',
+    id: 'analysis-lambda',
+    lineId: 'analysis',
     symbol: 'λ',
     latex: '\\lambda',
     unicode: 'U+03BB',
@@ -675,8 +675,8 @@ export const MATH_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'ma02-aleph',
-    lineId: 'ma02',
+    id: 'analysis-aleph',
+    lineId: 'analysis',
     symbol: 'ℵ₀',
     latex: '\\aleph_0',
     unicode: 'U+2135 U+2080',

@@ -5,8 +5,8 @@ import type { SymbolItem } from '../types/learning';
 export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
   // ---------- nf06 (NF03): 盲文點字系統線 ----------
   {
-    id: 'nf06-cell',
-    lineId: 'nf06',
+    id: 'braille-cell',
+    lineId: 'braille',
     symbol: '⠿（1–6 點）',
     unicode: 'U+283F / U+2800–U+28FF',
     renderMode: 'code',
@@ -26,8 +26,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf06-letters',
-    lineId: 'nf06',
+    id: 'braille-letters',
+    lineId: 'braille',
     symbol: '⠁ ⠃ ⠉ ⠙ ⠑',
     unicode: 'U+2801–U+2805',
     renderMode: 'code',
@@ -50,8 +50,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf06-number-capital',
-    lineId: 'nf06',
+    id: 'braille-number-capital',
+    lineId: 'braille',
     symbol: '⠼ / ⠠',
     unicode: 'U+283C / U+2820',
     renderMode: 'code',
@@ -71,8 +71,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf06-punctuation',
-    lineId: 'nf06',
+    id: 'braille-punctuation',
+    lineId: 'braille',
     symbol: '⠂ ⠲ ⠤ ⠦',
     unicode: 'U+2802 / U+2832 / U+2824 / U+2826',
     renderMode: 'code',
@@ -92,8 +92,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf06-contractions',
-    lineId: 'nf06',
+    id: 'braille-contractions',
+    lineId: 'braille',
     symbol: '⠯ / ⠿ / ⠒⠲',
     unicode: 'U+282F / U+283F',
     renderMode: 'code',
@@ -113,8 +113,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf06-8dot-unicode',
-    lineId: 'nf06',
+    id: 'braille-8dot-unicode',
+    lineId: 'braille',
     symbol: '⣿ / ⠀',
     unicode: 'U+28FF / U+2800',
     renderMode: 'code',
@@ -139,8 +139,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
 
   // ---------- nf07 (NF04): 摩斯電碼線 ----------
   {
-    id: 'nf07-dot-dash',
-    lineId: 'nf07',
+    id: 'morse-dot-dash',
+    lineId: 'morse',
     symbol: '· —',
     unicode: 'U+00B7 / U+2014',
     renderMode: 'code',
@@ -160,8 +160,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf07-spacing',
-    lineId: 'nf07',
+    id: 'morse-spacing',
+    lineId: 'morse',
     symbol: '1 / 3 / 7 單位',
     renderMode: 'code',
     nameZh: '三層間距：字內・字母間・單字間',
@@ -180,8 +180,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf07-sos',
-    lineId: 'nf07',
+    id: 'morse-sos',
+    lineId: 'morse',
     symbol: '···———···',
     renderMode: 'code',
     nameZh: 'SOS 與程序信號（Prosigns）',
@@ -200,8 +200,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf07-frequency-design',
-    lineId: 'nf07',
+    id: 'morse-frequency-design',
+    lineId: 'morse',
     symbol: 'E=· / Q=—·—·',
     renderMode: 'code',
     nameZh: '頻率驅動的碼長設計（變長編碼）',
@@ -220,8 +220,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf07-digits',
-    lineId: 'nf07',
+    id: 'morse-digits',
+    lineId: 'morse',
     symbol: '1=·———— 9=————·',
     renderMode: 'code',
     nameZh: '數字長碼（五單位規律）',
@@ -240,8 +240,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf07-chinese-telegraph',
-    lineId: 'nf07',
+    id: 'morse-chinese-telegraph',
+    lineId: 'morse',
     symbol: '2494·0001（中）',
     renderMode: 'code',
     nameZh: '中文電碼（1871）：每字四位數',
@@ -263,8 +263,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf07-legacy',
-    lineId: 'nf07',
+    id: 'morse-legacy',
+    lineId: 'morse',
     symbol: 'CW 7.0475 MHz',
     renderMode: 'code',
     nameZh: '今日仍在呼吸的電碼（業餘無線電）',
@@ -285,8 +285,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
 
   // ---------- nf08 (NF05): 鐵路號誌線 ----------
   {
-    id: 'nf08-semaphore',
-    lineId: 'nf08',
+    id: 'railway-signalling-semaphore',
+    lineId: 'railway-signalling',
     symbol: '臂木 0°／45°／90°',
     renderMode: 'code',
     nameZh: '臂木號誌（Semaphore）：角度即指令',
@@ -305,8 +305,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf08-colors',
-    lineId: 'nf08',
+    id: 'railway-signalling-colors',
+    lineId: 'railway-signalling',
     symbol: '🔴 🟡 🟢',
     renderMode: 'code',
     nameZh: '色燈三色系統：紅險阻・黃注意・綠行進',
@@ -328,8 +328,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf08-block-home',
-    lineId: 'nf08',
+    id: 'railway-signalling-block-home',
+    lineId: 'railway-signalling',
     symbol: '進站／出發／調車',
     renderMode: 'code',
     nameZh: '號誌種類：進站・出發・閉塞・調車',
@@ -348,8 +348,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf08-speed-route',
-    lineId: 'nf08',
+    id: 'railway-signalling-speed-route',
+    lineId: 'railway-signalling',
     symbol: '速度式 vs 路徑式',
     renderMode: 'code',
     nameZh: '速度式號誌與路徑式號誌',
@@ -368,8 +368,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf08-interlocking',
-    lineId: 'nf08',
+    id: 'railway-signalling-interlocking',
+    lineId: 'railway-signalling',
     symbol: '聯鎖（Interlocking）',
     renderMode: 'code',
     nameZh: '機械聯鎖：不可能的進路組合',
@@ -391,8 +391,8 @@ export const COMMUNICATION_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf08-atp',
-    lineId: 'nf08',
+    id: 'railway-signalling-atp',
+    lineId: 'railway-signalling',
     symbol: 'ATS / ATP / ERTMS',
     renderMode: 'code',
     nameZh: '現代防護：車載自動防護系統',

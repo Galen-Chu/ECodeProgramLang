@@ -3,8 +3,8 @@ import type { SymbolItem } from '../types/learning';
 export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
   // ==================== PR01: Python 語法線 ====================
   {
-    id: 'pr01-floor-div',
-    lineId: 'pr01',
+    id: 'python-floor-div',
+    lineId: 'python',
     symbol: '//',
     unicode: 'U+002F U+002F',
     renderMode: 'code',
@@ -27,8 +27,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr01-pow',
-    lineId: 'pr01',
+    id: 'python-pow',
+    lineId: 'python',
     symbol: '**',
     unicode: 'U+002A U+002A',
     renderMode: 'code',
@@ -47,13 +47,13 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '計算 r 的平方乘以 pi；下方則是將兩個字典解包合併。',
     },
     confusables: [
-      { symbol: '^', targetId: 'pr00-bit-xor', diff: 'Python 中 2 ^ 3 是位元 XOR (=1)，次方務必寫 2 ** 3 (=8)！' },
-      { symbol: '*', targetId: 'pr01-unpack', diff: '單星號 * 解包序列（list/tuple）；雙星號 ** 解包鍵值對（dict）。' },
+      { symbol: '^', targetId: 'prog-universal-bit-xor', diff: 'Python 中 2 ^ 3 是位元 XOR (=1)，次方務必寫 2 ** 3 (=8)！' },
+      { symbol: '*', targetId: 'python-unpack', diff: '單星號 * 解包序列（list/tuple）；雙星號 ** 解包鍵值對（dict）。' },
     ],
   },
   {
-    id: 'pr01-slice',
-    lineId: 'pr01',
+    id: 'python-slice',
+    lineId: 'python',
     symbol: '[a:b:c]',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -73,8 +73,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr01-unpack',
-    lineId: 'pr01',
+    id: 'python-unpack',
+    lineId: 'python',
     symbol: '*args',
     unicode: 'U+002A',
     renderMode: 'code',
@@ -98,8 +98,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr01-decorator',
-    lineId: 'pr01',
+    id: 'python-decorator',
+    lineId: 'python',
     symbol: '@',
     unicode: 'U+0040',
     renderMode: 'code',
@@ -119,8 +119,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr01-walrus',
-    lineId: 'pr01',
+    id: 'python-walrus',
+    lineId: 'python',
     symbol: ':=',
     unicode: 'U+003A U+003D',
     renderMode: 'code',
@@ -139,14 +139,14 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '每次讀一行並同時存入 line，只要 line 非空字串就繼續處理。',
     },
     confusables: [
-      { symbol: '=', targetId: 'pr00-assign', diff: '一般 = 是陳述句，不能寫在 if (...) 條件裡；:= 是運算式，可以回傳值。' },
+      { symbol: '=', targetId: 'prog-universal-assign', diff: '一般 = 是陳述句，不能寫在 if (...) 條件裡；:= 是運算式，可以回傳值。' },
     ],
   },
 
   // ==================== PR02: TypeScript / JS 線 ====================
   {
-    id: 'pr02-strict-eq',
-    lineId: 'pr02',
+    id: 'typescript-strict-eq',
+    lineId: 'typescript',
     symbol: '===',
     altSymbols: ['!=='],
     unicode: 'U+003D U+003D U+003D',
@@ -166,12 +166,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '雙等號會把字串 "5" 轉成數字比較；三等號直接判定字串不等於數字。',
     },
     confusables: [
-      { symbol: '==', targetId: 'pr00-eq', diff: '在 JS/TS 中應優先使用 === 而非 ==。' },
+      { symbol: '==', targetId: 'prog-universal-eq', diff: '在 JS/TS 中應優先使用 === 而非 ==。' },
     ],
   },
   {
-    id: 'pr02-arrow',
-    lineId: 'pr02',
+    id: 'typescript-arrow',
+    lineId: 'typescript',
     symbol: '=>',
     unicode: 'U+003D U+003E',
     renderMode: 'code',
@@ -191,12 +191,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
     confusables: [
       { symbol: '>=', diff: '小心別打反！>= 是「大於等於」，=> 才是箭頭函式。' },
-      { symbol: '->', targetId: 'pr04-fn-arrow', diff: 'Rust、Python、Haskell 常用細箭頭 -> 標註回傳型別，JS/TS 統一用 =>。' },
+      { symbol: '->', targetId: 'haskell-fn-arrow', diff: 'Rust、Python、Haskell 常用細箭頭 -> 標註回傳型別，JS/TS 統一用 =>。' },
     ],
   },
   {
-    id: 'pr02-opt-chain',
-    lineId: 'pr02',
+    id: 'typescript-opt-chain',
+    lineId: 'typescript',
     symbol: '?.',
     unicode: 'U+003F U+002E',
     renderMode: 'code',
@@ -215,12 +215,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '若 user 與 address 都存在就取出 city，否則回傳預設字串 "未填寫"。',
     },
     confusables: [
-      { symbol: '??', targetId: 'pr02-nullish', diff: '?. 負責「安全往下讀」；?? 負責「空的時候補預設值」，兩者常成對使用。' },
+      { symbol: '??', targetId: 'typescript-nullish', diff: '?. 負責「安全往下讀」；?? 負責「空的時候補預設值」，兩者常成對使用。' },
     ],
   },
   {
-    id: 'pr02-nullish',
-    lineId: 'pr02',
+    id: 'typescript-nullish',
+    lineId: 'typescript',
     symbol: '??',
     unicode: 'U+003F U+003F',
     renderMode: 'code',
@@ -239,12 +239,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '只要 userVolume 不是 null 或 undefined，就採用原值（包含 0），否則預設 50。',
     },
     confusables: [
-      { symbol: '||', targetId: 'pr00-or', diff: '|| 會把 0、""、false、NaN 都視為假而替換；?? 只認 null 與 undefined。' },
+      { symbol: '||', targetId: 'prog-universal-or', diff: '|| 會把 0、""、false、NaN 都視為假而替換；?? 只認 null 與 undefined。' },
     ],
   },
   {
-    id: 'pr02-spread',
-    lineId: 'pr02',
+    id: 'typescript-spread',
+    lineId: 'typescript',
     symbol: '...',
     unicode: 'U+002E U+002E U+002E',
     renderMode: 'code',
@@ -264,8 +264,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr02-union-inter',
-    lineId: 'pr02',
+    id: 'typescript-union-inter',
+    lineId: 'typescript',
     symbol: 'A | B / A & B',
     unicode: 'U+007C / U+0026',
     renderMode: 'code',
@@ -288,8 +288,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr02-non-null',
-    lineId: 'pr02',
+    id: 'typescript-non-null',
+    lineId: 'typescript',
     symbol: 'x!',
     unicode: 'U+0021',
     renderMode: 'code',
@@ -314,8 +314,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR03: Rust 所有權與型別線 ====================
   {
-    id: 'pr03-borrow',
-    lineId: 'pr03',
+    id: 'rust-borrow',
+    lineId: 'rust',
     symbol: '& / &mut',
     unicode: 'U+0026',
     renderMode: 'code',
@@ -334,12 +334,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '函式接收字串的可變借用 &mut String，直接就地修改而不奪走所有權。',
     },
     confusables: [
-      { symbol: '& (C/C++)', targetId: 'pr05-addr', diff: 'C 的 & 產生裸指標（不檢查生命週期或資料競爭）；Rust 的 & / &mut 受借用檢查器嚴格把關。' },
+      { symbol: '& (C/C++)', targetId: 'cpp-addr', diff: 'C 的 & 產生裸指標（不檢查生命週期或資料競爭）；Rust 的 & / &mut 受借用檢查器嚴格把關。' },
     ],
   },
   {
-    id: 'pr03-try',
-    lineId: 'pr03',
+    id: 'rust-try',
+    lineId: 'rust',
     symbol: '?',
     unicode: 'U+003F',
     renderMode: 'code',
@@ -358,12 +358,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '讀取檔案；若失敗就立刻把 Err 傳回給呼叫端，成功則將字串存入 text。',
     },
     confusables: [
-      { symbol: '?. (JS)', targetId: 'pr02-opt-chain', diff: 'JS 的 ?. 遇空回傳 undefined 繼續往下跑；Rust 的 ? 遇錯直接提早 return 離開目前函式。' },
+      { symbol: '?. (JS)', targetId: 'typescript-opt-chain', diff: 'JS 的 ?. 遇空回傳 undefined 繼續往下跑；Rust 的 ? 遇錯直接提早 return 離開目前函式。' },
     ],
   },
   {
-    id: 'pr03-lifetime',
-    lineId: 'pr03',
+    id: 'rust-lifetime',
+    lineId: 'rust',
     symbol: "'a",
     unicode: 'U+0027 U+0061',
     renderMode: 'code',
@@ -383,8 +383,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr03-turbofish',
-    lineId: 'pr03',
+    id: 'rust-turbofish',
+    lineId: 'rust',
     symbol: '::<>',
     unicode: 'U+003A U+003A U+003C U+003E',
     renderMode: 'code',
@@ -404,8 +404,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr03-range',
-    lineId: 'pr03',
+    id: 'rust-range',
+    lineId: 'rust',
     symbol: '.. / ..=',
     unicode: 'U+002E U+002E',
     renderMode: 'code',
@@ -425,8 +425,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr03-macro',
-    lineId: 'pr03',
+    id: 'rust-macro',
+    lineId: 'rust',
     symbol: 'name!(...)',
     unicode: 'U+0021',
     renderMode: 'code',
@@ -448,8 +448,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR04: Haskell / 函數式線 ====================
   {
-    id: 'pr04-type-sig',
-    lineId: 'pr04',
+    id: 'haskell-type-sig',
+    lineId: 'haskell',
     symbol: '::',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -468,13 +468,13 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: 'add 具有型別：吃進一個 Int，再吃進一個 Int，回傳一個 Int。',
     },
     confusables: [
-      { symbol: ':: (C++/Rust)', targetId: 'pr05-scope', diff: '在 C++ 與 Rust 中 :: 是命名空間／路徑分隔符（std::vec），而非型別宣告。' },
+      { symbol: ':: (C++/Rust)', targetId: 'cpp-scope', diff: '在 C++ 與 Rust 中 :: 是命名空間／路徑分隔符（std::vec），而非型別宣告。' },
       { symbol: ': (Haskell)', diff: 'Haskell 的單冒號 : 是把元素接到串列最前端（cons）。' },
     ],
   },
   {
-    id: 'pr04-fn-arrow',
-    lineId: 'pr04',
+    id: 'haskell-fn-arrow',
+    lineId: 'haskell',
     symbol: '->',
     unicode: 'U+002D U+003E',
     renderMode: 'code',
@@ -493,12 +493,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: 'map 接收一個「從 a 到 b 的函式」和一個「a 的串列」，回傳「b 的串列」。',
     },
     confusables: [
-      { symbol: '=>', targetId: 'pr04-constraint', diff: '在 Haskell 型別裡，=> 左側是「型別類別約束」，-> 才是輸入到輸出。' },
+      { symbol: '=>', targetId: 'haskell-constraint', diff: '在 Haskell 型別裡，=> 左側是「型別類別約束」，-> 才是輸入到輸出。' },
     ],
   },
   {
-    id: 'pr04-constraint',
-    lineId: 'pr04',
+    id: 'haskell-constraint',
+    lineId: 'haskell',
     symbol: '=>',
     unicode: 'U+003D U+003E',
     renderMode: 'code',
@@ -518,8 +518,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr04-compose',
-    lineId: 'pr04',
+    id: 'haskell-compose',
+    lineId: 'haskell',
     symbol: '. / $',
     unicode: 'U+002E / U+0024',
     renderMode: 'code',
@@ -542,8 +542,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr04-fmap',
-    lineId: 'pr04',
+    id: 'haskell-fmap',
+    lineId: 'haskell',
     symbol: '<$>',
     unicode: 'U+003C U+0024 U+003E',
     renderMode: 'code',
@@ -563,8 +563,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr04-bind',
-    lineId: 'pr04',
+    id: 'haskell-bind',
+    lineId: 'haskell',
     symbol: '>>=',
     unicode: 'U+003E U+003E U+003D',
     renderMode: 'code',
@@ -591,8 +591,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR05: C / C++ 系統底層線 ====================
   {
-    id: 'pr05-deref',
-    lineId: 'pr05',
+    id: 'cpp-deref',
+    lineId: 'cpp',
     symbol: '*p',
     unicode: 'U+002A',
     renderMode: 'code',
@@ -611,12 +611,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '宣告指向 x 的指標 p，接著解參考 *p 將該記憶體位址的值改為 20。',
     },
     confusables: [
-      { symbol: '&x', targetId: 'pr05-addr', diff: '& 是「拿到變數的位址」；* 是「拿著位址去取裡面的值」，兩者互為反操作！' },
+      { symbol: '&x', targetId: 'cpp-addr', diff: '& 是「拿到變數的位址」；* 是「拿著位址去取裡面的值」，兩者互為反操作！' },
     ],
   },
   {
-    id: 'pr05-addr',
-    lineId: 'pr05',
+    id: 'cpp-addr',
+    lineId: 'cpp',
     symbol: '&x',
     unicode: 'U+0026',
     renderMode: 'code',
@@ -636,8 +636,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr05-member-arrow',
-    lineId: 'pr05',
+    id: 'cpp-member-arrow',
+    lineId: 'cpp',
     symbol: 'p->field',
     unicode: 'U+002D U+003E',
     renderMode: 'code',
@@ -656,12 +656,12 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '只要指標 node 非空，就透過箭頭存取它指向的下一個鏈結節點。',
     },
     confusables: [
-      { symbol: '-> (Haskell/Rust)', targetId: 'pr04-fn-arrow', diff: '在 C++ 尾置回傳型別 auto f() -> int 也用 ->，但在運算式 p->x 中是指標取成員。' },
+      { symbol: '-> (Haskell/Rust)', targetId: 'haskell-fn-arrow', diff: '在 C++ 尾置回傳型別 auto f() -> int 也用 ->，但在運算式 p->x 中是指標取成員。' },
     ],
   },
   {
-    id: 'pr05-scope',
-    lineId: 'pr05',
+    id: 'cpp-scope',
+    lineId: 'cpp',
     symbol: '::',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -681,8 +681,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr05-stream',
-    lineId: 'pr05',
+    id: 'cpp-stream',
+    lineId: 'cpp',
     symbol: '<< / >> (Stream)',
     unicode: 'U+003C U+003C',
     renderMode: 'code',
@@ -702,8 +702,8 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr05-rvalue',
-    lineId: 'pr05',
+    id: 'cpp-rvalue',
+    lineId: 'cpp',
     symbol: 'T&&',
     unicode: 'U+0026 U+0026',
     renderMode: 'code',
@@ -722,7 +722,7 @@ export const PROG_DIALECT_SYMBOLS: SymbolItem[] = [
       readingZh: '移動建構子：直接接管暫時物件 other 的記憶體指標，並將其原本指標清零。',
     },
     confusables: [
-      { symbol: 'a && b', targetId: 'pr00-and', diff: '在布林運算中 && 是邏輯且；在型別位置 T&& 是右值參考（模板中稱轉發參考）。' },
+      { symbol: 'a && b', targetId: 'prog-universal-and', diff: '在布林運算中 && 是邏輯且；在型別位置 T&& 是右值參考（模板中稱轉發參考）。' },
     ],
   },
 ];

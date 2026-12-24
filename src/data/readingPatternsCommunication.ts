@@ -2,8 +2,8 @@ import type { ReadingPattern } from '../types/learning';
 
 export const COMMUNICATION_READING_PATTERNS: ReadingPattern[] = [
   {
-    id: 'nf06-pattern-braille',
-    lineId: 'nf06',
+    id: 'braille-pattern-braille',
+    lineId: 'braille',
     level: 'L2',
     category: '點字解讀',
     title: '點字逐細胞解讀：前綴切換與圖樣復用',
@@ -19,8 +19,8 @@ export const COMMUNICATION_READING_PATTERNS: ReadingPattern[] = [
     tip: '同一個 ⠃ 圖樣，在 ⠼ 之後讀 2、在字母區讀 b——「前綴＋圖樣」兩層結構讓 64 圖樣裝下字母、數字與標點，正是 escape sequence 的觸覺版。',
   },
   {
-    id: 'nf07-pattern-morse',
-    lineId: 'nf07',
+    id: 'morse-pattern-morse',
+    lineId: 'morse',
     level: 'L2',
     category: '電碼解讀',
     title: '摩斯電碼逐字母解讀：間距即語法',
@@ -38,8 +38,8 @@ export const COMMUNICATION_READING_PATTERNS: ReadingPattern[] = [
     tip: '解碼的關鍵不是記得每個碼，而是「聽出」三種空檔的長度比 1:3:7——間距錯了，HELLO 會碎成雜訊。這是流式協定靠分隔符分幀的聲學原型。',
   },
   {
-    id: 'nf08-pattern-sequence',
-    lineId: 'nf08',
+    id: 'railway-signalling-pattern-sequence',
+    lineId: 'railway-signalling',
     level: 'L2',
     category: '號誌聯鎖解讀',
     title: '一趟列車的號誌鏈解讀',

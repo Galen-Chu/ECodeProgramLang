@@ -1,10 +1,10 @@
 import type { SymbolItem } from '../types/learning';
 
 export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
-  // ==================== pr23 (PR08): Zig 零隱藏控制系統線 ====================
+  // = zig (PR08): Zig 零隱藏控制系統線 ====================
   {
-    id: 'pr23-err-union',
-    lineId: 'pr23',
+    id: 'zig-err-union',
+    lineId: 'zig',
     symbol: '!T / Err!T',
     unicode: 'U+0021',
     renderMode: 'code',
@@ -24,8 +24,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr23-try-catch',
-    lineId: 'pr23',
+    id: 'zig-try-catch',
+    lineId: 'zig',
     symbol: 'try / catch |err|',
     unicode: 'U+007C',
     renderMode: 'code',
@@ -45,8 +45,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr23-opt-orelse',
-    lineId: 'pr23',
+    id: 'zig-opt-orelse',
+    lineId: 'zig',
     symbol: '?T / orelse / .?',
     unicode: 'U+003F',
     renderMode: 'code',
@@ -66,8 +66,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr23-dot-lit',
-    lineId: 'pr23',
+    id: 'zig-dot-lit',
+    lineId: 'zig',
     symbol: '.{ ... } / .tag',
     unicode: 'U+002E U+007B',
     renderMode: 'code',
@@ -87,8 +87,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr23-comptime',
-    lineId: 'pr23',
+    id: 'zig-comptime',
+    lineId: 'zig',
     symbol: 'comptime / @import',
     unicode: 'U+0040',
     renderMode: 'code',
@@ -108,8 +108,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr23-pointers',
-    lineId: 'pr23',
+    id: 'zig-pointers',
+    lineId: 'zig',
     symbol: '*T / [*]T / []T',
     unicode: 'U+002A',
     renderMode: 'code',
@@ -129,10 +129,10 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr24 (PR13): Dart / Flutter 跨平台應用線 ====================
+  // = dart (PR13): Dart / Flutter 跨平台應用線 ====================
   {
-    id: 'pr24-cascade',
-    lineId: 'pr24',
+    id: 'dart-cascade',
+    lineId: 'dart',
     symbol: '.. / ?..',
     unicode: 'U+002E U+002E',
     renderMode: 'code',
@@ -151,12 +151,12 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
       readingZh: '建立 Paint 物件後，以雙點級聯依序設定顏色、線寬與樣式，最後把原物件存給 paint。',
     },
     confusables: [
-      { symbol: '.. (Rust / Lua)', targetId: 'pr03-range', diff: 'Rust 中 .. 是範圍；Lua 中 .. 是字串串接；Dart 中 .. 是對同物件連續操作的級聯符號！' },
+      { symbol: '.. (Rust / Lua)', targetId: 'rust-range', diff: 'Rust 中 .. 是範圍；Lua 中 .. 是字串串接；Dart 中 .. 是對同物件連續操作的級聯符號！' },
     ],
   },
   {
-    id: 'pr24-spread-null',
-    lineId: 'pr24',
+    id: 'dart-spread-null',
+    lineId: 'dart',
     symbol: '... / ...? / if (cond) Widget',
     unicode: 'U+002E U+002E U+002E',
     renderMode: 'code',
@@ -176,8 +176,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr24-private-underscore',
-    lineId: 'pr24',
+    id: 'dart-private-underscore',
+    lineId: 'dart',
     symbol: '_name (底線私有)',
     unicode: 'U+005F',
     renderMode: 'code',
@@ -197,8 +197,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr24-null-assign',
-    lineId: 'pr24',
+    id: 'dart-null-assign',
+    lineId: 'dart',
     symbol: 'T? / ?? / ??= / !',
     unicode: 'U+003F U+003F',
     renderMode: 'code',
@@ -218,8 +218,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr24-arrow-named',
-    lineId: 'pr24',
+    id: 'dart-arrow-named',
+    lineId: 'dart',
     symbol: '=> / ({required this.x})',
     unicode: 'U+003D U+003E',
     renderMode: 'code',
@@ -239,8 +239,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr24-late-final',
-    lineId: 'pr24',
+    id: 'dart-late-final',
+    lineId: 'dart',
     symbol: 'final / const / late',
     unicode: 'U+006C',
     renderMode: 'code',
@@ -260,10 +260,10 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr25 (PR18): OCaml / F# ML 務實函數線 ====================
+  // = ocaml-fsharp (PR18): OCaml / F# ML 務實函數線 ====================
   {
-    id: 'pr25-pipe',
-    lineId: 'pr25',
+    id: 'ocaml-fsharp-pipe',
+    lineId: 'ocaml-fsharp',
     symbol: '|> / >>',
     unicode: 'U+007C U+003E',
     renderMode: 'code',
@@ -283,8 +283,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr25-poly-tick',
-    lineId: 'pr25',
+    id: 'ocaml-fsharp-poly-tick',
+    lineId: 'ocaml-fsharp',
     symbol: "'a -> 'b",
     unicode: 'U+0027',
     renderMode: 'code',
@@ -303,12 +303,12 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
       readingZh: 'map 吃進一個從 \'a 到 \'b 的函式與 \'a 串列，回傳 \'b 串列。',
     },
     confusables: [
-      { symbol: "'a (Rust)", targetId: 'pr03-lifetime', diff: 'Rust 借用了 OCaml 的單引號造型，但在 Rust 中 \'a 專指「借用生命週期」，泛型型別則寫 <T>！' },
+      { symbol: "'a (Rust)", targetId: 'rust-lifetime', diff: 'Rust 借用了 OCaml 的單引號造型，但在 Rust 中 \'a 專指「借用生命週期」，泛型型別則寫 <T>！' },
     ],
   },
   {
-    id: 'pr25-match',
-    lineId: 'pr25',
+    id: 'ocaml-fsharp-match',
+    lineId: 'ocaml-fsharp',
     symbol: 'match x with | A -> ...',
     unicode: 'U+007C',
     renderMode: 'code',
@@ -328,8 +328,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr25-float-dot',
-    lineId: 'pr25',
+    id: 'ocaml-fsharp-float-dot',
+    lineId: 'ocaml-fsharp',
     symbol: '+. / -. / *. / /.',
     unicode: 'U+002B U+002E',
     renderMode: 'code',
@@ -349,8 +349,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr25-ref-mut',
-    lineId: 'pr25',
+    id: 'ocaml-fsharp-ref-mut',
+    lineId: 'ocaml-fsharp',
     symbol: 'ref / !r / r := v',
     unicode: 'U+003A U+003D',
     renderMode: 'code',
@@ -373,8 +373,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr25-cons-semi',
-    lineId: 'pr25',
+    id: 'ocaml-fsharp-cons-semi',
+    lineId: 'ocaml-fsharp',
     symbol: 'x :: xs / [1; 2; 3] / ;;',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -394,10 +394,10 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr26 (PR20): Lua 嵌入式輕量腳本線 ====================
+  // = lua (PR20): Lua 嵌入式輕量腳本線 ====================
   {
-    id: 'pr26-neq',
-    lineId: 'pr26',
+    id: 'lua-neq',
+    lineId: 'lua',
     symbol: '~=',
     unicode: 'U+007E U+003D',
     renderMode: 'code',
@@ -417,8 +417,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr26-concat',
-    lineId: 'pr26',
+    id: 'lua-concat',
+    lineId: 'lua',
     symbol: '.. (字串串接)',
     unicode: 'U+002E U+002E',
     renderMode: 'code',
@@ -438,8 +438,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr26-len',
-    lineId: 'pr26',
+    id: 'lua-len',
+    lineId: 'lua',
     symbol: '#t (取長度)',
     unicode: 'U+0023',
     renderMode: 'code',
@@ -459,8 +459,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr26-colon-self',
-    lineId: 'pr26',
+    id: 'lua-colon-self',
+    lineId: 'lua',
     symbol: 'obj:method() vs obj.fn()',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -480,8 +480,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr26-table-meta',
-    lineId: 'pr26',
+    id: 'lua-table-meta',
+    lineId: 'lua',
     symbol: '{ ... } / __index (Metatable)',
     unicode: 'U+007B U+007D',
     renderMode: 'code',
@@ -501,8 +501,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr26-comment-vararg',
-    lineId: 'pr26',
+    id: 'lua-comment-vararg',
+    lineId: 'lua',
     symbol: '-- / --[[ ... ]] / ...',
     unicode: 'U+002D U+002D',
     renderMode: 'code',
@@ -522,10 +522,10 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr27 (PR22): PHP 現代 Web 後端線 ====================
+  // = php (PR22): PHP 現代 Web 後端線 ====================
   {
-    id: 'pr27-dollar',
-    lineId: 'pr27',
+    id: 'php-dollar',
+    lineId: 'php',
     symbol: '$var / $$var',
     unicode: 'U+0024',
     renderMode: 'code',
@@ -545,8 +545,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr27-dot-concat',
-    lineId: 'pr27',
+    id: 'php-dot-concat',
+    lineId: 'php',
     symbol: '. / .= (字串串接)',
     unicode: 'U+002E',
     renderMode: 'code',
@@ -569,8 +569,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr27-obj-arrow',
-    lineId: 'pr27',
+    id: 'php-obj-arrow',
+    lineId: 'php',
     symbol: '-> / ?->',
     unicode: 'U+002D U+003E',
     renderMode: 'code',
@@ -590,8 +590,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr27-paamayim',
-    lineId: 'pr27',
+    id: 'php-paamayim',
+    lineId: 'php',
     symbol: ':: (靜態解析)',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -611,8 +611,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr27-array-arrow',
-    lineId: 'pr27',
+    id: 'php-array-arrow',
+    lineId: 'php',
     symbol: '=> / fn($x) =>',
     unicode: 'U+003D U+003E',
     renderMode: 'code',
@@ -632,8 +632,8 @@ export const PROG_WAVE2_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr27-null-spaceship',
-    lineId: 'pr27',
+    id: 'php-null-spaceship',
+    lineId: 'php',
     symbol: '?? / ??= / <=>',
     unicode: 'U+003C U+003D U+003E',
     renderMode: 'code',

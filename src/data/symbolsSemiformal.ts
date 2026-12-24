@@ -1,10 +1,10 @@
 import type { SymbolItem } from '../types/learning';
 
 export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
-  // ==================== nf02 (NF01): 西洋音樂五線譜與和聲記號線 ====================
+  // = staff-notation (NF01): 西洋音樂五線譜與和聲記號線 ====================
   {
-    id: 'nf02-clefs',
-    lineId: 'nf02',
+    id: 'staff-notation-clefs',
+    lineId: 'staff-notation',
     symbol: '𝄞 / 𝄢',
     unicode: 'U+1D11E / U+1D122',
     renderMode: 'code',
@@ -24,8 +24,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf02-accidentals',
-    lineId: 'nf02',
+    id: 'staff-notation-accidentals',
+    lineId: 'staff-notation',
     symbol: '♯ / ♭ / ♮',
     unicode: 'U+266F / U+266D / U+266E',
     renderMode: 'code',
@@ -48,8 +48,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'nf02-chords',
-    lineId: 'nf02',
+    id: 'staff-notation-chords',
+    lineId: 'staff-notation',
     symbol: 'Cmaj7 / Dm7 / G7 / C°',
     unicode: 'U+00B0',
     renderMode: 'code',
@@ -69,8 +69,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf02-repeat',
-    lineId: 'nf02',
+    id: 'staff-notation-repeat',
+    lineId: 'staff-notation',
     symbol: '𝄆 ... 𝄇 / 𝄋 / 𝄌',
     unicode: 'U+1D106 / U+1D10B / U+1D10C',
     renderMode: 'code',
@@ -90,10 +90,10 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf04 (NF02): 化學式・結構鍵與反應方程式線 ====================
+  // = chemistry (NF02): 化學式・結構鍵與反應方程式線 ====================
   {
-    id: 'nf04-equil',
-    lineId: 'nf04',
+    id: 'chemistry-equil',
+    lineId: 'chemistry',
     symbol: '→ / ⇌',
     latex: '\\longrightarrow \\quad\\text{vs}\\quad \\rightleftharpoons',
     unicode: 'U+21CC',
@@ -114,8 +114,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf04-bonds',
-    lineId: 'nf04',
+    id: 'chemistry-bonds',
+    lineId: 'chemistry',
     symbol: '— / = / ≡',
     latex: '\\mathrm{C{-}C,\\quad C{=}C,\\quad C{\\equiv}C}',
     unicode: 'U+2261',
@@ -136,8 +136,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf04-nuclide',
-    lineId: 'nf04',
+    id: 'chemistry-nuclide',
+    lineId: 'chemistry',
     symbol: 'ᴬ_Z X^q',
     latex: '{}^{A}_{Z}\\mathrm{X}^{q}_{n}',
     unicode: 'U+207A',
@@ -158,8 +158,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf04-gas-ppt',
-    lineId: 'nf04',
+    id: 'chemistry-gas-ppt',
+    lineId: 'chemistry',
     symbol: '↑ / ↓ / (aq)',
     latex: '\\uparrow,\\; \\downarrow,\\; \\mathrm{(s),(l),(g),(aq)}',
     unicode: 'U+2191 / U+2193',
@@ -180,8 +180,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf04-alchemy',
-    lineId: 'nf04',
+    id: 'chemistry-alchemy',
+    lineId: 'chemistry',
     symbol: '🜁 🜂 🜃 🜄 / ☉ ☽ ☿',
     unicode: 'U+1F701–U+1F704 / U+2609',
     renderMode: 'code',
@@ -201,8 +201,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf04-periodic',
-    lineId: 'nf04',
+    id: 'chemistry-periodic',
+    lineId: 'chemistry',
     symbol: 's·p·d·f / 1–18 族',
     latex: '[\\mathrm{s},\\mathrm{p},\\mathrm{d},\\mathrm{f}]_{1\\text{--}18}',
     unicode: 'U+0073',
@@ -223,10 +223,10 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf05 (NF06): 棋譜代數記譜線 ====================
+  // = chess-notation (NF06): 棋譜代數記譜線 ====================
   {
-    id: 'nf05-move',
-    lineId: 'nf05',
+    id: 'chess-notation-move',
+    lineId: 'chess-notation',
     symbol: 'Nf3 / exd5 / e8=Q',
     unicode: 'U+0078',
     renderMode: 'code',
@@ -246,8 +246,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf05-special',
-    lineId: 'nf05',
+    id: 'chess-notation-special',
+    lineId: 'chess-notation',
     symbol: 'O-O / O-O-O / + / #',
     unicode: 'U+0023',
     renderMode: 'code',
@@ -267,8 +267,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf05-eval',
-    lineId: 'nf05',
+    id: 'chess-notation-eval',
+    lineId: 'chess-notation',
     symbol: '! / !! / ? / ?? / !? / ?!',
     unicode: 'U+0021 U+003F',
     renderMode: 'code',
@@ -288,10 +288,10 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf01 (NF07): 國際音標（IPA）語音記譜線 ====================
+  // = ipa (NF07): 國際音標（IPA）語音記譜線 ====================
   {
-    id: 'nf01-brackets',
-    lineId: 'nf01',
+    id: 'ipa-brackets',
+    lineId: 'ipa',
     symbol: '/p/ vs [pʰ]',
     unicode: 'U+02B0',
     renderMode: 'code',
@@ -311,8 +311,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf01-stress-len',
-    lineId: 'nf01',
+    id: 'ipa-stress-len',
+    lineId: 'ipa',
     symbol: 'ˈ / ˌ / ː',
     unicode: 'U+02C8 / U+02D0',
     renderMode: 'code',
@@ -332,8 +332,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf01-consonants',
-    lineId: 'nf01',
+    id: 'ipa-consonants',
+    lineId: 'ipa',
     symbol: 'θ / ð / ʃ / ʒ / ŋ',
     unicode: 'U+03B8 / U+0283 / U+014B',
     renderMode: 'code',
@@ -353,8 +353,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf01-tone-bars',
-    lineId: 'nf01',
+    id: 'ipa-tone-bars',
+    lineId: 'ipa',
     symbol: '˥ / ˧˥ / ˨˩˦ / ˥˩',
     unicode: 'U+02E5',
     renderMode: 'code',
@@ -374,10 +374,10 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf03 (NF08): 拉邦舞譜（Labanotation）身體時空線 ====================
+  // = labanotation (NF08): 拉邦舞譜（Labanotation）身體時空線 ====================
   {
-    id: 'nf03-staff',
-    lineId: 'nf03',
+    id: 'labanotation-staff',
+    lineId: 'labanotation',
     symbol: 'Laban 垂直三線譜',
     svgKey: 'laban-staff',
     renderMode: 'code',
@@ -397,8 +397,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf03-directions',
-    lineId: 'nf03',
+    id: 'labanotation-directions',
+    lineId: 'labanotation',
     symbol: '方向幾何多邊形',
     svgKey: 'laban-directions',
     renderMode: 'code',
@@ -418,8 +418,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf03-levels',
-    lineId: 'nf03',
+    id: 'labanotation-levels',
+    lineId: 'labanotation',
     symbol: '高／中／低三種高度網底',
     svgKey: 'laban-levels',
     renderMode: 'code',
@@ -439,8 +439,8 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf03-turns',
-    lineId: 'nf03',
+    id: 'labanotation-turns',
+    lineId: 'labanotation',
     symbol: '旋轉平行四邊形與角度針',
     svgKey: 'laban-turns',
     renderMode: 'code',

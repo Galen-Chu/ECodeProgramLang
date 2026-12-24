@@ -4,7 +4,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // LG01
   {
     id: 'pat-lg01-1',
-    lineId: 'lg01',
+    lineId: 'fol',
     level: 'L1',
     category: '全稱條件句型',
     title: '「所有的 A 都是 B」標準結構',
@@ -21,7 +21,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-lg01-2',
-    lineId: 'lg01',
+    lineId: 'fol',
     level: 'L2',
     category: '量詞順序差異',
     title: '交換 ∀ 與 ∃ 會徹底改變語意',
@@ -37,7 +37,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-lg01-3',
-    lineId: 'lg01',
+    lineId: 'fol',
     level: 'L3',
     category: '元邏輯定理',
     title: '可靠性與完備性陳述',
@@ -56,7 +56,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // LG02
   {
     id: 'pat-lg02-1',
-    lineId: 'lg02',
+    lineId: 'modal',
     level: 'L2',
     category: '模態對偶結構',
     title: '必然與可能的互換翻譯',
@@ -72,7 +72,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-lg02-2',
-    lineId: 'lg02',
+    lineId: 'modal',
     level: 'L3',
     category: '時態規格書寫',
     title: '系統回應性（Liveness）公式',
@@ -90,7 +90,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // MA01
   {
     id: 'pat-ma01-1',
-    lineId: 'ma01',
+    lineId: 'set-theory',
     level: 'L1',
     category: '集合建構式（Set-Builder）',
     title: '標準集合建構式讀法',
@@ -106,7 +106,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-ma01-2',
-    lineId: 'ma01',
+    lineId: 'set-theory',
     level: 'L2',
     category: '函數完整宣告',
     title: '區分 →（集合）與 ↦（元素）',
@@ -123,7 +123,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // MA02
   {
     id: 'pat-ma02-1',
-    lineId: 'ma02',
+    lineId: 'analysis',
     level: 'L2',
     category: '極限 ε-δ 定義',
     title: '拆解大一微積分魔王句型',
@@ -140,7 +140,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-ma02-2',
-    lineId: 'ma02',
+    lineId: 'analysis',
     level: 'L3',
     category: '機器學習梯度更新',
     title: '梯度下降公式讀法',
@@ -158,7 +158,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR00
   {
     id: 'pat-pr00-1',
-    lineId: 'pr00',
+    lineId: 'prog-universal',
     level: 'L2',
     category: '正規表達式拆解',
     title: '密碼強度驗證 Regex 逐段讀法',
@@ -177,7 +177,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR01 Python
   {
     id: 'pat-pr01-1',
-    lineId: 'pr01',
+    lineId: 'python',
     level: 'L2',
     category: '推導式＋海象運算子',
     title: '一行過濾並重用計算結果',
@@ -195,7 +195,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR02 TS/JS
   {
     id: 'pat-pr02-1',
-    lineId: 'pr02',
+    lineId: 'typescript',
     level: 'L2',
     category: '空值防禦管線',
     title: '安全取值＋預設值組合技',
@@ -213,7 +213,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR03 Rust
   {
     id: 'pat-pr03-1',
-    lineId: 'pr03',
+    lineId: 'rust',
     level: 'L3',
     category: '泛型＋生命週期＋Result',
     title: '看懂經典 Rust 函式簽名',
@@ -231,7 +231,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR04 Haskell
   {
     id: 'pat-pr04-1',
-    lineId: 'pr04',
+    lineId: 'haskell',
     level: 'L3',
     category: '型別簽名＋組合子',
     title: '從型別簽名反推函式用途',
@@ -249,7 +249,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR05 C/C++
   {
     id: 'pat-pr05-1',
-    lineId: 'pr05',
+    lineId: 'cpp',
     level: 'L2',
     category: '指標與常數參考',
     title: '拆解 C++ 指標、參考與命名空間',
@@ -268,7 +268,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // MA03 Probability & Matrix
   {
     id: 'pat-ma03-1',
-    lineId: 'ma03',
+    lineId: 'prob-stat',
     level: 'L2',
     category: '貝葉斯推論句型',
     title: '讀懂機器學習論文中的後驗正比式',
@@ -287,7 +287,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR06 Go
   {
     id: 'pat-pr06-1',
-    lineId: 'pr06',
+    lineId: 'go',
     level: 'L2',
     category: 'Goroutine 與通道',
     title: '讀懂 Go 並發工作管線',
@@ -306,7 +306,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR07 SQL
   {
     id: 'pat-pr07-1',
-    lineId: 'pr07',
+    lineId: 'sql',
     level: 'L2',
     category: '現代 PostgreSQL 查詢',
     title: '組合 JSON 擷取、型別轉換與模糊比對',
@@ -325,7 +325,7 @@ export const READING_PATTERNS: ReadingPattern[] = [
   // PR08 Shell
   {
     id: 'pat-pr08-1',
-    lineId: 'pr08',
+    lineId: 'shell',
     level: 'L2',
     category: '終端機管線與重導向',
     title: '拆解經典部署與日誌監控指令',

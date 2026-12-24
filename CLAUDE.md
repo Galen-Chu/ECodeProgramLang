@@ -5,12 +5,12 @@ This file provides guidance to Claude Code (and other AI coding assistants) when
 ## Project Overview
 
 SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 420 graded symbols (L1 181 / L2 167 / L3 72), and 83 reading patterns across:
-1. **1番線 Philosophical Logic** (`lg00`–`lg04`)
-2. **2番線 Mathematical Notation** (`ma01`–`ma07`)
-3. **3番線 Programming Languages** (30 lines: `pr00` universal core + 7 evolutionary systems `pr01`–`pr29`; display codes `PR00`–`PR29` follow array order, not id order)
-4. **4番線 Domain-Specific Formal Languages** (`mk01`–`mk10`: BNF, Make/Docker, LaTeX, HTML/XML, DOT/SVG/Mermaid, URL, CSS, XPath/JSONPath, YAML/MD/Cron, Protobuf/GraphQL)
-5. **5番線 Semi-Formal Specialized Notations** (`nf01`–`nf10`: Music, Chemistry, Braille, Morse, Railway Signalling, Chess PGN, IPA, Labanotation, Jianpu Numbered Notation, Xiangqi Notation)
-6. **6番線 Constructed Human Languages** (`cl01`–`cl03`: Esperanto regular word-building, Lojban predicate grammar, Toki Pona minimalist syntax)
+1. **1番線 Philosophical Logic** (`syllogism`, `fol`, `modal`, `proof-theory`, `fuzzy-linear`)
+2. **2番線 Mathematical Notation** (`set-theory`, `analysis`, `prob-stat`, `algebra`, `geometry`, `category`, `math-physics`)
+3. **3番線 Programming Languages** (30 lines: `prog-universal` core + 29 language lines across 7 evolutionary systems, e.g. `python`, `rust`, `lean`, `apl`; display codes `PR00`–`PR29` follow array order)
+4. **4番線 Domain-Specific Formal Languages** (`html-xml`, `css`, `xpath`, `url`, `yaml-markdown`, `bnf`, `tex`, `graph-syntax`, `schema-contract`, `make-docker`)
+5. **5番線 Semi-Formal Specialized Notations** (`staff-notation`, `chemistry`, `braille`, `morse`, `railway-signalling`, `chess-notation`, `ipa`, `labanotation`, `jianpu`, `xiangqi`)
+6. **6番線 Constructed Human Languages** (`esperanto`, `lojban`, `toki-pona`)
 
 ## Tech Stack & Commands
 
@@ -34,7 +34,7 @@ npm run preview  # Preview dist/ bundle
 - `src/types/learning.ts` — Core TypeScript interfaces (`PlatformId`, `ProgSystemId`, `LineConfig`, `SymbolItem`, `ReadingPattern`, `LineHistory`, `HistoricalAncestor`, `UserProgress`).
 - `src/data/` — All curriculum datasets (pure TypeScript modules, zero runtime fetches):
   - `lines.ts` — `PLATFORMS` and chronologically ordered `LINES` (`LINE_MAP`).
-  - `lineage.ts` — `PROG_SYSTEMS`, 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 55 lines.
+  - `lineage.ts` — `PROG_SYSTEMS`, 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
   - `learningTracks.ts` — `LEARNING_TRACKS` (6 cross-platform curated tracks), `LINE_PREREQUISITES`, `getLineDepthBadge`.
   - `symbols*.ts` — Graded (`L1`/`L2`/`L3`) symbol banks split cleanly by platform/wave.
   - `readingPatterns*.ts` — Multi-symbol expression breakdowns ("句型拆解").
@@ -45,8 +45,8 @@ npm run preview  # Preview dist/ bundle
 
 ## Invariants & Conventions
 
-1. **Chronological Ordering**: Every platform and every programming evolutionary system in `src/data/lines.ts` MUST remain strictly ordered by historical origin year (except `ma01` Set Theory, which sits first on Platform 2 as the Bourbaki foundational grammar and documents this explicitly in `LINE_HISTORY.ma01`, and `pr00` Universal Core at the head of Platform 3). Every `LineConfig` must include a `yearBadge` and a matching entry in `LINE_HISTORY`.
-2. **Stable Line IDs**: Never change existing `line.id` values (e.g. `lg01`, `ma03`, `mk04`) because `SymbolItem.lineId`, `confusables[].targetId`, and users' `localStorage` mastery data reference them. Use `line.code` for display numbering (`LG01`, `MA05`, `MK06`).
+1. **Chronological Ordering**: Every platform and every programming evolutionary system in `src/data/lines.ts` MUST remain strictly ordered by historical origin year (except `set-theory`, which sits first on Platform 2 as the Bourbaki foundational grammar and documents this explicitly in `LINE_HISTORY['set-theory']`, and `prog-universal` at the head of Platform 3). Every `LineConfig` must include a `yearBadge` and a matching entry in `LINE_HISTORY`.
+2. **Stable Semantic Line IDs**: `line.id` values are permanent, human-readable semantic slugs (e.g. `fol`, `lean`, `braille`, `chess-notation`) because `SymbolItem.lineId`, `ReadingPattern.lineId`, `confusables[].targetId`, `LINE_HISTORY` keys, learning-track references, and users' `localStorage` mastery data all reference them. Never rename or renumber them. Use `line.code` for display numbering (`LG01`, `MA05`, `MK06`) — id and code are intentionally decoupled: code follows chronological display order, id names the subject.
 3. **Tailwind v4 Safety**: Never construct dynamic Tailwind classes like ``bg-${accent}-500``. Always read static class bundles from `ACCENT_STYLES` in `src/utils/accent.ts`.
 4. **KaTeX Safety**: Every `latex` string and KaTeX `example.expr` must render cleanly with KaTeX (`0` `.katex-error` nodes). Note that KaTeX does not bundle `mhchem` (`\ce{}`), so chemical equations use standard `\mathrm{...}`, `\xrightleftharpoons`, and `{}^A_Z`.
 5. **No `eval` in Labs**: `src/utils/logicParser.ts` uses an explicit tokenizer + recursive-descent AST evaluator; keep all user-input parsers sandboxed and bounded (max 4 propositional variables = 16 rows; Regex loop guards against zero-length matches).

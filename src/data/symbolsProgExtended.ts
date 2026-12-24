@@ -3,8 +3,8 @@ import type { SymbolItem } from '../types/learning';
 export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
   // ==================== PR09: Verilog / HDL 硬體描述線 ====================
   {
-    id: 'pr09-nonblocking',
-    lineId: 'pr09',
+    id: 'verilog-nonblocking',
+    lineId: 'verilog',
     symbol: '<=',
     altSymbols: ['= (阻塞)'],
     unicode: 'U+003C U+003D',
@@ -29,8 +29,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr09-bit-literal',
-    lineId: 'pr09',
+    id: 'verilog-bit-literal',
+    lineId: 'verilog',
     symbol: "4'b1010",
     altSymbols: ["8'hFF", "32'd0"],
     unicode: 'U+0027',
@@ -51,8 +51,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr09-bus-concat',
-    lineId: 'pr09',
+    id: 'verilog-bus-concat',
+    lineId: 'verilog',
     symbol: '{a, b} / {4{a}}',
     unicode: 'U+007B U+007D',
     renderMode: 'code',
@@ -75,8 +75,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'pr09-posedge',
-    lineId: 'pr09',
+    id: 'verilog-posedge',
+    lineId: 'verilog',
     symbol: '@(posedge clk)',
     unicode: 'U+0040',
     renderMode: 'code',
@@ -96,8 +96,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr09-case-eq',
-    lineId: 'pr09',
+    id: 'verilog-case-eq',
+    lineId: 'verilog',
     symbol: '=== / &bus',
     unicode: 'U+003D U+003D U+003D',
     renderMode: 'code',
@@ -119,8 +119,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR10: 組合語言與韌體位元線 ====================
   {
-    id: 'pr10-bit-set',
-    lineId: 'pr10',
+    id: 'assembly-bit-set',
+    lineId: 'assembly',
     symbol: '|= (1U << n)',
     unicode: 'U+007C U+003D',
     renderMode: 'code',
@@ -140,8 +140,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr10-bit-clear',
-    lineId: 'pr10',
+    id: 'assembly-bit-clear',
+    lineId: 'assembly',
     symbol: '&= ~(1U << n)',
     unicode: 'U+0026 U+003D U+007E',
     renderMode: 'code',
@@ -161,8 +161,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr10-hex-mmio',
-    lineId: 'pr10',
+    id: 'assembly-hex-mmio',
+    lineId: 'assembly',
     symbol: '0x4002_0000',
     altSymbols: ['0b1010'],
     unicode: 'U+0030 U+0078',
@@ -183,8 +183,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr10-asm-addr',
-    lineId: 'pr10',
+    id: 'assembly-asm-addr',
+    lineId: 'assembly',
     symbol: '[R0, #4]',
     altSymbols: ['(%rax)', '#0x10'],
     unicode: 'U+005B U+005D',
@@ -205,8 +205,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr10-asm-label',
-    lineId: 'pr10',
+    id: 'assembly-asm-label',
+    lineId: 'assembly',
     symbol: 'loop: / ;',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -228,8 +228,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR11: Java / C# 物件導向線 ====================
   {
-    id: 'pr11-annotation',
-    lineId: 'pr11',
+    id: 'java-csharp-annotation',
+    lineId: 'java-csharp',
     symbol: '@Override / [Attr]',
     unicode: 'U+0040',
     renderMode: 'code',
@@ -249,8 +249,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr11-method-ref',
-    lineId: 'pr11',
+    id: 'java-csharp-method-ref',
+    lineId: 'java-csharp',
     symbol: 'Class::method',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -269,12 +269,12 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '將串流中每個名字透過方法參考轉為大寫，再逐一傳給 println 印出。',
     },
     confusables: [
-      { symbol: ':: (C++/Rust)', targetId: 'pr05-scope', diff: 'C++/Rust 的 :: 是靜態命名空間解析；Java 的 :: 專用來把方法轉成函式介面實例。' },
+      { symbol: ':: (C++/Rust)', targetId: 'cpp-scope', diff: 'C++/Rust 的 :: 是靜態命名空間解析；Java 的 :: 專用來把方法轉成函式介面實例。' },
     ],
   },
   {
-    id: 'pr11-wildcard',
-    lineId: 'pr11',
+    id: 'java-csharp-wildcard',
+    lineId: 'java-csharp',
     symbol: '? extends T / ? super T',
     unicode: 'U+003F',
     renderMode: 'code',
@@ -294,8 +294,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr11-csharp-expr',
-    lineId: 'pr11',
+    id: 'java-csharp-csharp-expr',
+    lineId: 'java-csharp',
     symbol: '=> / ??=',
     unicode: 'U+003D U+003E',
     renderMode: 'code',
@@ -317,8 +317,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR12: Lisp / Scheme 括號同像線 ====================
   {
-    id: 'pr12-sexpr',
-    lineId: 'pr12',
+    id: 'lisp-sexpr',
+    lineId: 'lisp',
     symbol: '(op a b)',
     unicode: 'U+0028 U+0029',
     renderMode: 'code',
@@ -338,8 +338,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr12-quote',
-    lineId: 'pr12',
+    id: 'lisp-quote',
+    lineId: 'lisp',
     symbol: "'(a b c)",
     unicode: 'U+0027',
     renderMode: 'code',
@@ -359,8 +359,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr12-quasiquote',
-    lineId: 'pr12',
+    id: 'lisp-quasiquote',
+    lineId: 'lisp',
     symbol: '` / , / ,@',
     unicode: 'U+0060 / U+002C',
     renderMode: 'code',
@@ -380,8 +380,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr12-lambda',
-    lineId: 'pr12',
+    id: 'lisp-lambda',
+    lineId: 'lisp',
     symbol: '(lambda (x) ...)',
     unicode: 'U+03BB',
     renderMode: 'code',
@@ -403,8 +403,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR13: Prolog 邏輯推論線 ====================
   {
-    id: 'pr13-neck',
-    lineId: 'pr13',
+    id: 'prolog-neck',
+    lineId: 'prolog',
     symbol: ':-',
     unicode: 'U+003A U+002D',
     renderMode: 'code',
@@ -423,12 +423,12 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '事實：蘇格拉底是人；規則：若 X 是人，則 X 必有一死。',
     },
     confusables: [
-      { symbol: ':=', targetId: 'pr01-walrus', diff: ':= 是賦值／定義；Prolog 的 :- 是邏輯推論的「若（←）」。' },
+      { symbol: ':=', targetId: 'python-walrus', diff: ':= 是賦值／定義；Prolog 的 :- 是邏輯推論的「若（←）」。' },
     ],
   },
   {
-    id: 'pr13-and-or',
-    lineId: 'pr13',
+    id: 'prolog-and-or',
+    lineId: 'prolog',
     symbol: ', / ;',
     unicode: 'U+002C / U+003B',
     renderMode: 'code',
@@ -448,8 +448,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr13-query-unify',
-    lineId: 'pr13',
+    id: 'prolog-query-unify',
+    lineId: 'prolog',
     symbol: '?- / =',
     unicode: 'U+003F U+002D',
     renderMode: 'code',
@@ -469,8 +469,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr13-list-cut',
-    lineId: 'pr13',
+    id: 'prolog-list-cut',
+    lineId: 'prolog',
     symbol: '[H|T] / !',
     unicode: 'U+007C / U+0021',
     renderMode: 'code',
@@ -492,8 +492,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR14: R 統計與資料分析線 ====================
   {
-    id: 'pr14-left-assign',
-    lineId: 'pr14',
+    id: 'r-lang-left-assign',
+    lineId: 'r-lang',
     symbol: '<-',
     unicode: 'U+003C U+002D',
     renderMode: 'code',
@@ -512,12 +512,12 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '建立數值向量存入 scores，再計算平均值存入 avg（其中 na.rm = TRUE 是具名參數）。',
     },
     confusables: [
-      { symbol: '<- (Go)', targetId: 'pr06-chan-arrow', diff: '在 Go 中 <- 是並發通道收發；在 R 中 <- 是一般變數賦值。' },
+      { symbol: '<- (Go)', targetId: 'go-chan-arrow', diff: '在 Go 中 <- 是並發通道收發；在 R 中 <- 是一般變數賦值。' },
     ],
   },
   {
-    id: 'pr14-formula',
-    lineId: 'pr14',
+    id: 'r-lang-formula',
+    lineId: 'r-lang',
     symbol: 'y ~ x1 + x2',
     unicode: 'U+007E',
     renderMode: 'code',
@@ -537,8 +537,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr14-pipe-dollar',
-    lineId: 'pr14',
+    id: 'r-lang-pipe-dollar',
+    lineId: 'r-lang',
     symbol: '|> / %>% / $',
     unicode: 'U+007C U+003E',
     renderMode: 'code',
@@ -558,8 +558,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr14-matmul-in',
-    lineId: 'pr14',
+    id: 'r-lang-matmul-in',
+    lineId: 'r-lang',
     symbol: '%*% / %in%',
     unicode: 'U+0025',
     renderMode: 'code',
@@ -581,8 +581,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR15: Swift 現代安全應用線 ====================
   {
-    id: 'pr15-optional',
-    lineId: 'pr15',
+    id: 'swift-optional',
+    lineId: 'swift',
     symbol: 'T? / ?. / ?? / !',
     unicode: 'U+003F',
     renderMode: 'code',
@@ -602,8 +602,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr15-range',
-    lineId: 'pr15',
+    id: 'swift-range',
+    lineId: 'swift',
     symbol: '... / ..<',
     unicode: 'U+002E U+002E U+003C',
     renderMode: 'code',
@@ -622,12 +622,12 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '走訪從 0 到陣列長度減 1 的索引；下方建立 90 到 100 的全閉分數區間。',
     },
     confusables: [
-      { symbol: '.. / ..= (Rust)', targetId: 'pr03-range', diff: 'Rust 半開寫 ..、全閉寫 ..=；Swift 半開寫 ..<、全閉寫 ...。' },
+      { symbol: '.. / ..= (Rust)', targetId: 'rust-range', diff: 'Rust 半開寫 ..、全閉寫 ..=；Swift 半開寫 ..<、全閉寫 ...。' },
     ],
   },
   {
-    id: 'pr15-shorthand',
-    lineId: 'pr15',
+    id: 'swift-shorthand',
+    lineId: 'swift',
     symbol: '$0, $1',
     unicode: 'U+0024 U+0030',
     renderMode: 'code',
@@ -647,8 +647,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr15-inout',
-    lineId: 'pr15',
+    id: 'swift-inout',
+    lineId: 'swift',
     symbol: '&x (inout)',
     unicode: 'U+0026',
     renderMode: 'code',
@@ -670,8 +670,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
 
   // ==================== PR16: Rattle 形式驗證合約線 (2026) ====================
   {
-    id: 'pr16-requires',
-    lineId: 'pr16',
+    id: 'rattle-requires',
+    lineId: 'rattle',
     symbol: 'requires',
     unicode: 'U+0072',
     renderMode: 'code',
@@ -691,8 +691,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr16-ensures',
-    lineId: 'pr16',
+    id: 'rattle-ensures',
+    lineId: 'rattle',
     symbol: 'ensures',
     unicode: 'U+0065',
     renderMode: 'code',
@@ -712,8 +712,8 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr16-hoare-quant',
-    lineId: 'pr16',
+    id: 'rattle-hoare-quant',
+    lineId: 'rattle',
     symbol: 'forall / exists',
     altSymbols: ['∀ / ∃'],
     unicode: 'U+2200',
@@ -733,12 +733,12 @@ export const PROG_EXTENDED_SYMBOLS: SymbolItem[] = [
       readingZh: '數學合約斷言：對輸出陣列任意兩個位置 i < j，必滿足 out[i] <= out[j]（證明已完整排序）。',
     },
     confusables: [
-      { symbol: '==>', targetId: 'lg01-double-implies', diff: '許多形式驗證語言用 ==> 代表規格中的邏輯蘊涵（→），區別於一般比較運算子。' },
+      { symbol: '==>', targetId: 'fol-double-implies', diff: '許多形式驗證語言用 ==> 代表規格中的邏輯蘊涵（→），區別於一般比較運算子。' },
     ],
   },
   {
-    id: 'pr16-invariant',
-    lineId: 'pr16',
+    id: 'rattle-invariant',
+    lineId: 'rattle',
     symbol: 'invariant',
     unicode: 'U+0069',
     renderMode: 'code',

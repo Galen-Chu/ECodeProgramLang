@@ -3,7 +3,7 @@ import type { ReadingPattern } from '../types/learning';
 export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   {
     id: 'pat-pr09-1',
-    lineId: 'pr09',
+    lineId: 'verilog',
     level: 'L2',
     category: '時序硬體電路',
     title: '讀懂 SystemVerilog 同步計數器區塊',
@@ -19,7 +19,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr10-1',
-    lineId: 'pr10',
+    lineId: 'assembly',
     level: 'L2',
     category: '韌體暫存器位元操作',
     title: '一行清除舊位元並寫入新模式欄位',
@@ -35,7 +35,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr11-1',
-    lineId: 'pr11',
+    lineId: 'java-csharp',
     level: 'L2',
     category: 'Java 現代 Stream + 方法參考',
     title: '讀懂泛型邊界與雙冒號串流處理',
@@ -51,7 +51,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr12-1',
-    lineId: 'pr12',
+    lineId: 'lisp',
     level: 'L2',
     category: 'Lisp 高階與同像性',
     title: '從內往外讀懂 Lisp 巢狀 S-運算式',
@@ -67,7 +67,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr13-1',
-    lineId: 'pr13',
+    lineId: 'prolog',
     level: 'L2',
     category: 'Prolog 遞迴邏輯規則',
     title: '兩行規則定義任意深度的「祖先關係」',
@@ -83,7 +83,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr14-1',
-    lineId: 'pr14',
+    lineId: 'r-lang',
     level: 'L2',
     category: 'R 資料管線與統計模型',
     title: '串聯資料清理與線性迴歸公式',
@@ -99,7 +99,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr15-1',
-    lineId: 'pr15',
+    lineId: 'swift',
     level: 'L2',
     category: 'Swift Optional + 尾隨閉包',
     title: '讀懂安全解包與 $0 精簡串接',
@@ -115,7 +115,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-pr16-1',
-    lineId: 'pr16',
+    lineId: 'rattle',
     level: 'L3',
     category: 'Rattle 編譯期形式驗證合約',
     title: '讀懂二分搜尋的數學規格合約',
@@ -131,7 +131,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk01-1',
-    lineId: 'mk01',
+    lineId: 'html-xml',
     level: 'L1',
     category: 'HTML / XML 樹狀文件',
     title: '讀懂標籤屬性與實體跳脫',
@@ -147,7 +147,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk02-1',
-    lineId: 'mk02',
+    lineId: 'css',
     level: 'L2',
     category: 'CSS 複合選擇器',
     title: '由右往左拆解複雜 CSS 選擇器',
@@ -163,7 +163,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk03-1',
-    lineId: 'mk03',
+    lineId: 'xpath',
     level: 'L2',
     category: 'XPath DOM 樹查詢',
     title: '跨層搜尋＋屬性述詞精準定位',
@@ -179,7 +179,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk04-1',
-    lineId: 'mk04',
+    lineId: 'url',
     level: 'L1',
     category: 'RFC 3986 完整網址拆解',
     title: '逐段解構標準 URL 五大組成',
@@ -196,7 +196,7 @@ export const EXTENDED_READING_PATTERNS: ReadingPattern[] = [
   },
   {
     id: 'pat-mk05-1',
-    lineId: 'mk05',
+    lineId: 'yaml-markdown',
     level: 'L2',
     category: 'CI/CD YAML + Cron 實戰',
     title: '結合 YAML 區塊與 Cron 排程的工作流設定',

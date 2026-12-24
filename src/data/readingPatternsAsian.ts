@@ -2,8 +2,8 @@ import type { ReadingPattern } from '../types/learning';
 
 export const ASIAN_READING_PATTERNS: ReadingPattern[] = [
   {
-    id: 'nf09-pattern-song',
-    lineId: 'nf09',
+    id: 'jianpu-pattern-song',
+    lineId: 'jianpu',
     level: 'L1',
     category: '簡譜判讀',
     title: '簡譜一行判讀：小星星的開頭',
@@ -20,8 +20,8 @@ export const ASIAN_READING_PATTERNS: ReadingPattern[] = [
     tip: '簡譜把音高（數字＋點）、時值（線）、休止（0）、調（1=）全部拆成獨立頻道——每個記號只管一件事，組合即成譜。這是「正交設計」在記譜法上的完美示範。',
   },
   {
-    id: 'nf10-pattern-game',
-    lineId: 'nf10',
+    id: 'xiangqi-pattern-game',
+    lineId: 'xiangqi',
     level: 'L2',
     category: '棋譜判讀',
     title: '象棋開局判讀：中炮過河車對屏風馬',

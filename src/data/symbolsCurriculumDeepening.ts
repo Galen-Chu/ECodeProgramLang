@@ -7,10 +7,10 @@ import type { SymbolItem } from '../types/learning';
  * L1/L2/L3 filtering, rich flashcards, and standalone 4-option quizzes.
  */
 export const DEEPENING_SYMBOLS: SymbolItem[] = [
-  // ==================== mk06 (BNF/EBNF: 2 -> 6) ====================
+  // = bnf (BNF/EBNF: 2 -> 6) ====================
   {
-    id: 'mk06-terminal',
-    lineId: 'mk06',
+    id: 'bnf-terminal',
+    lineId: 'bnf',
     symbol: '"lit" / \'a\'..\'z\'',
     unicode: 'U+0022',
     renderMode: 'code',
@@ -30,8 +30,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk06-group-except',
-    lineId: 'mk06',
+    id: 'bnf-group-except',
+    lineId: 'bnf',
     symbol: '( ... ) / - (排除)',
     unicode: 'U+0028 U+0029',
     renderMode: 'code',
@@ -51,8 +51,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk06-ebnf-regex',
-    lineId: 'mk06',
+    id: 'bnf-ebnf-regex',
+    lineId: 'bnf',
     symbol: '* / + / ? (W3C EBNF)',
     unicode: 'U+002A',
     renderMode: 'code',
@@ -72,8 +72,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk06-abnf',
-    lineId: 'mk06',
+    id: 'bnf-abnf',
+    lineId: 'bnf',
     symbol: '1*DIGIT / %x20 (ABNF)',
     unicode: 'U+0025',
     renderMode: 'code',
@@ -93,10 +93,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk08 (DOT/SVG/Mermaid: 2 -> 6) ====================
+  // = graph-syntax (DOT/SVG/Mermaid: 2 -> 6) ====================
   {
-    id: 'mk08-subgraph',
-    lineId: 'mk08',
+    id: 'graph-syntax-subgraph',
+    lineId: 'graph-syntax',
     symbol: 'subgraph ... end',
     unicode: 'U+007B',
     renderMode: 'code',
@@ -116,8 +116,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk08-dot-attr',
-    lineId: 'mk08',
+    id: 'graph-syntax-dot-attr',
+    lineId: 'graph-syntax',
     symbol: '[label="..." shape=box]',
     unicode: 'U+005B U+005D',
     renderMode: 'code',
@@ -137,8 +137,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk08-svg-hv',
-    lineId: 'mk08',
+    id: 'graph-syntax-svg-hv',
+    lineId: 'graph-syntax',
     symbol: 'H x / V y / m l (相對小寫)',
     unicode: 'U+0048 / U+0056',
     renderMode: 'code',
@@ -158,8 +158,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk08-svg-qa',
-    lineId: 'mk08',
+    id: 'graph-syntax-svg-qa',
+    lineId: 'graph-syntax',
     symbol: 'Q (二次貝茲) / A (橢圓弧)',
     unicode: 'U+0051 / U+0041',
     renderMode: 'code',
@@ -179,10 +179,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk09 (Protobuf/GraphQL: 2 -> 6) ====================
+  // = schema-contract (Protobuf/GraphQL: 2 -> 6) ====================
   {
-    id: 'mk09-proto-oneof',
-    lineId: 'mk09',
+    id: 'schema-contract-proto-oneof',
+    lineId: 'schema-contract',
     symbol: 'oneof / map<K, V>',
     unicode: 'U+003C',
     renderMode: 'code',
@@ -202,8 +202,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk09-proto-reserved',
-    lineId: 'mk09',
+    id: 'schema-contract-proto-reserved',
+    lineId: 'schema-contract',
     symbol: 'reserved 2, 9 to 11; / enum',
     unicode: 'U+003B',
     renderMode: 'code',
@@ -223,8 +223,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk09-gql-ops',
-    lineId: 'mk09',
+    id: 'schema-contract-gql-ops',
+    lineId: 'schema-contract',
     symbol: 'query / mutation / subscription',
     unicode: 'U+007B',
     renderMode: 'code',
@@ -244,8 +244,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk09-gql-union',
-    lineId: 'mk09',
+    id: 'schema-contract-gql-union',
+    lineId: 'schema-contract',
     symbol: 'union Search = A | B / ... on A',
     unicode: 'U+007C',
     renderMode: 'code',
@@ -265,10 +265,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk10 (Make/Docker: 3 -> 6) ====================
+  // = make-docker (Make/Docker: 3 -> 6) ====================
   {
-    id: 'mk10-make-assign',
-    lineId: 'mk10',
+    id: 'make-docker-make-assign',
+    lineId: 'make-docker',
     symbol: ':= vs = vs ?=',
     unicode: 'U+003A U+003D',
     renderMode: 'code',
@@ -288,8 +288,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk10-make-prefix',
-    lineId: 'mk10',
+    id: 'make-docker-make-prefix',
+    lineId: 'make-docker',
     symbol: '@cmd / -cmd',
     unicode: 'U+0040 / U+002D',
     renderMode: 'code',
@@ -309,8 +309,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk10-docker-args',
-    lineId: 'mk10',
+    id: 'make-docker-docker-args',
+    lineId: 'make-docker',
     symbol: 'ARG / ENV / COPY --from=',
     unicode: 'U+002D U+002D',
     renderMode: 'code',
@@ -330,10 +330,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk07 (TeX/LaTeX: 3 -> 6) ====================
+  // = tex (TeX/LaTeX: 3 -> 6) ====================
   {
-    id: 'mk07-leftright',
-    lineId: 'mk07',
+    id: 'tex-leftright',
+    lineId: 'tex',
     symbol: '\\left( ... \\right)',
     unicode: 'U+005C',
     renderMode: 'code',
@@ -353,8 +353,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk07-mathfonts',
-    lineId: 'mk07',
+    id: 'tex-mathfonts',
+    lineId: 'tex',
     symbol: '\\mathbb / \\mathcal / \\mathbf',
     unicode: 'U+211D',
     renderMode: 'code',
@@ -374,8 +374,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk07-comment-pkg',
-    lineId: 'mk07',
+    id: 'tex-comment-pkg',
+    lineId: 'tex',
     symbol: '% / \\usepackage / ~',
     unicode: 'U+0025 / U+007E',
     renderMode: 'code',
@@ -395,10 +395,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== mk03 (XPath/JSONPath: 3 -> 6) ====================
+  // = xpath (XPath/JSONPath: 3 -> 6) ====================
   {
-    id: 'mk03-dot-wild',
-    lineId: 'mk03',
+    id: 'xpath-dot-wild',
+    lineId: 'xpath',
     symbol: '. / .. / * / @*',
     unicode: 'U+002E U+002E',
     renderMode: 'code',
@@ -418,8 +418,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk03-axes',
-    lineId: 'mk03',
+    id: 'xpath-axes',
+    lineId: 'xpath',
     symbol: 'ancestor:: / following-sibling::',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -439,8 +439,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'mk03-jp-filter',
-    lineId: 'mk03',
+    id: 'xpath-jp-filter',
+    lineId: 'xpath',
     symbol: '[?(@.k == v)] / [0:3]',
     unicode: 'U+003F',
     renderMode: 'code',
@@ -460,10 +460,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr17 (VHDL: 3 -> 6) ====================
+  // = vhdl (VHDL: 3 -> 6) ====================
   {
-    id: 'pr17-rising',
-    lineId: 'pr17',
+    id: 'vhdl-rising',
+    lineId: 'vhdl',
     symbol: "rising_edge(clk) / clk'event",
     unicode: 'U+0027',
     renderMode: 'code',
@@ -483,8 +483,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr17-entity-arch',
-    lineId: 'pr17',
+    id: 'vhdl-entity-arch',
+    lineId: 'vhdl',
     symbol: 'entity ... / architecture ... of',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -504,8 +504,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr17-when-else',
-    lineId: 'pr17',
+    id: 'vhdl-when-else',
+    lineId: 'vhdl',
     symbol: 'when ... else / with ... select',
     unicode: 'U+003C',
     renderMode: 'code',
@@ -525,10 +525,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr19 (Kotlin: 3 -> 6) ====================
+  // = kotlin (Kotlin: 3 -> 6) ====================
   {
-    id: 'pr19-scope-let',
-    lineId: 'pr19',
+    id: 'kotlin-scope-let',
+    lineId: 'kotlin',
     symbol: '?.let { ... } / apply { ... }',
     unicode: 'U+003F U+002E',
     renderMode: 'code',
@@ -548,8 +548,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr19-member-ref',
-    lineId: 'pr19',
+    id: 'kotlin-member-ref',
+    lineId: 'kotlin',
     symbol: 'Class::prop / ::fn',
     unicode: 'U+003A U+003A',
     renderMode: 'code',
@@ -569,8 +569,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr19-destruct-when',
-    lineId: 'pr19',
+    id: 'kotlin-destruct-when',
+    lineId: 'kotlin',
     symbol: 'val (a, b) = x / when (x) { -> }',
     unicode: 'U+002D U+003E',
     renderMode: 'code',
@@ -590,10 +590,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr20 (Erlang/Elixir: 3 -> 6) ====================
+  // = erlang-elixir (Erlang/Elixir: 3 -> 6) ====================
   {
-    id: 'pr20-cons',
-    lineId: 'pr20',
+    id: 'erlang-elixir-cons',
+    lineId: 'erlang-elixir',
     symbol: '[head | tail]',
     unicode: 'U+007C',
     renderMode: 'code',
@@ -613,8 +613,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr20-map',
-    lineId: 'pr20',
+    id: 'erlang-elixir-map',
+    lineId: 'erlang-elixir',
     symbol: '%{k: v} / %{m | k: new}',
     unicode: 'U+0025 U+007B',
     renderMode: 'code',
@@ -634,8 +634,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr20-guard',
-    lineId: 'pr20',
+    id: 'erlang-elixir-guard',
+    lineId: 'erlang-elixir',
     symbol: 'when (Guard) / ->',
     unicode: 'U+002D U+003E',
     renderMode: 'code',
@@ -655,10 +655,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr21 (Lean 4: 3 -> 6) ====================
+  // = lean (Lean 4: 3 -> 6) ====================
   {
-    id: 'pr21-inductive',
-    lineId: 'pr21',
+    id: 'lean-inductive',
+    lineId: 'lean',
     symbol: 'inductive ... | ctor',
     unicode: 'U+007C',
     renderMode: 'code',
@@ -678,8 +678,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr21-tactics',
-    lineId: 'pr21',
+    id: 'lean-tactics',
+    lineId: 'lean',
     symbol: 'rw [h] / simp / omega',
     unicode: 'U+005B U+005D',
     renderMode: 'code',
@@ -699,8 +699,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr21-implicit',
-    lineId: 'pr21',
+    id: 'lean-implicit',
+    lineId: 'lean',
     symbol: '{α : Type} / [Ord α]',
     unicode: 'U+007B U+005B',
     renderMode: 'code',
@@ -720,10 +720,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== pr22 (Julia: 3 -> 6) ====================
+  // = julia (Julia: 3 -> 6) ====================
   {
-    id: 'pr22-pipe-comp',
-    lineId: 'pr22',
+    id: 'julia-pipe-comp',
+    lineId: 'julia',
     symbol: '|> / ∘',
     unicode: 'U+2218',
     renderMode: 'code',
@@ -743,8 +743,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr22-macro',
-    lineId: 'pr22',
+    id: 'julia-macro',
+    lineId: 'julia',
     symbol: '@time / @threads / :expr',
     unicode: 'U+0040',
     renderMode: 'code',
@@ -764,8 +764,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'pr22-range-comp',
-    lineId: 'pr22',
+    id: 'julia-range-comp',
+    lineId: 'julia',
     symbol: '1:2:9 / [x^2 for x in 1:5]',
     unicode: 'U+003A',
     renderMode: 'code',
@@ -785,10 +785,10 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf05 (棋譜 PGN/圍棋: 3 -> 6) ====================
+  // = chess-notation (棋譜 PGN/圍棋: 3 -> 6) ====================
   {
-    id: 'nf05-disambig',
-    lineId: 'nf05',
+    id: 'chess-notation-disambig',
+    lineId: 'chess-notation',
     symbol: 'Nbd2 / R1e2 / e.p.',
     unicode: 'U+002E',
     renderMode: 'code',
@@ -808,8 +808,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf05-pgn-result',
-    lineId: 'nf05',
+    id: 'chess-notation-pgn-result',
+    lineId: 'chess-notation',
     symbol: '[Event "..."] / 1-0 / 1/2-1/2',
     unicode: 'U+005B U+005D',
     renderMode: 'code',
@@ -829,8 +829,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'nf05-go-coord',
-    lineId: 'nf05',
+    id: 'chess-notation-go-coord',
+    lineId: 'chess-notation',
     symbol: 'D4 / Q16 / K10 (圍棋座標)',
     unicode: 'U+0044',
     renderMode: 'code',
@@ -852,8 +852,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
 
   // ==================== Core Logic & Math Deepening (4 -> 6 each) ====================
   {
-    id: 'lg00-valid-sound',
-    lineId: 'lg00',
+    id: 'syllogism-valid-sound',
+    lineId: 'syllogism',
     symbol: 'Valid vs Sound',
     latex: '\\text{有效 (Valid)} \\quad\\text{vs}\\quad \\text{健全 (Sound)}',
     unicode: 'U+2713',
@@ -874,8 +874,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg00-conversion',
-    lineId: 'lg00',
+    id: 'syllogism-conversion',
+    lineId: 'syllogism',
     symbol: 'SeP ⇔ PeS / SiP ⇔ PiS',
     latex: 'SeP \\iff PeS,\\qquad SiP \\iff PiS,\\qquad SaP \\not\\Rightarrow PaS',
     unicode: 'U+21D4',
@@ -896,8 +896,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma05-homeo-laplace',
-    lineId: 'ma05',
+    id: 'geometry-homeo-laplace',
+    lineId: 'geometry',
     symbol: 'X ≈ Y (同胚) / Δf = ∇²f',
     latex: 'X \\cong_{\\text{top}} Y,\\qquad \\Delta f = \\nabla^2 f = \\nabla \\cdot (\\nabla f)',
     unicode: 'U+0394',
@@ -918,8 +918,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma05-sim-cong',
-    lineId: 'ma05',
+    id: 'geometry-sim-cong',
+    lineId: 'geometry',
     symbol: '△ABC ≅ △DEF / ∼',
     latex: '\\triangle ABC \\cong \\triangle DEF,\\qquad \\triangle ABC \\sim \\triangle A\'B\'C\'',
     unicode: 'U+25B3 / U+2245',
@@ -940,8 +940,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma04-ker-im',
-    lineId: 'ma04',
+    id: 'algebra-ker-im',
+    lineId: 'algebra',
     symbol: 'ker(φ) / im(φ)',
     latex: '\\ker(\\varphi) = \\varphi^{-1}(e_H),\\quad \\operatorname{im}(\\varphi) = \\varphi(G)',
     unicode: 'U+03C6',
@@ -962,8 +962,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma04-semidirect',
-    lineId: 'ma04',
+    id: 'algebra-semidirect',
+    lineId: 'algebra',
     symbol: 'G × H / N ⋊ H',
     latex: 'G \\times H,\\qquad N \\rtimes H',
     unicode: 'U+22CA',
@@ -984,8 +984,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma06-little-o',
-    lineId: 'ma06',
+    id: 'category-little-o',
+    lineId: 'category',
     symbol: 'o(n) / ω(n)',
     latex: 'f(n) = o(g(n)),\\qquad f(n) = \\omega(g(n))',
     unicode: 'U+03C9',
@@ -1006,8 +1006,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma06-morphism',
-    lineId: 'ma06',
+    id: 'category-morphism',
+    lineId: 'category',
     symbol: 'Hom(A, B) / id_A',
     latex: '\\operatorname{Hom}_{\\mathcal{C}}(A, B),\\quad \\mathrm{id}_A : A \\to A',
     unicode: 'U+2192',
@@ -1028,8 +1028,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma07-laplace-delta',
-    lineId: 'ma07',
+    id: 'math-physics-laplace-delta',
+    lineId: 'math-physics',
     symbol: 'ℒ{f}(s) / δ(t)',
     latex: '\\mathcal{L}\\{f\\}(s) = \\int_0^\\infty f(t)e^{-st}\\,dt,\\quad \\delta(t)',
     unicode: 'U+2112',
@@ -1050,8 +1050,8 @@ export const DEEPENING_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma07-dagger',
-    lineId: 'ma07',
+    id: 'math-physics-dagger',
+    lineId: 'math-physics',
     symbol: 'Â† (厄米共軛)',
     latex: '\\hat{A}^\\dagger = (\\hat{A}^*)^{\\mathsf{T}},\\qquad \\hat{H}^\\dagger = \\hat{H}',
     unicode: 'U+2020',
