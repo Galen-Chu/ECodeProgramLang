@@ -1,10 +1,22 @@
 import { useState } from 'react';
-import { Code2, FlaskConical, Swords, Table2, TrainFront } from 'lucide-react';
+import {
+  Code2,
+  FlaskConical,
+  Keyboard,
+  Swords,
+  Table2,
+  TrainFront,
+} from 'lucide-react';
 import { ConfusableDuelLab } from './labs/ConfusableDuelLab';
 import { RegexTesterLab } from './labs/RegexTesterLab';
 import { TruthTableLab } from './labs/TruthTableLab';
+import { TypingLab } from './labs/TypingLab';
 
-export type LabTabId = 'truth-table' | 'regex' | 'confusable-duel';
+export type LabTabId =
+  | 'truth-table'
+  | 'regex'
+  | 'confusable-duel'
+  | 'typing';
 
 interface LabsHubViewProps {
   initialTab?: LabTabId;
@@ -37,6 +49,12 @@ export function LabsHubView({
       label: '易混淆符號對決',
       desc: '跨領域近親符號專項測驗',
       icon: Swords,
+    },
+    {
+      id: 'typing',
+      label: '符號打字練習室',
+      desc: '打 Unicode 符號或 LaTeX 指令',
+      icon: Keyboard,
     },
   ];
 
@@ -92,6 +110,7 @@ export function LabsHubView({
         {tab === 'truth-table' && <TruthTableLab />}
         {tab === 'regex' && <RegexTesterLab />}
         {tab === 'confusable-duel' && <ConfusableDuelLab onEarnXp={onEarnXp} />}
+        {tab === 'typing' && <TypingLab onEarnXp={onEarnXp} />}
       </main>
     </div>
   );

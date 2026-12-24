@@ -40,7 +40,7 @@ npm run preview  # Preview dist/ bundle
   - `readingPatterns*.ts` — Multi-symbol expression breakdowns ("句型拆解").
   - `index.ts` — Aggregates `ALL_SYMBOLS`, `SYMBOL_MAP`, and `READING_PATTERNS`.
 - `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
-- `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`).
+- `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`, `TypingLab`).
 - `src/utils/` — `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API).
 
 ## Invariants & Conventions

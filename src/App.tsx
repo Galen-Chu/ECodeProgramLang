@@ -41,7 +41,12 @@ type AppView =
   | { type: 'tracks' };
 
 const ATLAS_TABS: AtlasTab[] = ['spectrum', 'lineage', 'domain-formal'];
-const LAB_TABS: LabTabId[] = ['truth-table', 'regex', 'confusable-duel'];
+const LAB_TABS: LabTabId[] = [
+  'truth-table',
+  'regex',
+  'confusable-duel',
+  'typing',
+];
 
 // 以 location.hash 承載視圖狀態：可分享深連結、支援瀏覽器上一頁／下一頁
 function parseHash(): AppView {

@@ -28,7 +28,7 @@ App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbo
  ├── StationHub.tsx          — Platform/line directory, global symbol search, broadcast ticker
  ├── LearningTracksView.tsx  — 6 cross-platform curated tracks (data: src/data/learningTracks.ts)
  ├── LanguageAtlasView.tsx   — Spectrum guide, 1936–1987 EvolutionTreePanel, Platform 4 inventory
- ├── LabsHubView.tsx         — TruthTableLab, RegexTesterLab, ConfusableDuelLab
+ ├── LabsHubView.tsx         — TruthTableLab, RegexTesterLab, ConfusableDuelLab, TypingLab
  ├── ProgressView.tsx        — XP, level titles, streaks, badges, Mistake Monster pool
  ├── LineClassroom.tsx       — 6-tab classroom per line:
  │    ├── Home               — Mascot, LineHistoryCard, 5-step lesson roadmap, Daily Symbol, L1/L2/L3 mastery bars
