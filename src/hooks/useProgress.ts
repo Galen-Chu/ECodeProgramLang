@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { UserProgress } from '../types/learning';
+import type { ReviewState, UserProgress } from '../types/learning';
 
 const STORAGE_KEY = 'symboline_progress_v1';
 
@@ -22,7 +22,36 @@ const DEFAULT_PROGRESS: UserProgress = {
   perfectQuizzes: 0,
   streakDays: 1,
   lastActiveDate: getTodayStr(),
+  review: {},
 };
+
+function addDays(iso: string, days: number): string {
+  const d = new Date(`${iso}T00:00:00`);
+  d.setDate(d.getDate() + days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/** 答對：間隔倍增（1→2→4→…，上限 64 天），下次到期日＝今天＋新間隔 */
+function nextReviewState(prev: ReviewState | undefined): ReviewState {
+  const interval = prev && prev.interval > 0 ? Math.min(prev.interval * 2, 64) : 1;
+  return { interval, due: addDays(getTodayStr(), interval) };
+}
+
+/** 答錯：間隔歸零、今天就要再複習 */
+function resetReviewState(): ReviewState {
+  return { interval: 0, due: getTodayStr() };
+}
+
+/** 取得今天（含逾期）到期應複習的符號 id */
+export function getDueReviewIds(progress: UserProgress): string[] {
+  const today = getTodayStr();
+  return Object.entries(progress.review)
+    .filter(([, state]) => state.due <= today)
+    .map(([id]) => id);
+}
 
 function loadProgress(): UserProgress {
   if (typeof window === 'undefined') return DEFAULT_PROGRESS;
@@ -101,6 +130,10 @@ export function useProgress() {
       return {
         ...prev,
         practiceCounts: { ...prev.practiceCounts, [symbolId]: nextCount },
+        review: {
+          ...prev.review,
+          [symbolId]: nextReviewState(prev.review[symbolId]),
+        },
         xp: prev.xp + addedXp,
         lastActiveDate: getTodayStr(),
       };
@@ -140,13 +173,16 @@ export function useProgress() {
       setProgress((prev) => {
         const masteredSet = new Set(prev.masteredIds);
         const mistakeSet = new Set(prev.mistakeIds);
+        const review = { ...prev.review };
 
         for (const id of correctIds) {
           masteredSet.add(id);
           mistakeSet.delete(id);
+          review[id] = nextReviewState(prev.review[id]);
         }
         for (const id of wrongIds) {
           mistakeSet.add(id);
+          review[id] = resetReviewState();
         }
 
         const gainedXp = correctIds.length * 10 + (isPerfect ? 30 : 0);
@@ -155,6 +191,7 @@ export function useProgress() {
           ...prev,
           masteredIds: Array.from(masteredSet),
           mistakeIds: Array.from(mistakeSet),
+          review,
           quizzesCompleted: prev.quizzesCompleted + 1,
           perfectQuizzes: prev.perfectQuizzes + (isPerfect ? 1 : 0),
           xp: prev.xp + gainedXp,

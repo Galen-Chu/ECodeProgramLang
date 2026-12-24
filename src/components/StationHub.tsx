@@ -10,6 +10,7 @@ import {
   GitBranch,
   Landmark,
   Layers,
+  Repeat,
   Search,
   Sparkles,
   Swords,
@@ -22,9 +23,10 @@ import {
   LINES,
   PLATFORMS,
   PROG_SYSTEMS,
+  SYMBOL_MAP,
   getSymbolsByLine,
 } from '../data';
-import { getLevelInfo } from '../hooks/useProgress';
+import { getDueReviewIds, getLevelInfo } from '../hooks/useProgress';
 import {
   LEVEL_META,
   type LineConfig,
@@ -201,6 +203,15 @@ export function StationHub({
     ...progress.memorizedIds,
   ]).size;
 
+  const dueReviewSymbols = useMemo(
+    () =>
+      getDueReviewIds(progress)
+        .map((id) => SYMBOL_MAP[id])
+        .filter((s): s is SymbolItem => Boolean(s))
+        .slice(0, 12),
+    [progress]
+  );
+
   const searchResults = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
     if (!q) return [];
@@ -284,6 +295,46 @@ export function StationHub({
       </header>
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 pt-7 sm:px-6">
+        {/* 今日複習（間隔重複排程：答對間隔倍增、答錯歸零重練） */}
+        {dueReviewSymbols.length > 0 && (
+          <section
+            className="rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white p-4 shadow-xs sm:p-5"
+            aria-label="今日複習"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <Repeat className="h-5 w-5 text-amber-600" aria-hidden="true" />
+              <h2 className="text-sm font-extrabold text-slate-900">
+                今日複習：{dueReviewSymbols.length} 個符號到期
+              </h2>
+              <span className="text-xs text-slate-500">
+                點符號溫習、按「唸＋練」記錄——答對間隔加倍，答錯今天再來一遍
+              </span>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {dueReviewSymbols.map((sym) => (
+                <button
+                  key={sym.id}
+                  type="button"
+                  onClick={() => onSelectGlobalSymbol(sym)}
+                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xs transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow"
+                  aria-label={`複習符號：${sym.nameZh}（${sym.symbol}）`}
+                >
+                  <SymbolDisplay
+                    value={sym.symbol}
+                    latex={sym.latex}
+                    svgKey={sym.svgKey}
+                    renderMode={sym.renderMode}
+                    size="sm"
+                  />
+                  <span className="max-w-36 truncate text-xs font-semibold text-slate-600">
+                    {sym.nameZh}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Hero Banner + Global Symbol Search */}
         <section className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-8 text-white shadow-lg sm:px-8">
           <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />

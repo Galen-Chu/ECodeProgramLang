@@ -142,6 +142,13 @@ export interface ReadingPattern {
   tip: string;
 }
 
+export interface ReviewState {
+  /** ISO 日期（YYYY-MM-DD）：下次應複習日 */
+  due: string;
+  /** 目前間隔（天）；0＝今天待重練 */
+  interval: number;
+}
+
 export interface UserProgress {
   practiceCounts: Record<string, number>;
   masteredIds: string[];
@@ -153,6 +160,8 @@ export interface UserProgress {
   perfectQuizzes: number;
   streakDays: number;
   lastActiveDate: string;
+  /** 間隔重複排程（SM-2 精簡版：答對間隔倍增、答錯歸零） */
+  review: Record<string, ReviewState>;
 }
 
 export const LEVEL_META: Record<

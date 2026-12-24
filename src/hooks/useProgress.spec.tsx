@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { UserProgress } from '../types/learning';
-import { getLevelInfo, useProgress } from './useProgress';
+import type { ReviewState, UserProgress } from '../types/learning';
+import { getDueReviewIds, getLevelInfo, useProgress } from './useProgress';
 
 const KEY = 'symboline_progress_v1';
 
@@ -27,6 +27,7 @@ function seedProgress(overrides: Partial<UserProgress>): UserProgress {
     perfectQuizzes: 0,
     streakDays: 1,
     lastActiveDate: isoDaysAgo(0),
+    review: {},
     ...overrides,
   };
 }
@@ -131,5 +132,49 @@ describe('getLevelInfo', () => {
 
   it('超過標題表上限時固定為最高稱號', () => {
     expect(getLevelInfo(99999).title).toBe('跨線大師');
+  });
+});
+
+describe('間隔重複排程', () => {
+  it('首次練習：間隔 1 天、明天到期', () => {
+    const { result } = renderHook(() => useProgress());
+    act(() => result.current.recordPractice('sym-a'));
+    const state = result.current.progress.review['sym-a'];
+    expect(state).toBeDefined();
+    expect(state?.interval).toBe(1);
+    expect(state?.due).toBe(isoDaysAgo(-1));
+  });
+
+  it('既有排程答對：間隔倍增（2→4）、上限 64', () => {
+    const seeded: Record<string, ReviewState> = {
+      'sym-a': { interval: 2, due: isoDaysAgo(3) },
+      'sym-b': { interval: 64, due: isoDaysAgo(3) },
+    };
+    const { result } = renderHook(() => useProgress());
+    act(() => result.current.importProgress(seedProgress({ review: seeded })));
+    act(() => result.current.recordPractice('sym-a'));
+    act(() => result.current.recordPractice('sym-b'));
+    expect(result.current.progress.review['sym-a']?.interval).toBe(4);
+    expect(result.current.progress.review['sym-b']?.interval).toBe(64);
+  });
+
+  it('測驗答對排程、答錯歸零：間隔 0、今天到期', () => {
+    const { result } = renderHook(() => useProgress());
+    act(() => result.current.recordQuizOutcome(['ok'], ['bad'], false));
+    expect(result.current.progress.review['ok']?.interval).toBe(1);
+    expect(result.current.progress.review['bad']?.interval).toBe(0);
+    expect(result.current.progress.review['bad']?.due).toBe(isoDaysAgo(0));
+  });
+
+  it('getDueReviewIds 只取今天（含逾期）到期者', () => {
+    const seeded: Record<string, ReviewState> = {
+      overdue: { interval: 1, due: isoDaysAgo(2) },
+      today: { interval: 1, due: isoDaysAgo(0) },
+      future: { interval: 8, due: isoDaysAgo(-8) },
+    };
+    const due = getDueReviewIds(seedProgress({ review: seeded }));
+    expect(due).toContain('overdue');
+    expect(due).toContain('today');
+    expect(due).not.toContain('future');
   });
 });

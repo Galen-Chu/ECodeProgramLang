@@ -47,4 +47,4 @@ App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbo
 
 ## 4. State Persistence
 
-`src/hooks/useProgress.ts` persists `UserProgress` under `localStorage["symboline_progress_v1"]`, tracking per-symbol 3-dot practice counts, mastered IDs, manual memorized flags, read reading-patterns, Mistake Monster IDs, XP, quiz totals, and daily activity streaks.
+`src/hooks/useProgress.ts` persists `UserProgress` under `localStorage["symboline_progress_v1"]`, tracking per-symbol 3-dot practice counts, mastered IDs, manual memorized flags, read reading-patterns, Mistake Monster IDs, XP, quiz totals, daily activity streaks, and a lightweight SM-2-style review schedule (`review`: correct answers double the interval up to 64 days, wrong answers reset to 0 / due today). `getDueReviewIds()` powers the "今日複習" (due-today review) panel on the Station Hub.

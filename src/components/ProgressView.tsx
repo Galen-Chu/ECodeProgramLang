@@ -86,6 +86,7 @@ export function ProgressView({
       perfectQuizzes: parsed.perfectQuizzes ?? 0,
       streakDays: parsed.streakDays ?? 1,
       lastActiveDate: parsed.lastActiveDate ?? new Date().toISOString().slice(0, 10),
+      review: parsed.review ?? {},
     });
   };
 
