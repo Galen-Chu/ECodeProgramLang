@@ -509,12 +509,12 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     symbolEvolution: '把 = 定義為「模式比對」（沿襲 Prolog 風格），新增 ^x 釘選既有變數、<<...>> 直接逐位元拆解網路封包，更將管線運算子 |> 推向全世界！',
   },
   pr21: {
-    year: '2013 (Lean) / 2021 (Lean 4)',
+    year: '2015 (Lean 首次公開) / 2023 (Lean 4.0)',
     creators: 'Leonardo de Moura @ Microsoft Research / Lean FRO',
     ancestors: ['依賴型別論 (Calculus of Inductive Constructions)', 'Coq / Agda / Haskell'],
     crossInfluences: ['1番線 LG04 柯里—霍華德同構'],
     motive: '讓現代純數學（如費馬大定理、Liquid Tensor 實驗）與 AI 數學推理能在同一套高速編譯語言裡寫下嚴格可機檢的形式證明。',
-    symbolEvolution: '直接擁抱 Unicode 邏輯數學符號（∀、∃、→、⊢、⟨a, b⟩），用 := by 切換進互動策略證明模式，成為 2020s 數學形式化與 Rattle (2026) 之前驅。',
+    symbolEvolution: '直接擁抱 Unicode 邏輯數學符號（∀、∃、→、⊢、⟨a, b⟩），用 := by 切換進互動策略證明模式，成為 2020s 數學形式化與 Rattle (2026) 之前驅。Lean 3 → 4 是不留相容性的斷代重寫：編譯器由 C++ 改為用 Lean 自舉、巨集系統由外部擴充改為語言內建衛生巨集、leanpkg 讓位給 lake，mathlib 於 2022–2023 全面遷移後 Lean 3 功成身退。',
     crossPlatformLink: '直接貫通 1番線證明論、2番線現代數學與 3番線程式驗證！',
   },
   pr22: {

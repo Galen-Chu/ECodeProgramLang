@@ -1,11 +1,11 @@
 import type { SymbolItem } from '../types/learning';
 
-// ==================== L3 專業深化批次：邏輯・數學月台高階符號 ====================
+// ==================== L3 專業深化批次：邏輯・數學月台高階符號與生態條目 ====================
 
 export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
   {
-    id: 'lg02-denotation-brackets',
-    lineId: 'lg02',
+    id: 'lg01-denotation-brackets',
+    lineId: 'lg01',
     symbol: '⟦φ⟧',
     unicode: 'U+27E6 / U+27E7',
     renderMode: 'katex',
@@ -26,8 +26,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'lg03-until-operator',
-    lineId: 'lg03',
+    id: 'lg02-until-operator',
+    lineId: 'lg02',
     symbol: 'φ U ψ',
     renderMode: 'katex',
     latex: '\\varphi \\, U \\, \\psi',
@@ -50,8 +50,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     ],
   },
   {
-    id: 'lg04-epsilon-zero',
-    lineId: 'lg04',
+    id: 'lg03-epsilon-zero',
+    lineId: 'lg03',
     symbol: 'ε₀',
     renderMode: 'katex',
     latex: '\\varepsilon_0',
@@ -71,8 +71,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma05-d-separation',
-    lineId: 'ma05',
+    id: 'ma03-d-separation',
+    lineId: 'ma03',
     symbol: 'X ⊥ Y | Z',
     renderMode: 'katex',
     latex: 'X \\perp Y \\mid Z',
@@ -92,8 +92,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma06-functional-derivative',
-    lineId: 'ma06',
+    id: 'ma07-functional-derivative',
+    lineId: 'ma07',
     symbol: 'δS / δφ',
     renderMode: 'katex',
     latex: '\\frac{\\delta S}{\\delta \\varphi}',
@@ -113,8 +113,8 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
     },
   },
   {
-    id: 'ma07-yoneda-embedding',
-    lineId: 'ma07',
+    id: 'ma06-yoneda-embedding',
+    lineId: 'ma06',
     symbol: 'よ: A ↦ Hom(A, −)',
     renderMode: 'katex',
     latex: '\\text{よ}(A) = \\mathrm{Hom}(A, -)',
@@ -132,5 +132,28 @@ export const L3_MASTERY_SYMBOLS: SymbolItem[] = [
       renderMode: 'katex',
       readingZh: '每個物件送到「以它為出發點的所有箭頭」構成的函子——嵌入不失真。',
     },
+  },
+  {
+    id: 'pr21-lean3-to-lean4',
+    lineId: 'pr21',
+    symbol: 'Lean 3 ⇄ Lean 4',
+    renderMode: 'code',
+    nameZh: 'Lean 3 與 Lean 4 的世代差異',
+    nameEn: 'Lean 3 vs Lean 4',
+    spokenZh: '自舉重寫、衛生巨集、lake 建置——一場不留相容性的全面進化',
+    spokenEn: 'lean three versus lean four',
+    level: 'L2',
+    category: '生態與版本',
+    summary: 'Lean 4 不是升級補丁，而是「用 Lean 重寫 Lean」：編譯器自舉、巨集系統內建、建置工具換血，mathlib 於 2022–2023 完成大遷移後，Lean 3 功成身退。',
+    explanation:
+      '五大差異：①實作語言——Lean 3 核心是 C++，Lean 4 把編譯器與語言服務用 Lean 自舉重寫，改語言即改編譯器；②Metaprogramming——Lean 3 擴充語法得動 C++ 的剖析器，Lean 4 內建衛生巨集（macro／syntax／elab），用 Lean 本身寫語言特性；③效能——原生代碼生成與全程式最佳化，編譯執行顯著加速（mathlib 遷移的實際動機之一）；④建置——leanpkg 退役、lake 成為官方內建；⑤相容性——語法與名稱解析皆有調整、不向下相容，Lean FRO 接手後生態全面轉向 Lean 4。',
+    example: {
+      expr: 'Lean 3：leanpkg build ／ Lean 4：lake build ＋ macro "triv" : tactic => …',
+      renderMode: 'code',
+      readingZh: '同一件事的兩個世代寫法——工具從外部套件變成語言內建。',
+    },
+    crossLang: [
+      { lang: 'Rust', syntax: 'edition 2015／2018／2021／2024', note: 'Rust 用 edition 機制平滑跨代；Lean 選擇斷代重寫——兩種版本策略的對照組。' },
+    ],
   },
 ];

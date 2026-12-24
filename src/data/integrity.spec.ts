@@ -10,8 +10,8 @@ import {
 } from './index';
 
 // 文件宣稱的課程規模——內容異動時請同步更新 README／CLAUDE.md 與此處數字（本測試即防漂移守門員）
-const DOC_TOTAL_SYMBOLS = 419;
-const DOC_LEVEL_COUNTS = { L1: 181, L2: 166, L3: 72 };
+const DOC_TOTAL_SYMBOLS = 420;
+const DOC_LEVEL_COUNTS = { L1: 181, L2: 167, L3: 72 };
 const DOC_TOTAL_LINES = 65;
 const DOC_TOTAL_PATTERNS = 83;
 
@@ -90,9 +90,9 @@ describe('文件數字同步', () => {
   it('README.md 與 CLAUDE.md 宣稱的規模與資料一致', () => {
     const readme = readFileSync('README.md', 'utf8');
     const claude = readFileSync('CLAUDE.md', 'utf8');
-    expect(readme).toContain('65 條路線・419 個核心符號');
+    expect(readme).toContain('65 條路線・420 個核心符號');
     expect(claude).toContain(
-      '419 graded symbols (L1 181 / L2 166 / L3 72), and 83 reading patterns',
+      '420 graded symbols (L1 181 / L2 167 / L3 72), and 83 reading patterns',
     );
   });
 });
