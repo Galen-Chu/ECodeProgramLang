@@ -223,7 +223,7 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf05 (NF03): 棋譜代數記譜線 ====================
+  // ==================== nf05 (NF06): 棋譜代數記譜線 ====================
   {
     id: 'nf05-move',
     lineId: 'nf05',
@@ -288,7 +288,7 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf01 (NF04): 國際音標（IPA）語音記譜線 ====================
+  // ==================== nf01 (NF07): 國際音標（IPA）語音記譜線 ====================
   {
     id: 'nf01-brackets',
     lineId: 'nf01',
@@ -374,7 +374,7 @@ export const SEMIFORMAL_SYMBOLS: SymbolItem[] = [
     },
   },
 
-  // ==================== nf03 (NF05): 拉邦舞譜（Labanotation）身體時空線 ====================
+  // ==================== nf03 (NF08): 拉邦舞譜（Labanotation）身體時空線 ====================
   {
     id: 'nf03-staff',
     lineId: 'nf03',

@@ -1,0 +1,58 @@
+import type { ReadingPattern } from '../types/learning';
+
+export const COMMUNICATION_READING_PATTERNS: ReadingPattern[] = [
+  {
+    id: 'nf06-pattern-braille',
+    lineId: 'nf06',
+    level: 'L2',
+    category: '點字解讀',
+    title: '點字逐細胞解讀：前綴切換與圖樣復用',
+    expr: '⠼⠃⠚⠃⠋ ⠎⠊⠛⠝⠎',
+    renderMode: 'code',
+    readingZh: '「2026 signs」——數字模式與字母模式並存的一行點字。',
+    tokens: [
+      { part: '⠼', role: '數字號（前綴）', meaning: '切換後方圖樣為數字模式' },
+      { part: '⠃⠚⠃⠋', role: '數字序列', meaning: 'b/j/b/f 圖樣復用為 2-0-2-6' },
+      { part: '（字間空白）', role: '模式終止', meaning: '空白之後回到字母模式' },
+      { part: '⠎⠊⠛⠝⠎', role: '單字 signs', meaning: 's-i-g-n-s 的字母圖樣' },
+    ],
+    tip: '同一個 ⠃ 圖樣，在 ⠼ 之後讀 2、在字母區讀 b——「前綴＋圖樣」兩層結構讓 64 圖樣裝下字母、數字與標點，正是 escape sequence 的觸覺版。',
+  },
+  {
+    id: 'nf07-pattern-morse',
+    lineId: 'nf07',
+    level: 'L2',
+    category: '電碼解讀',
+    title: '摩斯電碼逐字母解讀：間距即語法',
+    expr: '···· · ·−·· ·−·· ———  ／  ·−− ——— ·−· ·−·· −··',
+    renderMode: 'code',
+    readingZh: 'HELLO ／ WORLD——經典的電報問候。',
+    tokens: [
+      { part: '····', role: 'H', meaning: '四短：四個滴連發、字內間距各 1 單位' },
+      { part: '·', role: 'E', meaning: '一短——全語言最常用的字母配最短的碼' },
+      { part: '·−··', role: 'L', meaning: '短長短短；與 H 只差一個長音' },
+      { part: '———', role: 'O', meaning: '三長——SOS 的骨幹' },
+      { part: '／（7 單位空檔）', role: '字詞邊界', meaning: '大空檔分隔單字——比字母間空檔（3 單位）再長一倍餘' },
+      { part: '·−− ——— ·−· ·−·· −··', role: 'W O R L D', meaning: '依 1/3/7 單位節奏切出五個字母' },
+    ],
+    tip: '解碼的關鍵不是記得每個碼，而是「聽出」三種空檔的長度比 1:3:7——間距錯了，HELLO 會碎成雜訊。這是流式協定靠分隔符分幀的聲學原型。',
+  },
+  {
+    id: 'nf08-pattern-sequence',
+    lineId: 'nf08',
+    level: 'L2',
+    category: '號誌聯鎖解讀',
+    title: '一趟列車的號誌鏈解讀',
+    expr: '閉塞①🟢 → 進站🟡 → 出發🔴（待避）→ 出發🟢 → 閉塞②🟢',
+    renderMode: 'code',
+    readingZh: '一路綠燈減速進站、因待避前車而暫停出發、讓車後放行——號誌鏈就是一趟旅程的狀態機腳本。',
+    tokens: [
+      { part: '閉塞①🟢', role: '區間行進', meaning: '閉塞區間淨空，依表定速度行進' },
+      { part: '進站🟡', role: '注意', meaning: '站內受限速進岔，減速備停' },
+      { part: '出發🔴', role: '險阻', meaning: '前方閉塞或進路被佔（待避待避列車），停等' },
+      { part: '出發🟢', role: '放行', meaning: '進路鎖定完成、前方淨空，出發' },
+      { part: '閉塞②🟢', role: '續行', meaning: '進入下一區間，循環繼續' },
+    ],
+    tip: '每個號誌只講自己轄區的真相，串起來才是完整敘事——與 IP 封包逐跳路由的 hop-by-hop 決策同構。聯鎖機制保證「🔴 時敵對進路排不出來」，這是散落在全線的安全狀態機。',
+  },
+];
