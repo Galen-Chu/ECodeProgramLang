@@ -62,7 +62,7 @@ export const content: LineContent = {
       category: '規則構詞',
       summary: '語序自由的全套秘密：用 -j 標複數、-n 標受詞，誰是主誰是賓一目瞭然，字怎麼排都行。',
       explanation:
-        'libro（書）→ libroj（多本書）→ libron（把書）→ librojn（把多本書）。形容詞必須與名詞同步變化：grandaj librojn（多本大書・受格）。受格 -n 也兼作方向與時間副詞标记（hejmen 回家）。',
+        'libro（書）→ libroj（多本書）→ libron（把書）→ librojn（把多本書）。形容詞必須與名詞同步變化：grandaj librojn（多本大書・受格）。受格 -n 也兼作方向與時間副詞標記（hejmen 回家）。',
       example: {
         expr: 'La knabo legas libron. = Libron legas la knabo.（語序互換、意思不變）',
         renderMode: 'code',
@@ -84,7 +84,7 @@ export const content: LineContent = {
       explanation:
         'malgranda（小）＝ mal＋grand（大）；malsanulejo（醫院）＝ mal·san·ul·ej·o「反健康之人場所」。這種系統化反義構詞是世界語詞彙量小卻表達力強的核心原因。',
       example: {
-        expr: 'bona↔malbona | alta↔malalta | fermita↔malfermita（開↔關）',
+        expr: 'bona↔malbona | alta↔malalta | fermita↔malfermita（關↔開）',
         renderMode: 'code',
         readingZh: '好↔壞、高↔矮、關↔開：三組反義只需三個詞根。',
       },
@@ -103,7 +103,7 @@ export const content: LineContent = {
       category: '正字法',
       summary: 'ĉ=tch、ĝ=dj、ĥ=喉音h、ĵ=zh、ŝ=sh、ŭ=w——五頂軟帽一頂圓帽，讓每個音獨占一個字母。',
       explanation:
-        '打字不便時可用 h-代寫法（ch/gh/hh/jh/sh）與撇號代寫（u̍→ŭ）；帽子版才是正字法標準。世界語每個字母恰對一個音——「看字讀音、聽音寫字」零例外。',
+        '打字不便時可用 h-代寫法（ch/gh/hh/jh/sh），ŭ 則直接寫成 u；帽子版才是正字法標準。世界語每個字母恰對一個音——「看字讀音、聽音寫字」零例外。',
       example: {
         expr: 'ŝtato（國家）| ĵaŭdo（週四）| eŭro（歐元）| ĉielo（天空）',
         renderMode: 'code',

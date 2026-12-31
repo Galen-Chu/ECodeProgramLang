@@ -16,8 +16,8 @@ function LetterText({ value }: { value: string }) {
   );
 }
 
-/** 顯示純文字；遇到簡譜音符時，用 CSS 把底線與八度點畫在數字的正上、正下方 */
-export function NotationText({ value }: { value: string }) {
+/** 顯示純文字；遇到簡譜音符時，用 CSS 把底線與八度點畫在數字的正上、正下方。spoken 會另附報讀文字，讓只差加點或底線的選項聽得出不同 */
+export function NotationText({ value, spoken = false }: { value: string; spoken?: boolean }) {
   if (!JIANPU_NOTE.test(value)) return <LetterText value={value} />;
   return value.split(JIANPU_NOTE).map((part, i) => {
     if (i % 2 === 0) return <LetterText key={i} value={part} />;
@@ -27,6 +27,13 @@ export function NotationText({ value }: { value: string }) {
     return (
       <span key={i} data-note={part} className="relative inline-block">
         {part[0]}
+        {spoken && (
+          <span className="sr-only">
+            {above > 0 && `上${above}點`}
+            {below > 0 && `下${below}點`}
+            {lines > 0 && `底線${lines}條`}
+          </span>
+        )}
         {above > 0 && (
           <span aria-hidden="true" className="absolute inset-x-0 -top-[0.1em] flex justify-center gap-[0.1em]">
             {Array.from({ length: above }, (_, k) => (

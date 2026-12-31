@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { BLANK, CODE_EXERCISES, type CodeExercise } from '../data/codeExercises';
+import { NOTATION_EXERCISES } from '../data/notationExercises';
 import { MARKUP_EXERCISES } from '../data/markupExercises';
 import { FORMULA_EXERCISES, type FormulaExercise } from '../data/formulaExercises';
 import { linesOfSymbols, useCurriculum } from '../data';
@@ -16,11 +17,13 @@ import {
   LEVEL_META,
   type DifficultyLevel,
   type LineConfig,
+  type PlatformId,
   type SymbolItem,
   type UserProgress,
 } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { FitWidth } from './FitWidth';
+import { NotationText } from './NotationText';
 import { SymbolDisplay } from './SymbolDisplay';
 
 type QuizMode =
@@ -116,6 +119,35 @@ function buildQuestions(
   });
 }
 
+/** 模式 D 的說法：程式碼「印出」結果，標記語法與專門記號則是「判讀」 */
+const CODE_COPY = {
+  name: '程式實戰',
+  title: '預測輸出與填空',
+  desc: '讀一小段程式，選出它會印出什麼，或補上缺少的語法。答案都實際執行過。',
+  output: '預測輸出',
+};
+
+const PRACTICE_COPY: Partial<Record<PlatformId, typeof CODE_COPY>> = {
+  markup: {
+    name: '語法實戰',
+    title: '判讀結果與填空',
+    desc: '讀一小段語法，選出它的結果，或補上缺少的部分。答案都用解析器或瀏覽器驗證過。',
+    output: '判讀結果',
+  },
+  semiformal: {
+    name: '判讀實戰',
+    title: '讀記號與填空',
+    desc: '讀一小段記號，選出它的意思，或補上缺少的部分。',
+    output: '判讀',
+  },
+  conlang: {
+    name: '判讀實戰',
+    title: '讀句子與填空',
+    desc: '讀一個短句，選出它的意思，或補上缺少的詞。',
+    output: '判讀',
+  },
+};
+
 function buildCodeQuestions(
   exercises: CodeExercise[],
   symbolMap: Map<string, SymbolItem>
@@ -156,7 +188,19 @@ function FormulaPrompt({ exercise, revealed }: { exercise: FormulaExercise; reve
   );
 }
 
-function CodePrompt({ exercise, revealed }: { exercise: CodeExercise; revealed: boolean }) {
+/** 盲文、簡譜等記號筆畫細小，放大字級 */
+const NOTATION_TEXT = 'font-code code-plain text-lg';
+const CODE_TEXT = 'font-code code-plain text-sm';
+
+function CodePrompt({
+  exercise,
+  revealed,
+  notation,
+}: {
+  exercise: CodeExercise;
+  revealed: boolean;
+  notation: boolean;
+}) {
   const isBlank = exercise.kind === 'blank';
   const [before, after] = exercise.code.split(BLANK);
   const question =
@@ -165,15 +209,15 @@ function CodePrompt({ exercise, revealed }: { exercise: CodeExercise; revealed: 
   return (
     <div className="my-5 space-y-3">
       <p className="text-sm font-bold text-slate-900">{question}</p>
-      <pre tabIndex={0} className="font-code overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-left text-sm leading-relaxed text-slate-100 code-plain">
+      <pre tabIndex={0} className={`overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-left leading-relaxed text-slate-100 ${notation ? NOTATION_TEXT : CODE_TEXT}`}>
         <code>
-          {before}
+          <NotationText value={before} spoken />
           {isBlank && (
-            <span className="rounded-md bg-amber-300 px-1.5 font-bold text-slate-900">
-              {revealed ? exercise.answer : '\u2003?\u2003'}
+            <span className="rounded-md bg-amber-300 px-1.5 py-1.5 font-bold text-slate-900">
+              {revealed ? <NotationText value={exercise.answer} spoken /> : '\u2003?\u2003'}
             </span>
           )}
-          {after}
+          {after && <NotationText value={after} spoken />}
         </code>
       </pre>
       {isBlank && !exercise.ask && (
@@ -221,11 +265,12 @@ export function QuizView({
     [symbols]
   );
 
-  const isMarkup = line.platformId === 'markup';
+  const isNotation = line.platformId === 'semiformal';
+  const practice = PRACTICE_COPY[line.platformId] ?? CODE_COPY;
 
   const codeExercises = useMemo(() => {
     const ids = new Set(symbols.map((s) => s.id));
-    return [...CODE_EXERCISES, ...MARKUP_EXERCISES].filter((e) => ids.has(e.symbolId));
+    return [...CODE_EXERCISES, ...MARKUP_EXERCISES, ...NOTATION_EXERCISES].filter((e) => ids.has(e.symbolId));
   }, [symbols]);
 
   const formulaExercises = useMemo(() => {
@@ -424,15 +469,13 @@ export function QuizView({
               <span
                 className={`inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${accent.softBg} ${accent.text}`}
               >
-                模式 D・{isMarkup ? '語法實戰' : '程式實戰'}
+                模式 D・{practice.name}
               </span>
               <h4 className="mt-3 text-base font-extrabold text-slate-900">
-                {isMarkup ? '判讀結果與填空' : '預測輸出與填空'}
+                {practice.title}
               </h4>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {isMarkup
-                  ? '讀一小段語法，選出它的結果，或補上缺少的部分。答案都用解析器或瀏覽器驗證過。'
-                  : '讀一小段程式，選出它會印出什麼，或補上缺少的語法。答案都實際執行過。'}
+                {practice.desc}
               </p>
             </div>
             <div className={`inline-flex shrink-0 items-center gap-1 text-xs font-bold ${accent.text}`}>
@@ -569,7 +612,7 @@ export function QuizView({
             : quizMode === 'confusable-trap'
               ? '⚔️ 易混淆專項陷阱'
               : quizMode === 'code-practice'
-                ? `⌨️ ${isMarkup ? '語法' : '程式'}實戰`
+                ? `⌨️ ${practice.name}`
                 : quizMode === 'formula-practice'
                   ? '🧮 演算實戰'
                   : '限時無壓測驗'}
@@ -594,7 +637,7 @@ export function QuizView({
           </span>
           <span className="text-xs font-semibold text-slate-500">
             {q.mode === 'code'
-              ? [q.exercise.kind === 'blank' ? '填空' : isMarkup ? '判讀結果' : '預測輸出', q.exercise.lang]
+              ? [q.exercise.kind === 'blank' ? '填空' : practice.output, q.exercise.lang]
                   .filter(Boolean)
                   .join('・')
               : q.mode === 'formula'
@@ -607,7 +650,9 @@ export function QuizView({
           </span>
         </div>
 
-        {q.mode === 'code' && <CodePrompt exercise={q.exercise} revealed={isAnswered} />}
+        {q.mode === 'code' && (
+          <CodePrompt exercise={q.exercise} revealed={isAnswered} notation={isNotation} />
+        )}
         {q.mode === 'formula' && <FormulaPrompt exercise={q.exercise} revealed={isAnswered} />}
 
         <div
@@ -673,8 +718,10 @@ export function QuizView({
                     </FitWidth>
                   </div>
                 ) : typeof opt === 'string' ? (
-                  <code className="font-code w-full text-center text-sm font-bold whitespace-pre-wrap text-slate-900 code-plain [overflow-wrap:anywhere]">
-                    {opt}
+                  <code
+                    className={`w-full text-center font-bold whitespace-pre-wrap text-slate-900 [overflow-wrap:anywhere] ${isNotation ? NOTATION_TEXT : CODE_TEXT}`}
+                  >
+                    <NotationText value={opt} spoken />
                   </code>
                 ) : q.mode === 'symbol-to-meaning' ? (
                   <>
@@ -738,7 +785,7 @@ export function QuizView({
                         <SymbolDisplay value={q.exercise.answer} renderMode="katex" />
                       </>
                     ) : q.mode === 'code'
-                      ? `差一點！正確答案是 ${q.exercise.answer}`
+                      ? <>差一點！正確答案是 <NotationText value={q.exercise.answer} spoken /></>
                       : `差一點！正確答案是「${q.target.nameZh}」（${q.target.symbol}）`}
                   </span>
                 </>
