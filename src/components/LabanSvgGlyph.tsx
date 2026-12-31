@@ -61,14 +61,14 @@ export function LabanSvgGlyph({
         <rect x="8" y="10" width="22" height="36" fill="none" stroke="currentColor" strokeWidth="2.2" />
         <circle cx="19" cy="28" r="2.6" fill="currentColor" />
 
-        {/* Forward right-side notch shape */}
+        {/* Forward: rectangle with a top corner cut away, leaving a "chimney" */}
         <polygon
-          points="42,10 64,10 64,34 55,46 42,46"
+          points="42,46 42,10 53,10 53,24 64,24 64,46"
           fill="none"
           stroke="currentColor"
           strokeWidth="2.2"
         />
-        <circle cx="52" cy="27" r="2.4" fill="currentColor" />
+        <circle cx="53" cy="35" r="2.4" fill="currentColor" />
 
         {/* Left triangle */}
         <polygon
@@ -117,6 +117,77 @@ export function LabanSvgGlyph({
         <circle cx="66" cy="28" r="3.4" fill="currentColor" />
         {/* Low (solid black) */}
         <rect x="96" y="8" width="26" height="40" fill="currentColor" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    );
+  }
+
+  if (svgKey === 'laban-back-diagonal') {
+    return (
+      <svg
+        viewBox="0 0 156 56"
+        className={`${heightClass} ${className}`}
+        role="img"
+        aria-label="拉邦舞譜符號：向前、向後、右前斜角、右後斜角"
+      >
+        <g fill="none" stroke="currentColor" strokeWidth="2.2">
+          {/* Forward (top corner cut) */}
+          <polygon points="10,46 10,10 21,10 21,24 32,24 32,46" />
+          {/* Backward (bottom corner cut) */}
+          <polygon points="48,10 70,10 70,32 59,32 59,46 48,46" />
+          {/* Right forward diagonal (top edge slants up to the right) */}
+          <polygon points="86,46 86,26 108,10 108,46" />
+          {/* Right backward diagonal (bottom edge slants down to the right) */}
+          <polygon points="124,10 146,10 146,46 124,30" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="21" cy="35" r="2.4" />
+          <circle cx="59" cy="21" r="2.4" />
+          <circle cx="97" cy="33" r="2.4" />
+          <circle cx="135" cy="23" r="2.4" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (svgKey === 'laban-duration' || svgKey === 'laban-jump') {
+    const isJump = svgKey === 'laban-jump';
+    return (
+      <svg
+        viewBox="0 0 120 72"
+        className={`${heightClass} ${className}`}
+        role="img"
+        aria-label={
+          isJump
+            ? '拉邦舞譜跳躍：低位支撐、中間空白、再低位支撐'
+            : '拉邦舞譜時值：左欄一拍的短符號，右欄兩拍的長符號'
+        }
+      >
+        <g stroke="currentColor" strokeWidth="1.8">
+          <line x1="36" y1="4" x2="36" y2="66" />
+          <line x1="60" y1="4" x2="60" y2="66" strokeWidth="2.4" />
+          <line x1="84" y1="4" x2="84" y2="66" />
+          <line x1="32" y1="62" x2="88" y2="62" />
+          <line x1="32" y1="66" x2="88" y2="66" />
+        </g>
+        {isJump ? (
+          <g fill="currentColor">
+            <rect x="40" y="44" width="16" height="16" />
+            <rect x="64" y="44" width="16" height="16" />
+            <rect x="40" y="6" width="16" height="16" />
+            <rect x="64" y="6" width="16" height="16" />
+          </g>
+        ) : (
+          <g fill="none" stroke="currentColor" strokeWidth="1.8">
+            <rect x="40" y="43" width="16" height="16" />
+            <rect x="64" y="7" width="16" height="33" />
+          </g>
+        )}
+        {!isJump && (
+          <g fill="currentColor">
+            <circle cx="48" cy="51" r="2.2" />
+            <circle cx="72" cy="23.5" r="2.2" />
+          </g>
+        )}
       </svg>
     );
   }

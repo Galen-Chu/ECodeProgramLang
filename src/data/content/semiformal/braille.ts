@@ -38,7 +38,7 @@ export const content: LineContent = {
       category: '點字基礎',
       summary: '前十個字母的點樣由簡入繁（⠁→⠚），加上數字號 ⠼ 後同樣圖樣直接變數字——一套圖樣兩套讀法。',
       explanation:
-        'a=⠁、b=⠃、c=⠉、d=⠙、e=⠑、f=⠋、g=⠛、h=⠓、i=⠊、j=⠚。⠼⠁⠃ 即 12。上排（1-4 點）決定母音行、下排遞推子音——圖樣之間有系統性規律，並非亂背。',
+        'a=⠁、b=⠃、c=⠉、d=⠙、e=⠑、f=⠋、g=⠛、h=⠓、i=⠊、j=⠚。⠼⠁⠃ 即 12。a–j 只用上面四個點（1、2、4、5），後面的字母再加上第 3、6 點變化而來——圖樣之間有系統性規律，並非亂背。',
       example: {
         expr: '⠓⠑⠇⠇⠕（hello）| ⠼⠃⠚＝20（數字模式）',
         renderMode: 'code',
@@ -62,7 +62,7 @@ export const content: LineContent = {
       category: '點字進階',
       summary: '六十四個圖樣不夠用怎麼辦？學電腦的 escape：⠼ 把後方圖樣切換成數字、⠠ 標示大寫——狀態機式編碼。',
       explanation:
-        '⠼⠁=1、⠼⠃=2；⠠⠁=大寫 A、⠠⠠⠁⠃⠉=ABC 全大寫。點字比 Unicode 早兩百年發明「切換前綴」的概念，與程式語言的修飾鍵（Shift）異曲同工。',
+        '⠼⠁=1、⠼⠃=2；⠠⠁=大寫 A、⠠⠠⠁⠃⠉=ABC 全大寫。「切換前綴」的概念比電腦早了一百多年，與程式語言的修飾鍵（Shift）異曲同工。',
       example: {
         expr: '⠼⠃⠚⠃⠋（2026 的逐位寫法）| ⠠⠏⠁⠗⠊⠎（Paris）',
         renderMode: 'code',
@@ -85,7 +85,7 @@ export const content: LineContent = {
       explanation:
         '標點「長在下排」有觸覺工學意義：手指掃過時先碰到字母主體（上排點），收尾才碰到低矮的標點群——閱讀節奏與視覺閱讀的「字後標點」體驗一致。',
       example: {
-        expr: '⠓⠕⠺ ⠁⠗⠑ ⠽⠕⠥⠦（How are you?）',
+        expr: '⠠⠓⠕⠺ ⠁⠗⠑ ⠽⠕⠥⠦（How are you?）',
         renderMode: 'code',
         readingZh: '句尾問號 ⠦ 的 236 點樣，是下排標點家族的一員。',
       },
@@ -93,7 +93,7 @@ export const content: LineContent = {
     {
       id: 'braille-contractions',
       lineId: 'braille',
-      symbol: '⠯ / ⠿ / ⠒⠲',
+      symbol: '⠯ / ⠿ / ⠷ / ⠮',
       unicode: 'U+282F / U+283F',
       renderMode: 'code',
       nameZh: '二級點字縮寫（Grade 2 Contractions）',
@@ -102,9 +102,9 @@ export const content: LineContent = {
       spokenEn: 'and, for, ed, ing contractions',
       level: 'L3',
       category: '點字進階',
-      summary: '英文點字的核心壓縮層：高頻整詞（and／for／of／the）與常用詞尾（-ed／-ing／-er）各配一個圖樣，篇幅省下三成，閱讀速度快一倍。',
+      summary: '英文點字的核心壓縮層：高頻整詞（and／for／of／the）與常用詞尾（-ed／-ing／-er）各配一個圖樣，篇幅明顯縮短，也減少手指要讀的格數。',
       explanation:
-        '⠯ 直接讀 and、⠿ 讀 for、⠷ 讀 of；the 的縮寫 ⠮ 常黏進單字（⠮⠝=then）。二級點字是「上下文有關編碼」——同一圖樣在詞首、詞中、詞尾可能是字母也可能是縮寫，解碼規則厚如文法書，正是 HCI 史上著名的可學性辯論。',
+        '⠯ 直接讀 and、⠿ 讀 for、⠷ 讀 of；the 的縮寫 ⠮ 常黏進單字（⠮⠝=then）。二級點字是「上下文有關編碼」——同一圖樣在詞首、詞中、詞尾可能是字母也可能是縮寫，解碼規則厚如文法書，這是以學習成本換取閱讀效率。',
       example: {
         expr: '⠮（the）+ ⠯（and）+ ⠿（for）→ 三個高頻詞各一細胞',
         renderMode: 'code',
@@ -123,7 +123,7 @@ export const content: LineContent = {
       spokenEn: 'eight-dot cell, Unicode braille',
       level: 'L3',
       category: '點字進階',
-      summary: '第 7-8 點把 64 圖樣擴充到 256：一對一映射電腦位元組——點字成為最早的「文字編碼標準」之一。',
+      summary: '第 7-8 點把 64 圖樣擴充到 256：剛好一對一映射電腦的一個位元組。',
       explanation:
         'Unicode 將 U+2800（⠀ 空細胞）到 U+28FF（⣿ 全滿）編為連續區塊：碼位值＝點位位元罩（dot1=bit0…dot8=bit7）。點字因此可直接在程式與螢幕上排版——盲文先於資訊科學近百年，最後被資訊科學收編為一張位元罩表。',
       example: {
@@ -132,8 +132,68 @@ export const content: LineContent = {
         readingZh: '碼位即位元罩：點字區塊本身就是一張 256 格的位元表。',
       },
       crossLang: [
-        { lang: '程式語言', syntax: 'bitmask / 0xFF', note: '⣿ 的碼位就是位元全開——六百年來最優雅的「字元即資料」設計之一。' },
+        { lang: '程式語言', syntax: 'bitmask / 0xFF', note: '⣿ 的碼位就是位元全開——字元編號本身就是點位資料。' },
       ],
+    },
+    {
+      id: 'braille-decades',
+      lineId: 'braille',
+      symbol: '⠁ → ⠅ → ⠥',
+      renderMode: 'code',
+      nameZh: 'k–z 的推導規則',
+      nameEn: 'The Decade Pattern',
+      spokenZh: 'a 到 j 加第 3 點是 k 到 t，再加第 6 點是 u 到 z',
+      spokenEn: 'decade pattern',
+      level: 'L1',
+      category: '點字基礎',
+      summary: '只要背前十個字母：加上第 3 點得到 k–t，再加上第 6 點得到 u、v、x、y、z。',
+      explanation:
+        'w 是例外，寫作 ⠺（第 2、4、5、6 點），因為點字誕生於法國，當時的法文字母表沒有 w。',
+      example: {
+        expr: 'a ⠁ → k ⠅ → u ⠥\nb ⠃ → l ⠇ → v ⠧\nj ⠚ → t ⠞',
+        renderMode: 'code',
+        readingZh: '每一列都是前一個字母再加一個點。',
+      },
+    },
+    {
+      id: 'braille-numeric',
+      lineId: 'braille',
+      symbol: '⠼⠉⠲⠁⠙',
+      renderMode: 'code',
+      nameZh: '數字模式裡的小數點與千分號',
+      nameEn: 'Numeric Mode',
+      spokenZh: '數字號一直有效，直到遇到空白或其他符號',
+      spokenEn: 'numeric mode',
+      level: 'L2',
+      category: '點字進階',
+      summary: '數字號只要寫一次，小數點 ⠲ 與逗號 ⠂ 不會中斷它。同一個 ⠲ 在句尾就是句號。',
+      explanation:
+        '數字後面緊接 a 到 j 的字母會被誤讀成數字，所以要先加上 ⠰（第 5、6 點）表示「接下來是字母」。以上依統一英文點字（UEB）。',
+      example: {
+        expr: '3.14 = ⠼⠉⠲⠁⠙\n4b   = ⠼⠙⠰⠃',
+        renderMode: 'code',
+        readingZh: '小數點不會中斷數字模式；4b 的 b 前面要加 ⠰，否則會讀成 42。',
+      },
+    },
+    {
+      id: 'braille-zhuyin',
+      lineId: 'braille',
+      symbol: '⠁⠯⠄（中）',
+      renderMode: 'code',
+      nameZh: '國語點字：聲母＋韻母＋聲調',
+      nameEn: 'Taiwanese Mandarin Braille',
+      spokenZh: '每個字最多三格：聲母、韻母、聲調',
+      spokenEn: 'Taiwan Mandarin braille',
+      level: 'L3',
+      category: '點字進階',
+      summary: '臺灣的國語點字以注音符號為基礎，一個字最多三格。介音與韻母合成一格，例如 ㄨㄥ 只佔一格。',
+      explanation:
+        '聲調一律要標，一聲也不例外。它記的是讀音而不是字形，所以同音字的點字相同，要靠上下文判斷。',
+      example: {
+        expr: '中 ㄓㄨㄥ = ⠁⠯⠄\n文 ㄨㄣˊ = ⠿⠂',
+        renderMode: 'code',
+        readingZh: '「中」有聲母、韻母、聲調三格；「文」沒有聲母，只要兩格。',
+      },
     },
   ],
   patterns: [
@@ -153,6 +213,23 @@ export const content: LineContent = {
         { part: '⠎⠊⠛⠝⠎', role: '單字 signs', meaning: 's-i-g-n-s 的字母圖樣' },
       ],
       tip: '同一個 ⠃ 圖樣，在 ⠼ 之後讀 2、在字母區讀 b——「前綴＋圖樣」兩層結構讓 64 圖樣裝下字母、數字與標點，正是 escape sequence 的觸覺版。',
+    },
+    {
+      id: 'braille-pattern-capital',
+      lineId: 'braille',
+      level: 'L2',
+      category: '點字進階',
+      title: '解讀大寫與數字混排',
+      expr: '⠠⠠⠥⠎⠃ ⠼⠉⠲⠚',
+      renderMode: 'code',
+      readingZh: '「USB 3.0」：連續兩個大寫號讓整個字大寫，數字號後面是 3.0。',
+      tokens: [
+        { part: '⠠⠠', role: '整字大寫', meaning: '一個只管下一個字母，兩個管整個字' },
+        { part: '⠥⠎⠃', role: 'u s b', meaning: '字母本身不分大小寫' },
+        { part: '⠼', role: '數字號', meaning: '之後的 a–j 讀成數字' },
+        { part: '⠉⠲⠚', role: '3.0', meaning: '⠉ 是 3，⠲ 是小數點，⠚ 是 0' },
+      ],
+      tip: '先找前綴（⠠ 與 ⠼），再讀後面的圖樣，就不會把 ⠉ 誤讀成字母 c。',
     },
   ],
 };

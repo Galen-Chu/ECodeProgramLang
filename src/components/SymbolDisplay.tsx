@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import katex from 'katex';
 import type { RenderMode } from '../types/learning';
 import { LabanSvgGlyph } from './LabanSvgGlyph';
+import { NotationText } from './NotationText';
 
 interface SymbolDisplayProps {
   value: string;
@@ -72,7 +73,9 @@ export function SymbolDisplay({
         tabIndex={0}
         className={`font-code overflow-x-auto rounded-lg bg-slate-900 px-4 py-3 text-sm leading-relaxed text-slate-100 ${className}`}
       >
-        <code>{value}</code>
+        <code>
+          <NotationText value={value} />
+        </code>
       </pre>
     );
   }
@@ -91,7 +94,7 @@ export function SymbolDisplay({
 
   return (
     <code className={`font-code ${codeSizeClass} ${className}`}>
-      {value}
+      <NotationText value={value} />
     </code>
   );
 }
