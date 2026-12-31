@@ -268,5 +268,22 @@ export const content: LineContent = {
       ],
       tip: '古典邏輯中每一步都全真，所以「一粒沙也是一堆」；有了程度，就能指出誤差是怎麼累積的。',
     },
+    {
+      id: 'fuzzy-linear-pattern-menu',
+      lineId: 'fuzzy-linear',
+      level: 'L2',
+      category: '資源推理',
+      title: '用線性邏輯讀一張菜單',
+      expr: 'D \\multimap (T \\mathbin{\\&} C) \\otimes {!W}',
+      renderMode: 'katex',
+      readingZh: '付一枚硬幣，可以在茶和咖啡中挑一杯，另外開水無限供應。',
+      tokens: [
+        { part: 'D \\multimap', renderMode: 'katex', role: '線性蘊涵', meaning: '用掉一枚硬幣 D，換到右邊的東西；硬幣不會留下' },
+        { part: 'T \\mathbin{\\&} C', renderMode: 'katex', role: '加性合取', meaning: '茶和咖啡都供應，但只能由你選一種' },
+        { part: '\\otimes', renderMode: 'katex', role: '乘性合取', meaning: '左右兩邊同時拿到' },
+        { part: '{!W}', renderMode: 'katex', role: '指數算子', meaning: '開水想用幾次都可以，也可以不用' },
+      ],
+      tip: '把 & 換成 ⊕，就變成「給你其中一種，但由店家決定」。選擇權在誰手上，是這兩個符號的差別。',
+    },
   ],
 };

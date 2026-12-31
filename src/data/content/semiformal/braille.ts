@@ -251,5 +251,22 @@ export const content: LineContent = {
       ],
       tip: '先找前綴（⠠ 與 ⠼），再讀後面的圖樣，就不會把 ⠉ 誤讀成字母 c。',
     },
+    {
+      id: 'braille-pattern-sentence',
+      lineId: 'braille',
+      level: 'L2',
+      category: '整句判讀',
+      title: '讀一句沒有縮寫的英文點字',
+      expr: '⠠⠊ ⠓⠁⠧⠑ ⠼⠉ ⠉⠁⠞⠎⠲',
+      renderMode: 'code',
+      readingZh: 'I have 3 cats.（我有 3 隻貓。）',
+      tokens: [
+        { part: '⠠⠊', role: '大寫 I', meaning: '⠠ 讓下一個字母變大寫' },
+        { part: '⠓⠁⠧⠑', role: 'have', meaning: 'v 是 ⠧：l（⠇）再加第 6 點' },
+        { part: '⠼⠉', role: '數字 3', meaning: '⠼ 之後的 ⠉ 讀作 3' },
+        { part: '⠉⠁⠞⠎⠲', role: 'cats 與句號', meaning: '同樣的 ⠉ 在這裡是字母 c；⠲ 在句尾是句號' },
+      ],
+      tip: '同一句裡的 ⠉ 出現兩次，一次是 3，一次是 c，差別只在前面有沒有 ⠼。空格會結束數字模式。',
+    },
   ],
 };

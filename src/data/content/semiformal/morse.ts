@@ -288,5 +288,21 @@ export const content: LineContent = {
       ],
       tip: '每一輪都先寫對方、再寫 DE 自己，最後用 K 交棒。範例呼號僅供示範。',
     },
+    {
+      id: 'morse-pattern-sos',
+      lineId: 'morse',
+      level: 'L1',
+      category: '求救訊號',
+      title: 'SOS 為什麼要連在一起發',
+      expr: '···———···',
+      renderMode: 'code',
+      readingZh: '三短、三長、三短，中間不停頓：求救。',
+      tokens: [
+        { part: '···', role: '三個點', meaning: '單獨發是字母 S' },
+        { part: '———', role: '三個劃', meaning: '單獨發是字母 O' },
+        { part: '中間沒有字母間隔', role: '程序信號', meaning: '整串當成一個符號，不是三個字母' },
+      ],
+      tip: '選這組信號是因為好認、不易聽錯，並不是 Save Our Souls 的縮寫；那是後來才附會的說法。',
+    },
   ],
 };

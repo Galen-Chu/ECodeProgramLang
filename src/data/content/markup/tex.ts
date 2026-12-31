@@ -282,5 +282,22 @@ export const content: LineContent = {
       ],
       tip: '多行證明只要記住「在每行等號前面放一個 &」，排出來的公式就會像教科書一樣工整！',
     },
+    {
+      id: 'tex-pattern-quadratic',
+      lineId: 'tex',
+      level: 'L1',
+      category: '分數與根號',
+      title: '寫出二次方程式的公式解',
+      expr: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}',
+      renderMode: 'code',
+      readingZh: 'x 等於 2a 分之，負 b 加減根號 b 平方減 4ac。',
+      tokens: [
+        { part: '\\frac{…}{2a}', role: '分數', meaning: '第一組大括號是分子，第二組是分母' },
+        { part: '\\pm', role: '加減號', meaning: 'plus-minus 的縮寫' },
+        { part: '\\sqrt{b^2 - 4ac}', role: '根號', meaning: '大括號裡的內容全部放進根號' },
+        { part: 'b^2', role: '上標', meaning: '只有一個字元時可以省略大括號' },
+      ],
+      tip: '上標超過一個字元就要加大括號：x^10 只會把 1 放上去，要寫成 x^{10}。',
+    },
   ],
 };

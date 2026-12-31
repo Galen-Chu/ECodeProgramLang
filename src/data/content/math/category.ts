@@ -351,5 +351,21 @@ export const content: LineContent = {
       ],
       tip: '方向很容易寫反：要證明 B 難，是把「已知難的問題」轉換成 B，不是反過來。',
     },
+    {
+      id: 'category-pattern-functor',
+      lineId: 'category',
+      level: 'L2',
+      category: '函子定律',
+      title: '函子的兩條定律',
+      expr: '\\begin{gathered} F(g \\circ f) = F(g) \\circ F(f) \\\\ F(\\mathrm{id}_A) = \\mathrm{id}_{F(A)} \\end{gathered}',
+      renderMode: 'katex',
+      readingZh: '先合成再映射，等於分別映射後再合成；恆等映射過去仍是恆等。',
+      tokens: [
+        { part: 'g \\circ f', renderMode: 'katex', role: '合成', meaning: '先做 f，再做 g' },
+        { part: 'F(g) \\circ F(f)', renderMode: 'katex', role: '保持合成', meaning: '順序不變' },
+        { part: '\\mathrm{id}_A', renderMode: 'katex', role: '恆等態射', meaning: '什麼都不做' },
+      ],
+      tip: '程式裡的 map 就是例子：xs.map(f).map(g) 與 xs.map(x => g(f(x))) 結果相同，所以可以把兩次走訪合併成一次。',
+    },
   ],
 };

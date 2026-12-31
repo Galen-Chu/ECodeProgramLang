@@ -261,5 +261,22 @@ export const content: LineContent = {
       ],
       tip: '判斷真正的主機：找 @ 之後、下一個 : 或 / 之前的部分。釣魚網址常把知名網站名稱放在 @ 前面。',
     },
+    {
+      id: 'url-pattern-mailto',
+      lineId: 'url',
+      level: 'L2',
+      category: '其他協定',
+      title: '讀懂 mailto 連結',
+      expr: 'mailto:team@example.com?subject=%E9%80%B1%E5%A0%B1&cc=boss@example.com',
+      renderMode: 'code',
+      readingZh: '開啟郵件軟體，收件人是 team，主旨是「週報」，副本給 boss。',
+      tokens: [
+        { part: 'mailto:', role: '協定', meaning: '後面沒有 //，因為這種網址沒有主機可以連線' },
+        { part: 'team@example.com', role: '路徑', meaning: '收件人地址' },
+        { part: 'subject=%E9%80%B1%E5%A0%B1', role: '查詢參數', meaning: '主旨；中文以百分號編碼，解開是「週報」' },
+        { part: '&cc=…', role: '第二個參數', meaning: '用 & 分隔，cc 是副本' },
+      ],
+      tip: '不是每種網址都有 //。tel: 和 data: 也沒有。',
+    },
   ],
 };

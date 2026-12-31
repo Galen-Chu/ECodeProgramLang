@@ -286,5 +286,21 @@ export const content: LineContent = {
       ],
       tip: '新增欄位時：用沒用過的編號、不改舊編號、刪除後加上 reserved，新舊版本就能互通。',
     },
+    {
+      id: 'schema-contract-pattern-json-schema',
+      lineId: 'schema-contract',
+      level: 'L1',
+      category: 'JSON Schema',
+      title: '用 JSON Schema 規定資料的樣子',
+      expr: '{\n  "type": "object",\n  "required": ["id"],\n  "properties": {\n    "id": { "type": "integer", "minimum": 1 },\n    "tag": { "enum": ["new", "sale"] }\n  }\n}',
+      renderMode: 'code',
+      readingZh: '資料是一個物件，一定要有 id，而且是至少為 1 的整數；tag 可以省略，有寫的話只能是 new 或 sale。',
+      tokens: [
+        { part: '"required": ["id"]', role: '必填欄位', meaning: '沒列在這裡的都可以省略' },
+        { part: '"type": "integer", "minimum": 1', role: '型別與範圍', meaning: '兩個條件要同時成立' },
+        { part: '"enum": ["new", "sale"]', role: '列舉', meaning: '只接受清單裡的值' },
+      ],
+      tip: '預設允許出現沒定義的欄位。要禁止時，加上 "additionalProperties": false。',
+    },
   ],
 };

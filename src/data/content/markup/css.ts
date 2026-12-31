@@ -269,5 +269,22 @@ export const content: LineContent = {
       ],
       tip: '容器寬 430px 時會排成 4 欄，每欄 100px：4 × 100 + 3 × 10 ＝ 430。不寫媒體查詢也能適應螢幕寬度。',
     },
+    {
+      id: 'css-pattern-dark',
+      lineId: 'css',
+      level: 'L2',
+      category: '主題切換',
+      title: '用變數做深色模式',
+      expr: ':root { --bg: white; }\n@media (prefers-color-scheme: dark) {\n  :root { --bg: black; }\n}\nbody { background: var(--bg); }',
+      renderMode: 'code',
+      readingZh: '背景色存在變數裡；系統設為深色模式時，只要改變數的值，用到它的地方就會一起換。',
+      tokens: [
+        { part: ':root', role: '選擇器', meaning: '網頁的根元素；定義在這裡，整頁都能使用' },
+        { part: '--bg: white', role: '自訂屬性', meaning: '名稱以兩個減號開頭' },
+        { part: '@media (prefers-color-scheme: dark)', role: '媒體查詢', meaning: '使用者的系統設為深色時才套用' },
+        { part: 'var(--bg)', role: '取值', meaning: '用到當下的變數值' },
+      ],
+      tip: '媒體查詢不會增加權重。兩個 :root 權重相同，深色那組能蓋過去，是因為它寫在後面。',
+    },
   ],
 };

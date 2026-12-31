@@ -343,5 +343,21 @@ export const content: LineContent = {
       ],
       tip: '真正使用的 n 有兩千位元以上，而且要先對訊息做填充；直接套公式並不安全。',
     },
+    {
+      id: 'algebra-pattern-log-hom',
+      lineId: 'algebra',
+      level: 'L2',
+      category: '群同態',
+      title: '對數是一個群同態',
+      expr: '\\begin{gathered} \\ln(ab) = \\ln a + \\ln b \\\\ \\ln:(\\mathbb{R}_{>0},\\times)\\to(\\mathbb{R},+) \\end{gathered}',
+      renderMode: 'katex',
+      readingZh: '先相乘再取對數，等於先取對數再相加；對數把乘法變成加法。',
+      tokens: [
+        { part: '(\\mathbb{R}_{>0},\\times)', renderMode: 'katex', role: '來源的群', meaning: '正實數與乘法，單位元是 1' },
+        { part: '(\\mathbb{R},+)', renderMode: 'katex', role: '目標的群', meaning: '全體實數與加法，單位元是 0' },
+        { part: '\\ln(ab) = \\ln a + \\ln b', renderMode: 'katex', role: '保持運算', meaning: '同態的定義：兩條路線結果相同' },
+      ],
+      tip: '同態一定把單位元送到單位元，所以 ln 1 = 0。它的反函數 exp 也是同態，因此這兩個群同構。',
+    },
   ],
 };

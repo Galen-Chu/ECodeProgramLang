@@ -287,5 +287,23 @@ export const content: LineContent = {
       ],
       tip: '讀節奏時先加總：小節內的時值總和一定要等於拍號。',
     },
+    {
+      id: 'staff-notation-pattern-compound',
+      lineId: 'staff-notation',
+      level: 'L2',
+      category: '複拍子',
+      title: '讀懂 6/8 的一小節',
+      expr: '6/8　♩. = 80　mf　♪ ♪ ♪ ♩. |',
+      renderMode: 'code',
+      readingZh: '八六拍，中強，每分鐘 80 個附點四分音符；一小節分成兩大拍。',
+      tokens: [
+        { part: '6/8', role: '拍號', meaning: '每小節六個八分音符，分成 3＋3' },
+        { part: '♩. = 80', role: '速度', meaning: '一個附點四分音符算一拍，所以一小節兩拍是 1.5 秒' },
+        { part: 'mf', role: '力度', meaning: '中強' },
+        { part: '♪ ♪ ♪', role: '第一大拍', meaning: '三個八分音符' },
+        { part: '♩.', role: '第二大拍', meaning: '一個附點四分音符，等於三個八分音符' },
+      ],
+      tip: '複拍子的一拍通常是附點音符。看到 6/8 先分成兩組三個，不要數成六拍。',
+    },
   ],
 };

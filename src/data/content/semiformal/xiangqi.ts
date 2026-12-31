@@ -286,5 +286,21 @@ export const content: LineContent = {
       ],
       tip: '中文與 WXF 的數字是「各自的右手邊」起算；ICCS 不分紅黑，a0 固定在紅方左下角。',
     },
+    {
+      id: 'xiangqi-pattern-ambiguity',
+      lineId: 'xiangqi',
+      level: 'L2',
+      category: '特殊寫法',
+      title: '三步容易讀錯的棋',
+      expr: '前車進二　士4進5　帥五平四',
+      renderMode: 'code',
+      readingZh: '前面那輛車直進兩格；黑方 4 路的士斜進到 5 路；帥橫走到 4 路。',
+      tokens: [
+        { part: '前車進二', role: '同線兩車', meaning: '兩輛車在同一條縱線時，用「前、後」代替路數；車走直線，二是步數' },
+        { part: '士4進5', role: '斜走的棋子', meaning: '士走斜線，5 是走到第幾路' },
+        { part: '帥五平四', role: '橫走', meaning: '平的後面一律是目標縱線' },
+      ],
+      tip: '最後一個數字先看棋子再讀：直走的棋子「進、退」接步數，其他情況都接縱線。',
+    },
   ],
 };

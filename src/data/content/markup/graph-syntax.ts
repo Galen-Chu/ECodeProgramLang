@@ -284,5 +284,22 @@ export const content: LineContent = {
       ],
       tip: '方括號前面是 node 或 edge，代表「設定預設值」；前面是節點或連線，才是只改那一個。',
     },
+    {
+      id: 'graph-syntax-pattern-sequence',
+      lineId: 'graph-syntax',
+      level: 'L1',
+      category: '循序圖',
+      title: '用 Mermaid 畫出誰先傳訊息給誰',
+      expr: 'sequenceDiagram\n  participant U as 使用者\n  participant S as 伺服器\n  U->>S: 送出帳號密碼\n  S-->>U: 回傳權杖',
+      renderMode: 'code',
+      readingZh: '使用者送出帳號密碼給伺服器，伺服器再回傳權杖。',
+      tokens: [
+        { part: 'sequenceDiagram', role: '圖的種類', meaning: '循序圖：由上往下就是時間先後' },
+        { part: 'participant U as 使用者', role: '參與者', meaning: 'U 是代號，as 後面是畫面上的名稱' },
+        { part: 'U->>S', role: '實線箭頭', meaning: '通常表示送出請求' },
+        { part: 'S-->>U', role: '虛線箭頭', meaning: '多一個減號變成虛線，通常表示回應' },
+      ],
+      tip: '冒號後面是訊息文字。流程圖的實線是 -->，在循序圖裡 -->> 卻是虛線，兩種圖的箭頭不能混用。',
+    },
   ],
 };

@@ -259,5 +259,22 @@ export const content: LineContent = {
       ],
       tip: '只要 for 與 id 對得上，點文字也能選到欄位，螢幕報讀軟體也會唸出名稱。',
     },
+    {
+      id: 'html-xml-pattern-svg',
+      lineId: 'html-xml',
+      level: 'L2',
+      category: '向量圖形',
+      title: '用標籤畫一個圓',
+      expr: '<svg viewBox="0 0 10 10"\n     role="img" aria-label="圓點">\n  <circle cx="5" cy="5" r="4" />\n</svg>',
+      renderMode: 'code',
+      readingZh: '在 10×10 的畫布中央，畫一個半徑 4 的圓。',
+      tokens: [
+        { part: 'viewBox="0 0 10 10"', role: '座標系', meaning: '左上角是 (0, 0)，寬高各 10 單位；實際大小由 CSS 決定' },
+        { part: 'role="img" aria-label="圓點"', role: '無障礙名稱', meaning: '讓螢幕報讀器把整張圖唸成「圓點」' },
+        { part: 'cx="5" cy="5" r="4"', role: '圓心與半徑', meaning: '圓心在正中央，四周各留 1 單位' },
+        { part: '/>', role: '自我結束', meaning: 'SVG 源自 XML，沒有內容的元素可以這樣收尾' },
+      ],
+      tip: 'SVG 的 y 座標往下遞增，和數學課的座標相反。',
+    },
   ],
 };

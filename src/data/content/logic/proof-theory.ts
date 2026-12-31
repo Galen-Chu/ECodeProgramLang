@@ -349,5 +349,22 @@ export const content: LineContent = {
       ],
       tip: '證明樹由上往下讀：葉子是前提，最底下是結論。寫成程式就是 (a, b) => (b, a)。',
     },
+    {
+      id: 'proof-theory-pattern-double-neg',
+      lineId: 'proof-theory',
+      level: 'L2',
+      category: '自然演繹',
+      title: '由 P 推出 ¬¬P',
+      expr: '\\dfrac{\\dfrac{P \\qquad [\\neg P]^1}{\\bot}\\;\\neg E}{\\neg\\neg P}\\;(\\neg I,\\, 1)',
+      renderMode: 'katex',
+      readingZh: '已知 P，暫時假設 ¬P 就會矛盾，所以得到 ¬¬P。',
+      tokens: [
+        { part: 'P', renderMode: 'katex', role: '前提', meaning: '一直成立，不會被撤銷' },
+        { part: '[\\neg P]^1', renderMode: 'katex', role: '暫時假設', meaning: '編號 1，在最後一步撤銷' },
+        { part: '\\bot', renderMode: 'katex', role: '矛盾', meaning: 'P 和 ¬P 同時成立' },
+        { part: '\\neg I,\\, 1', renderMode: 'katex', role: '否定引入', meaning: '由假設推出矛盾，得到它的否定，並撤銷假設 1' },
+      ],
+      tip: '這個方向連直覺主義也接受。反過來由 ¬¬P 得到 P，才需要古典邏輯的歸謬法。',
+    },
   ],
 };

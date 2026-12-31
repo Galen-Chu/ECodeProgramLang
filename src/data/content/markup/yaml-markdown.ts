@@ -286,5 +286,22 @@ export const content: LineContent = {
       ],
       tip: '同一個 # 在 YAML 段是註解，在 Markdown 段是標題；先看自己在 --- 的哪一側。',
     },
+    {
+      id: 'yaml-markdown-pattern-table',
+      lineId: 'yaml-markdown',
+      level: 'L1',
+      category: 'Markdown 表格',
+      title: '用直線和減號畫表格',
+      expr: '| 品項 | 數量 |\n| :--- | ---: |\n| 茶 | 3 |\n| 咖啡 | 12 |',
+      renderMode: 'code',
+      readingZh: '兩欄的表格：品項靠左，數量靠右。',
+      tokens: [
+        { part: '| 品項 | 數量 |', role: '表頭', meaning: '第一列一定是欄位名稱' },
+        { part: ':---', role: '靠左對齊', meaning: '冒號在左邊' },
+        { part: '---:', role: '靠右對齊', meaning: '冒號在右邊；數字靠右比較好比較大小' },
+        { part: '| 茶 | 3 |', role: '資料列', meaning: '每列一筆，直線不必上下對齊' },
+      ],
+      tip: '表格是 GitHub 等平台的擴充語法，不在最初的 Markdown 裡。儲存格內要寫直線時，用 \\| 跳脫。',
+    },
   ],
 };

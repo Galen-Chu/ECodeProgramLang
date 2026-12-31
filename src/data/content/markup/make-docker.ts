@@ -285,5 +285,22 @@ export const content: LineContent = {
       ],
       tip: '看到幾個 FROM 就有幾個階段，最後一個才是發布的映像。',
     },
+    {
+      id: 'make-docker-pattern-phony',
+      lineId: 'make-docker',
+      level: 'L1',
+      category: 'Makefile 結構',
+      title: '讀懂一份最小的 Makefile',
+      expr: '.PHONY: all clean\nall: app\napp: main.o util.o\n\t$(CC) -o $@ $^\nclean:\n\trm -f app *.o',
+      renderMode: 'code',
+      readingZh: '預設建置 app；app 由 main.o 與 util.o 連結而成；clean 用來刪除產物。',
+      tokens: [
+        { part: '.PHONY: all clean', role: '假目標宣告', meaning: 'all 和 clean 不是檔案，每次都要執行' },
+        { part: 'all: app', role: '預設目標', meaning: '只打 make 時，會執行第一個一般目標' },
+        { part: 'app: main.o util.o', role: '相依關係', meaning: '任何一個 .o 比 app 新，就重新連結' },
+        { part: '$(CC) -o $@ $^', role: '配方', meaning: '$@ 是目標 app，$^ 是全部的相依檔' },
+      ],
+      tip: '沒有宣告 .PHONY 時，如果資料夾裡剛好有個叫 clean 的檔案，make clean 就什麼都不做。',
+    },
   ],
 };

@@ -262,5 +262,21 @@ export const content: LineContent = {
       ],
       tip: '學會讀 ABNF 後，全球 IETF 網際網路標準 RFC 文件對你來說就完全透明了！',
     },
+    {
+      id: 'bnf-pattern-expr',
+      lineId: 'bnf',
+      level: 'L2',
+      category: '運算優先順序',
+      title: '文法如何決定先乘後加',
+      expr: 'expr   ::= term { "+" term }\nterm   ::= factor { "*" factor }\nfactor ::= number | "(" expr ")"',
+      renderMode: 'code',
+      readingZh: '算式是用加號連起來的項；項是用乘號連起來的因子；因子是數字，或括號裡的算式。',
+      tokens: [
+        { part: 'expr ::= term { "+" term }', role: '最外層', meaning: '加法最後才結合，所以優先順序最低' },
+        { part: 'term ::= factor { "*" factor }', role: '中間層', meaning: '乘法在這一層先結合成一項' },
+        { part: 'number | "(" expr ")"', role: '最內層', meaning: '| 是二選一；括號把整個算式包回來，形成遞迴' },
+      ],
+      tip: '越靠近最內層的運算，優先順序越高。1+2*3 會先把 2*3 收成一個 term，再和 1 相加。',
+    },
   ],
 };
