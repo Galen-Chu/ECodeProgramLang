@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { BLANK, CODE_EXERCISES, type CodeExercise } from '../data/codeExercises';
+import { MARKUP_EXERCISES } from '../data/markupExercises';
 import { FORMULA_EXERCISES, type FormulaExercise } from '../data/formulaExercises';
 import { linesOfSymbols, useCurriculum } from '../data';
 import {
@@ -220,9 +221,11 @@ export function QuizView({
     [symbols]
   );
 
+  const isMarkup = line.platformId === 'markup';
+
   const codeExercises = useMemo(() => {
     const ids = new Set(symbols.map((s) => s.id));
-    return CODE_EXERCISES.filter((e) => ids.has(e.symbolId));
+    return [...CODE_EXERCISES, ...MARKUP_EXERCISES].filter((e) => ids.has(e.symbolId));
   }, [symbols]);
 
   const formulaExercises = useMemo(() => {
@@ -421,13 +424,15 @@ export function QuizView({
               <span
                 className={`inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${accent.softBg} ${accent.text}`}
               >
-                模式 D・程式實戰
+                模式 D・{isMarkup ? '語法實戰' : '程式實戰'}
               </span>
               <h4 className="mt-3 text-base font-extrabold text-slate-900">
-                預測輸出與填空
+                {isMarkup ? '判讀結果與填空' : '預測輸出與填空'}
               </h4>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                讀一小段程式，選出它會印出什麼，或補上缺少的語法。答案都實際執行過。
+                {isMarkup
+                  ? '讀一小段語法，選出它的結果，或補上缺少的部分。答案都用解析器或瀏覽器驗證過。'
+                  : '讀一小段程式，選出它會印出什麼，或補上缺少的語法。答案都實際執行過。'}
               </p>
             </div>
             <div className={`inline-flex shrink-0 items-center gap-1 text-xs font-bold ${accent.text}`}>
@@ -564,7 +569,7 @@ export function QuizView({
             : quizMode === 'confusable-trap'
               ? '⚔️ 易混淆專項陷阱'
               : quizMode === 'code-practice'
-                ? '⌨️ 程式實戰'
+                ? `⌨️ ${isMarkup ? '語法' : '程式'}實戰`
                 : quizMode === 'formula-practice'
                   ? '🧮 演算實戰'
                   : '限時無壓測驗'}
@@ -589,7 +594,7 @@ export function QuizView({
           </span>
           <span className="text-xs font-semibold text-slate-500">
             {q.mode === 'code'
-              ? [q.exercise.kind === 'output' ? '預測輸出' : '填空', q.exercise.lang]
+              ? [q.exercise.kind === 'blank' ? '填空' : isMarkup ? '判讀結果' : '預測輸出', q.exercise.lang]
                   .filter(Boolean)
                   .join('・')
               : q.mode === 'formula'

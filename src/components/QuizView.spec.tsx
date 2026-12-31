@@ -55,7 +55,18 @@ describe('程式實戰模式', () => {
   it('沒有程式題的路線不顯示這個模式', async () => {
     await openQuiz('morse');
     expect(screen.queryByText('預測輸出與填空')).toBeNull();
+    expect(screen.queryByText('判讀結果與填空')).toBeNull();
     expect(screen.queryByText('求值與填空')).toBeNull();
+  });
+});
+
+describe('語法實戰模式', () => {
+  it('標記語言路線顯示對應的說法與題目', async () => {
+    await openQuiz('css');
+    expect(screen.queryByText('預測輸出與填空')).toBeNull();
+    fireEvent.click(screen.getByText('判讀結果與填空'));
+    expect(screen.getByText(/^(判讀結果|填空)/)).toBeTruthy();
+    expect(document.querySelector('pre')).toBeTruthy();
   });
 });
 

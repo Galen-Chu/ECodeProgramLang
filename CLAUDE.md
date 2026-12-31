@@ -39,6 +39,7 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px (run aft
   - `lineage.ts` — 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
   - `learningTracks.ts` — `LEARNING_TRACKS` (17 curated tracks; every line belongs to at least one, and prerequisites come first within a track — both tested), `LINE_PREREQUISITES`, `getLineDepthBadge`.
   - `codeExercises.ts` — 112 predict-output / fill-in questions for quiz mode D (one per symbol, 4 per programming line except `prog-universal` and `rattle`). Execute the answer and every wrong option before adding or editing one.
+  - `markupExercises.ts` — 40 read-the-result / fill-in questions for quiz mode D on the Platform 4 lines (one per symbol, 4 per line). Check the answer and every wrong option with a real parser or browser before adding or editing one.
   - `formulaExercises.ts` — 56 evaluate / fill-in questions (KaTeX) for quiz mode D on the logic and math lines (one per symbol, at least 4 per line). Verify the answer and every wrong option by computation before adding or editing one.
   - `codeComparison.ts` — Cross-language comparison table (12 concepts × 11 languages) shown at `#/atlas/compare`. Execute every snippet before adding or editing one.
   - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Each platform's `index.ts` lists its lines (used by `all.ts` only).

@@ -14,7 +14,7 @@ export interface CodeExercise {
   /** 不使用預設問句時的題目 */
   ask?: string;
   answer: string;
-  /** 填空題填對之後的輸出 */
+  /** 填空題填對之後的輸出；用 ask 說明目標時可省略 */
   output?: string;
   wrong: string[];
   why: string;
