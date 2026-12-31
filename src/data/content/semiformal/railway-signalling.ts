@@ -68,6 +68,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '不同崗位的號誌各說各的話，合起來構成行車指令鏈。',
       },
+      confusables: [
+        { symbol: '遠距號誌', targetId: 'railway-signalling-distant', diff: '遠距號誌只預告前方號誌的狀態，本身不要求停車；進站號誌顯示險阻時就必須停。' },
+        { symbol: '出發 vs 調車', diff: '出發號誌准許列車開往下一站；調車號誌只准許在站內移動車輛。' },
+      ],
     },
     {
       id: 'railway-signalling-speed-route',
@@ -137,6 +141,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '這在早期規範稱為 Level 3，2023 年版歐盟規範已併入 Level 2。從臂木角度到無線電資料框，安全語義沒有變。',
       },
+      confusables: [
+        { symbol: '聯鎖', targetId: 'railway-signalling-interlocking', diff: '聯鎖在地面，不讓互相衝突的進路同時成立；ATP 在車上，防止列車超速或越過停車點。' },
+        { symbol: 'ATS vs ATP', diff: '傳統的 ATS 多半只在特定地點告警或停車；ATP 會一路監督速度。' },
+      ],
     },
     {
       id: 'railway-signalling-distant',

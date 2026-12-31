@@ -10,8 +10,8 @@ import { LINE_MAP, LINES } from './lines';
 import { PROG_SYSTEMS } from './progSystems';
 
 // 文件宣稱的課程規模——內容異動時請同步更新 README／CLAUDE.md 與此處數字（本測試即防漂移守門員）
-const DOC_TOTAL_SYMBOLS = 762;
-const DOC_LEVEL_COUNTS = { L1: 291, L2: 324, L3: 147 };
+const DOC_TOTAL_SYMBOLS = 764;
+const DOC_LEVEL_COUNTS = { L1: 293, L2: 324, L3: 147 };
 const DOC_TOTAL_LINES = 65;
 const DOC_TOTAL_PATTERNS = 207;
 
@@ -56,21 +56,12 @@ describe('符號資料完整性', () => {
     }
   });
 
-  it('每條路線至少三個符號有易混淆資料', () => {
-    const count = (id: string) =>
-      ALL_SYMBOLS.filter((s) => s.lineId === id && s.confusables?.length).length;
-    expect(LINES.filter((l) => count(l.id) < 3).map((l) => l.id)).toEqual([]);
+  it('每個符號都有易混淆資料', () => {
+    expect(ALL_SYMBOLS.filter((s) => !s.confusables?.length).map((s) => s.id)).toEqual([]);
   });
 
-  it('數學與程式語言路線的每個符號都有易混淆資料', () => {
-    const covered = ALL_SYMBOLS.filter((s) =>
-      ['math', 'programming'].includes(LINE_MAP[s.lineId].platformId)
-    );
-    expect(covered.filter((s) => !s.confusables?.length).map((s) => s.id)).toEqual([]);
-  });
-
-  it('每條路線都有 L3 符號', () => {
-    const covered = new Set(ALL_SYMBOLS.filter((s) => s.level === 'L3').map((s) => s.lineId));
+  it.each(['L1', 'L3'])('每條路線都有 %s 符號', (level) => {
+    const covered = new Set(ALL_SYMBOLS.filter((s) => s.level === level).map((s) => s.lineId));
     expect(LINES.filter((l) => !covered.has(l.id)).map((l) => l.id)).toEqual([]);
   });
 
@@ -207,9 +198,9 @@ describe('文件數字同步', () => {
   it('README.md 與 CLAUDE.md 宣稱的規模與資料一致', () => {
     const readme = readFileSync('README.md', 'utf8');
     const claude = readFileSync('CLAUDE.md', 'utf8');
-    expect(readme).toContain('65 條路線・762 個核心符號');
+    expect(readme).toContain('65 條路線・764 個核心符號');
     expect(claude).toContain(
-      '762 graded symbols (L1 291 / L2 324 / L3 147), and 207 reading patterns',
+      '764 graded symbols (L1 293 / L2 324 / L3 147), and 207 reading patterns',
     );
   });
 });

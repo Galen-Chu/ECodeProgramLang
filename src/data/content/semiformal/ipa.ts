@@ -234,6 +234,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '法語與台語的鼻化母音；英語 button 的 n 自己成為一個音節。',
       },
+      confusables: [
+        { symbol: 'ʰ', targetId: 'ipa-brackets', diff: 'ʰ 寫在右上角，自己占一個位置；附加符號疊在字母的上面或下面。' },
+        { symbol: 'ñ', diff: '西班牙文字母 ñ 念硬顎鼻音 [ɲ]；IPA 的波浪號表示鼻化，通常加在元音上。' },
+      ],
     },
   ],
   patterns: [

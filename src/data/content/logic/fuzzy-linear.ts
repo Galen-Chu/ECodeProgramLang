@@ -49,6 +49,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '飲料券可自選茶或咖啡其一（&）；套餐則同時給予漢堡與薯條（⊗）。',
       },
+      confusables: [
+        { symbol: 'A ⊕ B', targetId: 'fuzzy-linear-plus', diff: 'A & B 由你選要哪一個；A ⊕ B 由對方決定，你兩種情況都要準備。' },
+        { symbol: '∧', targetId: 'fol-and', diff: '古典的 ∧ 不計算資源用了幾次，所以看不出 ⊗ 與 & 的差別。' },
+      ],
     },
     {
       id: 'fuzzy-linear-bang',
@@ -71,6 +75,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '古典邏輯的「若 A 則 B」，本質上等價於「拿可無限複製的 A 線性推出 B」。',
       },
+      confusables: [
+        { symbol: '¬', targetId: 'fol-neg', diff: '許多程式語言用 !a 表示否定；線性邏輯的 !A 與否定無關，意思是 A 可以用任意次。' },
+        { symbol: 'n!', diff: '階乘的驚嘆號寫在後面；!A 的驚嘆號寫在前面。' },
+      ],
     },
     {
       id: 'fuzzy-linear-counterfactual',
@@ -93,6 +101,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '假如這根火柴當初被劃過了，它就會點燃（在最接近現實的可能世界中皆然）。',
       },
+      confusables: [
+        { symbol: '⥽', targetId: 'modal-strict-imp', diff: '嚴格蘊涵要檢查所有可達世界；□→ 只檢查 P 為真的世界中最接近現實的那些。' },
+        { symbol: '→', targetId: 'fol-implies', diff: 'P 在現實為假時，P → Q 直接算真；□→ 仍要到最接近的 P 世界檢查 Q。' },
+      ],
     },
     {
       id: 'fuzzy-linear-fuzzy',
@@ -115,6 +127,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '模糊合取的真值取兩者最小值；模糊否定則等於 1 減去原真值。',
       },
+      confusables: [
+        { symbol: 'P(A)', diff: '機率說的是事件有多可能發生；隸屬度說的是已知的對象有多符合描述。180 公分「算高」0.8，不是「有八成機會是高的」。' },
+        { symbol: '∈', targetId: 'set-theory-in', diff: '古典集合只有屬於或不屬於；模糊集合可以只屬於一部分。' },
+      ],
     },
     {
       id: 'fuzzy-linear-kleene',
@@ -139,6 +155,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: 'SQL', syntax: 'NULL = NULL', note: '結果是 NULL，不是 TRUE' },
       ],
+      confusables: [
+        { symbol: 'μ(x)', targetId: 'fuzzy-linear-fuzzy', diff: 'U 是「還不知道真假」；隸屬度 0.5 是「確定只符合一半」。' },
+        { symbol: 'NULL', targetId: 'sql-null', diff: '在 SQL 裡 NULL = NULL 的結果是未知，不是真；要檢查是不是 NULL，得用 IS NULL。' },
+      ],
     },
     {
       id: 'fuzzy-linear-lukasiewicz',
@@ -160,6 +180,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '前件 0.9、後件 0.5，蘊涵的真值是 0.6。',
       },
+      confusables: [
+        { symbol: 'max(1−a, b)', diff: '把 ¬P ∨ Q 直接換成取最大值，是另一種蘊涵。a = b = 0.5 時它得 0.5，武卡謝維奇蘊涵得 1。' },
+        { symbol: '→', targetId: 'fol-implies', diff: '真值只取 0 和 1 時兩者相同；出現中間值時才有差別。' },
+      ],
     },
     {
       id: 'fuzzy-linear-intuitionistic',

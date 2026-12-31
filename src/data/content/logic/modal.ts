@@ -4,6 +4,31 @@ import type { LineContent } from '../../../types/learning';
 export const content: LineContent = {
   symbols: [
     {
+      id: 'modal-world',
+      lineId: 'modal',
+      symbol: 'w ⊩ P',
+      latex: 'w \\Vdash P',
+      renderMode: 'katex',
+      nameZh: '在世界 w 為真',
+      nameEn: 'Truth at a World',
+      spokenZh: 'P 在世界 w 為真',
+      spokenEn: 'w forces P',
+      level: 'L1',
+      category: '可能世界語意',
+      summary: '同一句話在不同的可能世界可以有不同真假，所以要說清楚是在哪個世界。',
+      explanation:
+        '可能世界就是「事情可能的一種樣子」：在世界 w 下雨，在世界 v 沒下雨。左邊寫世界，右邊寫命題。沒有模態算子的句子只看 w 自己；□ 與 ◇ 才會去看其他世界。有些書寫成 w ⊨ P。',
+      example: {
+        expr: 'w \\Vdash P,\\quad v \\Vdash \\neg P',
+        renderMode: 'katex',
+        readingZh: 'P 在世界 w 為真，在世界 v 為假。',
+      },
+      confusables: [
+        { symbol: '⊨', targetId: 'fol-double-turnstile', diff: '一階邏輯的 ℳ ⊨ φ 對整個模型判斷；這裡還要指定是哪一個世界。' },
+        { symbol: 'p ⊩ φ', targetId: 'proof-theory-forcing', diff: '力迫法也用 ⊩，但左邊是力迫條件，不是可能世界。' },
+      ],
+    },
+    {
       id: 'modal-box',
       lineId: 'modal',
       symbol: '□',
@@ -253,6 +278,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'P 在 w 必然為真，若且唯若 w 看得到的每個世界 P 都真。',
       },
+      confusables: [
+        { symbol: '→', targetId: 'fol-implies', diff: 'w R v 是兩個世界之間的關係，P → Q 是兩個命題之間的連接詞；圖上都常畫成箭頭。' },
+        { symbol: '□', targetId: 'modal-box', diff: 'R 規定看得到哪些世界；□ 是到看得到的世界裡逐一檢查。' },
+      ],
     },
     {
       id: 'modal-axioms',
@@ -274,6 +303,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'S4 對應自反且遞移的框架，S5 對應等價關係。',
       },
+      confusables: [
+        { symbol: 'Kₐ', targetId: 'modal-epistemic-k', diff: '公理 K 是 □(P→Q) → (□P→□Q)，這類系統都有；Kₐ 是「a 知道」的知識算子，只是字母相同。' },
+        { symbol: 'P → □P', diff: '公理 T 是 □P → P，必然就為真。反過來的「為真就必然」一般不成立。' },
+      ],
     },
     {
       id: 'modal-next',
@@ -350,6 +383,15 @@ export const content: LineContent = {
     },
   ],
   formulaExercises: [
+    {
+      symbolId: 'modal-world',
+      kind: 'value',
+      ask: '有三個世界 w、u、v，而 P 只在 u 為真。哪一個成立？',
+      expr: 'W = \\{w, u, v\\},\\quad V(P) = \\{u\\}',
+      answer: 'u \\Vdash P',
+      wrong: ['w \\Vdash P', 'v \\Vdash P', 'u \\Vdash \\neg P'],
+      why: '賦值 V 列出 P 在哪些世界為真。只列了 u，所以 P 在 w 和 v 都是假的。',
+    },
     {
       symbolId: 'modal-box',
       kind: 'value',

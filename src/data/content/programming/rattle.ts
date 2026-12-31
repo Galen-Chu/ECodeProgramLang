@@ -4,6 +4,30 @@ import type { LineContent } from '../../../types/learning';
 export const content: LineContent = {
   symbols: [
     {
+      id: 'rattle-result',
+      lineId: 'rattle',
+      symbol: 'result',
+      renderMode: 'code',
+      nameZh: '回傳值名稱',
+      nameEn: 'Return Value in Contracts (result)',
+      spokenZh: '函式的回傳值',
+      spokenEn: 'result',
+      level: 'L1',
+      category: '讀懂合約',
+      summary: '在 ensures 裡，result 就是函式回傳的值；參數則直接用原本的名字。',
+      explanation:
+        '合約寫在大括號裡，只供證明使用，不會執行。合約裡的 u8 當成自然數，相等寫成 ≡，呼叫規格函式不加括號：specs.larger x y 相當於 larger(x, y)。本例取自官方指南。',
+      example: {
+        expr: 'pub fn max(x: u8, y: u8) -> u8\n    ensures {\n        result ≡\n            specs.larger x y\n    }\n{\n    if x < y { y } else { x }\n}',
+        renderMode: 'code',
+        readingZh: '保證回傳值等於 x 與 y 之中較大的那個。',
+      },
+      confusables: [
+        { symbol: '|r|', targetId: 'rattle-ensures', diff: '本線的示意語法用 |r| 替回傳值取名；實際的 Rattle 合約直接用 result。' },
+        { symbol: 'self.new', diff: 'self.new 是可變借用結束時的值，也就是被修改的物件；result 是函式回傳的值。' },
+      ],
+    },
+    {
       id: 'rattle-requires',
       lineId: 'rattle',
       symbol: 'requires',
@@ -152,6 +176,16 @@ export const content: LineContent = {
     },
   ],
   codeExercises: [
+    {
+      symbolId: 'rattle-result',
+      lang: 'Rattle',
+      kind: 'blank',
+      ask: '空格填什麼，才能保證「回傳較大的那個」？',
+      code: 'pub fn max(x: u8, y: u8) -> u8\n    ensures {\n        ▢ ≡ specs.larger x y\n    }',
+      answer: 'result',
+      wrong: ['x', 'y', 'max'],
+      why: '回傳值在 ensures 裡叫 result。填 x 或 y 會變成「某個參數一定比較大」，不是每次都成立；合約裡也不能呼叫 Rattle 函式 max。',
+    },
     {
       symbolId: 'rattle-requires',
       lang: 'Rattle（示意語法）',

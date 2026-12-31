@@ -13,7 +13,9 @@ import {
 import { LINE_MAP, linesOfSymbols, useBackgroundCurriculum } from '../data';
 import { LEVEL_META, type SymbolItem } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
+import { stackFormulas } from '../utils/latex';
 import { speakSymbolReading } from '../utils/speech';
+import { FitWidth } from './FitWidth';
 import { NotationText } from './NotationText';
 import { SymbolDisplay } from './SymbolDisplay';
 
@@ -109,16 +111,18 @@ export function SymbolModal({
         <div
           className={`flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5 ${accent.softBg}`}
         >
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <div className="flex min-h-20 min-w-20 items-center justify-center rounded-2xl bg-white px-4 py-3 text-center shadow-sm sm:max-w-64 sm:shrink-0 ring-1 ring-slate-200">
-              <SymbolDisplay
-                value={symbol.symbol}
-                latex={symbol.latex}
-                svgKey={symbol.svgKey}
-                renderMode={symbol.renderMode}
-                size="hero"
-                className="text-slate-900"
-              />
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div className="flex min-h-20 min-w-20 max-w-full items-center justify-center rounded-2xl bg-white px-4 py-3 text-center shadow-sm sm:max-w-64 sm:shrink-0 ring-1 ring-slate-200">
+              <FitWidth>
+                <SymbolDisplay
+                  value={symbol.symbol}
+                  latex={symbol.latex && stackFormulas(symbol.latex)}
+                  svgKey={symbol.svgKey}
+                  renderMode={symbol.renderMode}
+                  size="hero"
+                  className="text-slate-900"
+                />
+              </FitWidth>
             </div>
             <div>
               <div className="mb-1.5 flex flex-wrap items-center gap-2">
@@ -199,7 +203,7 @@ export function SymbolModal({
               ) : (
                 <Copy className="h-3.5 w-3.5 text-slate-400" />
               )}
-              複製符號：<code className="font-code font-bold"><NotationText value={symbol.symbol} /></code>
+              複製符號：<code className="font-code min-w-0 text-left font-bold [overflow-wrap:anywhere]"><NotationText value={symbol.symbol} /></code>
             </button>
 
             {symbol.latex && (
@@ -213,7 +217,7 @@ export function SymbolModal({
                 ) : (
                   <Copy className="h-3.5 w-3.5 text-slate-400" />
                 )}
-                LaTeX：<code className="font-code font-bold">{symbol.latex}</code>
+                LaTeX：<code className="font-code min-w-0 text-left font-bold [overflow-wrap:anywhere]">{symbol.latex}</code>
               </button>
             )}
 
