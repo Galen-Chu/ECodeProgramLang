@@ -23,6 +23,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用上標送氣符 ʰ 一眼看穿華語 ㄅ/ㄆ 與英語清塞音送氣規則的真正差異。',
       },
+      confusables: [
+        { symbol: '⟨p⟩', diff: '尖括號表示「拼字」，不是發音。' },
+      ],
     },
     {
       id: 'ipa-stress-len',
@@ -44,6 +47,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '點號 . 切分音節，ˌ 標註開頭次重音，ˈ 標註第三音節為主重音。',
       },
+      confusables: [
+        { symbol: '\' 與 :', diff: '鍵盤上的撇號和冒號只是替代品；正式的重音是 ˈ，長音是兩個小三角 ː。' },
+      ],
     },
     {
       id: 'ipa-consonants',
@@ -65,6 +71,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用獨立符號徹底分開 think 的清音 θ 與 this 的濁音 ð。',
       },
+      confusables: [
+        { symbol: 'ʂ', targetId: 'ipa-fricatives', diff: 'ʃ 是英語的 sh；ʂ 是華語的 ㄕ，舌尖往後翹。' },
+      ],
     },
     {
       id: 'ipa-tone-bars',
@@ -86,6 +95,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '視覺線條直接描繪四聲的音高輪廓：高平、上揚、先降後升、急降。',
       },
+      confusables: [
+        { symbol: 'ˈ', targetId: 'ipa-stress-len', diff: 'ˈ 是重音，放在音節前面；˥ 是聲調，放在音節後面。' },
+      ],
     },
     {
       id: 'ipa-plosives',
@@ -106,6 +118,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'p 與 b 只差在聲帶是否振動；uh-oh 中間有一個喉塞音。',
       },
+      confusables: [
+        { symbol: 'pʰ', targetId: 'ipa-brackets', diff: '華語的 ㄅ 是 [p]、ㄆ 是 [pʰ]，差在送氣；[b] 是濁音，兩個都不是。' },
+        { symbol: '?', diff: 'ʔ 是喉塞音，底下沒有點；問號不是音標。' },
+      ],
     },
     {
       id: 'ipa-vowels',
@@ -126,6 +142,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '前高 i、後高 u、中央 ə；[y] 是圓唇的 i。',
       },
+      confusables: [
+        { symbol: 'y', diff: 'IPA 的 [y] 是華語的 ㄩ；英語 yes 開頭的音寫成 [j]。' },
+      ],
     },
     {
       id: 'ipa-affricates',
@@ -146,6 +165,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '華語三組塞擦音，以及英語的 ch。',
       },
+      confusables: [
+        { symbol: 'ɕ', targetId: 'ipa-fricatives', diff: 'ㄒ [ɕ] 只有摩擦；ㄐ [t͡ɕ] 前面多一個堵住的動作。' },
+      ],
     },
     {
       id: 'ipa-fricatives',
@@ -189,6 +211,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '西班牙語靠顫音與閃音區分「狗」和「但是」。',
       },
+      confusables: [
+        { symbol: '/r/', targetId: 'ipa-brackets', diff: '英語字典斜線裡的 /r/ 是簡寫，實際發音是 [ɹ]；方括號的 [r] 是舌尖顫音。' },
+      ],
     },
     {
       id: 'ipa-diacritics',

@@ -23,6 +23,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '選取 #header 內部，同時擁有 nav-item 與 active 兩個類別的元素。',
       },
+      confusables: [
+        { symbol: '.a.b 與 .a .b', diff: '沒有空白是「同時有兩個類別」；有空白是「.a 裡面的 .b」。' },
+      ],
     },
     {
       id: 'css-combinators',
@@ -44,6 +47,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '選取 ul 直屬子層中，緊跟在另一個 li 後面的所有 li（經典項目間距寫法）。',
       },
+      confusables: [
+        { symbol: '[class~="a"]', targetId: 'css-var-attr', diff: '屬性選擇器的 ~= 比對以空白分隔的其中一個單字；A ~ B 是選後面的兄弟元素。' },
+      ],
     },
     {
       id: 'css-pseudo',
@@ -65,6 +71,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '當滑鼠懸停在連結上時，在其內容尾端動態插入一個箭頭符號。',
       },
+      confusables: [
+        { symbol: ':before', diff: '單冒號是 CSS2 的舊寫法，瀏覽器仍支援；現在偽元素一律用雙冒號。' },
+      ],
     },
     {
       id: 'css-var-attr',
@@ -86,6 +95,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在根節點宣告 --brand 變數，並將所有網址以 https:// 開頭的連結套用該品牌色。',
       },
+      confusables: [
+        { symbol: '$brand', diff: 'Sass 變數用 $，編譯時就換成固定值；CSS 變數用 --，在瀏覽器裡才取值，可以隨時改變。' },
+      ],
     },
     {
       id: 'css-decl',
@@ -126,6 +138,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '內距 2em ＝ 40px（看自己的 20px），外距 2rem ＝ 32px（看根元素的 16px）。',
       },
+      confusables: [
+        { symbol: 'em 與 rem', diff: 'em 看自身的字級，巢狀時會累乘；rem 只看根元素，大小固定。' },
+      ],
     },
     {
       id: 'css-media',
@@ -169,6 +184,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '父層寬 400px 時 a 寬 380px；視窗寬 400px 時 5vw 為 20px，落在 16 與 32 之間，所以 b 的字級是 20px。',
       },
+      confusables: [
+        { symbol: 'max(16px, 5vw)', diff: 'max() 取較大的值，效果是設「下限」；min() 才是設「上限」。' },
+      ],
     },
     {
       id: 'css-has',
@@ -189,6 +207,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行選「直屬子層有 a.active」的 li；第二行選緊接在 h1 或 h2 後面的段落。',
       },
+      confusables: [
+        { symbol: 'A > B', targetId: 'css-combinators', diff: 'A > B 選到的是 B；A:has(> B) 選到的是 A。' },
+      ],
       crossLang: [
         { lang: 'XPath', syntax: '//li[a[@class="active"]]', note: '同樣是「依子節點條件選父節點」，XPath 用述詞表達。' },
       ],

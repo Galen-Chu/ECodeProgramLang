@@ -22,6 +22,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '同一詞根 bel 換上 -o/-a/-e/-i 四種詞尾，即得四種詞類。',
       },
+      confusables: [
+        { symbol: '-as / -is / -os', targetId: 'esperanto-tense-endings', diff: '-i 是不定式，也就是字典上的原形，不帶時態。' },
+      ],
       crossLang: [
         { lang: '英語', syntax: 'beautiful / beautifully', note: '英語靠 -ful/-ly 等多套後綴且充滿例外；世界語單一系統全適用。' },
       ],
@@ -68,6 +71,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '男孩讀書。受格標記讓兩種語序語義完全相同——這正是拉丁語系活下來的彈性。',
       },
+      confusables: [
+        { symbol: 'ĵ', targetId: 'esperanto-supersignoj', diff: '複數詞尾 -j 讀如英語的 y；戴帽的 ĵ 讀如 zh，是另一個字母。' },
+      ],
     },
     {
       id: 'esperanto-mal',
@@ -88,6 +94,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '好↔壞、高↔矮、關↔開：三組反義只需三個詞根。',
       },
+      confusables: [
+        { symbol: 'ne', diff: 'ne 是否定，ne bona 是「不好」；mal- 是相反，malbona 是「壞」。' },
+      ],
     },
     {
       id: 'esperanto-supersignoj',
@@ -132,6 +141,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '前綴定疑問／指示／全稱／否定，後綴定人事物地時方式，縱橫交乘即得全部相關詞。',
       },
+      confusables: [
+        { symbol: 'kiu 與 kio', diff: 'kiu 問「誰、哪一個」；kio 問「什麼東西」。' },
+      ],
     },
     {
       id: 'esperanto-ig-igh',
@@ -152,6 +164,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '同一詞根配 -ig 表致使、配 -iĝ 表自成，及物與不及物一目瞭然。',
       },
+      confusables: [
+        { symbol: '-ig 與 -iĝ', diff: '只差一頂帽子：beligi 是「把別的東西變美」，beliĝi 是「自己變美」。' },
+      ],
     },
     {
       id: 'esperanto-deriv-suffix',
@@ -172,6 +187,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '一個詞根 lern 配四個語義後綴，生成工具、場所與人物。',
       },
+      confusables: [
+        { symbol: 'arboj', targetId: 'esperanto-j-n', diff: '-j 是複數，arboj 是「好幾棵樹」；-ar 是集合，arbaro 是「樹林」這一整體。' },
+      ],
     },
     {
       id: 'esperanto-compound',

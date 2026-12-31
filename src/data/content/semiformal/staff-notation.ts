@@ -68,6 +68,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '依序演奏 D 小七、G 屬七、C 大七與變化延伸的 A 屬七和弦。',
       },
+      confusables: [
+        { symbol: 'CM7 / Cm7', diff: '大寫 M 是大七和弦（同 Cmaj7），小寫 m 是小三和弦加小七度，只差大小寫。' },
+      ],
     },
     {
       id: 'staff-notation-repeat',
@@ -129,6 +132,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '兩者一小節都等於六個八分音符，差別在重音的位置。',
       },
+      confusables: [
+        { symbol: '6/8 與 3/4', diff: '總長度相同，分組不同：6/8 是兩大拍，3/4 是三拍。' },
+      ],
     },
     {
       id: 'staff-notation-rests',
@@ -149,6 +155,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '以四分音符為一拍時的長度。',
       },
+      confusables: [
+        { symbol: '𝄻 與 𝄼', diff: '外形幾乎一樣：全休止掛在線的下方，二分休止坐在線的上方。' },
+      ],
     },
     {
       id: 'staff-notation-dynamics',
@@ -192,6 +201,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 60 除以數字，就得到每拍的秒數。',
       },
+      confusables: [
+        { symbol: 'ff', targetId: 'staff-notation-dynamics', diff: '力度管大小聲，速度管快慢；Allegro（快）不代表要大聲。' },
+      ],
     },
     {
       id: 'staff-notation-keysig',
@@ -212,6 +224,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '每多一個升記號，主音就上移五度。',
       },
+      confusables: [
+        { symbol: '臨時記號 ♯', targetId: 'staff-notation-accidentals', diff: '臨時記號只管到這一小節結束；調號管整首。' },
+      ],
     },
     {
       id: 'staff-notation-artic',
@@ -232,6 +247,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '看弧線兩端的音高是否相同，看小點在音符的哪一側。',
       },
+      confusables: [
+        { symbol: '♩.', targetId: 'staff-notation-values', diff: '點在音符右邊是附點，時值加長；點在上方或下方才是斷奏，要彈短。' },
+      ],
     },
   ],
   patterns: [

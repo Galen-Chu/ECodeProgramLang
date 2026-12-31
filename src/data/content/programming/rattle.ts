@@ -23,6 +23,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告 get 函式前置合約「索引必小於陣列長度」，由編譯期形式證明保證絕無越界。',
       },
+      confusables: [
+        { symbol: 'ensures', targetId: 'rattle-ensures', diff: 'requires 是呼叫前要成立的條件，由呼叫端負責；ensures 是回傳後保證成立的結果，由函式負責。' },
+      ],
     },
     {
       id: 'rattle-ensures',
@@ -44,6 +47,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '數學保證回傳值 ret 對所有 32 位元整數（包含最小負數邊界）都精確等於絕對值。',
       },
+      confusables: [
+        { symbol: 'assert', diff: 'assert 在執行時檢查當下這一次；ensures 在編譯時對所有輸入證明。' },
+      ],
     },
     {
       id: 'rattle-hoare-quant',
@@ -90,6 +96,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告迴圈不變量：每輪迴圈中 acc 都精確等於陣列前 i 項的數學總和。',
       },
+      confusables: [
+        { symbol: 'while i < n', diff: '迴圈條件在離開迴圈時會變成假；不變量在離開時仍然成立。' },
+      ],
     },
   ],
   patterns: [

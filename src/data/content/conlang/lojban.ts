@@ -45,6 +45,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '美麗小女孩（論元）｜cu｜前往（述詞）｜市場（論元）。',
       },
+      confusables: [
+        { symbol: 'ku', targetId: 'lojban-terminators', diff: 'cu 放在述詞前面；ku 放在描述詞的結尾，把它關起來。cu 讀如 shoo，ku 讀如 koo。' },
+      ],
     },
     {
       id: 'lojban-connectives',
@@ -65,6 +68,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '我和你都去／我或你去／我倆同進退——三種真值關係三個母音。',
       },
+      confusables: [
+        { symbol: '.ie', targetId: 'lojban-attitudinal', diff: '.ie 是態度詞「贊同」；.e 是邏輯的「且」。' },
+        { symbol: 'je / ja / jo / ju', diff: '意思相同，但用在述詞之間；.e 系用在論元之間。' },
+      ],
     },
     {
       id: 'lojban-attitudinal',
@@ -85,6 +92,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '「（喜）我去市場」——句首態度詞標註整句情緒，nai 一加立即反轉。',
       },
+      confusables: [
+        { symbol: '.u\'i', diff: '.ui 是開心，.uʼi 是覺得好笑；撇號讀作 h，不能省略。' },
+      ],
     },
     {
       id: 'lojban-lo-le',
@@ -105,6 +115,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'lo 保證真值條件，le 只保證說話者心中的描述。',
       },
+      confusables: [
+        { symbol: 'la', diff: 'la 後面接名字：la .djan. 是「叫 John 的那個人」。' },
+      ],
     },
     {
       id: 'lojban-fa',
@@ -125,6 +138,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先把第二論元（目的地）講出來，再用 fa 補第一論元（我）——語序自由而語義鎖死。',
       },
+      confusables: [
+        { symbol: 'se', targetId: 'lojban-se', diff: 'fa 系放在論元前面，指定它是第幾位；se 系放在述詞前面，把位置本身對調。' },
+      ],
     },
     {
       id: 'lojban-se',
@@ -145,6 +161,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '主動與被動不是兩種句式，而是同一述詞的論元轉置。',
       },
+      confusables: [
+        { symbol: 'fe', targetId: 'lojban-fa', diff: 'se 改變的是述詞的位置順序；fe 只是標出「這是第二位」，述詞不變。' },
+      ],
     },
     {
       id: 'lojban-gismu',
@@ -185,6 +204,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '描述詞用 ku 關、抽象句用 kei 關——省略是方便，寫明是保險。',
       },
+      confusables: [
+        { symbol: 'cu', targetId: 'lojban-cu', diff: 'ku 只關閉 le、lo 開頭的描述詞；cu 是直接標出述詞從這裡開始。' },
+      ],
     },
     {
       id: 'lojban-abstractions',
@@ -205,6 +227,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '親眼目睹用 nu，真假判斷用 duʼu，轉述說過的話用 seduʼu——抽象層級即思考層級。',
       },
+      confusables: [
+        { symbol: 'nu 與 du\'u', diff: '看見一件事發生用 nu（事件）；知道一件事是真的用 duʼu（命題）。' },
+      ],
     },
   ],
   patterns: [

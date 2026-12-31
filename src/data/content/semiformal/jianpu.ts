@@ -22,6 +22,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'do do sol sol la la sol——fa fa mi mi re re do，任何調都能直接唱。',
       },
+      confusables: [
+        { symbol: '弧線上的 3', targetId: 'jianpu-triplet', diff: '弧線上方的小 3 表示三連音，不是唱 mi。' },
+      ],
       crossLang: [
         { lang: '五線譜', syntax: '固定音高座標', note: '五線譜記「絕對音高」、簡譜記「調內音級」——互補的兩世界觀。' },
       ],
@@ -45,6 +48,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '上點升八度、下點降八度，一點一層。',
       },
+      confusables: [
+        { symbol: '5·', targetId: 'jianpu-duration', diff: '點在右邊是附點，時值加長一半；點在上下才是高低八度。' },
+      ],
     },
     {
       id: 'jianpu-duration',
@@ -65,6 +71,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '右線加長、底線減半、附點延半——時值的三板斧。',
       },
+      confusables: [
+        { symbol: '5̣', targetId: 'jianpu-octave-dots', diff: '下方加「點」是低八度；下方加「線」才是時值減半。' },
+      ],
     },
     {
       id: 'jianpu-rest',
@@ -85,6 +94,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '0 表示不發聲；長音用延長線，長休止則重複寫 0。',
       },
+      confusables: [
+        { symbol: '5 –', targetId: 'jianpu-duration', diff: '– 是前一個音繼續唱；0 是停下來不出聲。' },
+      ],
     },
     {
       id: 'jianpu-key',
@@ -105,6 +117,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '換調號即移調——數字樂譜的重用性奧義。',
       },
+      confusables: [
+        { symbol: '6 = 主音', targetId: 'jianpu-minor', diff: '1 = C 只說 1 是哪個音；旋律以 6 為主音時，它是 A 小調而不是 C 大調。' },
+      ],
     },
     {
       id: 'jianpu-accidentals',
@@ -168,6 +183,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第四拍的 5 跨過小節線，與下一小節的 5 連成一個長音，共三拍。',
       },
+      confusables: [
+        { symbol: '弧線加 3', targetId: 'jianpu-triplet', diff: '弧線上寫了 3 是三連音；沒有數字的弧線才是連音線。' },
+      ],
     },
     {
       id: 'jianpu-triplet',
@@ -188,6 +206,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '總長度都是一拍，差在平分成兩份或三份。',
       },
+      confusables: [
+        { symbol: '5⌒5', targetId: 'jianpu-slur', diff: '沒有寫 3 的弧線是連音線：同音延長，不同音連著唱。' },
+      ],
     },
     {
       id: 'jianpu-minor',
