@@ -2,9 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Suspense } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ALL_SYMBOLS } from '../data/all';
-import { CODE_EXERCISES } from '../data/codeExercises';
-import { FORMULA_EXERCISES } from '../data/formulaExercises';
+import { ALL_SYMBOLS, CODE_EXERCISES, FORMULA_EXERCISES } from '../data/all';
 import { LINE_MAP } from '../data/lines';
 import type { UserProgress } from '../types/learning';
 import { NotationText } from './NotationText';

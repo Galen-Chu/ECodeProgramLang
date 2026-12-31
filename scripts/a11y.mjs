@@ -74,7 +74,7 @@ const total = jobs.length * queues.size;
 
 async function worker(viewport) {
   const queue = queues.get(viewport);
-  const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ viewport, reducedMotion: 'reduce', serviceWorkers: 'block' });
   // 字型來自外部網站，與可及性無關；擋掉以免網路狀況影響結果
   await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
   // 測驗會隨機出題；固定亂數，讓每次檢查的畫面（答對或答錯）都相同

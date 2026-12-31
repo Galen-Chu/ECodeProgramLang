@@ -107,6 +107,15 @@ describe('句型拆解完整性', () => {
 });
 
 describe('課程內容分檔與索引', () => {
+  it('實戰題放在所考符號的路線檔案裡', async () => {
+    for (const line of LINES) {
+      const { codeExercises, formulaExercises } = await loadCurriculum([line.id]);
+      for (const { symbolId } of [...codeExercises, ...formulaExercises]) {
+        expect(SYMBOL_MAP[symbolId]?.lineId, symbolId).toBe(line.id);
+      }
+    }
+  });
+
   it('每條路線一個檔案，內容的 lineId 與檔名一致', () => {
     for (const line of LINES) {
       const files = readdirSync(`src/data/content/${line.platformId}`);
