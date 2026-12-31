@@ -93,7 +93,7 @@ function ViewFallback() {
       role="status"
       aria-live="polite"
     >
-      <p className="animate-pulse text-sm font-bold text-slate-400">
+      <p className="animate-pulse text-sm font-bold text-slate-500">
         列車進站中……
       </p>
     </div>

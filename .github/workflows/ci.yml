@@ -28,6 +28,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: 可及性檢查（axe，使用 runner 內建的 Chrome）
+        run: npm run test:a11y
 
   deploy-pages:
     name: 部署 GitHub Pages

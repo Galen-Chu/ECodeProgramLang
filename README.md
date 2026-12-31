@@ -67,7 +67,7 @@
 
 ## 技術棧與本機執行
 
-- **Frontend**: React 19 + TypeScript 5.7 + Vite 6 + Tailwind CSS v4 + KaTeX + Lucide React
+- **Frontend**: React 19 + TypeScript 6 + Vite 8 + Tailwind CSS v4 + KaTeX + Lucide React
 
 ```bash
 # 安裝依賴
@@ -85,6 +85,7 @@ npm run preview
 # 程式碼檢查（ESLint）與單元／資料完整性測試（Vitest）
 npm run lint
 npm test
+npm run test:a11y   # 可及性檢查，需先 npm run build
 ```
 
 ## 部署

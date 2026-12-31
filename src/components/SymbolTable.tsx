@@ -9,6 +9,7 @@ import {
 } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { speakSymbolReading } from '../utils/speech';
+import { FitWidth } from './FitWidth';
 import { SymbolDisplay } from './SymbolDisplay';
 
 interface SymbolTableProps {
@@ -103,7 +104,7 @@ export function SymbolTable({
                   <span>{label}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[11px] ${
-                      active ? 'bg-white/20 text-white' : 'bg-white text-slate-500'
+                      active ? 'bg-white text-slate-700' : 'bg-white text-slate-500'
                     }`}
                   >
                     {levelCounts[lvl]}
@@ -152,7 +153,7 @@ export function SymbolTable({
                 <span className={`h-2.5 w-2.5 rounded-full ${accent.bar}`} />
                 {category}
               </h3>
-              <span className="text-xs font-semibold text-slate-400">
+              <span className="text-xs font-semibold text-slate-500">
                 共 {items.length} 個符號
               </span>
             </div>
@@ -167,15 +168,6 @@ export function SymbolTable({
                 return (
                   <div
                     key={sym.id}
-                    onClick={() => onSelectSymbol(sym)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onSelectSymbol(sym);
-                      }
-                    }}
                     className={`group relative flex cursor-pointer flex-col justify-between rounded-2xl border-2 bg-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${
                       mastered
                         ? 'border-emerald-400 bg-emerald-50/20'
@@ -200,12 +192,12 @@ export function SymbolTable({
                         <button
                           type="button"
                           title="朗讀讀法"
-                          onClick={(e) => {
-                            e.stopPropagation();
+                          aria-label={`朗讀 ${sym.nameZh}`}
+                          onClick={() => {
                             speakSymbolReading(sym.spokenZh, sym.spokenEn);
                             onPractice(sym.id);
                           }}
-                          className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                          className="relative z-10 rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                         >
                           <Volume2 className="h-3.5 w-3.5" />
                         </button>
@@ -213,21 +205,38 @@ export function SymbolTable({
                     </div>
 
                     {/* Center Symbol Glyph */}
-                    <div className="my-4 flex min-h-12 w-full max-w-full items-center justify-center overflow-x-auto text-center text-slate-900">
-                      <SymbolDisplay
-                        value={sym.symbol}
-                        latex={sym.latex}
-                        svgKey={sym.svgKey}
-                        renderMode={sym.renderMode}
-                        size="tile"
-                      />
+                    <div className="my-4 flex min-h-12 w-full max-w-full items-center justify-center text-center text-slate-900">
+                      {sym.renderMode === 'katex' ? (
+                        <FitWidth>
+                          <SymbolDisplay
+                            value={sym.symbol}
+                            latex={sym.latex}
+                            svgKey={sym.svgKey}
+                            renderMode={sym.renderMode}
+                            size="tile"
+                          />
+                        </FitWidth>
+                      ) : (
+                        <SymbolDisplay
+                          value={sym.symbol}
+                          latex={sym.latex}
+                          svgKey={sym.svgKey}
+                          renderMode={sym.renderMode}
+                          size="tile"
+                        />
+                      )}
                     </div>
 
                     {/* Bottom Name + Practice Meter */}
                     <div className="space-y-1.5">
-                      <div className="truncate text-sm font-bold text-slate-900">
+                      {/* 按鈕以 after 覆蓋整張卡片：點哪裡都能開啟，又不會與朗讀按鈕巢狀 */}
+                      <button
+                        type="button"
+                        onClick={() => onSelectSymbol(sym)}
+                        className="block w-full cursor-pointer truncate text-left text-sm font-bold text-slate-900 after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-slate-900"
+                      >
                         {sym.nameZh}
-                      </div>
+                      </button>
                       <div className="truncate text-xs text-slate-500">
                         {sym.spokenZh}
                       </div>
@@ -243,7 +252,7 @@ export function SymbolTable({
                           ))}
                         </div>
                         {sym.latex && (
-                          <code className="font-code max-w-24 truncate text-[10px] text-slate-400">
+                          <code className="font-code max-w-24 truncate text-[10px] text-slate-500">
                             {sym.latex}
                           </code>
                         )}

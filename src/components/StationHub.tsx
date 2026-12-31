@@ -56,7 +56,7 @@ const BROADCAST_MESSAGES = [
   '📢 演化樹小知識：1957 年 Fortran 發明了 ** 次方；1969 年 B 語言發明了 ++ 與 += 前身；2026 年 Rattle 把系統程式與形式證明重新合流！',
   '📢 4番線導覽：HTML/XML、CSS、XPath、URL、YAML 與 Cron 是非圖靈完備的領域形式語言，專攻結構、樣式、查詢與定址！',
   '📢 硬體警示：在 Verilog (PR02) 裡 <= 不是小於等於，而是時脈邊緣同步更新的非阻塞賦值！',
-  '📢 點擊上方「語言演化館」可一次看懂非形式自然語言與形式語言的演化光譜與未來月台藍圖！',
+  '📢 點擊上方「語言演化館」可一次看懂非形式自然語言與形式語言的演化光譜與歷史譜系！',
 ];
 
 function LineCard({
@@ -124,7 +124,7 @@ function LineCard({
                   </span>
                 )}
                 {featured && (
-                  <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                  <span className="rounded-md bg-amber-700 px-2 py-0.5 text-[10px] font-bold text-white">
                     ★ 建議先修・跨語言核心
                   </span>
                 )}
@@ -506,7 +506,7 @@ export function StationHub({
                     <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">
                       {track.subtitle}
                     </p>
-                    <div className="mt-1.5 text-[11px] font-bold text-slate-400">
+                    <div className="mt-1.5 text-[11px] font-bold text-slate-500">
                       共 {track.lineIds.length} 站・{track.estimatedHours}
                     </div>
                   </div>
@@ -523,7 +523,7 @@ export function StationHub({
               <FlaskConical className="h-4 w-4 text-indigo-600" />
               動手實作・形式語言互動實驗室
             </h2>
-            <span className="text-xs text-slate-400">邊玩邊驗證符號語意</span>
+            <span className="text-xs text-slate-500">邊玩邊驗證符號語意</span>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
@@ -550,7 +550,7 @@ export function StationHub({
               onClick={() => onOpenLabs('regex')}
               className="group flex items-start gap-3.5 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/70 to-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-xs">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-700 text-white shadow-xs">
                 <Code2 className="h-5 w-5" />
               </div>
               <div>
@@ -630,7 +630,7 @@ export function StationHub({
                       <h2 className="text-xl font-extrabold text-slate-900">
                         {platform.name}
                       </h2>
-                      <span className="hidden text-xs font-semibold text-slate-400 sm:inline">
+                      <span className="hidden text-xs font-semibold text-slate-500 sm:inline">
                         {platform.enName}
                       </span>
                     </div>
@@ -675,7 +675,7 @@ export function StationHub({
                     <div className="space-y-5">
                       <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-600 uppercase">
                         <Sparkles className="h-4 w-4 text-slate-500" />
-                        第二步：依程式語言發展史分組（六大演化系統）
+                        第二步：依程式語言發展史分組（七大演化系統）
                       </div>
 
                       {PROG_SYSTEMS.map((sys) => {
@@ -753,13 +753,13 @@ export function StationHub({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-indigo-700">
               <Landmark className="h-4 w-4" />
-              人類語言總圖譜：非形式語言 ↔ 形式語言演化史與未來藍圖
+              人類語言總圖譜：非形式語言 ↔ 形式語言演化史
             </div>
             <h3 className="text-lg font-extrabold text-slate-900">
-              想了解本站 1～5 番線的語言演化觀，以及未來人工自然語言／語系月台藍圖？
+              想了解本站 1～6 番線背後的語言演化觀？
             </h3>
             <p className="text-xs leading-relaxed text-slate-600">
-              探索自然語言（語系×類型×文字）如何分化出哲學邏輯、數學、程式、標記與半形式記譜（五線譜／IPA／拉邦舞譜），並預覽未來的 6番線（Lojban／Esperanto）擴充構想。
+              探索自然語言（語系×類型×文字）如何分化出哲學邏輯、數學、程式、標記、半形式記譜（五線譜／IPA／拉邦舞譜）與人工語言（世界語／邏輯語／道本語）。
             </p>
           </div>
           <button
@@ -774,10 +774,19 @@ export function StationHub({
       </main>
 
       {/* Scrolling Station Broadcast Ticker */}
-      <div className="fixed right-0 bottom-0 left-0 z-20 overflow-hidden border-t border-slate-200 bg-slate-900 py-2 text-xs font-medium text-slate-200">
+      <div
+        role="region"
+        aria-label="車站廣播"
+        tabIndex={0}
+        className="fixed right-0 bottom-0 left-0 z-20 overflow-hidden border-t border-slate-200 motion-reduce:overflow-x-auto bg-slate-900 py-2 text-xs font-medium text-slate-200"
+      >
         <div className="animate-marquee">
           {[...BROADCAST_MESSAGES, ...BROADCAST_MESSAGES].map((msg, i) => (
-            <span key={i} className="mx-8 inline-block">
+            <span
+              key={i}
+              aria-hidden={i >= BROADCAST_MESSAGES.length}
+              className={`mx-8 inline-block ${i >= BROADCAST_MESSAGES.length ? 'motion-reduce:hidden' : ''}`}
+            >
               {msg}
             </span>
           ))}

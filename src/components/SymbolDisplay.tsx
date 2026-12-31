@@ -47,11 +47,21 @@ export function SymbolDisplay({
           : size === 'block'
             ? 'overflow-x-auto py-1'
             : 'katex-inline';
-    return (
+    const math = (
       <span
+        tabIndex={size === 'block' ? 0 : undefined}
         className={`inline-block align-middle ${sizeClass} ${className}`}
         dangerouslySetInnerHTML={{ __html: katexHtml }}
       />
+    );
+    // 按鈕的名稱不會採用 MathML：以符號當題目選項時，另附純文字供報讀
+    return size === 'tile' ? (
+      <>
+        {math}
+        <span className="sr-only">{latex ?? value}</span>
+      </>
+    ) : (
+      math
     );
   }
 
@@ -59,6 +69,7 @@ export function SymbolDisplay({
   if (size === 'block') {
     return (
       <pre
+        tabIndex={0}
         className={`font-code overflow-x-auto rounded-lg bg-slate-900 px-4 py-3 text-sm leading-relaxed text-slate-100 ${className}`}
       >
         <code>{value}</code>

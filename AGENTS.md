@@ -21,13 +21,13 @@ Operational guide for autonomous coding agents working on **SymboLine 符號車�
 - Planned future platforms documented in `LanguageAtlasView.tsx`:
   - **自然語言語系館** (Genealogical families × Typology × Writing systems)
 
-  （6番線 人工自然語言月台——Esperanto／Lojban／Toki Pona——已於 2026-12 上線，內容在 `src/data/symbolsConlang.ts`。）
+  （6番線 人工自然語言月台——Esperanto／Lojban／Toki Pona——已於 2026-12 上線，內容在 `src/data/content/conlang/`。）
 - Update `PlatformId` in `src/types/learning.ts`, add the platform config to `PLATFORMS` in `src/data/lines.ts`, update contextual lab routing in `src/components/LineClassroom.tsx`, and flip its status badge in `src/components/LanguageAtlasView.tsx`.
 
 ## Required Verification Checklist
 
 Before concluding any code change:
-1. Run `npm run lint && npm test && npm run build` (Windows PowerShell: `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run build`) and confirm each exits with code `0`. `npm test` (Vitest) covers the logic parser, progress hook, and data-integrity guards (symbol counts vs. docs — update README/CLAUDE.md counts and `src/data/integrity.spec.ts` together when curriculum content changes).
+1. Run `npm run lint && npm test && npm run build` (Windows PowerShell: `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run build`) and confirm each exits with code `0`. After UI changes also run `npm run test:a11y` (after the build). `npm test` (Vitest) covers the logic parser, progress hook, and data-integrity guards (symbol counts vs. docs — update README/CLAUDE.md counts and `src/data/integrity.spec.ts` together when curriculum content changes).
 2. Visually verify modified routes in a live browser (`npm run dev` on `http://localhost:5173/`):
    - Zero console errors and zero failed network requests.
    - Zero `.katex-error` nodes on any newly added KaTeX symbols or reading patterns.

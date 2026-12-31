@@ -46,7 +46,7 @@ export function EvolutionTreePanel({ onSelectLine }: EvolutionTreePanelProps) {
                   key={anc.id}
                   type="button"
                   onClick={() => setSelectedAncestor(active ? null : anc)}
-                  className="group relative flex min-w-28 flex-1 flex-col items-center text-center focus:outline-none"
+                  className="group relative flex min-w-28 flex-1 flex-col items-center rounded-lg text-center"
                 >
                   <span
                     className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 transition ${
@@ -89,7 +89,7 @@ export function EvolutionTreePanel({ onSelectLine }: EvolutionTreePanelProps) {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-amber-600 px-2 py-0.5 text-xs font-extrabold text-white">
+                  <span className="rounded-md bg-amber-700 px-2 py-0.5 text-xs font-extrabold text-white">
                     {selectedAncestor.year}
                   </span>
                   <h4 className="text-base font-extrabold text-slate-900">
@@ -106,7 +106,7 @@ export function EvolutionTreePanel({ onSelectLine }: EvolutionTreePanelProps) {
               <button
                 type="button"
                 onClick={() => setSelectedAncestor(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-white hover:text-slate-700"
+                className="rounded-lg p-1 text-slate-500 hover:bg-white hover:text-slate-700"
                 aria-label="收合"
               >
                 <X className="h-4 w-4" />

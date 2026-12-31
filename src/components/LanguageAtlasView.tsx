@@ -67,13 +67,13 @@ const SPECTRUM_LAYERS = [
     title: '形式語言家族（SymboLine 目前核心聚焦）',
     en: 'Formal Languages',
     examples: '1番線 哲學邏輯 → 2番線 數學 → 3番線 程式語言 → 4番線 標記／樣式／查詢／定址',
-    status: '★ 本站核心主館（已上線 4 大月台）',
+    status: '★ 本站核心主館（1～4 番線）',
     statusStyle: 'bg-indigo-600 text-white',
     desc: '由嚴格字母表、形式文法與精確語意構成，追求零歧義——讓推論可被客觀驗證，並讓符號能直接驅動機器執行。',
     axes: [
       '1番線 哲學邏輯：剝離日常歧義，建立推論與證明規則',
       '2番線 數學語言：抽象結構、集合、分析、機率與張量符號',
-      '3番線 程式語言：六大演化系統，將邏輯與數學變成可執行計算',
+      '3番線 程式語言：七大演化系統，將邏輯與數學變成可執行計算',
       '4番線 領域形式語言：非圖靈完備的標記、樣式、樹查詢、定址與設定微語言',
     ],
   },
@@ -98,7 +98,7 @@ const TIMELINE_STAGES = [
   {
     era: '1936 → 2026 當代合流',
     title: '④ 機器可執行語言＆AI 形式驗證合流',
-    body: '丘奇與圖靈開啟可執行計算（1957 Fortran → 現代六大系統）；2026 年 AI 理解自然語言並搭配 Rattle 等形式合約驗證，非形式與形式重新閉環！',
+    body: '丘奇與圖靈開啟可執行計算（1957 Fortran → 現代七大系統）；2026 年 AI 理解自然語言並搭配 Rattle 等形式合約驗證，非形式與形式重新閉環！',
   },
 ];
 
@@ -137,7 +137,7 @@ export function LanguageAtlasView({
           <nav className="flex items-center gap-2 overflow-x-auto pb-0.5">
             {[
               { id: 'spectrum' as const, label: '非形式 ↔ 形式演化光譜', icon: Globe2 },
-              { id: 'lineage' as const, label: '程式語言六大演化譜系樹', icon: GitBranch },
+              { id: 'lineage' as const, label: '程式語言七大演化譜系樹', icon: GitBranch },
               { id: 'domain-formal' as const, label: '4番線 標記／查詢／定址盤點', icon: Layers },
               { id: 'compare' as const, label: '跨語言對照表', icon: Columns2 },
             ].map((t) => {
@@ -237,7 +237,7 @@ export function LanguageAtlasView({
                         {layer.status}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-semibold text-slate-400">
+                    <p className="mt-1 text-xs font-semibold text-slate-500">
                       {layer.en}・代表：{layer.examples}
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
@@ -260,7 +260,7 @@ export function LanguageAtlasView({
             <section className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/60 via-white to-rose-50/40 p-5 shadow-xs sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-amber-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
+                  <span className="rounded-md bg-amber-700 px-2 py-0.5 text-[11px] font-extrabold text-white">
                     符號學邊界與延伸專館
                   </span>
                   <h3 className="text-base font-extrabold text-slate-900">
