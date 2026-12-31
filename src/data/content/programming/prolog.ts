@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'X 是 Y 的祖父母，若存在 Z 使得 X 是 Z 的父母「且」Z 是 Y 的父母。',
       },
+      confusables: [
+        { symbol: ';', targetId: 'shell-chain', diff: 'Shell 的 ; 是「做完再做下一個」；Prolog 的 ; 是「或」。' },
+        { symbol: '∧ / ∨', targetId: 'fol-and', diff: '意義對應 ∧ 和 ∨，但 Prolog 有順序：先試左邊，失敗才試右邊。' },
+      ],
     },
     {
       id: 'prolog-is',
@@ -115,6 +119,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '詢問知識庫「誰必有一死？」，推論機回溯規則自動推導出 Who = socrates。',
       },
+      confusables: [
+        { symbol: '=', targetId: 'prog-universal-assign', diff: '多數語言的 = 是把右邊存進左邊；Prolog 的 = 是讓兩邊變成相同。' },
+        { symbol: 'is', targetId: 'prolog-is', diff: 'X = 1 + 2 得到的是式子 1+2；X is 1 + 2 才會算出 3。' },
+      ],
     },
     {
       id: 'prolog-compare',
@@ -205,6 +213,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '若 X 等於串列頭就立刻成功並剪枝停止回溯；否則遞迴檢查尾串列 T。',
       },
+      confusables: [
+        { symbol: '!', targetId: 'prolog-negation', diff: '! 是「不再回頭找別的答案」；否定要寫 \\+。' },
+        { symbol: '[head | tail]', targetId: 'erlang-elixir-cons', diff: '寫法相同，Elixir 的比對只能由左邊拆右邊，不會回溯。' },
+      ],
     },
     {
       id: 'prolog-dcg',

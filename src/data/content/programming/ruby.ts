@@ -24,6 +24,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '挑出所有偶數 n，再把每個 n 乘以 2。',
       },
+      confusables: [
+        { symbol: '|x| expr', targetId: 'rust-closure', diff: 'Rust 的直線也是包住參數；Ruby 的區塊只能跟在方法呼叫後面。' },
+        { symbol: '||', targetId: 'prog-universal-or', diff: '兩條直線中間有參數名時是區塊參數，緊連在一起是「或」。' },
+      ],
     },
     {
       id: 'ruby-symbol',
@@ -45,6 +49,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '建立雜湊物件，鍵為符號 :name 與 :status，其中狀態值也是不可變符號 :active。',
       },
+      confusables: [
+        { symbol: ':ok', targetId: 'erlang-elixir-atom', diff: 'Elixir 的原子和 Ruby 的符號寫法、用途幾乎相同。' },
+        { symbol: 'name:', targetId: 'ruby-case-in', diff: '冒號在前面是符號；冒號在後面是雜湊的鍵，而這個鍵也是符號。' },
+      ],
     },
     {
       id: 'ruby-pred-bang',
@@ -66,6 +74,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'empty? 詢問清單是否為空；strip! 直接就地移除原字串頭尾空白。',
       },
+      confusables: [
+        { symbol: 'name!(...)', targetId: 'rust-macro', diff: 'Rust 的 ! 表示巨集；Ruby 的 ! 只是命名習慣，提醒要小心。' },
+        { symbol: 'x?', targetId: 'rust-try', diff: 'Rust 的 ? 會提早回傳錯誤；Ruby 的 ? 是方法名稱的一部分。' },
+      ],
     },
     {
       id: 'ruby-interp',
@@ -134,6 +146,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '5 小於 10 回傳 -1；字串 "ruby" 符合 /by/ 且從索引 2 開始匹配。',
       },
+      confusables: [
+        { symbol: '~=', targetId: 'lua-neq', diff: 'Lua 的 ~= 是不等於；Ruby 的 =~ 是正規表示式比對。' },
+        { symbol: '==', targetId: 'prog-universal-eq', diff: '== 只回答是否相等；<=> 還說明誰大誰小，適合排序。' },
+      ],
     },
     {
       id: 'ruby-amp-proc',

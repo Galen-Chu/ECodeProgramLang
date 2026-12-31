@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '安全讀取可能不存在的暱稱，若為 nil 則改用 "訪客"。',
       },
+      confusables: [
+        { symbol: 'x!', targetId: 'typescript-non-null', diff: 'Swift 的 ! 遇到 nil 會當掉；TypeScript 的 ! 只是告訴編譯器不用檢查。' },
+        { symbol: '?', targetId: 'rust-try', diff: 'Rust 的 ? 會讓整個函式提早回傳；Swift 的 ?. 只讓這個運算式變成 nil。' },
+      ],
     },
     {
       id: 'swift-range',
@@ -138,6 +142,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '篩選出大於等於 60 的分數，再以第一個大於第二個的規則由大到小排序。',
       },
+      confusables: [
+        { symbol: '$1', targetId: 'shell-args', diff: 'Shell 的 $1 是第一個參數；Swift 從 $0 開始，$1 是第二個。' },
+        { symbol: 'it', targetId: 'kotlin-it-range', diff: 'Kotlin 的 it 相當於 Swift 的 $0。' },
+      ],
     },
     {
       id: 'swift-inout',
@@ -159,6 +167,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '呼叫 swapInts 時加上 &x 與 &y，一眼看出 x 與 y 的值將被函式就地交換。',
       },
+      confusables: [
+        { symbol: '&mut x', targetId: 'rust-borrow', diff: 'Rust 分成唯讀的 &x 和可修改的 &mut x；Swift 的 &x 一定是要被修改。' },
+        { symbol: '&x', targetId: 'cpp-addr', diff: 'C++ 的 &x 可以存起來當指標；Swift 的 &x 只能寫在函式呼叫裡。' },
+      ],
     },
     {
       id: 'swift-label',

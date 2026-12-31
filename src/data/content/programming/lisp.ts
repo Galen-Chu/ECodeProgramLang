@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先將 2 與 3 相乘得到 6，再把 6 與 4 相加得到 10。',
       },
+      confusables: [
+        { symbol: 'f(x, y)', targetId: 'wolfram-call', diff: '括號的位置不同：Lisp 把函式名放在括號裡面，Wolfram 寫成 f[x, y]。' },
+        { symbol: '\'(a b c)', targetId: 'lisp-quote', diff: '沒有單引號會被當成呼叫 a，有單引號才是資料。' },
+      ],
     },
     {
       id: 'lisp-quote',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '取出被引用串列 \'(+ 1 2) 的第一個元素，得到符號本身 +。',
       },
+      confusables: [
+        { symbol: '`(…)', targetId: 'lisp-quasiquote', diff: '\' 整段原封不動；反引號裡面可以用逗號插入計算結果。' },
+        { symbol: '\'a\'', targetId: 'shell-quotes', diff: 'Shell 的單引號成對出現，是字串；Lisp 的只有前面一個，是「不要計算」。' },
+      ],
     },
     {
       id: 'lisp-define',
@@ -135,6 +143,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將匿名平方函式套用到串列 (1 2 3 4) 的每個元素上，得到 (1 4 9 16)。',
       },
+      confusables: [
+        { symbol: 'define', targetId: 'lisp-define', diff: '(define (f x) …) 就是把一個 lambda 取名為 f。' },
+        { symbol: '\\x -> e', targetId: 'haskell-lambda', diff: 'Haskell 的 \\ 是在模仿希臘字母 λ。' },
+      ],
     },
     {
       id: 'lisp-cond',
@@ -202,6 +214,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在準引用模板中填入 x 的值 2，並將串列 ys 攤平展開為 3 4，組成 (1 2 3 4 5)。',
       },
+      confusables: [
+        { symbol: '`cmd`', targetId: 'shell-cmd-sub', diff: 'Shell 的反引號會執行指令；Lisp 的反引號是帶空格的模板。' },
+        { symbol: 'syntax-rules', targetId: 'lisp-syntax-rules', diff: '準引用是手動拼出程式碼；syntax-rules 用模式描述，還會避免變數撞名。' },
+      ],
     },
     {
       id: 'lisp-syntax-rules',

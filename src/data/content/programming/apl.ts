@@ -26,6 +26,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: 'Python', syntax: 'list(range(1, 6)) / lst.index(y)', note: '⍳ 一個符號同時涵蓋 range 與 index 兩個標準庫功能。' },
       ],
+      confusables: [
+        { symbol: '⍴5', targetId: 'apl-rho', diff: '⍳ 產生編號，⍴ 處理形狀：⍳5 是 1 到 5，⍴5 問的是 5 的形狀（空的，因為它是單一數字）。' },
+        { symbol: '1..5', targetId: 'rust-range', diff: 'Rust 的 1..5 不含 5；⍳5 預設從 1 數到 5，兩端都包含。' },
+      ],
     },
     {
       id: 'apl-rho',
@@ -50,6 +54,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: 'NumPy', syntax: 'x.shape / x.reshape(3, 4)', note: 'NumPy 的 shape／reshape 概念直系承自 APL。' },
       ],
+      confusables: [
+        { symbol: '≢', targetId: 'apl-tacit', diff: '≢ 只數第一維有幾項，⍴ 列出每一維的長度：3×4 矩陣分別得到 3 和 3 4。' },
+        { symbol: '#t', targetId: 'lua-len', diff: 'Lua 的 # 回傳一個數字；⍴ 回傳的是一串維度。' },
+      ],
     },
     {
       id: 'apl-reduce',
@@ -73,6 +81,10 @@ export const content: LineContent = {
       },
       crossLang: [
         { lang: 'JS / Python', syntax: 'arr.reduce((a,b)=>a+b,0) / sum(arr)', note: 'reduce 的名字與概念皆源於此。' },
+      ],
+      confusables: [
+        { symbol: '+\\', targetId: 'apl-scan', diff: '/ 只留最後結果，\\ 保留每一步：+/ 1 2 3 是 6，+\\ 1 2 3 是 1 3 6。' },
+        { symbol: '1 0 1/x', targetId: 'apl-compress', diff: '左邊是運算子時 / 是化簡，左邊是資料時 / 是篩選。' },
       ],
     },
     {
@@ -122,6 +134,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: 'R', syntax: 'total <- sum(prices)', note: 'R 的 <- 指定箭頭正是承襲 APL 家族血統。' },
       ],
+      confusables: [
+        { symbol: '<-', targetId: 'r-lang-left-assign', diff: 'R 用兩個字元 <- 模仿 APL 的單一符號 ←，意思相同。' },
+        { symbol: '<-', targetId: 'go-chan-arrow', diff: 'Go 的 <- 是通道收發，不是賦值。' },
+      ],
     },
     {
       id: 'apl-compress',
@@ -170,6 +186,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '1 到 3 的外積乘法：瞬間得到三三乘法表。APL 由右往左求值，左邊的 ⍳3 要加括號。',
       },
+      confusables: [
+        { symbol: '+.×', targetId: 'python-decorator', diff: '∘.× 讓每一對都相乘，不加總；矩陣乘法要寫 +.×，相當於 Python 的 A @ B。' },
+        { symbol: 'f ∘ g', targetId: 'set-theory-compose', diff: '數學的 ∘ 是函數合成；在 ∘.× 裡只是佔位，表示不做加總。' },
+      ],
     },
     {
       id: 'apl-rotate',
@@ -191,6 +211,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '字串反轉、向左循環兩格、矩陣轉置——三種翻轉各一符號。',
       },
+      confusables: [
+        { symbol: '[::-1]', targetId: 'python-slice', diff: '對一維資料，⌽ 等於 Python 的 [::-1]；對矩陣，⌽ 翻的是每一列的左右。' },
+        { symbol: 'Aᵀ', targetId: 'prob-stat-transpose', diff: '⍉ 就是數學的轉置；⌽ 是鏡像，列還是列。' },
+      ],
     },
     {
       id: 'apl-dfn',
@@ -264,6 +288,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '對兩個子陣列各查形狀得 2 與 3；+/ 套用在秩 1 的單位（每一列）上，逐列求和。',
       },
+      confusables: [
+        { symbol: '/@', targetId: 'wolfram-map-apply', diff: '兩者都對每個元素各做一次；¨ 寫在函式後面，/@ 寫在函式和資料之間。' },
+        { symbol: 'sin.(x)', targetId: 'julia-broadcast', diff: 'APL 的加減乘除本來就逐元素進行，不用 ¨；Julia 必須加點。' },
+      ],
     },
     {
       id: 'apl-tacit',
@@ -284,6 +312,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '總和 20 除以個數 4，得平均 5——參數從頭到尾沒出現。',
       },
+      confusables: [
+        { symbol: '{⍺ + ⍵}', targetId: 'apl-dfn', diff: 'dfn 用 ⍺、⍵ 明寫參數；無點寫法完全不提參數。' },
+        { symbol: 'f . g', targetId: 'haskell-compose', diff: 'Haskell 的點是前一個的輸出接給下一個；APL 的三連式是左右各算一次，再由中間合併。' },
+      ],
     },
   ],
   patterns: [

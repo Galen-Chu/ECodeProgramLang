@@ -62,9 +62,11 @@ describe('符號資料完整性', () => {
     expect(LINES.filter((l) => count(l.id) < 3).map((l) => l.id)).toEqual([]);
   });
 
-  it('數學路線的每個符號都有易混淆資料', () => {
-    const math = ALL_SYMBOLS.filter((s) => LINE_MAP[s.lineId].platformId === 'math');
-    expect(math.filter((s) => !s.confusables?.length).map((s) => s.id)).toEqual([]);
+  it('數學與程式語言路線的每個符號都有易混淆資料', () => {
+    const covered = ALL_SYMBOLS.filter((s) =>
+      ['math', 'programming'].includes(LINE_MAP[s.lineId].platformId)
+    );
+    expect(covered.filter((s) => !s.confusables?.length).map((s) => s.id)).toEqual([]);
   });
 
   it('每條路線都有 L3 符號', () => {

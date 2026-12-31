@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '以唯讀參考接收字串 s，既不會複製記憶體，也不能修改原字串。',
       },
+      confusables: [
+        { symbol: '*p', targetId: 'cpp-deref', diff: '& 從變數得到位址，* 從位址回到變數，兩者互為反向。' },
+        { symbol: '&x', targetId: 'rust-borrow', diff: 'C++ 的 &x 是指標；Rust 的 &x 是借用，編譯器會檢查它何時失效。' },
+      ],
     },
     {
       id: 'cpp-member-arrow',
@@ -162,6 +166,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '使用標準命名空間 std 底下的動態陣列模板 vector<int>。',
       },
+      confusables: [
+        { symbol: '->', targetId: 'cpp-member-arrow', diff: ':: 前面是類別或命名空間的名字，-> 前面是指標，. 前面是物件。' },
+        { symbol: '::', targetId: 'haskell-type-sig', diff: 'Haskell 的 :: 是「型別為」，和名稱範圍無關。' },
+      ],
     },
     {
       id: 'cpp-stream',
@@ -183,6 +191,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將文字與變數 name 依序送入標準輸出串流 cout。',
       },
+      confusables: [
+        { symbol: '<<', targetId: 'prog-universal-shift', diff: '左邊是整數時 << 是位移，左邊是 cout 時是輸出；要印位移結果得加括號：cout << (1 << 3)。' },
+        { symbol: '>>', targetId: 'shell-redirect', diff: 'Shell 的 >> 是附加到檔尾；C++ 的 >> 是從輸入讀進變數。' },
+      ],
     },
     {
       id: 'cpp-define',

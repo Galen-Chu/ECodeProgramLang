@@ -120,6 +120,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '只要元素型別 a 可以比較大小（Ord a），sort 就能把 [a] 排序回傳 [a]。',
       },
+      confusables: [
+        { symbol: '->', targetId: 'haskell-fn-arrow', diff: '=> 左邊是條件，-> 左邊是參數。' },
+        { symbol: '=>', targetId: 'typescript-arrow', diff: 'TypeScript 的 => 是函式本體，Haskell 的 => 只出現在型別。' },
+      ],
     },
     {
       id: 'haskell-compose',
@@ -213,6 +217,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '把「加 1」套進 Maybe 容器裡：Just 41 變 Just 42，Nothing 維持 Nothing。',
       },
+      confusables: [
+        { symbol: '>>=', targetId: 'haskell-bind', diff: '函式回傳普通值時用 <$>；函式本身回傳容器時用 >>=，否則會多包一層。' },
+        { symbol: '$', targetId: 'haskell-compose', diff: 'f $ x 直接套用函式；f <$> m 把函式套進容器裡面。' },
+      ],
     },
     {
       id: 'haskell-bind',
@@ -238,6 +246,10 @@ export const content: LineContent = {
         { lang: 'Rust', syntax: 'opt.and_then(f)' },
         { lang: 'JS (Promise)', syntax: 'promise.then(f)' },
         { lang: 'JS / Scala (Array)', syntax: 'arr.flatMap(f)' },
+      ],
+      confusables: [
+        { symbol: '<$>', targetId: 'haskell-fmap', diff: '<$> 左邊是函式，>>= 左邊是容器，順序相反。' },
+        { symbol: '>>=', targetId: 'prog-universal-shift', diff: '在 C、Java、Python 裡，>>= 是「右移後存回」。' },
       ],
     },
   ],

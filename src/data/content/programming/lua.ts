@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '若狀態不等於 "ok" 且計數大於 0，就執行重試。',
       },
+      confusables: [
+        { symbol: '~=', targetId: 'ruby-spaceship', diff: 'Ruby 的 =~ 是正規表示式比對，字元順序相反。' },
+        { symbol: '!=', targetId: 'prog-universal-eq', diff: '多數語言的不等於是 !=；Lua 把 ! 換成 ~。' },
+      ],
     },
     {
       id: 'lua-concat',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用雙點 .. 將三段文字串接成問候字串存入區域變數 msg。',
       },
+      confusables: [
+        { symbol: '1..5', targetId: 'rust-range', diff: 'Rust 的兩個點是範圍，Lua 的是字串相接。' },
+        { symbol: '...', targetId: 'lua-comment-vararg', diff: '兩個點接字串，三個點是可變參數。' },
+      ],
     },
     {
       id: 'lua-len',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 #items 取得陣列長度 3，並讀取第 1 個元素（Lua 為 1-based 索引）。',
       },
+      confusables: [
+        { symbol: '# 註解', targetId: 'shell-shebang', diff: 'Python 和 Shell 的 # 開始註解；Lua 的註解是 --。' },
+        { symbol: '$#', targetId: 'shell-args', diff: 'Shell 的 $# 是參數個數；Lua 的 # 要放在字串或表格前面。' },
+      ],
     },
     {
       id: 'lua-comment-vararg',
@@ -86,6 +98,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '上方為多行區塊註解；下方使用 ... 接收並轉發任意數量參數。',
       },
+      confusables: [
+        { symbol: '--', targetId: 'vhdl-neq-concat', diff: 'VHDL、SQL、Haskell 的 -- 也是註解；C 的 --x 則是減一。' },
+        { symbol: '...', targetId: 'typescript-spread', diff: 'TypeScript 的 ... 後面要接名稱，Lua 的 ... 本身就是那一串參數。' },
+      ],
     },
     {
       id: 'lua-local',
@@ -153,6 +169,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '定義與呼叫皆用冒號 :，自動把 hero 綁定到方法內的 self。',
       },
+      confusables: [
+        { symbol: ':symbol', targetId: 'ruby-symbol', diff: 'Ruby 的冒號在名稱前面；Lua 的冒號在物件和方法之間。' },
+        { symbol: 'obj->m()', targetId: 'php-obj-arrow', diff: 'PHP 的 -> 自動帶入 $this；Lua 要用冒號才會帶入 self，用點不會。' },
+      ],
     },
     {
       id: 'lua-table-meta',
@@ -174,6 +194,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在同一個萬能表內同時混放序列索引 [1]、一般鍵 port 與含連字號的特殊鍵。',
       },
+      confusables: [
+        { symbol: '{1, 2}', targetId: 'wolfram-list', diff: 'Wolfram 的大括號只是串列；Lua 的同時能放編號項目和具名欄位。' },
+        { symbol: '__construct', targetId: 'php-promotion', diff: '雙底線都表示語言保留的特殊名稱；Lua 的要放在 metatable 裡才有效。' },
+      ],
     },
     {
       id: 'lua-and-or',

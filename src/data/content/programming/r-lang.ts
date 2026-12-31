@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '配適線性迴歸模型：以工作經驗與學歷預測薪資。',
       },
+      confusables: [
+        { symbol: '~', targetId: 'prob-stat-dist', diff: '統計的 X ~ N(0,1) 是「服從分佈」；R 的 y ~ x 是「用 x 解釋 y」。' },
+        { symbol: 'df$a + df$b', targetId: 'r-lang-pipe-dollar', diff: '公式裡的 + 是「再加一個變數」，不是把兩欄相加。' },
+      ],
     },
     {
       id: 'r-lang-c',
@@ -114,6 +118,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先篩選成年資料再計算平均分數；下方用 $ 直接提取 score 欄位取平均。',
       },
+      confusables: [
+        { symbol: '$VAR', targetId: 'shell-cmd-sub', diff: 'Shell 的 $ 在名稱前面，R 的 $ 在表格和欄位中間。' },
+        { symbol: 'df[["col"]]', targetId: 'r-lang-index', diff: '$ 後面直接寫欄名；欄名存在變數裡時要用 [[ ]]。' },
+      ],
     },
     {
       id: 'r-lang-matmul-in',
@@ -135,6 +143,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '計算矩陣 A 與 B 的線代乘積；下方篩選城市屬於台北或台南的資料列。',
       },
+      confusables: [
+        { symbol: '%', targetId: 'prog-universal-mod', diff: '多數語言用 % 取餘數，R 要寫成 %%。' },
+        { symbol: '.*', targetId: 'julia-broadcast', diff: 'R 的 * 是逐元素；Julia 的 * 是矩陣乘法，逐元素要寫 .*。' },
+      ],
     },
     {
       id: 'r-lang-index',

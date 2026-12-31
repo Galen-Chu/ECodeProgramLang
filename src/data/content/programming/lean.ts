@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用兩條構造子公理化定義自然數：零（zero）與任意自然數的後繼（succ）。',
       },
+      confusables: [
+        { symbol: 'data T = A | B', targetId: 'haskell-data', diff: '構想相同；Lean 還要求每個值都在有限步內建構完成，才能拿來做歸納證明。' },
+        { symbol: '|', targetId: 'prog-universal-or', diff: '這裡的直線分隔不同的建構子，不是位元或邏輯運算。' },
+      ],
     },
     {
       id: 'lean-eval-check',
@@ -91,6 +95,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告定理「對任意自然數 n，n + 0 = n」，由自反性策略 rfl 一步完成形式證明。',
       },
+      confusables: [
+        { symbol: ':=', targetId: 'go-short-decl', diff: 'Go 的 := 宣告變數；Lean 的 := 後面是定義內容或證明。' },
+        { symbol: 'have', targetId: 'lean-have', diff: 'theorem 是對外的結論，have 是證明途中的小結論。' },
+      ],
     },
     {
       id: 'lean-unicode-logic',
@@ -112,6 +120,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '肯定前件定理：給定命題 P、Q 的證明 h : P→Q 與 hp : P，直接把 h 套用在 hp 上就證畢 Q！',
       },
+      confusables: [
+        { symbol: '→', targetId: 'fol-implies', diff: '在 Lean 裡「P 推得 Q」和「從 P 到 Q 的函數」是同一個符號，也是同一件事。' },
+        { symbol: '⊢', targetId: 'fol-turnstile', diff: '邏輯書的 ⊢ 表示已經可以證明；Lean 畫面上的 ⊢ 表示這是還要證明的目標。' },
+      ],
     },
     {
       id: 'lean-tactics',
@@ -133,6 +145,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '利用反向改寫策略 rw [← h] 將等式右邊的 b 替換成 a，兩邊完全相同自動證畢。',
       },
+      confusables: [
+        { symbol: '▸', targetId: 'lean-anon-ctor', diff: 'rw 是證明模式裡的步驟，▸ 是直接寫在證明項裡的改寫。' },
+        { symbol: 'calc', targetId: 'lean-calc', diff: 'rw 直接改寫目標，calc 把每一步的等式都寫出來。' },
+      ],
     },
     {
       id: 'lean-lean3-to-lean4',
@@ -155,6 +171,10 @@ export const content: LineContent = {
       },
       crossLang: [
         { lang: 'Rust', syntax: 'edition 2015／2018／2021／2024', note: 'Rust 用 edition 機制平滑跨代；Lean 選擇斷代重寫——兩種版本策略的對照組。' },
+      ],
+      confusables: [
+        { symbol: 'λ x, e', targetId: 'lean-fun', diff: 'Lean 3 用逗號接函式本體，Lean 4 改用 =>。' },
+        { symbol: 'begin … end', targetId: 'lean-by-tactic', diff: 'Lean 3 用 begin … end 包住策略，Lean 4 用 by 加縮排。' },
       ],
     },
     {
@@ -200,6 +220,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '證明存在自然數 n 使 n+1=5：直接交出見證值 4 與自反證明 rfl！',
       },
+      confusables: [
+        { symbol: '⟨u, v⟩', targetId: 'prob-stat-inner', diff: '數學的 ⟨u, v⟩ 是內積，得到一個數；Lean 的是把幾個部分組成一個值。' },
+        { symbol: '(a, b)', targetId: 'dart-record', diff: '圓括號只做一般的配對；⟨ ⟩ 會依目標型別決定用哪個建構子。' },
+      ],
     },
     {
       id: 'lean-implicit',
@@ -221,6 +245,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'id 自動推斷型別 α 不必手寫；maxOf 用方括號自動填入 α 的排序介面實例。',
       },
+      confusables: [
+        { symbol: '{x | …}', targetId: 'set-theory-powerset', diff: '數學的大括號是集合；Lean 簽名裡的大括號是「讓系統自己推出來」。' },
+        { symbol: 'Ord a =>', targetId: 'haskell-constraint', diff: 'Haskell 的 => 和 Lean 的 [Ord α] 都要求型別提供某些功能。' },
+      ],
     },
     {
       id: 'lean-calc',

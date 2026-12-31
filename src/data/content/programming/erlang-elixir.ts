@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將 id 經由管線正規化並查詢，模式比對拆出 user，再釘選驗證其角色等於 expected。',
       },
+      confusables: [
+        { symbol: '|>', targetId: 'ocaml-fsharp-pipe', diff: 'Elixir 把左邊的值放進第一個參數，F# 和 OCaml 放進最後一個參數。' },
+        { symbol: '^', targetId: 'prog-universal-bit-xor', diff: 'Elixir 的 ^x 是「用 x 目前的值來比對」，不是 XOR。' },
+      ],
     },
     {
       id: 'erlang-elixir-cons',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用豎線 | 拆出頭尾，再於 O(1) 時間將 0 前插到新串列開頭。',
       },
+      confusables: [
+        { symbol: '%{m | k: v}', targetId: 'erlang-elixir-map', diff: '同樣是直線：串列裡隔開頭和尾，Map 裡表示更新既有的鍵。' },
+        { symbol: '[H|T]', targetId: 'prolog-list-cut', diff: '寫法來自 Prolog；Prolog 的還能反過來由結果推出 H 和 T。' },
+      ],
     },
     {
       id: 'erlang-elixir-atom',
@@ -113,6 +121,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'Elixir 以捕獲簡寫把串列乘以 10；Erlang 用驚嘆號寄出 ping 訊息給工作行程。',
       },
+      confusables: [
+        { symbol: '&x', targetId: 'cpp-addr', diff: 'C++ 的 & 取位址，Elixir 的 & 建立匿名函式。' },
+        { symbol: 'save!', targetId: 'ruby-pred-bang', diff: 'Ruby 的 ! 是方法名稱的一部分；Erlang 的 ! 是送出訊息的運算子。' },
+      ],
     },
     {
       id: 'erlang-elixir-map',
@@ -134,6 +146,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '建立不可變字典 u，透過豎線 | 衍生出 xp 更新為 150 的新版本 u2。',
       },
+      confusables: [
+        { symbol: '{a, b}', targetId: 'erlang-elixir-atom', diff: '沒有 % 的大括號是元組，例如 {:ok, value}；有 % 才是 Map。' },
+        { symbol: '{ r with x = 1 }', targetId: 'ocaml-fsharp-record', diff: '作用相同：產生改了欄位的新紀錄，原本的不變。' },
+      ],
     },
     {
       id: 'erlang-elixir-guard',
@@ -155,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '透過三條並排函式子句與 when 守衛，清晰分流正數、零與負數。',
       },
+      confusables: [
+        { symbol: '->', targetId: 'haskell-fn-arrow', diff: 'Haskell 的 -> 也出現在型別裡；Elixir 的 -> 只分隔條件和結果。' },
+        { symbol: 'when', targetId: 'kotlin-destruct-when', diff: 'Kotlin 的 when 是整個分支結構；Elixir 的 when 只是附在模式後面的條件。' },
+      ],
     },
     {
       id: 'erlang-elixir-receive',
@@ -199,6 +219,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '直接從 IPv4 封包取出前 4 位元當版本、次 4 位元當標頭長度，其餘保留為二進位。',
       },
+      confusables: [
+        { symbol: '<>', targetId: 'erlang-elixir-interp', diff: '<<…>> 描述二進位資料的內容，<> 把兩段字串接起來。' },
+        { symbol: '<<', targetId: 'prog-universal-shift', diff: '其他語言的 << 是位移；Elixir 的 << >> 成對出現，是括號。' },
+      ],
     },
     {
       id: 'erlang-elixir-with',

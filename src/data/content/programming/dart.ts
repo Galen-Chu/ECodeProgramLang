@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在 Column 子元件中放入 Header，若 extraWidgets 非空則展開插入，最後依條件決定是否顯示 Footer。',
       },
+      confusables: [
+        { symbol: '..', targetId: 'dart-cascade', diff: '兩個點是對同一物件連續操作，三個點是展開集合。' },
+        { symbol: 'yield*', targetId: 'dart-stream', diff: '... 在建立串列當下就全部展開；yield* 是一個一個送出另一個序列的內容。' },
+      ],
     },
     {
       id: 'dart-private-underscore',
@@ -68,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用底線宣告私有欄位 _value，再透過箭頭 getter 對外公開唯讀存取。',
       },
+      confusables: [
+        { symbol: '_', targetId: 'go-blank', diff: '單獨一個 _ 是「不需要這個值」；_name 是有名字的私有成員。' },
+        { symbol: '@name', targetId: 'ruby-ivar', diff: 'Ruby 的 @ 標示實例變數；Dart 的底線標示只有同一個函式庫能用。' },
+      ],
     },
     {
       id: 'dart-null-assign',
@@ -89,6 +97,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告可空字串 title，透過 ??= 僅在它尚未賦值時填入預設標題。',
       },
+      confusables: [
+        { symbol: '?? 0', targetId: 'php-null-spaceship', diff: '意義相同；PHP 的 ?? 連未定義的變數和鍵都能接住。' },
+        { symbol: 'x!', targetId: 'typescript-non-null', diff: 'Dart 的 ! 會在執行時檢查，是 null 就丟出錯誤；TypeScript 的 ! 編譯後消失，不檢查。' },
+      ],
     },
     {
       id: 'dart-interp',
@@ -133,6 +145,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用具名必填初始化語法建立不可變常數類別，並以 => 定義單行方法。',
       },
+      confusables: [
+        { symbol: '=>', targetId: 'typescript-arrow', diff: 'Dart 的 => 後面只能放一個運算式；TypeScript 還能接大括號寫多行。' },
+        { symbol: '{ }', targetId: 'dart-record', diff: '參數列裡的 { } 是具名參數，不是函式本體，也不是集合。' },
+      ],
     },
     {
       id: 'dart-late-final',
@@ -154,6 +170,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告延遲初始化且之後不可重新指派的非空動畫控制器。',
       },
+      confusables: [
+        { symbol: 'val', targetId: 'kotlin-val-var', diff: 'Kotlin 的 val 相當於 Dart 的 final；Dart 的 const 還要求編譯時就知道值。' },
+        { symbol: 'const', targetId: 'zig-const-var', diff: 'Zig 的 const 也可以在執行時才決定值，這點像 Dart 的 final。' },
+      ],
     },
     {
       id: 'dart-future',

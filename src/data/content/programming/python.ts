@@ -72,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '切片 [1:4] 取出第 1 到第 3 個元素；[::-1] 將字串完全反轉。',
       },
+      confusables: [
+        { symbol: '1:2:9', targetId: 'julia-range-comp', diff: 'Python 的第三個數是步長，且不含終點；Julia 的步長在中間，並包含終點。' },
+        { symbol: 'x[-1]', targetId: 'r-lang-index', diff: 'Python 的 -1 是最後一個；R 的 -1 是「去掉第一個」。' },
+      ],
     },
     {
       id: 'python-fstring',
@@ -167,6 +171,10 @@ export const content: LineContent = {
         { lang: 'JS / TS', syntax: 'const [head, ...tail] = [10, 20, 30]' },
         { lang: 'Haskell', syntax: '(head : tail)' },
       ],
+      confusables: [
+        { symbol: '**', targetId: 'python-pow', diff: '一個星號展開序列，兩個星號展開字典；放在兩個數中間則是次方。' },
+        { symbol: '*p', targetId: 'cpp-deref', diff: 'C 的 *p 是取出指標指向的值。' },
+      ],
     },
     {
       id: 'python-decorator',
@@ -188,6 +196,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 lru_cache 裝飾器為 fib 函式自動加上記憶化快取。',
       },
+      confusables: [
+        { symbol: '@Override', targetId: 'java-csharp-annotation', diff: 'Java 的 @ 只是標記；Python 的 @ 會用傳回的結果取代原本的函式。' },
+        { symbol: 'A * B', targetId: 'r-lang-matmul-in', diff: '在 NumPy 裡，* 是逐元素相乘，@ 才是矩陣乘法。' },
+      ],
     },
     {
       id: 'python-comprehension',
@@ -212,6 +224,10 @@ export const content: LineContent = {
         { lang: '數學', syntax: '{ n² | n ∈ S, n 為偶數 }' },
         { lang: 'JS / TS', syntax: 'nums.filter(n => n % 2 === 0).map(n => n * n)' },
         { lang: 'Haskell', syntax: '[n * n | n <- [0..5], even n]' },
+      ],
+      confusables: [
+        { symbol: '( … )', targetId: 'python-yield', diff: '換成圓括號就變成產生器，要用到時才逐個計算，不是元組。' },
+        { symbol: '{f(x) | x ∈ S}', targetId: 'set-theory-in', diff: '和數學的集合寫法順序相同：先寫結果，再寫來源和條件。' },
       ],
     },
     {
@@ -261,6 +277,10 @@ export const content: LineContent = {
         { lang: 'Java', syntax: 'try (var in = open()) { … }' },
         { lang: 'C#', syntax: 'using var f = Open();' },
         { lang: 'Go', syntax: 'defer f.Close()' },
+      ],
+      confusables: [
+        { symbol: 'as', targetId: 'python-match', diff: 'with 的 as 替資源取名；match 的 as 替符合的部分取名。' },
+        { symbol: 'defer', targetId: 'go-defer', diff: 'Go 的 defer 在整個函式結束時才執行；with 在區塊結束時就釋放。' },
       ],
     },
     {

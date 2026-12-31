@@ -97,6 +97,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行展開 user 並更新 active；第二行取出首項並把其餘元素收進 rest。',
       },
+      confusables: [
+        { symbol: '...', targetId: 'swift-range', diff: 'Swift 的三個點在兩個數中間是範圍。' },
+        { symbol: '*args', targetId: 'python-unpack', diff: 'Python 展開序列用 *，展開字典用 **；TypeScript 都用 ...。' },
+      ],
     },
     {
       id: 'typescript-template',
@@ -244,6 +248,10 @@ export const content: LineContent = {
         { lang: 'Python', syntax: 'await asyncio.gather(load(1), load(2))' },
         { lang: 'C#', syntax: 'await Task.WhenAll(a, b)' },
         { lang: 'Rust', syntax: 'tokio::join!(load(1), load(2))' },
+      ],
+      confusables: [
+        { symbol: '.then', targetId: 'typescript-arrow', diff: 'await 等待的就是 Promise 的結果，和 .then(x => …) 拿到的值相同。' },
+        { symbol: 'async / await', targetId: 'dart-future', diff: 'Dart 的寫法相同，回傳型別叫 Future，不叫 Promise。' },
       ],
     },
     {

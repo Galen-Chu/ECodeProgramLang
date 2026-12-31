@@ -51,6 +51,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: 'Rust / Python / Haskell', syntax: '_ (通配／忽略綁定)' },
       ],
+      confusables: [
+        { symbol: '_', targetId: 'prolog-anon', diff: '都表示不在意這個值；Prolog 的 _ 用在比對，Go 的 _ 用在丟棄。' },
+        { symbol: '_', targetId: 'python-match', diff: 'Python 迴圈裡的 _ 是普通變數，仍讀得到值；Go 的 _ 讀不出來。' },
+      ],
     },
     {
       id: 'go-receiver',
@@ -289,6 +293,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告 User 結構體，透過反引號標籤指定序列化成 JSON 時鍵名為 name，空值省略。',
       },
+      confusables: [
+        { symbol: '`${x}`', targetId: 'typescript-template', diff: 'TypeScript 的反引號可以插入變數；Go 的反引號完全照字面。' },
+        { symbol: '#[derive(...)]', targetId: 'rust-derive', diff: 'Go 的標籤只是字串，執行時才由套件讀取；Rust 的 derive 在編譯時產生程式碼。' },
+      ],
     },
     {
       id: 'go-generics',

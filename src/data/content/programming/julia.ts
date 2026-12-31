@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將 sin、加法與乘法以點號廣播，逐元素高效套用到整條向量 x。',
       },
+      confusables: [
+        { symbol: '.+', targetId: 'ocaml-fsharp-float-dot', diff: 'OCaml 的點在後面（+.），是浮點加法；Julia 的點在前面（.+），是逐元素相加。' },
+        { symbol: 'A * B', targetId: 'r-lang-matmul-in', diff: 'Julia 的 * 是矩陣乘法、.* 是逐元素；R 剛好相反，* 是逐元素、%*% 才是矩陣乘法。' },
+      ],
     },
     {
       id: 'julia-math-unicode',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '像數學公式一樣寫多項式 3x² - 2x + 1，並用 ∈ 查屬於、用 ÷ 取整數商。',
       },
+      confusables: [
+        { symbol: '÷', targetId: 'python-floor-div', diff: '÷ 向零捨去，Python 的 // 向下取整：-7 ÷ 2 是 -3，-7 // 2 是 -4。' },
+        { symbol: '2x', targetId: 'assembly-hex-mmio', diff: '省略乘號只限數字在前；x2 會被當成另一個變數，0x2 則是十六進位。' },
+      ],
     },
     {
       id: 'julia-pipe-comp',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先合成「取絕對值再開根號」，再透過廣播管線 .|> 逐元素套用到負數陣列！',
       },
+      confusables: [
+        { symbol: '|>', targetId: 'erlang-elixir-pipe-match', diff: 'Julia 的 |> 右邊要放一個函式；Elixir 的右邊寫成呼叫，會自動補進第一個參數。' },
+        { symbol: 'f . g', targetId: 'haskell-compose', diff: '∘ 和 Haskell 的點都是先做右邊；|> 則是先做左邊。' },
+      ],
     },
     {
       id: 'julia-range-comp',
@@ -86,6 +98,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '建立 1 到 9 步長為 2 的奇數陣列，並一行推導式直接生成二維 3×3 矩陣。',
       },
+      confusables: [
+        { symbol: '[a:b:c]', targetId: 'python-slice', diff: '步長的位置不同：Julia 是 起點:步長:終點，Python 是 起點:終點:步長，而且不含終點。' },
+        { symbol: '1..5', targetId: 'kotlin-it-range', diff: 'Kotlin 的 1..5 和 Julia 的 1:5 都包含終點。' },
+      ],
     },
     {
       id: 'julia-index',
@@ -155,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '限定參數 v 為實數子型別 T 的向量，透過轉置乘積 v\' * v 開根號計算範數。',
       },
+      confusables: [
+        { symbol: 'T: Trait', targetId: 'rust-trait-bound', diff: 'Rust 用冒號限制型別，Julia 用 <:；Julia 的冒號是範圍。' },
+        { symbol: '\'a', targetId: 'rust-lifetime', diff: 'Julia 的 \' 在後面是轉置，Rust 的 \' 在前面是生命週期。' },
+      ],
     },
     {
       id: 'julia-macro',
@@ -176,6 +196,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '透過 @time 巨集自動量測後方向量加總運算的執行時間與記憶體配置量。',
       },
+      confusables: [
+        { symbol: '@', targetId: 'python-decorator', diff: 'Python 的 @ 接收函式，Julia 的 @ 接收還沒執行的程式碼。' },
+        { symbol: ':symbol', targetId: 'ruby-symbol', diff: '兩者都用冒號做符號；Julia 的 :(a + b) 還能包住整段程式碼。' },
+      ],
     },
     {
       id: 'julia-dispatch',

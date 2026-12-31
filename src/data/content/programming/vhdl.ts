@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告由第 7 位到第 0 位的 8 位元訊號向量，所有位元初始化為 0。',
       },
+      confusables: [
+        { symbol: '<=', targetId: 'vhdl-sig-var', diff: '=> 說明誰接到誰，<= 是把值送給訊號。' },
+        { symbol: '[7:0]', targetId: 'verilog-slice', diff: 'Verilog 用冒號，VHDL 寫 7 downto 0。' },
+      ],
     },
     {
       id: 'vhdl-rising',
@@ -68,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在時脈 clk 正緣瞬間將輸入 d 鎖存至正反器輸出 q。',
       },
+      confusables: [
+        { symbol: '\'1\'', targetId: 'vhdl-literal', diff: '名稱後面接一個引號是查詢屬性，前後都有引號是一個位元。' },
+        { symbol: '@(posedge clk)', targetId: 'verilog-posedge', diff: 'Verilog 把邊緣寫在觸發條件裡，VHDL 在 process 裡面用 if 判斷。' },
+      ],
     },
     {
       id: 'vhdl-literal',
@@ -113,6 +121,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '若狀態不等於 IDLE，就把高位元組與低位元組串接成完整字組。',
       },
+      confusables: [
+        { symbol: '/=', targetId: 'haskell-guard', diff: 'Haskell 的不等於也是 /=；在 C 和 Python 裡，/= 是除完存回。' },
+        { symbol: '{a, b}', targetId: 'verilog-bus-concat', diff: 'Verilog 用大括號串接，& 是位元 AND；VHDL 的 & 是串接，AND 要寫 and。' },
+      ],
     },
     {
       id: 'vhdl-entity-arch',
@@ -134,6 +146,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告 2 對 1 多工器的外部接腳介面：三個單 bit 輸入與一個輸出。',
       },
+      confusables: [
+        { symbol: 'module', targetId: 'verilog-module', diff: 'Verilog 的 module 把介面和內容寫在一起，VHDL 分成兩塊。' },
+        { symbol: 'interface', targetId: 'go-interface', diff: '軟體的 interface 列出方法，entity 列出接腳。' },
+      ],
     },
     {
       id: 'vhdl-when-else',
@@ -155,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行合成為 2 選 1 多工器；第二行依操作碼並行選擇加法或減法輸出。',
       },
+      confusables: [
+        { symbol: '? :', targetId: 'prog-universal-ternary', diff: '順序不同：VHDL 先寫結果再寫條件，? : 先寫條件。' },
+        { symbol: 'case … is', targetId: 'vhdl-case-is', diff: 'when … else 可以直接寫在 process 外面；case 只能寫在 process 或函式裡面。' },
+      ],
     },
     {
       id: 'vhdl-unsigned',
