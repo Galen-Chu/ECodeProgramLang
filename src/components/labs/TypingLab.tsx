@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Check, Eye, Keyboard, SkipForward, X } from 'lucide-react';
-import { ALL_PLATFORM_IDS, LINE_MAP, useCurriculum } from '../../data';
+import { ALL_LINE_IDS, LINE_MAP, useCurriculum } from '../../data';
 import type { SymbolItem } from '../../types/learning';
 import { SymbolDisplay } from '../SymbolDisplay';
 
@@ -38,7 +38,7 @@ function getPool(symbols: SymbolItem[], mode: DrillMode): SymbolItem[] {
 export function TypingLab({ onEarnXp }: TypingLabProps) {
   const [mode, setMode] = useState<DrillMode>('symbol');
 
-  const { symbols } = useCurriculum(ALL_PLATFORM_IDS);
+  const { symbols } = useCurriculum(ALL_LINE_IDS);
   const pool = useMemo(() => getPool(symbols, mode), [symbols, mode]);
 
   const [current, setCurrent] = useState<SymbolItem | null>(() =>

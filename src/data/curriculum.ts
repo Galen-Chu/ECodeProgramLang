@@ -1,46 +1,39 @@
 import { use, useEffect, useState } from 'react';
-import type {
-  LineContent,
-  PlatformId,
-  ReadingPattern,
-  SymbolItem,
-} from '../types/learning';
-import { LINE_MAP, PLATFORMS } from './lines';
+import type { LineContent, ReadingPattern, SymbolItem } from '../types/learning';
+import { LINES } from './lines';
 import { SYMBOL_INDEX } from './symbolIndex';
 
-/** 已載入月台的課程內容。未載入月台的符號查不到（symbolMap 回 undefined）。 */
+/** 已載入路線的課程內容。未載入路線的符號查不到（symbolMap 回 undefined）。 */
 export interface Curriculum {
   symbols: SymbolItem[];
   patterns: ReadingPattern[];
   symbolMap: Record<string, SymbolItem | undefined>;
 }
 
-const LOADERS: Record<PlatformId, () => Promise<{ LINE_CONTENTS: LineContent[] }>> = {
-  logic: () => import('./content/logic'),
-  math: () => import('./content/math'),
-  programming: () => import('./content/programming'),
-  markup: () => import('./content/markup'),
-  semiformal: () => import('./content/semiformal'),
-  conlang: () => import('./content/conlang'),
-};
+// 每條路線打包成一個檔案，進到教室才下載那一條（鍵為 ./content/<platformId>/<lineId>.ts）
+const LOADERS = import.meta.glob<LineContent>(
+  ['./content/*/*.ts', '!./content/*/index.ts'],
+  { import: 'content' },
+);
 
-export const ALL_PLATFORM_IDS: PlatformId[] = PLATFORMS.map((p) => p.id);
+export const ALL_LINE_IDS: string[] = LINES.map((l) => l.id);
 
 const cache = new Map<string, Promise<Curriculum>>();
 
-function cacheKey(platformIds: readonly PlatformId[]): string {
-  return ALL_PLATFORM_IDS.filter((id) => platformIds.includes(id)).join('+');
+function cacheKey(lineIds: readonly string[]): string {
+  return ALL_LINE_IDS.filter((id) => lineIds.includes(id)).join('+');
 }
 
-/** 載入指定月台；同一組合只載入一次，回傳的 Promise 參照穩定，可交給 React use()。
+/** 載入指定路線；同一組合只載入一次，回傳的 Promise 參照穩定，可交給 React use()。
  * 失敗的結果也保留：若清掉，use() 重繪時會一直重試；改由 ErrorBoundary 的「重新載入」處理。 */
-export function loadCurriculum(platformIds: readonly PlatformId[]): Promise<Curriculum> {
-  const key = cacheKey(platformIds);
+export function loadCurriculum(lineIds: readonly string[]): Promise<Curriculum> {
+  const key = cacheKey(lineIds);
   const cached = cache.get(key);
   if (cached) return cached;
-  const ids = ALL_PLATFORM_IDS.filter((id) => platformIds.includes(id));
-  const promise = Promise.all(ids.map((id) => LOADERS[id]())).then((modules) => {
-    const contents = modules.flatMap((m) => m.LINE_CONTENTS);
+  const lines = LINES.filter((l) => lineIds.includes(l.id));
+  const promise = Promise.all(
+    lines.map((l) => LOADERS[`./content/${l.platformId}/${l.id}.ts`]()),
+  ).then((contents) => {
     const symbols = contents.flatMap((c) => c.symbols);
     return {
       symbols,
@@ -53,16 +46,16 @@ export function loadCurriculum(platformIds: readonly PlatformId[]): Promise<Curr
 }
 
 /** 取得課程內容；載入中會觸發最近的 Suspense。 */
-export function useCurriculum(platformIds: readonly PlatformId[]): Curriculum {
-  return use(loadCurriculum(platformIds));
+export function useCurriculum(lineIds: readonly string[]): Curriculum {
+  return use(loadCurriculum(lineIds));
 }
 
-/** 背景載入、不擋畫面：載入完成前（或 platformIds 為空）data 為 null。 */
-export function useBackgroundCurriculum(platformIds: readonly PlatformId[]): {
+/** 背景載入、不擋畫面：載入完成前（或 lineIds 為空）data 為 null。 */
+export function useBackgroundCurriculum(lineIds: readonly string[]): {
   data: Curriculum | null;
   failed: boolean;
 } {
-  const key = cacheKey(platformIds);
+  const key = cacheKey(lineIds);
   const [state, setState] = useState<{
     key: string;
     data: Curriculum | null;
@@ -72,7 +65,7 @@ export function useBackgroundCurriculum(platformIds: readonly PlatformId[]): {
   useEffect(() => {
     if (!key) return;
     let active = true;
-    loadCurriculum(key.split('+') as PlatformId[]).then(
+    loadCurriculum(key.split('+')).then(
       (data) => active && setState({ key, data, failed: false }),
       () => active && setState({ key, data: null, failed: true }),
     );
@@ -86,22 +79,20 @@ export function useBackgroundCurriculum(platformIds: readonly PlatformId[]): {
     : { data: null, failed: false };
 }
 
-const SYMBOL_PLATFORM = new Map<string, PlatformId>();
+const SYMBOL_LINE = new Map<string, string>();
 for (const [lineId, levels] of Object.entries(SYMBOL_INDEX)) {
-  const platformId = LINE_MAP[lineId]?.platformId;
-  if (!platformId) continue;
   for (const id of [...levels.L1, ...levels.L2, ...levels.L3]) {
-    SYMBOL_PLATFORM.set(id, platformId);
+    SYMBOL_LINE.set(id, lineId);
   }
 }
 
-/** 這些符號分屬哪些月台（未知 id 略過）。 */
-export function platformsOfSymbols(ids: readonly (string | undefined)[]): PlatformId[] {
-  const found = new Set(ids.map((id) => (id ? SYMBOL_PLATFORM.get(id) : undefined)));
-  return ALL_PLATFORM_IDS.filter((id) => found.has(id));
+/** 這些符號分屬哪些路線（未知 id 略過）。 */
+export function linesOfSymbols(ids: readonly (string | undefined)[]): string[] {
+  const found = new Set(ids.map((id) => (id ? SYMBOL_LINE.get(id) : undefined)));
+  return ALL_LINE_IDS.filter((id) => found.has(id));
 }
 
-export const TOTAL_SYMBOLS = SYMBOL_PLATFORM.size;
+export const TOTAL_SYMBOLS = SYMBOL_LINE.size;
 
 /** 路線內的符號 id 與難度；不需載入課程內容即可算進度。 */
 export function getLineSymbolRefs(lineId: string): Pick<SymbolItem, 'id' | 'level'>[] {

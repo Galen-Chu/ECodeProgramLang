@@ -8,7 +8,7 @@ import type { ReadingPattern, SymbolItem } from '../types/learning';
 
 /**
  * 全部課程內容（同步載入）。只給測試與 scripts/ 使用——
- * 畫面元件請用 data/index 的 useCurriculum，否則所有月台會被打包進首頁。
+ * 畫面元件請用 data/index 的 useCurriculum，否則所有內容會被打包進首頁。
  */
 const ALL = [logic, math, programming, markup, semiformal, conlang].flat();
 

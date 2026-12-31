@@ -12,7 +12,7 @@ import {
   LINES,
   TOTAL_SYMBOLS,
   getLineSymbolRefs,
-  platformsOfSymbols,
+  linesOfSymbols,
   useBackgroundCurriculum,
 } from '../data';
 import { getLevelInfo } from '../hooks/useProgress';
@@ -45,7 +45,7 @@ export function ProgressView({
   ]).size;
 
   const { data: mistakeCurriculum } = useBackgroundCurriculum(
-    platformsOfSymbols(progress.mistakeIds)
+    linesOfSymbols(progress.mistakeIds)
   );
   const mistakeSymbols = progress.mistakeIds
     .map((id) => mistakeCurriculum?.symbolMap[id])

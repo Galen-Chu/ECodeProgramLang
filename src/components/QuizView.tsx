@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { BLANK, CODE_EXERCISES, type CodeExercise } from '../data/codeExercises';
 import { FORMULA_EXERCISES, type FormulaExercise } from '../data/formulaExercises';
-import { platformsOfSymbols, useCurriculum } from '../data';
+import { linesOfSymbols, useCurriculum } from '../data';
 import {
   LEVEL_META,
   type DifficultyLevel,
@@ -206,13 +206,10 @@ export function QuizView({
     [symbols, progress.mistakeIds]
   );
 
-  // Use same-platform symbols as fallback distractors so we always have 4 great options
-  const platformDistractorPool = useCurriculum([line.platformId]).symbols;
-
-  // 陷阱題的誘答來自易混淆符號，可能在其他月台
+  // 陷阱題的誘答來自易混淆符號，可能在其他路線
   const trapCurriculum = useCurriculum([
-    line.platformId,
-    ...platformsOfSymbols(
+    line.id,
+    ...linesOfSymbols(
       symbols.flatMap((s) => (s.confusables ?? []).map((c) => c.targetId))
     ),
   ]);
@@ -269,9 +266,7 @@ export function QuizView({
     const distractorSource =
       mode === 'confusable-trap'
         ? trapCurriculum.symbols
-        : symbols.length >= 4
-          ? symbols
-          : platformDistractorPool;
+        : symbols;
     const qs = buildQuestions(pool, distractorSource, mode, trapCurriculum.symbolMap, 8);
     beginQuestions(mode, qs);
   };
