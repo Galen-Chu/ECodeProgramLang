@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { SYMBOL_MAP } from './all';
+import { COMPARISON_CONCEPTS, COMPARISON_LANGUAGES } from './codeComparison';
+import { BLANK, CODE_EXERCISES } from './codeExercises';
+import { LEARNING_TRACKS } from './learningTracks';
+import { LINE_MAP, LINES } from './lines';
+
+describe('程式實戰題', () => {
+  it('每題對應到程式語言路線的符號，且同一符號只出一題', () => {
+    const ids = CODE_EXERCISES.map((e) => e.symbolId);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) {
+      expect(SYMBOL_MAP[id], id).toBeDefined();
+      expect(LINE_MAP[SYMBOL_MAP[id]!.lineId].platformId, id).toBe('programming');
+    }
+  });
+
+  it('四個選項互不相同；填空題恰有一個空格與填對後的輸出', () => {
+    for (const e of CODE_EXERCISES) {
+      expect(new Set([e.answer, ...e.wrong]).size, e.symbolId).toBe(4);
+      expect(e.code.split(BLANK).length - 1, e.symbolId).toBe(e.kind === 'blank' ? 1 : 0);
+      if (e.kind === 'blank') expect(e.output, e.symbolId).toBeTruthy();
+    }
+  });
+
+  it('除了 Rattle 與通用核心，每條程式語言路線都有兩種題型', () => {
+    const lines = LINES.filter((l) => l.platformId === 'programming').map((l) => l.id);
+    for (const id of lines.filter((l) => l !== 'rattle' && l !== 'prog-universal')) {
+      const kinds = CODE_EXERCISES.filter((e) => SYMBOL_MAP[e.symbolId]?.lineId === id).map((e) => e.kind);
+      expect(new Set(kinds).size, id).toBe(2);
+    }
+  });
+});
+
+describe('跨語言對照表', () => {
+  it('每個主題都涵蓋所有語言，且語言對應到實際路線', () => {
+    const ids = COMPARISON_LANGUAGES.map((l) => l.id).sort();
+    for (const l of COMPARISON_LANGUAGES) expect(LINE_MAP[l.lineId], l.id).toBeDefined();
+    for (const c of COMPARISON_CONCEPTS) {
+      expect(Object.keys(c.code).sort(), c.id).toEqual(ids);
+      for (const code of Object.values(c.code)) expect(code.trim(), c.id).not.toBe('');
+    }
+  });
+});
+
+describe('學習路徑', () => {
+  it('id 唯一，各站都存在且不重複', () => {
+    expect(new Set(LEARNING_TRACKS.map((t) => t.id)).size).toBe(LEARNING_TRACKS.length);
+    for (const t of LEARNING_TRACKS) {
+      expect(new Set(t.lineIds).size, t.id).toBe(t.lineIds.length);
+      for (const id of t.lineIds) expect(LINE_MAP[id], `${t.id} → ${id}`).toBeDefined();
+    }
+  });
+});

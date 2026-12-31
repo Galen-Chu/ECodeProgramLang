@@ -40,9 +40,9 @@ export const content: LineContent = {
       explanation:
         'Zig 使用豎線 `|val|` 作為「負載捕獲（Payload Capture）」統一符號，不論 catch、if 可選解包還是 for 迴圈都用 `|x|` 取出內部值！',
       example: {
-        expr: 'const port = parsePort(raw) catch 8080;\nconst file = try std.fs.cwd().openFile("a.txt", .{});',
+        expr: 'const port = parsePort(raw) catch 8080;\nconst n = try std.fmt.parseInt(u8, "42", 10);',
         renderMode: 'code',
-        readingZh: '第一行解析失敗改用預設 8080；第二行開檔失敗則由 try 立刻回傳錯誤。',
+        readingZh: '第一行解析失敗改用預設 8080；第二行轉換失敗則由 try 立刻回傳錯誤。',
       },
     },
     {
@@ -242,7 +242,7 @@ export const content: LineContent = {
       explanation:
         '實務上優先使用帶長度的切片 `[]T`（享有編譯與除錯期邊界檢查），只有與外部 C 函式庫對接時才需 `[*]T` 或結尾補零的 `[*:0]const u8`！',
       example: {
-        expr: 'var single: *u32 = &val;\nvar slice: []const u8 = "hello"; // 內含 ptr 與 len=5',
+        expr: 'const single: *u32 = &val;\nconst slice: []const u8 = "hello"; // 內含 ptr 與 len=5',
         renderMode: 'code',
         readingZh: '明確區分指向單一 u32 的指標與攜帶長度的唯讀位元組切片。',
       },

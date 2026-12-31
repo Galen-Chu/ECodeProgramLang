@@ -36,12 +36,14 @@ npm run preview  # Preview dist/ bundle
   - `lines.ts` — `PLATFORMS` and chronologically ordered `LINES` (`LINE_MAP`).
   - `progSystems.ts` — `PROG_SYSTEMS` (7 evolutionary systems, used on the hub).
   - `lineage.ts` — 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
-  - `learningTracks.ts` — `LEARNING_TRACKS` (6 cross-platform curated tracks), `LINE_PREREQUISITES`, `getLineDepthBadge`.
+  - `learningTracks.ts` — `LEARNING_TRACKS` (11 curated tracks), `LINE_PREREQUISITES`, `getLineDepthBadge`.
+  - `codeExercises.ts` — 112 predict-output / fill-in questions for quiz mode D (one per symbol, 4 per programming line except `prog-universal` and `rattle`). Execute the answer and every wrong option before adding or editing one.
+  - `codeComparison.ts` — Cross-language comparison table (12 concepts × 11 languages) shown at `#/atlas/compare`. Execute every snippet before adding or editing one.
   - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Each platform's `index.ts` lists its lines.
   - `curriculum.ts` — Loads content per platform on demand (`useCurriculum` suspends; `useBackgroundCurriculum` does not).
   - `symbolIndex.ts` — **Generated** id/level index so the hub can show progress without loading content. Run `npm run gen:index` after adding, removing, or re-levelling symbols.
   - `index.ts` — Light entry point for components. `all.ts` loads everything synchronously: tests and `scripts/` only, never components.
-- `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
+- `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `CodeComparisonPanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
 - `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`, `TypingLab`).
 - `src/utils/` — `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API).
 

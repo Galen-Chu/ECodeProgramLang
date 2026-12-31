@@ -4,6 +4,7 @@ import {
   Award,
   BarChart3,
   Code2,
+  Columns2,
   Compass,
   Flame,
   FlaskConical,
@@ -262,7 +263,7 @@ export function StationHub({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="font-code hidden rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-600 sm:inline-block">
               🕒 {clock}
             </span>
@@ -285,6 +286,14 @@ export function StationHub({
             >
               <Landmark className="h-4 w-4 text-indigo-600" />
               語言演化館
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenAtlas('compare')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50"
+            >
+              <Columns2 className="h-4 w-4 text-indigo-600" />
+              跨語言對照
             </button>
             <button
               type="button"
@@ -463,7 +472,7 @@ export function StationHub({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-extrabold tracking-wide text-slate-700 uppercase">
               <Compass className="h-4 w-4 text-emerald-600" />
-              不知道從哪站開始？精選 6 條主題學習路徑
+              不知道從哪站開始？精選 {LEARNING_TRACKS.length} 條主題學習路徑
             </h2>
             <button
               type="button"

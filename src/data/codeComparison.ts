@@ -1,0 +1,252 @@
+/**
+ * 跨語言對照表：同一件事在各語言的慣用寫法。
+ * 每一段程式碼都以標示的版本（或更新的版本）實際執行過；新增或修改時請同樣先執行再寫入。
+ */
+export interface ComparisonLanguage {
+  id: string;
+  lineId: string;
+  label: string;
+  /** 範例需要的最低版本 */
+  since?: string;
+}
+
+export interface ComparisonConcept {
+  id: string;
+  title: string;
+  note: string;
+  /** 語言 id → 程式碼 */
+  code: Record<string, string>;
+}
+
+export const COMPARISON_LANGUAGES: ComparisonLanguage[] = [
+  { id: 'python', lineId: 'python', label: 'Python', since: '3.10' },
+  { id: 'typescript', lineId: 'typescript', label: 'TypeScript' },
+  { id: 'java', lineId: 'java-csharp', label: 'Java', since: '16' },
+  { id: 'csharp', lineId: 'java-csharp', label: 'C#', since: '9' },
+  { id: 'cpp', lineId: 'cpp', label: 'C++', since: 'C++20' },
+  { id: 'go', lineId: 'go', label: 'Go', since: '1.21' },
+  { id: 'rust', lineId: 'rust', label: 'Rust', since: '2021 edition' },
+  { id: 'kotlin', lineId: 'kotlin', label: 'Kotlin', since: '1.7' },
+  { id: 'swift', lineId: 'swift', label: 'Swift', since: '5.9' },
+  { id: 'ruby', lineId: 'ruby', label: 'Ruby', since: '3.2' },
+  { id: 'php', lineId: 'php', label: 'PHP', since: '8.2' },
+];
+
+export const COMPARISON_CONCEPTS: ComparisonConcept[] = [
+  {
+    id: 'bind',
+    title: '常數與變數',
+    note: '名稱固定不代表內容固定：TypeScript 的 const 與 Java 的 final 仍可修改陣列內容；Rust 與 Swift 的 let 連內容也不能改。',
+    code: {
+      python: 'LIMIT = 10     # 慣例大寫表示不要改，語法不阻止\ncount = 0\ncount += 1',
+      typescript: 'const limit = 10;\nlet count = 0;\ncount += 1;',
+      java: 'final int limit = 10;\nint count = 0;\ncount += 1;',
+      csharp: 'const int Limit = 10;\nint count = 0;\ncount += 1;',
+      cpp: 'const int limit = 10;\nint count = 0;\ncount += 1;',
+      go: 'const limit = 10\ncount := 0\ncount += 1',
+      rust: 'let limit = 10;\nlet mut count = 0;\ncount += 1;',
+      kotlin: 'val limit = 10\nvar count = 0\ncount += 1',
+      swift: 'let limit = 10\nvar count = 0\ncount += 1',
+      ruby: 'LIMIT = 10     # 大寫開頭是常數，重新指派只會警告\ncount = 0\ncount += 1',
+      php: 'const LIMIT = 10;\n$count = 0;\n$count += 1;',
+    },
+  },
+  {
+    id: 'interp',
+    title: '把變數放進字串',
+    note: '多數語言可以直接在字串裡寫變數名稱；Java、C++ 與 Go 則用格式字串，再依序傳入值。',
+    code: {
+      python: 'msg = f"{name} 今年 {age} 歲"',
+      typescript: 'const msg = `${name} 今年 ${age} 歲`;',
+      java: 'String msg = "%s 今年 %d 歲".formatted(name, age);',
+      csharp: 'var msg = $"{name} 今年 {age} 歲";',
+      cpp: 'auto msg = std::format("{} 今年 {} 歲", name, age);',
+      go: 'msg := fmt.Sprintf("%s 今年 %d 歲", name, age)',
+      rust: 'let msg = format!("{name} 今年 {age} 歲");',
+      kotlin: 'val msg = "$name 今年 $age 歲"',
+      swift: 'let msg = "\\(name) 今年 \\(age) 歲"',
+      ruby: 'msg = "#{name} 今年 #{age} 歲"',
+      php: '$msg = "{$name} 今年 {$age} 歲";',
+    },
+  },
+  {
+    id: 'lambda',
+    title: '匿名函式',
+    note: '箭頭的寫法最容易混淆：Java 用 ->，C#、TypeScript 與 PHP 用 =>；Rust 用兩條直線包住參數。',
+    code: {
+      python: 'double = lambda x: x * 2',
+      typescript: 'const double = (x: number) => x * 2;',
+      java: 'IntUnaryOperator dbl = x -> x * 2;\nint r = dbl.applyAsInt(4);',
+      csharp: 'Func<int, int> dbl = x => x * 2;',
+      cpp: 'auto dbl = [](int x) { return x * 2; };',
+      go: 'double := func(x int) int { return x * 2 }',
+      rust: 'let double = |x: i32| x * 2;',
+      kotlin: 'val double = { x: Int -> x * 2 }',
+      swift: 'let double = { (x: Int) in x * 2 }',
+      ruby: 'double = ->(x) { x * 2 }\ndouble.call(4)   # 8',
+      php: '$double = fn($x) => $x * 2;',
+    },
+  },
+  {
+    id: 'mapfilter',
+    title: '篩選後轉換',
+    note: '取出偶數再平方。Go 與 C++ 的慣用寫法是迴圈，其他語言多半用 filter 與 map 串接。',
+    code: {
+      python: 'out = [n * n for n in nums if n % 2 == 0]',
+      typescript: 'const out = nums.filter(n => n % 2 === 0).map(n => n * n);',
+      java: 'var out = nums.stream()\n    .filter(n -> n % 2 == 0)\n    .map(n -> n * n)\n    .toList();',
+      csharp: 'var result = nums.Where(n => n % 2 == 0)\n                 .Select(n => n * n)\n                 .ToList();',
+      cpp: 'std::vector<int> out;\nfor (int n : nums) {\n    if (n % 2 == 0) out.push_back(n * n);\n}',
+      go: 'var out []int\nfor _, n := range nums {\n\tif n%2 == 0 {\n\t\tout = append(out, n*n)\n\t}\n}',
+      rust: 'let out: Vec<i32> = nums.iter()\n    .filter(|n| *n % 2 == 0)\n    .map(|n| n * n)\n    .collect();',
+      kotlin: 'val out = nums.filter { it % 2 == 0 }.map { it * it }',
+      swift: 'let out = nums.filter { $0 % 2 == 0 }.map { $0 * $0 }',
+      ruby: 'out = nums.select(&:even?).map { |n| n * n }',
+      php: '$even = array_filter($nums, fn($n) => $n % 2 === 0);\n$out = array_map(fn($n) => $n * $n, array_values($even));',
+    },
+  },
+  {
+    id: 'default',
+    title: '空值的預設值',
+    note: 'Ruby 的 || 遇到 false 也會換成預設值；C++ 與 Rust 用可選型別表示「可能沒有」；Go 沒有對應的運算子，要自己判斷。',
+    code: {
+      python: 'shown = name if name is not None else "訪客"',
+      typescript: 'const shown = name ?? "訪客";',
+      java: 'String shown = Objects.requireNonNullElse(name, "訪客");',
+      csharp: 'var shown = name ?? "訪客";',
+      cpp: 'std::optional<std::string> name;\nauto shown = name.value_or("訪客");',
+      go: 'shown := "訪客"\nif name != nil {\n\tshown = *name\n}',
+      rust: 'let shown = name.unwrap_or("訪客");',
+      kotlin: 'val shown = name ?: "訪客"',
+      swift: 'let shown = name ?? "訪客"',
+      ruby: 'shown = name || "訪客"',
+      php: '$shown = $name ?? "訪客";',
+    },
+  },
+  {
+    id: 'dict',
+    title: '查表與預設值',
+    note: '直接用中括號查不存在的鍵，結果各不相同：Python 會拋出 KeyError，Go 得到零值，C++ 的 map 會悄悄新增一筆。',
+    code: {
+      python: 'stock = {"tea": 3}\nn = stock.get("milk", 0)',
+      typescript: 'const stock = new Map([["tea", 3]]);\nconst n = stock.get("milk") ?? 0;',
+      java: 'var stock = Map.of("tea", 3);\nint n = stock.getOrDefault("milk", 0);',
+      csharp: 'var stock = new Dictionary<string, int> { ["tea"] = 3 };\nvar n = stock.GetValueOrDefault("milk", 0);',
+      cpp: 'std::map<std::string, int> stock{{"tea", 3}};\nauto it = stock.find("milk");\nint n = it != stock.end() ? it->second : 0;',
+      go: 'stock := map[string]int{"tea": 3}\nn, ok := stock["milk"]   // n 是 0，ok 是 false',
+      rust: 'let stock = HashMap::from([("tea", 3)]);\nlet n = stock.get("milk").copied().unwrap_or(0);',
+      kotlin: 'val stock = mapOf("tea" to 3)\nval n = stock["milk"] ?: 0',
+      swift: 'let stock = ["tea": 3]\nlet n = stock["milk", default: 0]',
+      ruby: 'stock = { "tea" => 3 }\nn = stock.fetch("milk", 0)',
+      php: '$stock = ["tea" => 3];\n$n = $stock["milk"] ?? 0;',
+    },
+  },
+  {
+    id: 'index',
+    title: '走訪並取得索引',
+    note: '注意順序：Ruby 的區塊是先元素、後索引，其他語言多半是先索引、後元素。',
+    code: {
+      python: 'for i, item in enumerate(items):\n    print(i, item)',
+      typescript: 'for (const [i, item] of items.entries()) {\n  console.log(i, item);\n}',
+      java: 'for (int i = 0; i < items.size(); i++) {\n    System.out.println(i + " " + items.get(i));\n}',
+      csharp: 'for (int i = 0; i < items.Count; i++)\n{\n    Console.WriteLine($"{i} {items[i]}");\n}',
+      cpp: 'for (std::size_t i = 0; i < items.size(); ++i) {\n    std::cout << i << \' \' << items[i] << \'\\n\';\n}',
+      go: 'for i, item := range items {\n\tfmt.Println(i, item)\n}',
+      rust: 'for (i, item) in items.iter().enumerate() {\n    println!("{i} {item}");\n}',
+      kotlin: 'for ((i, item) in items.withIndex()) {\n    println("$i $item")\n}',
+      swift: 'for (i, item) in items.enumerated() {\n    print(i, item)\n}',
+      ruby: 'items.each_with_index do |item, i|\n  puts "#{i} #{item}"\nend',
+      php: 'foreach ($items as $i => $item) {\n    echo "$i $item\\n";\n}',
+    },
+  },
+  {
+    id: 'range',
+    title: '從 1 加到 5',
+    note: '範圍是否包含結尾是常見的錯誤來源：Python 的 range 不含結尾；Kotlin 的 ..、Ruby 的 .. 與 Swift 的 ... 都包含；Rust 要寫 ..= 才包含。',
+    code: {
+      python: 'for i in range(1, 6):   # 結尾不含\n    total += i',
+      typescript: 'for (let i = 1; i <= 5; i++) {\n  total += i;\n}',
+      java: 'for (int i = 1; i <= 5; i++) {\n    total += i;\n}',
+      csharp: 'for (int i = 1; i <= 5; i++)\n{\n    total += i;\n}',
+      cpp: 'for (int i = 1; i <= 5; ++i) {\n    total += i;\n}',
+      go: 'for i := 1; i <= 5; i++ {\n\ttotal += i\n}',
+      rust: 'for i in 1..=5 {   // ..= 包含結尾\n    total += i;\n}',
+      kotlin: 'for (i in 1..5) {   // 包含結尾\n    total += i\n}',
+      swift: 'for i in 1...5 {   // 包含結尾\n    total += i\n}',
+      ruby: '(1..5).each do |i|   # 兩個點包含結尾\n  total += i\nend',
+      php: 'for ($i = 1; $i <= 5; $i++) {\n    $total += $i;\n}',
+    },
+  },
+  {
+    id: 'multi',
+    title: '回傳兩個值',
+    note: 'Rust 與 Swift 用可選型別表示「空陣列沒有答案」；其他寫法要先自行確認陣列不是空的。',
+    code: {
+      python: 'def min_max(a):\n    return min(a), max(a)\n\nlo, hi = min_max(nums)',
+      typescript: 'const minMax = (a: number[]): [number, number] =>\n  [Math.min(...a), Math.max(...a)];\n\nconst [lo, hi] = minMax(nums);',
+      java: 'record MinMax(int lo, int hi) {}\n\nstatic MinMax minMax(List<Integer> a) {\n    return new MinMax(Collections.min(a), Collections.max(a));\n}',
+      csharp: '(int Lo, int Hi) MinMax(int[] a) => (a.Min(), a.Max());\n\nvar (lo, hi) = MinMax(nums);',
+      cpp: 'auto min_max(const std::vector<int>& a) {\n    auto [lo, hi] = std::minmax_element(a.begin(), a.end());\n    return std::pair{*lo, *hi};\n}',
+      go: 'func minMax(a []int) (int, int) {\n\treturn slices.Min(a), slices.Max(a)\n}',
+      rust: 'fn min_max(a: &[i32]) -> Option<(i32, i32)> {\n    Some((*a.iter().min()?, *a.iter().max()?))\n}',
+      kotlin: 'fun minMax(a: List<Int>) = a.min() to a.max()\n\nval (lo, hi) = minMax(nums)',
+      swift: 'func minMax(_ a: [Int]) -> (lo: Int, hi: Int)? {\n    guard let lo = a.min(), let hi = a.max() else { return nil }\n    return (lo, hi)\n}',
+      ruby: 'def min_max(a)\n  a.minmax\nend\n\nlo, hi = min_max(nums)',
+      php: 'function minMax(array $a): array {\n    return [min($a), max($a)];\n}\n\n[$lo, $hi] = minMax($nums);',
+    },
+  },
+  {
+    id: 'record',
+    title: '不可變的資料型別',
+    note: '多數寫法讓欄位不能再修改，但 TypeScript 的 readonly 只在編譯時檢查；Rust 要看變數有沒有宣告成 mut；Go 與 C++ 的欄位預設可以修改。',
+    code: {
+      python: '@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int',
+      typescript: 'interface Point {\n  readonly x: number;\n  readonly y: number;\n}\nconst p: Point = { x: 1, y: 2 };',
+      java: 'record Point(int x, int y) {}',
+      csharp: 'record Point(int X, int Y);',
+      cpp: 'struct Point {\n    int x, y;\n    bool operator==(const Point&) const = default;\n};',
+      go: 'type Point struct {\n\tX, Y int\n}',
+      rust: '#[derive(Debug, Clone, PartialEq)]\nstruct Point {\n    x: i32,\n    y: i32,\n}',
+      kotlin: 'data class Point(val x: Int, val y: Int)',
+      swift: 'struct Point: Equatable {\n    let x: Int\n    let y: Int\n}',
+      ruby: 'Point = Data.define(:x, :y)\np1 = Point.new(x: 1, y: 2)',
+      php: 'final readonly class Point {\n    public function __construct(\n        public int $x,\n        public int $y,\n    ) {}\n}',
+    },
+  },
+  {
+    id: 'error',
+    title: '失敗時改用預設值',
+    note: 'Go 把錯誤當成回傳值，Rust 用 Result，Swift 的轉換失敗得到 nil，其他語言用例外。TypeScript 與 PHP 把文字轉成數字失敗時不會拋出例外，所以改用解析 JSON 示範。',
+    code: {
+      python: 'try:\n    n = int(text)\nexcept ValueError:\n    n = 0',
+      typescript: 'let data: unknown;\ntry {\n  data = JSON.parse(text);\n} catch {\n  data = null;\n}',
+      java: 'int n;\ntry {\n    n = Integer.parseInt(text);\n} catch (NumberFormatException e) {\n    n = 0;\n}',
+      csharp: 'int n;\ntry\n{\n    n = int.Parse(text);\n}\ncatch (FormatException)\n{\n    n = 0;\n}',
+      cpp: 'int n;\ntry {\n    n = std::stoi(text);\n} catch (const std::invalid_argument&) {\n    n = 0;\n}',
+      go: 'n, err := strconv.Atoi(text)\nif err != nil {\n\tn = 0\n}',
+      rust: 'let n: i32 = text.parse().unwrap_or(0);',
+      kotlin: 'val n = try {\n    text.toInt()\n} catch (e: NumberFormatException) {\n    0\n}',
+      swift: 'let n = Int(text) ?? 0   // 轉換失敗得到 nil',
+      ruby: 'begin\n  n = Integer(text)\nrescue ArgumentError\n  n = 0\nend',
+      php: 'try {\n    $data = json_decode($text, flags: JSON_THROW_ON_ERROR);\n} catch (JsonException) {\n    $data = null;\n}',
+    },
+  },
+  {
+    id: 'branch',
+    title: '多路分支',
+    note: 'C++ 與 TypeScript 的 switch 每一段都要寫 break，否則會繼續往下執行；Go 不會。Rust、Kotlin、Swift、Ruby、PHP、Java 與 C# 可以直接得到結果。',
+    code: {
+      python: 'match code:\n    case 200: label = "成功"\n    case 404: label = "找不到"\n    case _: label = "其他"',
+      typescript: 'switch (code) {\n  case 200: label = "成功"; break;\n  case 404: label = "找不到"; break;\n  default: label = "其他";\n}',
+      java: 'String label = switch (code) {\n    case 200 -> "成功";\n    case 404 -> "找不到";\n    default -> "其他";\n};',
+      csharp: 'var label = code switch\n{\n    200 => "成功",\n    404 => "找不到",\n    _ => "其他",\n};',
+      cpp: 'switch (code) {\n    case 200: label = "成功"; break;\n    case 404: label = "找不到"; break;\n    default:  label = "其他";\n}',
+      go: 'switch code {\ncase 200:\n\tlabel = "成功"\ncase 404:\n\tlabel = "找不到"\ndefault:\n\tlabel = "其他"\n}',
+      rust: 'let label = match code {\n    200 => "成功",\n    404 => "找不到",\n    _ => "其他",\n};',
+      kotlin: 'val label = when (code) {\n    200 -> "成功"\n    404 -> "找不到"\n    else -> "其他"\n}',
+      swift: 'let label = switch code {\ncase 200: "成功"\ncase 404: "找不到"\ndefault: "其他"\n}',
+      ruby: 'label =\n  case code\n  when 200 then "成功"\n  when 404 then "找不到"\n  else "其他"\n  end',
+      php: '$label = match ($code) {\n    200 => "成功",\n    404 => "找不到",\n    default => "其他",\n};',
+    },
+  },
+];

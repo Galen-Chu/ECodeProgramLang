@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  Columns2,
   Compass,
   GitBranch,
   Globe2,
@@ -11,9 +12,10 @@ import {
 } from 'lucide-react';
 import { LINES } from '../data';
 import { ACCENT_STYLES } from '../utils/accent';
+import { CodeComparisonPanel } from './CodeComparisonPanel';
 import { EvolutionTreePanel } from './EvolutionTreePanel';
 
-export type AtlasTab = 'spectrum' | 'lineage' | 'domain-formal';
+export type AtlasTab = 'spectrum' | 'lineage' | 'domain-formal' | 'compare';
 
 interface LanguageAtlasViewProps {
   initialTab?: AtlasTab;
@@ -137,6 +139,7 @@ export function LanguageAtlasView({
               { id: 'spectrum' as const, label: '非形式 ↔ 形式演化光譜', icon: Globe2 },
               { id: 'lineage' as const, label: '程式語言六大演化譜系樹', icon: GitBranch },
               { id: 'domain-formal' as const, label: '4番線 標記／查詢／定址盤點', icon: Layers },
+              { id: 'compare' as const, label: '跨語言對照表', icon: Columns2 },
             ].map((t) => {
               const Icon = t.icon;
               const active = tab === t.id;
@@ -356,6 +359,8 @@ export function LanguageAtlasView({
             </div>
           </div>
         )}
+
+        {tab === 'compare' && <CodeComparisonPanel onSelectLine={onSelectLine} />}
       </main>
     </div>
   );

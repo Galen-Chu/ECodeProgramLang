@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import {
   LEARNING_TRACKS,
+  LINES,
   LINE_MAP,
   getLineDepthBadge,
   getLineSymbolRefs,
@@ -60,10 +61,10 @@ export function LearningTracksView({
         <section className="rounded-3xl bg-slate-900 p-6 text-white shadow-md sm:p-7">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-emerald-200">
             <Target className="h-3.5 w-3.5" />
-            50 條路線不知道從哪裡開始？依目標挑選你的專屬修課路線！
+            {LINES.length} 條路線不知道從哪裡開始？依目標挑選你的專屬修課路線！
           </div>
           <h2 className="mt-2.5 text-2xl font-extrabold">
-            6 條跨月台精選學習路徑（自動追蹤進度與下一站）
+            {LEARNING_TRACKS.length} 條跨月台精選學習路徑（自動追蹤進度與下一站）
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">
             每條路徑都依「先修地基 → 核心工具 → 進階實戰」串聯好跨月台順序，點進任一教室還能看到該線專屬的闖關步驟與前置建議。

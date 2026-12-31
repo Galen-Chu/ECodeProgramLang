@@ -8,6 +8,7 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
+import { BLANK, CODE_EXERCISES, type CodeExercise } from '../data/codeExercises';
 import { platformsOfSymbols, useCurriculum } from '../data';
 import {
   LEVEL_META,
@@ -23,13 +24,25 @@ type QuizMode =
   | 'symbol-to-meaning'
   | 'meaning-to-symbol'
   | 'confusable-trap'
+  | 'code-practice'
   | 'mistake-monster';
 
-interface QuizQuestion {
+interface SymbolQuestion {
   target: SymbolItem;
   mode: 'symbol-to-meaning' | 'meaning-to-symbol';
   options: SymbolItem[];
 }
+
+interface CodeQuestion {
+  target: SymbolItem;
+  mode: 'code';
+  exercise: CodeExercise;
+  options: string[];
+}
+
+type QuizQuestion = SymbolQuestion | CodeQuestion;
+
+const answerOf = (q: QuizQuestion) => (q.mode === 'code' ? q.exercise.answer : q.target.id);
 
 interface QuizViewProps {
   line: LineConfig;
@@ -54,10 +67,10 @@ function shuffleArray<T>(items: T[]): T[] {
 function buildQuestions(
   pool: SymbolItem[],
   distractorPool: SymbolItem[],
-  mode: QuizMode,
+  mode: Exclude<QuizMode, 'code-practice'>,
   symbolMap: Record<string, SymbolItem | undefined>,
   maxCount = 8
-): QuizQuestion[] {
+): SymbolQuestion[] {
   const selected = shuffleArray(pool).slice(0, Math.min(maxCount, pool.length));
   return selected.map((target) => {
     let prioritized: SymbolItem[] = [];
@@ -90,6 +103,48 @@ function buildQuestions(
       options: shuffleArray([target, ...others]),
     };
   });
+}
+
+function buildCodeQuestions(
+  exercises: CodeExercise[],
+  symbolMap: Map<string, SymbolItem>
+): CodeQuestion[] {
+  return shuffleArray(exercises).flatMap((exercise) => {
+    const target = symbolMap.get(exercise.symbolId);
+    if (!target) return [];
+    const options = shuffleArray([exercise.answer, ...exercise.wrong]);
+    return [{ target, mode: 'code' as const, exercise, options }];
+  });
+}
+
+function CodePrompt({ exercise, revealed }: { exercise: CodeExercise; revealed: boolean }) {
+  const isBlank = exercise.kind === 'blank';
+  const [before, after] = exercise.code.split(BLANK);
+  const question =
+    exercise.ask ??
+    (isBlank ? '空格要填什麼，才會得到下面的輸出？' : '這段程式會輸出什麼？');
+  return (
+    <div className="my-5 space-y-3">
+      <p className="text-sm font-bold text-slate-900">{question}</p>
+      <pre className="font-code overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-left text-sm leading-relaxed text-slate-100 code-plain">
+        <code>
+          {before}
+          {isBlank && (
+            <span className="rounded-md bg-amber-300 px-1.5 font-bold text-slate-900">
+              {revealed ? exercise.answer : '\u2003?\u2003'}
+            </span>
+          )}
+          {after}
+        </code>
+      </pre>
+      {isBlank && !exercise.ask && (
+        <p className="text-xs font-semibold text-slate-600">
+          目標輸出：
+          <code className="font-code text-slate-900 code-plain">{exercise.output}</code>
+        </p>
+      )}
+    </div>
+  );
 }
 
 export function QuizView({
@@ -130,7 +185,27 @@ export function QuizView({
     [symbols]
   );
 
+  const codeExercises = useMemo(() => {
+    const ids = new Set(symbols.map((s) => s.id));
+    return CODE_EXERCISES.filter((e) => ids.has(e.symbolId));
+  }, [symbols]);
+
+  const beginQuestions = (mode: QuizMode, qs: QuizQuestion[]) => {
+    setQuizMode(mode);
+    setQuestions(qs);
+    setCurrentIdx(0);
+    setPickedId(null);
+    setCorrectIds([]);
+    setWrongIds([]);
+    setFinished(false);
+  };
+
   const startQuiz = (mode: QuizMode) => {
+    if (mode === 'code-practice') {
+      beginQuestions(mode, buildCodeQuestions(codeExercises, new Map(symbols.map((s) => [s.id, s]))));
+      return;
+    }
+
     const pool =
       mode === 'mistake-monster'
         ? lineMistakeSymbols
@@ -151,21 +226,14 @@ export function QuizView({
           ? symbols
           : platformDistractorPool;
     const qs = buildQuestions(pool, distractorSource, mode, trapCurriculum.symbolMap, 8);
-
-    setQuizMode(mode);
-    setQuestions(qs);
-    setCurrentIdx(0);
-    setPickedId(null);
-    setCorrectIds([]);
-    setWrongIds([]);
-    setFinished(false);
+    beginQuestions(mode, qs);
   };
 
   const handleSelectOption = (optionId: string) => {
     if (!questions || pickedId !== null) return;
     const q = questions[currentIdx];
     setPickedId(optionId);
-    if (optionId === q.target.id) {
+    if (optionId === answerOf(q)) {
       setCorrectIds((prev) => [...prev, q.target.id]);
     } else {
       setWrongIds((prev) => [...prev, q.target.id]);
@@ -299,6 +367,33 @@ export function QuizView({
           </button>
         </div>
 
+        {/* Code practice: predict the output / fill in the blank */}
+        {codeExercises.length > 0 && (
+          <button
+            type="button"
+            onClick={() => startQuiz('code-practice')}
+            className={`group flex w-full flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:items-center ${accent.hoverBorder}`}
+          >
+            <div>
+              <span
+                className={`inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${accent.softBg} ${accent.text}`}
+              >
+                模式 D・程式實戰
+              </span>
+              <h4 className="mt-3 text-base font-extrabold text-slate-900">
+                預測輸出與填空
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                讀一小段程式，選出它會印出什麼，或補上缺少的語法。答案都實際執行過。
+              </p>
+            </div>
+            <div className={`inline-flex shrink-0 items-center gap-1 text-xs font-bold ${accent.text}`}>
+              開始挑戰 ({codeExercises.length} 題)
+              <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+            </div>
+          </button>
+        )}
+
         {/* Mistake Monster Card */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-rose-200 bg-gradient-to-r from-rose-50 via-white to-amber-50/40 p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3.5">
@@ -387,7 +482,7 @@ export function QuizView({
   // Active Question
   const q = questions[currentIdx];
   const isAnswered = pickedId !== null;
-  const isCorrect = pickedId === q.target.id;
+  const isCorrect = pickedId === answerOf(q);
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
@@ -398,7 +493,9 @@ export function QuizView({
             ? '👾 錯題怪獸特訓'
             : quizMode === 'confusable-trap'
               ? '⚔️ 易混淆專項陷阱'
-              : '限時無壓測驗'}
+              : quizMode === 'code-practice'
+                ? '⌨️ 程式實戰'
+                : '限時無壓測驗'}
           ・第 {currentIdx + 1} / {questions.length} 題
         </span>
         <span className="text-emerald-600">目前答對 {correctIds.length} 題</span>
@@ -419,13 +516,23 @@ export function QuizView({
             {LEVEL_META[q.target.level].shortLabel}
           </span>
           <span className="text-xs font-semibold text-slate-400">
-            {q.mode === 'symbol-to-meaning'
-              ? '請問這個符號的意義是？'
-              : '哪個符號符合下列描述？'}
+            {q.mode === 'code'
+              ? [q.exercise.kind === 'output' ? '預測輸出' : '填空', q.exercise.lang]
+                  .filter(Boolean)
+                  .join('・')
+              : q.mode === 'symbol-to-meaning'
+                ? '請問這個符號的意義是？'
+                : '哪個符號符合下列描述？'}
           </span>
         </div>
 
-        <div className="my-6 flex flex-col items-center justify-center text-center">
+        {q.mode === 'code' && <CodePrompt exercise={q.exercise} revealed={isAnswered} />}
+
+        <div
+          className={
+            q.mode === 'code' ? 'hidden' : 'my-6 flex flex-col items-center justify-center text-center'
+          }
+        >
           {q.mode === 'symbol-to-meaning' ? (
             <div className="rounded-2xl bg-slate-50 px-8 py-5 ring-1 ring-slate-200">
               <SymbolDisplay
@@ -452,8 +559,9 @@ export function QuizView({
         {/* Options */}
         <div className="grid gap-3 sm:grid-cols-2">
           {q.options.map((opt) => {
-            const isPicked = pickedId === opt.id;
-            const isRightOption = opt.id === q.target.id;
+            const optId = typeof opt === 'string' ? opt : opt.id;
+            const isPicked = pickedId === optId;
+            const isRightOption = optId === answerOf(q);
             let stateStyle =
               'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50';
             if (isAnswered) {
@@ -470,13 +578,17 @@ export function QuizView({
 
             return (
               <button
-                key={opt.id}
+                key={optId}
                 type="button"
                 disabled={isAnswered}
-                onClick={() => handleSelectOption(opt.id)}
+                onClick={() => handleSelectOption(optId)}
                 className={`flex min-h-20 flex-col items-start justify-center rounded-2xl border-2 p-4 text-left transition ${stateStyle}`}
               >
-                {q.mode === 'symbol-to-meaning' ? (
+                {typeof opt === 'string' ? (
+                  <code className="font-code w-full text-center text-sm font-bold whitespace-pre-wrap text-slate-900 code-plain [overflow-wrap:anywhere]">
+                    {opt}
+                  </code>
+                ) : q.mode === 'symbol-to-meaning' ? (
                   <>
                     <div className="text-sm font-extrabold text-slate-900">
                       {opt.nameZh}
@@ -520,18 +632,22 @@ export function QuizView({
                 <>
                   <XCircle className="h-5 w-5 text-rose-600" />
                   <span className="text-rose-900">
-                    差一點！正確答案是「{q.target.nameZh}」（{q.target.symbol}）
+                    {q.mode === 'code'
+                      ? `差一點！正確答案是 ${q.exercise.answer}`
+                      : `差一點！正確答案是「${q.target.nameZh}」（${q.target.symbol}）`}
                   </span>
                 </>
               )}
             </div>
             <p className="mt-2 text-xs leading-relaxed text-slate-700">
-              {q.target.explanation}
+              {q.mode === 'code' ? q.exercise.why : q.target.explanation}
             </p>
             <div className="mt-3 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                讀法：{q.target.spokenZh} ({q.target.spokenEn})
+                {q.mode === 'code'
+                  ? `相關符號：${q.target.symbol}（${q.target.nameZh}）`
+                  : `讀法：${q.target.spokenZh} (${q.target.spokenEn})`}
               </span>
               <button
                 type="button"
