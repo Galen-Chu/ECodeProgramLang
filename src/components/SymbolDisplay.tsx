@@ -46,7 +46,7 @@ export function SymbolDisplay({
         : size === 'tile'
           ? 'katex-tile'
           : size === 'block'
-            ? 'overflow-x-auto py-1'
+            ? 'max-w-full overflow-x-auto py-1'
             : 'katex-inline';
     const math = (
       <span

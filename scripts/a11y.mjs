@@ -54,6 +54,12 @@ jobs.push({
   steps: [tab('測驗與錯題'), tab('模式 D'), answerFirstOption],
 });
 
+jobs.push({
+  hash: '#/line/fol',
+  name: '#/line/fol 模式 D（作答後）',
+  steps: [tab('測驗與錯題'), tab('模式 D'), answerFirstOption],
+});
+
 const port = Number(process.env.A11Y_PORT ?? 4198);
 const server = await preview({ preview: { port, strictPort: true }, logLevel: 'error' });
 const browser = await chromium.launch(

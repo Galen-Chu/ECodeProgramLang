@@ -149,7 +149,7 @@ export const LINE_HISTORY: Record<string, LineHistory> = {
     creators: 'Gottlob Frege（弗雷格）、Giuseppe Peano、Bertrand Russell',
     ancestors: ['亞里斯多德三段論', '1854 布爾代數 (George Boole)'],
     motive: '傳統三段論無法處理多重關係句（如「每個人都愛某個人」）；弗雷格《概念文字》引入量詞與函式概念，奠定現代數理邏輯與分析哲學。',
-    symbolEvolution: '皮亞諾與羅素整理出 ¬、∧、∨、→、↔、∃；1935 年根岑補上倒寫 A（∀），並以單／雙轉門 ⊢、⊨ 嚴格劃分「語法可證」與「模型為真」。',
+    symbolEvolution: '皮亞諾引入 ∃，羅素採用 ∨，希爾伯特改用箭頭 →，海廷使用 ¬ 與 ∧；1935 年根岑補上倒寫 A（∀）。弗雷格的 ⊢ 後來專指「語法可證」，再與模型論的 ⊨「語意為真」區分開來。',
     crossPlatformLink: '直接催生 3番線 Prolog (1972) 與現代程式的布林運算子 && / || / !。',
   },
   modal: {
