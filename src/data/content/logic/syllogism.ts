@@ -397,5 +397,23 @@ export const content: LineContent = {
       wrong: ['\\text{A}:\\; SaP', '\\text{I}:\\; SiP', '\\text{O}:\\; SoP'],
       why: '「沒有 S 是 P」同時談到了全部的 S 與全部的 P。',
     },
+    {
+      symbolId: 'syllogism-predicate',
+      kind: 'blank',
+      ask: '「有些 S 是 P」，空格填什麼？',
+      expr: '\\exists x\\,(Sx \\;▢\\; Px)',
+      answer: '\\land',
+      wrong: ['\\to', '\\lor', '\\leftrightarrow'],
+      why: '要有一個東西同時是 S 也是 P。用 → 的話，只要有任何不是 S 的東西就成立，意思太弱。',
+    },
+    {
+      symbolId: 'syllogism-reduction',
+      kind: 'value',
+      ask: '這個論式會化歸成第一格的哪一個？',
+      expr: '\\text{Camestres}',
+      answer: '\\text{Celarent}',
+      wrong: ['\\text{Barbara}', '\\text{Darii}', '\\text{Ferio}'],
+      why: '看開頭字母：C 對應 Celarent，B 對應 Barbara，D 對應 Darii，F 對應 Ferio。',
+    },
   ],
 };

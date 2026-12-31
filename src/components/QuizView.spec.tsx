@@ -51,9 +51,9 @@ describe('程式實戰模式', () => {
     expect(onCompleteQuiz).toHaveBeenCalledWith(right, [wrong], false);
   });
 
-  it('沒有實戰題的路線不顯示這個模式', async () => {
-    await openQuiz('prog-universal');
-    expect(screen.queryByText('預測輸出與填空')).toBeNull();
+  it.each(['prog-universal', 'rattle'])('%s 只顯示程式實戰，不顯示其他說法', async (lineId) => {
+    await openQuiz(lineId);
+    expect(screen.getByText('預測輸出與填空')).toBeTruthy();
     expect(screen.queryByText('判讀結果與填空')).toBeNull();
     expect(screen.queryByText('求值與填空')).toBeNull();
   });

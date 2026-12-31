@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   CODE_EXERCISES,
@@ -22,17 +23,17 @@ describe('程式實戰題', () => {
     }
   });
 
-  it('四個選項互不相同；填空題恰有一個空格與填對後的輸出', () => {
+  it('四個選項互不相同；填空題恰有一個空格，並說明目標或填對後的輸出', () => {
     for (const e of CODE_EXERCISES) {
       expect(new Set([e.answer, ...e.wrong]).size, e.symbolId).toBe(4);
       expect(e.code.split(BLANK).length - 1, e.symbolId).toBe(e.kind === 'blank' ? 1 : 0);
-      if (e.kind === 'blank') expect(e.output, e.symbolId).toBeTruthy();
+      if (e.kind === 'blank') expect(e.ask ?? e.output, e.symbolId).toBeTruthy();
     }
   });
 
-  it('除了 Rattle 與通用核心，每條程式語言路線都有兩種題型', () => {
+  it('每條程式語言路線至少兩題，兩種題型都有', () => {
     const lines = LINES.filter((l) => l.platformId === 'programming').map((l) => l.id);
-    for (const id of lines.filter((l) => l !== 'rattle' && l !== 'prog-universal')) {
+    for (const id of lines) {
       const kinds = CODE_EXERCISES.filter((e) => SYMBOL_MAP[e.symbolId]?.lineId === id).map((e) => e.kind);
       expect(new Set(kinds).size, id).toBe(2);
     }
@@ -63,6 +64,22 @@ describe.each([
       expect(e.ask ?? e.output, e.symbolId).toBeTruthy();
     }
   });
+});
+
+it('README 與 CLAUDE.md 的題數與資料一致', () => {
+  const [code, markup, notation, formula] = [
+    CODE_EXERCISES,
+    MARKUP_EXERCISES,
+    NOTATION_EXERCISES,
+    FORMULA_EXERCISES,
+  ].map((all) => all.length);
+  const readme = readFileSync('README.md', 'utf8');
+  expect(readme).toContain(
+    `程式實戰 ${code} 題、標記語言的語法實戰 ${markup} 題、專門記號與人工語言的判讀實戰 ${notation} 題、邏輯與數學線的演算實戰 ${formula} 題`
+  );
+  const claude = readFileSync('CLAUDE.md', 'utf8');
+  expect(claude).toContain(`(${code} programming, ${markup} markup, ${notation} notation/conlang)`);
+  expect(claude).toContain(`(${formula} logic/math, KaTeX)`);
 });
 
 describe('演算實戰題', () => {
