@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (and other AI coding assistants) when
 
 ## Project Overview
 
-SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 420 graded symbols (L1 181 / L2 167 / L3 72), and 83 reading patterns across:
+SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 491 graded symbols (L1 208 / L2 198 / L3 85), and 104 reading patterns across:
 1. **1番線 Philosophical Logic** (`syllogism`, `fol`, `modal`, `proof-theory`, `fuzzy-linear`)
 2. **2番線 Mathematical Notation** (`set-theory`, `analysis`, `prob-stat`, `algebra`, `geometry`, `category`, `math-physics`)
 3. **3番線 Programming Languages** (30 lines: `prog-universal` core + 29 language lines across 7 evolutionary systems, e.g. `python`, `rust`, `lean`, `apl`; display codes `PR00`–`PR29` follow array order)
