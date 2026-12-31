@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -32,13 +32,15 @@ import { ACCENT_STYLES } from '../utils/accent';
 import { speakSymbolReading } from '../utils/speech';
 import { FlashcardsView } from './FlashcardsView';
 import { LineHistoryCard } from './LineHistoryCard';
-import { QuizView } from './QuizView';
 import { ReadingGuideView } from './ReadingGuideView';
 import { SymbolDisplay } from './SymbolDisplay';
 import { SymbolTable } from './SymbolTable';
 import { ConfusableDuelLab } from './labs/ConfusableDuelLab';
 import { RegexTesterLab } from './labs/RegexTesterLab';
 import { TruthTableLab } from './labs/TruthTableLab';
+
+// 測驗含題庫，點開測驗頁才下載
+const QuizView = lazy(() => import('./QuizView').then((m) => ({ default: m.QuizView })));
 
 type ClassroomTab = 'home' | 'symbols' | 'flashcards' | 'patterns' | 'quiz' | 'lab';
 
@@ -82,15 +84,7 @@ export function LineClassroom({
     setTab('symbols');
   };
 
-  const curriculum = useCurriculum([line.platformId]);
-  const symbols = useMemo(
-    () => curriculum.symbols.filter((s) => s.lineId === line.id),
-    [curriculum, line.id]
-  );
-  const patterns = useMemo(
-    () => curriculum.patterns.filter((p) => p.lineId === line.id),
-    [curriculum, line.id]
-  );
+  const { symbols, patterns } = useCurriculum([line.id]);
 
   const siblingLines = useMemo(
     () => LINES.filter((l) => l.platformId === line.platformId && l.id !== line.id),

@@ -19,14 +19,14 @@ import {
   TrainFront,
 } from 'lucide-react';
 import {
-  ALL_PLATFORM_IDS,
+  ALL_LINE_IDS,
   LEARNING_TRACKS,
   LINES,
   PLATFORMS,
   PROG_SYSTEMS,
   TOTAL_SYMBOLS,
   getLineSymbolRefs,
-  platformsOfSymbols,
+  linesOfSymbols,
   useBackgroundCurriculum,
 } from '../data';
 import { getDueReviewIds, getLevelInfo } from '../hooks/useProgress';
@@ -179,6 +179,8 @@ function LineCard({
   );
 }
 
+const FEATURED_TRACK_COUNT = 6;
+
 export function StationHub({
   progress,
   onSelectLine,
@@ -208,7 +210,7 @@ export function StationHub({
 
   const dueIds = useMemo(() => getDueReviewIds(progress), [progress]);
   const { data: dueCurriculum } = useBackgroundCurriculum(
-    platformsOfSymbols(dueIds)
+    linesOfSymbols(dueIds)
   );
   const dueReviewSymbols = useMemo(
     () =>
@@ -219,10 +221,10 @@ export function StationHub({
     [dueIds, dueCurriculum]
   );
 
-  // 搜尋框取得焦點或有輸入時，才載入全部月台的課程內容
+  // 搜尋框取得焦點或有輸入時，才載入全部路線的課程內容
   const [searchActive, setSearchActive] = useState(false);
   const { data: searchCurriculum, failed: searchFailed } = useBackgroundCurriculum(
-    searchActive ? ALL_PLATFORM_IDS : []
+    searchActive ? ALL_LINE_IDS : []
   );
 
   const searchResults = useMemo(() => {
@@ -238,6 +240,15 @@ export function StationHub({
         (s.latex && s.latex.toLowerCase().includes(q))
     ).slice(0, 8);
   }, [globalQuery, searchCurriculum]);
+
+  // 首頁只列幾條路徑，已經開始的排前面；完整清單在路徑頁
+  const featuredTracks = useMemo(() => {
+    const learned = new Set([...progress.masteredIds, ...progress.memorizedIds]);
+    const isStarted = (lineIds: string[]) =>
+      lineIds.some((id) => getLineSymbolRefs(id).some((s) => learned.has(s.id)));
+    const started = LEARNING_TRACKS.filter((t) => isStarted(t.lineIds));
+    return [...new Set([...started, ...LEARNING_TRACKS])].slice(0, FEATURED_TRACK_COUNT);
+  }, [progress.masteredIds, progress.memorizedIds]);
 
   return (
     <div className="min-h-screen bg-slate-50 pb-16">
@@ -472,20 +483,20 @@ export function StationHub({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-extrabold tracking-wide text-slate-700 uppercase">
               <Compass className="h-4 w-4 text-emerald-600" />
-              不知道從哪站開始？精選 {LEARNING_TRACKS.length} 條主題學習路徑
+              不知道從哪站開始？先走一條主題學習路徑
             </h2>
             <button
               type="button"
               onClick={onOpenTracks}
               className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-900"
             >
-              查看完整路徑進度與分站
+              查看全部 {LEARNING_TRACKS.length} 條路徑與進度
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {LEARNING_TRACKS.map((track) => {
+            {featuredTracks.map((track) => {
               const tAccent = ACCENT_STYLES[track.accent];
               return (
                 <button

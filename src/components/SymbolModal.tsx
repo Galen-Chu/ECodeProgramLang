@@ -10,7 +10,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { LINE_MAP, platformsOfSymbols, useBackgroundCurriculum } from '../data';
+import { LINE_MAP, linesOfSymbols, useBackgroundCurriculum } from '../data';
 import { LEVEL_META, type SymbolItem } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { speakSymbolReading } from '../utils/speech';
@@ -39,7 +39,7 @@ export function SymbolModal({
 }: SymbolModalProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const { data: relatedCurriculum } = useBackgroundCurriculum(
-    platformsOfSymbols((symbol.confusables ?? []).map((c) => c.targetId))
+    linesOfSymbols((symbol.confusables ?? []).map((c) => c.targetId))
   );
   const line = LINE_MAP[symbol.lineId];
   const accent = ACCENT_STYLES[line?.accent ?? 'indigo'];

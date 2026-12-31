@@ -37,12 +37,12 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px (run aft
   - `lines.ts` — `PLATFORMS` and chronologically ordered `LINES` (`LINE_MAP`).
   - `progSystems.ts` — `PROG_SYSTEMS` (7 evolutionary systems, used on the hub).
   - `lineage.ts` — 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
-  - `learningTracks.ts` — `LEARNING_TRACKS` (11 curated tracks), `LINE_PREREQUISITES`, `getLineDepthBadge`.
+  - `learningTracks.ts` — `LEARNING_TRACKS` (17 curated tracks; every line belongs to at least one, and prerequisites come first within a track — both tested), `LINE_PREREQUISITES`, `getLineDepthBadge`.
   - `codeExercises.ts` — 112 predict-output / fill-in questions for quiz mode D (one per symbol, 4 per programming line except `prog-universal` and `rattle`). Execute the answer and every wrong option before adding or editing one.
   - `formulaExercises.ts` — 56 evaluate / fill-in questions (KaTeX) for quiz mode D on the logic and math lines (one per symbol, at least 4 per line). Verify the answer and every wrong option by computation before adding or editing one.
   - `codeComparison.ts` — Cross-language comparison table (12 concepts × 11 languages) shown at `#/atlas/compare`. Execute every snippet before adding or editing one.
-  - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Each platform's `index.ts` lists its lines.
-  - `curriculum.ts` — Loads content per platform on demand (`useCurriculum` suspends; `useBackgroundCurriculum` does not).
+  - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Each platform's `index.ts` lists its lines (used by `all.ts` only).
+  - `curriculum.ts` — Loads content per line on demand via `import.meta.glob` (`useCurriculum` suspends; `useBackgroundCurriculum` does not).
   - `symbolIndex.ts` — **Generated** id/level index so the hub can show progress without loading content. Run `npm run gen:index` after adding, removing, or re-levelling symbols.
   - `index.ts` — Light entry point for components. `all.ts` loads everything synchronously: tests and `scripts/` only, never components.
 - `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `CodeComparisonPanel`, `LineHistoryCard`, `SymbolDisplay`, `NotationText`, `LabanSvgGlyph`).

@@ -4,7 +4,7 @@ import { COMPARISON_CONCEPTS, COMPARISON_LANGUAGES } from './codeComparison';
 import { BLANK, CODE_EXERCISES } from './codeExercises';
 import katex from 'katex';
 import { FORMULA_EXERCISES } from './formulaExercises';
-import { LEARNING_TRACKS } from './learningTracks';
+import { LEARNING_TRACKS, LINE_PREREQUISITES } from './learningTracks';
 import { LINE_MAP, LINES } from './lines';
 
 describe('程式實戰題', () => {
@@ -74,6 +74,23 @@ describe('學習路徑', () => {
     for (const t of LEARNING_TRACKS) {
       expect(new Set(t.lineIds).size, t.id).toBe(t.lineIds.length);
       for (const id of t.lineIds) expect(LINE_MAP[id], `${t.id} → ${id}`).toBeDefined();
+    }
+  });
+
+  it('每條路線至少屬於一條路徑', () => {
+    const covered = new Set(LEARNING_TRACKS.flatMap((t) => t.lineIds));
+    expect(LINES.filter((l) => !covered.has(l.id)).map((l) => l.id)).toEqual([]);
+  });
+
+  it('先修路線都存在；同一條路徑內，先修一定排在前面', () => {
+    for (const [id, prereqs] of Object.entries(LINE_PREREQUISITES)) {
+      for (const p of [id, ...prereqs]) expect(LINE_MAP[p], `${id} ← ${p}`).toBeDefined();
+    }
+    for (const t of LEARNING_TRACKS) {
+      t.lineIds.forEach((id, i) => {
+        const late = (LINE_PREREQUISITES[id] ?? []).filter((p) => t.lineIds.indexOf(p) > i);
+        expect(late, `${t.id}：${id}`).toEqual([]);
+      });
     }
   });
 });

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import { ALL_SYMBOLS, READING_PATTERNS, SYMBOL_MAP } from './all';
 import { LINE_CONTENTS as programming } from './content/programming';
-import { getLineSymbolRefs, loadCurriculum, platformsOfSymbols, TOTAL_SYMBOLS } from './curriculum';
+import { ALL_LINE_IDS, getLineSymbolRefs, loadCurriculum, linesOfSymbols, TOTAL_SYMBOLS } from './curriculum';
 import { LINE_HISTORY } from './lineage';
 import { LINE_MAP, LINES } from './lines';
 
@@ -107,11 +107,21 @@ describe('課程內容分檔與索引', () => {
     }
   });
 
-  it('按月台載入：只含指定月台，且同一組合回傳同一個 Promise', async () => {
-    const logic = await loadCurriculum(['logic']);
-    expect(new Set(logic.symbols.map((s) => LINE_MAP[s.lineId].platformId))).toEqual(new Set(['logic']));
-    expect(loadCurriculum(['math', 'logic'])).toBe(loadCurriculum(['logic', 'math']));
-    expect(platformsOfSymbols(['python-pow', undefined, 'no-such-id'])).toEqual(['programming']);
+  it('按路線載入：只含指定路線，且同一組合回傳同一個 Promise', async () => {
+    const fol = await loadCurriculum(['fol']);
+    expect(new Set([...fol.symbols, ...fol.patterns].map((x) => x.lineId))).toEqual(new Set(['fol']));
+    expect(loadCurriculum(['python', 'fol'])).toBe(loadCurriculum(['fol', 'python']));
+    expect(linesOfSymbols(['python-pow', undefined, 'no-such-id'])).toEqual(['python']);
+  });
+
+  it('每條路線都載得到，合起來等於全部內容', async () => {
+    const all = await loadCurriculum(ALL_LINE_IDS);
+    expect(all.symbols).toEqual(ALL_SYMBOLS);
+    expect(all.patterns).toEqual(READING_PATTERNS);
+    // 測驗的誘答取自同一條路線，至少要湊得出四個選項
+    for (const id of ALL_LINE_IDS) {
+      expect(new Set((await loadCurriculum([id])).symbols.map((s) => s.symbol)).size, id).toBeGreaterThanOrEqual(4);
+    }
   });
 });
 
