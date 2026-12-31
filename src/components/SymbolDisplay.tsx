@@ -66,11 +66,14 @@ export function SymbolDisplay({
     );
   }
 
+  // 長語法（如 foreach (T x in xs)）縮小字級，並允許在任意處換行，避免超出卡片
+  const heroSizeClass =
+    value.length > 18 ? 'text-xl' : value.length > 8 ? 'text-2xl' : 'text-4xl';
   const codeSizeClass =
     size === 'hero'
-      ? 'text-4xl font-bold tracking-tight'
+      ? `${heroSizeClass} font-bold tracking-tight [overflow-wrap:anywhere]`
       : size === 'tile'
-        ? 'text-xl font-bold tracking-tight'
+        ? 'text-xl font-bold tracking-tight [overflow-wrap:anywhere]'
         : size === 'sm'
           ? 'text-xs font-semibold'
           : 'text-base font-semibold';

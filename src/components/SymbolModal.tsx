@@ -84,8 +84,8 @@ export function SymbolModal({
         <div
           className={`flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5 ${accent.softBg}`}
         >
-          <div className="flex items-center gap-4">
-            <div className="flex h-20 min-w-20 items-center justify-center rounded-2xl bg-white px-4 shadow-sm ring-1 ring-slate-200">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div className="flex min-h-20 min-w-20 items-center justify-center rounded-2xl bg-white px-4 py-3 text-center shadow-sm sm:max-w-64 sm:shrink-0 ring-1 ring-slate-200">
               <SymbolDisplay
                 value={symbol.symbol}
                 latex={symbol.latex}

@@ -83,19 +83,19 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: [],
   },
   'cpp': {
-    L1: ["cpp-deref","cpp-addr","cpp-member-arrow"],
-    L2: ["cpp-scope","cpp-stream"],
-    L3: ["cpp-rvalue"],
+    L1: ["cpp-deref","cpp-addr","cpp-member-arrow","cpp-include","cpp-printf","cpp-range-for"],
+    L2: ["cpp-scope","cpp-stream","cpp-define","cpp-lambda","cpp-template","cpp-destructor"],
+    L3: ["cpp-rvalue","cpp-unique-ptr","cpp-spaceship"],
   },
   'go': {
-    L1: ["go-short-decl","go-blank"],
-    L2: ["go-chan-arrow","go-variadic"],
-    L3: ["go-struct-tag"],
+    L1: ["go-short-decl","go-blank","go-receiver","go-slice","go-map","go-defer"],
+    L2: ["go-chan-arrow","go-variadic","go-fmt-verbs","go-interface","go-type-assert"],
+    L3: ["go-struct-tag","go-generics","go-select"],
   },
   'rust': {
-    L1: ["rust-borrow","rust-range","rust-macro"],
-    L2: ["rust-try"],
-    L3: ["rust-lifetime","rust-turbofish"],
+    L1: ["rust-borrow","rust-range","rust-macro","rust-let-mut","rust-option","rust-match"],
+    L2: ["rust-try","rust-closure","rust-derive","rust-if-let","rust-trait-bound"],
+    L3: ["rust-lifetime","rust-turbofish","rust-box-dyn"],
   },
   'lean': {
     L1: ["lean-inductive"],
@@ -118,9 +118,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: [],
   },
   'java-csharp': {
-    L1: ["java-csharp-annotation"],
-    L2: ["java-csharp-method-ref","java-csharp-csharp-expr"],
-    L3: ["java-csharp-wildcard"],
+    L1: ["java-csharp-annotation","java-csharp-var","java-csharp-lambda","java-csharp-foreach","java-csharp-null-ops"],
+    L2: ["java-csharp-method-ref","java-csharp-csharp-expr","java-csharp-record","java-csharp-text-block","java-csharp-type-pattern","java-csharp-switch-expr","java-csharp-using"],
+    L3: ["java-csharp-wildcard","java-csharp-range"],
   },
   'kotlin': {
     L1: ["kotlin-elvis","kotlin-it-range"],
@@ -158,9 +158,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: [],
   },
   'python': {
-    L1: ["python-floor-div","python-pow","python-slice"],
-    L2: ["python-unpack","python-decorator"],
-    L3: ["python-walrus"],
+    L1: ["python-floor-div","python-pow","python-slice","python-fstring","python-is","python-in"],
+    L2: ["python-unpack","python-decorator","python-comprehension","python-type-hint","python-with","python-lambda"],
+    L3: ["python-walrus","python-match","python-yield"],
   },
   'lua': {
     L1: ["lua-neq","lua-concat","lua-len","lua-comment-vararg"],
@@ -178,9 +178,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: [],
   },
   'typescript': {
-    L1: ["typescript-strict-eq","typescript-arrow","typescript-opt-chain","typescript-spread"],
-    L2: ["typescript-nullish","typescript-union-inter"],
-    L3: ["typescript-non-null"],
+    L1: ["typescript-strict-eq","typescript-arrow","typescript-opt-chain","typescript-spread","typescript-template","typescript-destructure","typescript-optional"],
+    L2: ["typescript-nullish","typescript-union-inter","typescript-async","typescript-as-const"],
+    L3: ["typescript-non-null","typescript-type-guard","typescript-keyof","typescript-conditional"],
   },
   'julia': {
     L1: ["julia-broadcast","julia-math-unicode","julia-pipe-comp","julia-range-comp"],
@@ -193,14 +193,14 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["prolog-list-cut"],
   },
   'sql': {
-    L1: ["sql-neq","sql-like-wildcards"],
-    L2: ["sql-concat","sql-cast"],
-    L3: ["sql-json-arrow"],
+    L1: ["sql-neq","sql-like-wildcards","sql-star","sql-in-between","sql-null","sql-join"],
+    L2: ["sql-concat","sql-cast","sql-group-by","sql-case","sql-placeholder","sql-cte"],
+    L3: ["sql-json-arrow","sql-window"],
   },
   'shell': {
-    L1: ["shell-pipe","shell-redirect","shell-chain"],
-    L2: ["shell-stderr-merge","shell-cmd-sub","shell-bg"],
-    L3: [],
+    L1: ["shell-pipe","shell-redirect","shell-chain","shell-shebang","shell-quotes","shell-glob"],
+    L2: ["shell-stderr-merge","shell-cmd-sub","shell-bg","shell-status","shell-args","shell-test","shell-param-default","shell-heredoc"],
+    L3: ["shell-process-sub"],
   },
   'apl': {
     L1: ["apl-iota","apl-rho","apl-reduce","apl-floor-ceil","apl-assign"],
