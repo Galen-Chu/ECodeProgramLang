@@ -26,6 +26,7 @@ npm test         # Vitest unit + data-integrity tests (required before finishing
 npm run build    # Strict tsc -b && vite build (required before finishing edits)
 npm run preview  # Preview dist/ bundle
 npm run test:offline  # Offline use and update prompt against dist/ (run after build; CHROME_PATH as below)
+npm run test:flow  # Back button, quiz resume, keyboard, and review against dist/ (run after build)
 npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px, light and dark (run after build; `-- --all` for every line, `-- --theme=dark --part=1/3` with distinct `A11Y_PORT`s to split; CHROME_PATH if Chrome is not installed system-wide)
 ```
 
@@ -44,10 +45,11 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px, light a
   - `curriculum.ts` — Loads content per line on demand via `import.meta.glob` (`useCurriculum` suspends; `useBackgroundCurriculum` does not).
   - `symbolIndex.ts` — **Generated** id/level index so the hub can show progress without loading content. Run `npm run gen:index` after adding, removing, or re-levelling symbols.
   - `index.ts` — Light entry point for components. `all.ts` loads everything synchronously: tests and `scripts/` only, never components.
-- `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `CodeComparisonPanel`, `LineHistoryCard`, `SymbolDisplay`, `NotationText`, `LabanSvgGlyph`).
+- `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ReviewView` (both render questions through `QuizRunner`), `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `CodeComparisonPanel`, `LineHistoryCard`, `SymbolDisplay`, `NotationText`, `LabanSvgGlyph`).
 - `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`, `TypingLab`).
 - `pwa/` — `plugin.ts` writes the file list and content hash into `dist/sw.js` at build time; `sw.js` is the service worker template. A new version waits until the user presses 「立即更新」 (`UpdateNotice.tsx`, `src/utils/serviceWorker.ts`). Registered in production builds only.
-- `src/utils/` — `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API), `serviceWorker.ts` (registration and updates), `theme.ts` (system／light／dark choice, stored under `symboline_theme`).
+- `src/hooks/useQuizSession.ts` — Quiz state, kept in memory per line so leaving and returning resumes the same question.
+- `src/utils/` — `routes.ts` (all `location.hash` parsing, tab ids and page titles; an open symbol is `?symbol=<id>`), `quizQuestions.ts` (question builders), `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API), `serviceWorker.ts` (registration and updates), `theme.ts` (system／light／dark choice, stored under `symboline_theme`).
 
 ## Invariants & Conventions
 
@@ -56,5 +58,6 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px, light a
 3. **Tailwind v4 Safety**: Never construct dynamic Tailwind classes like ``bg-${accent}-500``. Always read static class bundles from `ACCENT_STYLES` in `src/utils/accent.ts`.
 4. **KaTeX Safety**: Every `latex` string and KaTeX `example.expr` must render cleanly with KaTeX (`0` `.katex-error` nodes). Note that KaTeX does not bundle `mhchem` (`\ce{}`), so chemical equations use standard `\mathrm{...}`, `\xrightleftharpoons`, and `{}^A_Z`.
 5. **No `eval` in Labs**: `src/utils/logicParser.ts` uses an explicit tokenizer + recursive-descent AST evaluator; keep all user-input parsers sandboxed and bounded (max 4 propositional variables = 16 rows; Regex loop guards against zero-length matches).
-6. **Contrast**: White text needs `-600` for indigo/violet/fuchsia/rose and `-700` for every other hue; body text on light backgrounds is `text-slate-500` or darker. `npm run test:a11y` enforces this in CI.
-7. **Dark mode**: Write light-mode classes only, never `dark:`. `src/theme.css` remaps background, text, border, and ring shades per property under `:root[data-theme='dark']`; `src/utils/theme.spec.tsx` fails when a used light shade has no dark value. On solid bright fills use `text-slate-950` (never remapped); large always-dark surfaces use `bg-panel` with `bg-glow/10` overlays. The pre-paint script in `index.html` must follow the same rule as `src/utils/theme.ts` (tested).
+6. **Review intervals**: Only quiz answers (`recordQuizOutcome`) may lengthen a review interval; `recordPractice` just schedules symbols that have none.
+7. **Contrast**: White text needs `-600` for indigo/violet/fuchsia/rose and `-700` for every other hue; body text on light backgrounds is `text-slate-500` or darker. `npm run test:a11y` enforces this in CI.
+8. **Dark mode**: Write light-mode classes only, never `dark:`. `src/theme.css` remaps background, text, border, and ring shades per property under `:root[data-theme='dark']`; `src/utils/theme.spec.tsx` fails when a used light shade has no dark value. On solid bright fills use `text-slate-950` (never remapped); large always-dark surfaces use `bg-panel` with `bg-glow/10` overlays. The pre-paint script in `index.html` must follow the same rule as `src/utils/theme.ts` (tested).

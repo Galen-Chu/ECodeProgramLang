@@ -29,6 +29,7 @@ import {
   type UserProgress,
 } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
+import type { ClassroomTab } from '../utils/routes';
 import { speakSymbolReading } from '../utils/speech';
 import { FlashcardsView } from './FlashcardsView';
 import { LineHistoryCard } from './LineHistoryCard';
@@ -42,10 +43,10 @@ import { TruthTableLab } from './labs/TruthTableLab';
 // 測驗含題庫，點開測驗頁才下載
 const QuizView = lazy(() => import('./QuizView').then((m) => ({ default: m.QuizView })));
 
-type ClassroomTab = 'home' | 'symbols' | 'flashcards' | 'patterns' | 'quiz' | 'lab';
-
 interface LineClassroomProps {
   line: LineConfig;
+  tab: ClassroomTab;
+  onTabChange: (tab: ClassroomTab) => void;
   progress: UserProgress;
   onBackToHub: () => void;
   onSwitchLine: (lineId: string) => void;
@@ -63,6 +64,8 @@ interface LineClassroomProps {
 
 export function LineClassroom({
   line,
+  tab,
+  onTabChange: setTab,
   progress,
   onBackToHub,
   onSwitchLine,
@@ -73,7 +76,6 @@ export function LineClassroom({
   onCompleteQuiz,
   onEarnXp,
 }: LineClassroomProps) {
-  const [tab, setTab] = useState<ClassroomTab>('home');
   const [symbolLevelPreset, setSymbolLevelPreset] = useState<
     'ALL' | DifficultyLevel
   >('ALL');

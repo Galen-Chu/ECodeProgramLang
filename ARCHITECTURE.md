@@ -35,6 +35,8 @@ App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbo
  │    ├── SymbolTable        — Categorized grid with 3-dot practice meters & audio buttons
  │    ├── FlashcardsView     — Bidirectional flip cards with deterministic shuffle
  │    ├── ReadingGuideView   — Token-by-token breakdown of full multi-symbol expressions
+ │    ├── QuizRunner         — Question, feedback and results screens shared by QuizView and ReviewView
+ │    ├── ReviewView         — Cross-line quiz over due symbols (`#/review`)
  │    ├── QuizView           — Mode A/B, Mode C (Confusable Traps), Mode D (code practice), Mistake Monster drill
  │    └── Contextual Lab     — TruthTable (Logic), Regex (Prog/Markup), ConfusableDuel (Math/Semi)
  └── SymbolModal.tsx         — Copy Unicode/LaTeX, Web Speech TTS, clickable confusable jumps
@@ -52,5 +54,7 @@ The hub loads only `lines.ts` and the generated `symbolIndex.ts` (ids and levels
 ## 4. State Persistence
 
 `src/hooks/useProgress.ts` persists `UserProgress` under `localStorage["symboline_progress_v1"]`, tracking per-symbol 3-dot practice counts, mastered IDs, manual memorized flags, read reading-patterns, Mistake Monster IDs, XP, quiz totals, daily activity streaks, and a lightweight SM-2-style review schedule (`review`: correct answers double the interval up to 64 days, wrong answers reset to 0 / due today). `getDueReviewIds()` powers the "今日複習" (due-today review) panel on the Station Hub.
+
+Only a quiz answer changes the interval of an already scheduled symbol; the read-aloud practice button merely schedules a new one.
 
 Every change starts from the latest stored value rather than React state, so several open tabs never overwrite each other; a `storage` listener keeps the other tabs' screens in sync. The day rollover (streak) runs on every change and whenever the page regains focus. Un-marking "memorized" or "read" takes back the XP it gave.

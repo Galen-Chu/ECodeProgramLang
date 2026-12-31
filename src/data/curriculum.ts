@@ -96,6 +96,9 @@ for (const [lineId, levels] of Object.entries(SYMBOL_INDEX)) {
   }
 }
 
+/** 濾掉已不存在的符號（例如舊備份留下的 id） */
+export const knownSymbolIds = (ids: readonly string[]) => ids.filter((id) => SYMBOL_LINE.has(id));
+
 /** 這些符號分屬哪些路線（未知 id 略過）。 */
 export function linesOfSymbols(ids: readonly (string | undefined)[]): string[] {
   const found = new Set(ids.map((id) => (id ? SYMBOL_LINE.get(id) : undefined)));

@@ -10,7 +10,7 @@ import { QuizView } from './QuizView';
 
 afterEach(cleanup);
 
-async function openQuiz(lineId: string) {
+async function openQuiz(lineId: string, atSetup = true) {
   const onCompleteQuiz = vi.fn();
   const progress = { mistakeIds: [] as string[] } as UserProgress;
   await act(async () => {
@@ -25,7 +25,7 @@ async function openQuiz(lineId: string) {
       </Suspense>
     );
   });
-  await screen.findByText(/選擇測驗難度範圍/);
+  await screen.findByText(atSetup ? /選擇測驗難度範圍/ : /第 \d+ \/ \d+ 題/);
   return onCompleteQuiz;
 }
 
@@ -56,6 +56,41 @@ describe('程式實戰模式', () => {
     expect(screen.getByText('預測輸出與填空')).toBeTruthy();
     expect(screen.queryByText('判讀結果與填空')).toBeNull();
     expect(screen.queryByText('求值與填空')).toBeNull();
+  });
+});
+
+describe('測驗流程', () => {
+  const start = () => fireEvent.click(screen.getByText('看符號 → 選名稱與意義'));
+  const options = () => screen.getAllByRole('button').filter((b) => b.dataset.key);
+
+  it('離開再回來，接續同一題；一題都沒答就結束，回到選擇畫面', async () => {
+    const onCompleteQuiz = await openQuiz('morse');
+    start();
+    const before = options().map((b) => b.textContent);
+    cleanup();
+    await openQuiz('morse', false);
+    expect(options().map((b) => b.textContent)).toEqual(before);
+    fireEvent.click(screen.getByText('提早結束'));
+    expect(screen.getByText(/選擇測驗難度範圍/)).toBeTruthy();
+    expect(onCompleteQuiz).not.toHaveBeenCalled();
+  });
+
+  it('數字鍵作答後焦點移到「下一題」；提早結束只記錄已作答的題目', async () => {
+    const onCompleteQuiz = await openQuiz('morse');
+    start();
+    fireEvent.keyDown(window, { key: '9' });
+    fireEvent.keyDown(window, { key: '2', ctrlKey: true });
+    expect(screen.queryByText('下一題')).toBeNull();
+    fireEvent.keyDown(window, { key: '2' });
+    expect(document.activeElement?.textContent).toBe('下一題');
+    fireEvent.keyDown(window, { key: '1' });
+    fireEvent.click(screen.getByText('提早結束'));
+    expect(onCompleteQuiz).toHaveBeenCalledTimes(1);
+    const [right, wrong, perfect] = onCompleteQuiz.mock.calls[0];
+    expect(right.length + wrong.length).toBe(1);
+    expect(perfect).toBe(false);
+    fireEvent.click(screen.getByText('切換模式'));
+    expect(screen.getByText(/選擇測驗難度範圍/)).toBeTruthy();
   });
 });
 

@@ -49,11 +49,12 @@ function resetReviewState(): ReviewState {
   return { interval: 0, due: getTodayStr() };
 }
 
-/** 取得今天（含逾期）到期應複習的符號 id */
+/** 取得今天（含逾期）到期應複習的符號 id，最早到期的在前 */
 export function getDueReviewIds(progress: UserProgress): string[] {
   const today = getTodayStr();
   return Object.entries(progress.review)
     .filter(([, state]) => state.due <= today)
+    .sort(([, a], [, b]) => a.due.localeCompare(b.due))
     .map(([id]) => id);
 }
 
@@ -177,7 +178,8 @@ export function useProgress() {
         practiceCounts: { ...prev.practiceCounts, [symbolId]: nextCount },
         review: {
           ...prev.review,
-          [symbolId]: nextReviewState(prev.review[symbolId]),
+          // 朗讀練習只負責排進複習；之後要在測驗答對，間隔才會拉長
+          [symbolId]: prev.review[symbolId] ?? nextReviewState(undefined),
         },
         xp: prev.xp + addedXp,
       };

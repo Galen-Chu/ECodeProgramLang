@@ -26,6 +26,7 @@ import {
   PROG_SYSTEMS,
   TOTAL_SYMBOLS,
   getLineSymbolRefs,
+  knownSymbolIds,
   linesOfSymbols,
   useBackgroundCurriculum,
 } from '../data';
@@ -37,8 +38,7 @@ import {
   type UserProgress,
 } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
-import type { AtlasTab } from './LanguageAtlasView';
-import type { LabTabId } from './LabsHubView';
+import type { AtlasTab, LabTabId } from '../utils/routes';
 import { ThemeToggle } from './ThemeToggle';
 import { SymbolDisplay } from './SymbolDisplay';
 
@@ -46,6 +46,7 @@ interface StationHubProps {
   progress: UserProgress;
   onSelectLine: (lineId: string) => void;
   onOpenProgress: () => void;
+  onOpenReview: () => void;
   onOpenLabs: (tab: LabTabId) => void;
   onOpenAtlas: (tab: AtlasTab) => void;
   onOpenTracks: () => void;
@@ -186,6 +187,7 @@ export function StationHub({
   progress,
   onSelectLine,
   onOpenProgress,
+  onOpenReview,
   onOpenLabs,
   onOpenAtlas,
   onOpenTracks,
@@ -209,18 +211,14 @@ export function StationHub({
     ...progress.memorizedIds,
   ]).size;
 
-  const dueIds = useMemo(() => getDueReviewIds(progress), [progress]);
+  const dueIds = useMemo(() => knownSymbolIds(getDueReviewIds(progress)), [progress]);
+  const shownDueIds = dueIds.slice(0, 12);
   const { data: dueCurriculum } = useBackgroundCurriculum(
-    linesOfSymbols(dueIds)
+    linesOfSymbols(shownDueIds)
   );
-  const dueReviewSymbols = useMemo(
-    () =>
-      dueIds
-        .map((id) => dueCurriculum?.symbolMap[id])
-        .filter((s): s is SymbolItem => Boolean(s))
-        .slice(0, 12),
-    [dueIds, dueCurriculum]
-  );
+  const dueReviewSymbols = shownDueIds
+    .map((id) => dueCurriculum?.symbolMap[id])
+    .filter((s): s is SymbolItem => Boolean(s));
 
   // 搜尋框取得焦點或有輸入時，才載入全部路線的課程內容
   const [searchActive, setSearchActive] = useState(false);
@@ -330,7 +328,7 @@ export function StationHub({
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 pt-7 sm:px-6">
         {/* 今日複習（間隔重複排程：答對間隔倍增、答錯歸零重練） */}
-        {dueReviewSymbols.length > 0 && (
+        {dueIds.length > 0 && (
           <section
             className="rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white p-4 shadow-xs sm:p-5"
             aria-label="今日複習"
@@ -338,11 +336,19 @@ export function StationHub({
             <div className="flex flex-wrap items-center gap-2">
               <Repeat className="h-5 w-5 text-amber-600" aria-hidden="true" />
               <h2 className="text-sm font-extrabold text-slate-900">
-                今日複習：{dueReviewSymbols.length} 個符號到期
+                今日複習：{dueIds.length} 個符號到期
               </h2>
               <span className="text-xs text-slate-500">
-                點符號溫習、按「唸＋練」記錄——答對間隔加倍，答錯今天再來一遍
+                測驗答對就拉長間隔，答錯今天再考一次；也可以先點符號溫習
               </span>
+              <button
+                type="button"
+                onClick={onOpenReview}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-amber-800 sm:ml-auto"
+              >
+                開始複習
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {dueReviewSymbols.map((sym) => (
@@ -351,7 +357,6 @@ export function StationHub({
                   type="button"
                   onClick={() => onSelectGlobalSymbol(sym)}
                   className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xs transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow"
-                  aria-label={`複習符號：${sym.nameZh}（${sym.symbol}）`}
                 >
                   <SymbolDisplay
                     value={sym.symbol}
@@ -365,6 +370,11 @@ export function StationHub({
                   </span>
                 </button>
               ))}
+              {dueIds.length > shownDueIds.length && (
+                <span className="self-center text-xs font-semibold text-slate-600">
+                  另有 {dueIds.length - shownDueIds.length} 個
+                </span>
+              )}
             </div>
           </section>
         )}

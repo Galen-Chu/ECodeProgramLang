@@ -11,6 +11,7 @@
     "test": "vitest run",
     "gen:index": "node scripts/gen-symbol-index.mjs",
     "test:a11y": "node scripts/a11y.mjs",
+    "test:flow": "node scripts/flow.mjs",
     "test:offline": "node scripts/offline.mjs"
   },
   "dependencies": {
