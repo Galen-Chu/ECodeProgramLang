@@ -1,0 +1,153 @@
+import type { LineContent } from '../../../types/learning';
+
+// NF05 鐵路號誌（Railway Signalling）安全語言線
+export const content: LineContent = {
+  symbols: [
+    {
+      id: 'railway-signalling-semaphore',
+      lineId: 'railway-signalling',
+      symbol: '臂木 0°／45°／90°',
+      renderMode: 'code',
+      nameZh: '臂木號誌（Semaphore）：角度即指令',
+      nameEn: 'Semaphore Arms',
+      spokenZh: '水平=停、下斜 45°=行進、下斜更多=通行無阻',
+      spokenEn: 'semaphore signal',
+      level: 'L1',
+      category: '號誌基礎',
+      summary: '鐵路借海軍旗語的臂板發明視覺號誌：一根臂木兩三個角度，比夜間燈火更早告訴司機員「前方淨空與否」。',
+      explanation:
+        '1840 年代英國鐵路引入上斜式臂板；日系與台鐵多用下斜式（水平＝險阻、45°＝注意、垂直／收起＝平安）。臂板＋夜間燈色的雙重編碼讓白天黑夜語義一致——「狀態即角度」的物理介面。',
+      example: {
+        expr: '臂木水平 ■停 | 斜下45° □低速行進 | 垂直 □全速通行',
+        renderMode: 'code',
+        readingZh: '角度越大越安全：水平最危險、垂直最安全——方向語義化。',
+      },
+    },
+    {
+      id: 'railway-signalling-colors',
+      lineId: 'railway-signalling',
+      symbol: '🔴 🟡 🟢',
+      renderMode: 'code',
+      nameZh: '色燈三色系統：紅險阻・黃注意・綠行進',
+      nameEn: 'Colour Light Signals',
+      spokenZh: '紅停、黃慢、綠走——全球鐵路的通用三原色',
+      spokenEn: 'red, yellow, green',
+      level: 'L1',
+      category: '號誌基礎',
+      summary: '公路紅綠燈反倒是跟鐵路借的：1920 年代色燈號誌登場，紅＝險阻、黃＝注意／減速、綠＝依速行進。',
+      explanation:
+        '選色有生理學根據：紅光波長最長、穿透雨霧最遠，給「最危險」的語義；黃的視認性次之；綠留給「安全」。多燈位號誌機把黃綠組合編碼成進路與速度等級（雙黃＝低速、綠單燈＝全速）——離散燈位的組合語言。',
+      example: {
+        expr: '🔴險阻 | 🟡注意 | 🟢行進 | 🟡🟢＝預告次一號誌為行進',
+        renderMode: 'code',
+        readingZh: '單燈語義之外，燈位組合再編一層路徑資訊。',
+      },
+      confusables: [
+        { symbol: '公路紅綠燈 🟡', diff: '公路黃燈常表「即將轉紅」；鐵路黃燈表「前方區間受管制，減速備停」——語義繼承但場景不同。' },
+      ],
+    },
+    {
+      id: 'railway-signalling-block-home',
+      lineId: 'railway-signalling',
+      symbol: '進站／出發／調車',
+      renderMode: 'code',
+      nameZh: '號誌種類：進站・出發・閉塞・調車',
+      nameEn: 'Home, Starting, Block & Shunting Signals',
+      spokenZh: '進站號誌守車站門口、出發號誌放行出站、閉塞號誌顧區間、調車號誌管場內',
+      spokenEn: 'home signal, starting signal',
+      level: 'L2',
+      category: '號誌制度',
+      summary: '每個號誌有名字與轄區：進站（有無岔路可進）、出發（股道淨空與否）、閉塞（區間佔用狀態）、調車（矮柱藍白燈）——職責分明的號誌官僚體系。',
+      explanation:
+        '閉塞制（block system）是鐵路安全的心臟：兩站之間同一時間只允許一列車，靠軌道電路偵測佔用。1876 年的電氣閉塞讓「追撞」從常態變成事故——分工的號誌＝分散式的安全狀態機。',
+      example: {
+        expr: '進站顯示 🟡 → 預告：站內受限速進岔；出發顯示 🔴 → 前方閉塞區間有車',
+        renderMode: 'code',
+        readingZh: '不同崗位的號誌各說各的話，合起來構成行車指令鏈。',
+      },
+    },
+    {
+      id: 'railway-signalling-speed-route',
+      lineId: 'railway-signalling',
+      symbol: '速度式 vs 路徑式',
+      renderMode: 'code',
+      nameZh: '速度式號誌與路徑式號誌',
+      nameEn: 'Speed vs Route Signalling',
+      spokenZh: '速度式告訴你「跑多快」，路徑式告訴你「走哪條」',
+      spokenEn: 'speed signalling, route signalling',
+      level: 'L2',
+      category: '號誌制度',
+      summary: '兩大哲學：法國／日本式以燈位組合編碼「允許速度等級」；英美式傾向以「進路指示燈」告訴司機員即將轉入哪一股道。',
+      explanation:
+        '速度式（如法國 TVM、日本變頻 ATS-P）的號誌是限速表：L（線速）、A（減速）…；路徑式的號誌附路線指示器（junction indicator，白燈斜排）。前者把決策留在號誌系統、後者留給司機員——資訊介面設計的兩條路線之爭。',
+      example: {
+        expr: '速度式：🟢🟡＝前方限速 45 | 路徑式：🟢＋◤白燈第2位＝進 2 股道',
+        renderMode: 'code',
+        readingZh: '一個編碼「多快」、一個編碼「走哪」——抽象層級的選擇。',
+      },
+    },
+    {
+      id: 'railway-signalling-interlocking',
+      lineId: 'railway-signalling',
+      symbol: '聯鎖（Interlocking）',
+      renderMode: 'code',
+      nameZh: '機械聯鎖：不可能的進路組合',
+      nameEn: 'Interlocking',
+      spokenZh: '岔與號誌互相卡死——敵對進路在物理上排不出來',
+      spokenEn: 'interlocking',
+      level: 'L3',
+      category: '安全工程',
+      summary: '1840 年代薩克斯比發明：轉轍器與號誌機用鎖閂鋼條互相箝制，想排出「對撞進路」時桿件就是卡住——用機械幾何實作「非法狀態不存在」。',
+      explanation:
+        '1856 年薩克斯比（John Saxby）取得機械聯鎖專利：這是安全工程 fail-safe 原則的具象——不是「偵測危險後補救」，而是「讓危險組合在物理層面無法被選擇」。現代繼電聯鎖與電腦聯鎖（如歐洲 ERTMS）繼承同一思想，與程式語言的型別系統「不合法的狀態無法表示」（make illegal states unrepresentable）完全同構。',
+      example: {
+        expr: '1號進路已鎖 → 岔尖鎖死＋敵對號誌被迫 🔴＋另一進路無法排出',
+        renderMode: 'code',
+        readingZh: '排進路的同時鎖死所有敵對可能性——預防而非偵測。',
+      },
+      crossLang: [
+        { lang: '程式設計', syntax: 'make illegal states unrepresentable', note: '型別系統的設計哲學，鐵路聯鎖在機械時代就實作了。' },
+      ],
+    },
+    {
+      id: 'railway-signalling-atp',
+      lineId: 'railway-signalling',
+      symbol: 'ATS / ATP / ERTMS',
+      renderMode: 'code',
+      nameZh: '現代防護：車載自動防護系統',
+      nameEn: 'ATS, ATP & ERTMS',
+      spokenZh: '不看號誌燈、改收碼——速度碼沿軌道 continuous 傳進車廂',
+      spokenEn: 'automatic train protection',
+      level: 'L3',
+      category: '安全工程',
+      summary: '號誌從「地面向司機員顯示」演化為「直接對車輛說話」：ATS 告警、ATP 連續控速、ERTMS 用無線與歐陸統一協定把閉塞做成移動式。',
+      explanation:
+        '台鐵 ATS-PW、高鐵的數位 ATC、歐洲 ETCS 三級：軌道電路→應答器→無線電，閉塞區間從「固定一個區塊」縮成「前車尾端的動態安全距離」（移動閉塞）。號誌語言的文法沒變——險阻、注意、行進——只是通道從臂木、燈色換成了資料框。',
+      example: {
+        expr: 'ERTMS Level 3：移動閉塞，前車位置即號誌——基礎設施全面符號化',
+        renderMode: 'code',
+        readingZh: '從臂木角度到無線電資料框：同一套安全語義的百年遷徙。',
+      },
+    },
+  ],
+  patterns: [
+    {
+      id: 'railway-signalling-pattern-sequence',
+      lineId: 'railway-signalling',
+      level: 'L2',
+      category: '號誌聯鎖解讀',
+      title: '一趟列車的號誌鏈解讀',
+      expr: '閉塞①🟢 → 進站🟡 → 出發🔴（待避）→ 出發🟢 → 閉塞②🟢',
+      renderMode: 'code',
+      readingZh: '一路綠燈減速進站、因待避前車而暫停出發、讓車後放行——號誌鏈就是一趟旅程的狀態機腳本。',
+      tokens: [
+        { part: '閉塞①🟢', role: '區間行進', meaning: '閉塞區間淨空，依表定速度行進' },
+        { part: '進站🟡', role: '注意', meaning: '站內受限速進岔，減速備停' },
+        { part: '出發🔴', role: '險阻', meaning: '前方閉塞或進路被佔（待避待避列車），停等' },
+        { part: '出發🟢', role: '放行', meaning: '進路鎖定完成、前方淨空，出發' },
+        { part: '閉塞②🟢', role: '續行', meaning: '進入下一區間，循環繼續' },
+      ],
+      tip: '每個號誌只講自己轄區的真相，串起來才是完整敘事——與 IP 封包逐跳路由的 hop-by-hop 決策同構。聯鎖機制保證「🔴 時敵對進路排不出來」，這是散落在全線的安全狀態機。',
+    },
+  ],
+};

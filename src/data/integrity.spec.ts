@@ -1,13 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import {
-  ALL_SYMBOLS,
-  LINE_HISTORY,
-  LINE_MAP,
-  LINES,
-  READING_PATTERNS,
-  SYMBOL_MAP,
-} from './index';
+import katex from 'katex';
+import { ALL_SYMBOLS, READING_PATTERNS, SYMBOL_MAP } from './all';
+import { LINE_CONTENTS as programming } from './content/programming';
+import { getLineSymbolRefs, loadCurriculum, platformsOfSymbols, TOTAL_SYMBOLS } from './curriculum';
+import { LINE_HISTORY } from './lineage';
+import { LINE_MAP, LINES } from './lines';
 
 // 文件宣稱的課程規模——內容異動時請同步更新 README／CLAUDE.md 與此處數字（本測試即防漂移守門員）
 const DOC_TOTAL_SYMBOLS = 420;
@@ -83,6 +81,62 @@ describe('句型拆解完整性', () => {
     for (const p of READING_PATTERNS) {
       expect(LINE_MAP[p.lineId], `pattern ${p.id}`).toBeDefined();
     }
+  });
+});
+
+describe('課程內容分檔與索引', () => {
+  it('每條路線一個檔案，內容的 lineId 與檔名一致', () => {
+    for (const line of LINES) {
+      const files = readdirSync(`src/data/content/${line.platformId}`);
+      expect(files, line.id).toContain(`${line.id}.ts`);
+    }
+    const programmingIds = LINES.filter((l) => l.platformId === 'programming').map((l) => l.id);
+    expect(programming.map((c) => c.symbols[0].lineId)).toEqual(programmingIds);
+    for (const content of programming) {
+      const ids = new Set([...content.symbols, ...content.patterns].map((x) => x.lineId));
+      expect(ids.size, [...ids].join()).toBe(1);
+    }
+  });
+
+  it('symbolIndex.ts 與課程內容同步（不符時執行 npm run gen:index）', () => {
+    expect(TOTAL_SYMBOLS).toBe(ALL_SYMBOLS.length);
+    for (const line of LINES) {
+      const expected = ALL_SYMBOLS.filter((s) => s.lineId === line.id).map((s) => `${s.level} ${s.id}`);
+      const actual = getLineSymbolRefs(line.id).map((s) => `${s.level} ${s.id}`);
+      expect(actual, line.id).toEqual(expected.sort((a, b) => a.slice(0, 2).localeCompare(b.slice(0, 2))));
+    }
+  });
+
+  it('按月台載入：只含指定月台，且同一組合回傳同一個 Promise', async () => {
+    const logic = await loadCurriculum(['logic']);
+    expect(new Set(logic.symbols.map((s) => LINE_MAP[s.lineId].platformId))).toEqual(new Set(['logic']));
+    expect(loadCurriculum(['math', 'logic'])).toBe(loadCurriculum(['logic', 'math']));
+    expect(platformsOfSymbols(['python-pow', undefined, 'no-such-id'])).toEqual(['programming']);
+  });
+});
+
+describe('內容顯示', () => {
+  const display = [
+    ...ALL_SYMBOLS.flatMap((s) => [
+      { id: s.id, mode: 'katex', text: s.latex ?? '' },
+      { id: s.id, mode: s.example.renderMode, text: s.example.expr },
+    ]),
+    ...READING_PATTERNS.flatMap((p) => [
+      { id: p.id, mode: p.renderMode, text: p.expr },
+      ...p.tokens.map((t) => ({ id: p.id, mode: t.renderMode ?? p.renderMode, text: t.part })),
+    ]),
+  ];
+
+  it('KaTeX 公式都能解析', () => {
+    for (const { id, mode, text } of display) {
+      if (mode !== 'katex') continue;
+      expect(() => katex.renderToString(text, { throwOnError: true, strict: false }), id).not.toThrow();
+    }
+  });
+
+  it('人工語言例句沒有殘留的 Markdown 粗體記號', () => {
+    const conlangIds = new Set(ALL_SYMBOLS.filter((s) => LINE_MAP[s.lineId].platformId === 'conlang').map((s) => s.id));
+    for (const { id, text } of display) if (conlangIds.has(id)) expect(text, id).not.toContain('**');
   });
 });
 

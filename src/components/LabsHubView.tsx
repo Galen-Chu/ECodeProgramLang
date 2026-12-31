@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import {
   Code2,
   FlaskConical,
@@ -110,7 +110,17 @@ export function LabsHubView({
         {tab === 'truth-table' && <TruthTableLab />}
         {tab === 'regex' && <RegexTesterLab />}
         {tab === 'confusable-duel' && <ConfusableDuelLab onEarnXp={onEarnXp} />}
-        {tab === 'typing' && <TypingLab onEarnXp={onEarnXp} />}
+        {tab === 'typing' && (
+          <Suspense
+            fallback={
+              <p className="py-10 text-center text-sm text-slate-400" role="status">
+                載入題庫中……
+              </p>
+            }
+          >
+            <TypingLab onEarnXp={onEarnXp} />
+          </Suspense>
+        )}
       </main>
     </div>
   );

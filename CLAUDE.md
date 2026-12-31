@@ -34,11 +34,13 @@ npm run preview  # Preview dist/ bundle
 - `src/types/learning.ts` — Core TypeScript interfaces (`PlatformId`, `ProgSystemId`, `LineConfig`, `SymbolItem`, `ReadingPattern`, `LineHistory`, `HistoricalAncestor`, `UserProgress`).
 - `src/data/` — All curriculum datasets (pure TypeScript modules, zero runtime fetches):
   - `lines.ts` — `PLATFORMS` and chronologically ordered `LINES` (`LINE_MAP`).
-  - `lineage.ts` — `PROG_SYSTEMS`, 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
+  - `progSystems.ts` — `PROG_SYSTEMS` (7 evolutionary systems, used on the hub).
+  - `lineage.ts` — 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
   - `learningTracks.ts` — `LEARNING_TRACKS` (6 cross-platform curated tracks), `LINE_PREREQUISITES`, `getLineDepthBadge`.
-  - `symbols*.ts` — Graded (`L1`/`L2`/`L3`) symbol banks split cleanly by platform/wave.
-  - `readingPatterns*.ts` — Multi-symbol expression breakdowns ("句型拆解").
-  - `index.ts` — Aggregates `ALL_SYMBOLS`, `SYMBOL_MAP`, and `READING_PATTERNS`.
+  - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Each platform's `index.ts` lists its lines.
+  - `curriculum.ts` — Loads content per platform on demand (`useCurriculum` suspends; `useBackgroundCurriculum` does not).
+  - `symbolIndex.ts` — **Generated** id/level index so the hub can show progress without loading content. Run `npm run gen:index` after adding, removing, or re-levelling symbols.
+  - `index.ts` — Light entry point for components. `all.ts` loads everything synchronously: tests and `scripts/` only, never components.
 - `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
 - `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`, `TypingLab`).
 - `src/utils/` — `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API).

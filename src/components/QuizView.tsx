@@ -8,7 +8,7 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import { ALL_SYMBOLS, LINES, SYMBOL_MAP } from '../data';
+import { platformsOfSymbols, useCurriculum } from '../data';
 import {
   LEVEL_META,
   type DifficultyLevel,
@@ -55,6 +55,7 @@ function buildQuestions(
   pool: SymbolItem[],
   distractorPool: SymbolItem[],
   mode: QuizMode,
+  symbolMap: Record<string, SymbolItem | undefined>,
   maxCount = 8
 ): QuizQuestion[] {
   const selected = shuffleArray(pool).slice(0, Math.min(maxCount, pool.length));
@@ -62,7 +63,7 @@ function buildQuestions(
     let prioritized: SymbolItem[] = [];
     if (mode === 'confusable-trap' && target.confusables) {
       prioritized = target.confusables
-        .map((c) => (c.targetId ? SYMBOL_MAP[c.targetId] : undefined))
+        .map((c) => (c.targetId ? symbolMap[c.targetId] : undefined))
         .filter(
           (s): s is SymbolItem =>
             s !== undefined && s.id !== target.id && s.symbol !== target.symbol
@@ -114,12 +115,15 @@ export function QuizView({
   );
 
   // Use same-platform symbols as fallback distractors so we always have 4 great options
-  const platformDistractorPool = useMemo(() => {
-    const samePlatformLineIds = new Set(
-      LINES.filter((l) => l.platformId === line.platformId).map((l) => l.id)
-    );
-    return ALL_SYMBOLS.filter((s) => samePlatformLineIds.has(s.lineId));
-  }, [line.platformId]);
+  const platformDistractorPool = useCurriculum([line.platformId]).symbols;
+
+  // 陷阱題的誘答來自易混淆符號，可能在其他月台
+  const trapCurriculum = useCurriculum([
+    line.platformId,
+    ...platformsOfSymbols(
+      symbols.flatMap((s) => (s.confusables ?? []).map((c) => c.targetId))
+    ),
+  ]);
 
   const confusableSymbols = useMemo(
     () => symbols.filter((s) => s.confusables && s.confusables.length > 0),
@@ -142,11 +146,11 @@ export function QuizView({
 
     const distractorSource =
       mode === 'confusable-trap'
-        ? ALL_SYMBOLS
+        ? trapCurriculum.symbols
         : symbols.length >= 4
           ? symbols
           : platformDistractorPool;
-    const qs = buildQuestions(pool, distractorSource, mode, 8);
+    const qs = buildQuestions(pool, distractorSource, mode, trapCurriculum.symbolMap, 8);
 
     setQuizMode(mode);
     setQuestions(qs);

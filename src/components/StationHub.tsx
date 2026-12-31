@@ -18,13 +18,15 @@ import {
   TrainFront,
 } from 'lucide-react';
 import {
-  ALL_SYMBOLS,
+  ALL_PLATFORM_IDS,
   LEARNING_TRACKS,
   LINES,
   PLATFORMS,
   PROG_SYSTEMS,
-  SYMBOL_MAP,
-  getSymbolsByLine,
+  TOTAL_SYMBOLS,
+  getLineSymbolRefs,
+  platformsOfSymbols,
+  useBackgroundCurriculum,
 } from '../data';
 import { getDueReviewIds, getLevelInfo } from '../hooks/useProgress';
 import {
@@ -68,7 +70,7 @@ function LineCard({
   featured?: boolean;
 }) {
   const accent = ACCENT_STYLES[line.accent];
-  const lineSymbols = getSymbolsByLine(line.id);
+  const lineSymbols = getLineSymbolRefs(line.id);
   const doneCount = lineSymbols.filter(
     (s) =>
       progress.masteredIds.includes(s.id) || progress.memorizedIds.includes(s.id)
@@ -203,19 +205,29 @@ export function StationHub({
     ...progress.memorizedIds,
   ]).size;
 
+  const dueIds = useMemo(() => getDueReviewIds(progress), [progress]);
+  const { data: dueCurriculum } = useBackgroundCurriculum(
+    platformsOfSymbols(dueIds)
+  );
   const dueReviewSymbols = useMemo(
     () =>
-      getDueReviewIds(progress)
-        .map((id) => SYMBOL_MAP[id])
+      dueIds
+        .map((id) => dueCurriculum?.symbolMap[id])
         .filter((s): s is SymbolItem => Boolean(s))
         .slice(0, 12),
-    [progress]
+    [dueIds, dueCurriculum]
+  );
+
+  // 搜尋框取得焦點或有輸入時，才載入全部月台的課程內容
+  const [searchActive, setSearchActive] = useState(false);
+  const { data: searchCurriculum, failed: searchFailed } = useBackgroundCurriculum(
+    searchActive ? ALL_PLATFORM_IDS : []
   );
 
   const searchResults = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
-    if (!q) return [];
-    return ALL_SYMBOLS.filter(
+    if (!q || !searchCurriculum) return [];
+    return searchCurriculum.symbols.filter(
       (s) =>
         s.symbol.toLowerCase().includes(q) ||
         s.nameZh.toLowerCase().includes(q) ||
@@ -224,7 +236,7 @@ export function StationHub({
         s.summary.toLowerCase().includes(q) ||
         (s.latex && s.latex.toLowerCase().includes(q))
     ).slice(0, 8);
-  }, [globalQuery]);
+  }, [globalQuery, searchCurriculum]);
 
   return (
     <div className="min-h-screen bg-slate-50 pb-16">
@@ -344,7 +356,7 @@ export function StationHub({
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200 ring-1 ring-white/15">
                 <Sparkles className="h-3.5 w-3.5" />
-                {PLATFORMS.length} 大月台・{LINES.length} 條路線・{ALL_SYMBOLS.length} 個核心符號（L1 入門 → L3 專業）
+                {PLATFORMS.length} 大月台・{LINES.length} 條路線・{TOTAL_SYMBOLS} 個核心符號（L1 入門 → L3 專業）
               </div>
               <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
                 像學外語一樣，從符號、讀法到句型讀懂形式語言
@@ -359,11 +371,22 @@ export function StationHub({
                 <input
                   type="text"
                   value={globalQuery}
-                  onChange={(e) => setGlobalQuery(e.target.value)}
+                  onFocus={() => setSearchActive(true)}
+                  onChange={(e) => {
+                    setSearchActive(true);
+                    setGlobalQuery(e.target.value);
+                  }}
                   placeholder="全站即時查符號：試試輸入 ∀、⊢、∈、\nabla、:=、?.、>>= 或「借用」..."
                   className="w-full rounded-2xl border border-white/15 bg-white/10 py-3 pr-4 pl-10 text-sm text-white placeholder-slate-400 backdrop-blur-sm outline-none transition focus:border-indigo-400 focus:bg-white/15"
                 />
 
+                {globalQuery.trim() && !searchCurriculum && (
+                  <p className="mt-2 text-xs text-slate-300" role="status">
+                    {searchFailed
+                      ? '課程資料載入失敗，請檢查網路後重新整理。'
+                      : '載入課程資料中……'}
+                  </p>
+                )}
                 {searchResults.length > 0 && (
                   <div className="absolute right-0 left-0 z-20 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl">
                     {searchResults.map((sym) => (
@@ -422,7 +445,7 @@ export function StationHub({
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-300">已掌握符號</span>
                 <span className="text-sm font-extrabold text-emerald-300">
-                  {totalMastered} / {ALL_SYMBOLS.length}
+                  {totalMastered} / {TOTAL_SYMBOLS}
                 </span>
               </div>
               <div className="flex items-center justify-between">

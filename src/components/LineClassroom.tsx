@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -14,14 +14,13 @@ import {
   Volume2,
 } from 'lucide-react';
 import {
-  LINE_HISTORY,
   LINE_MAP,
   LINE_PREREQUISITES,
   LINES,
-  READING_PATTERNS,
   getLineDepthBadge,
-  getSymbolsByLine,
+  useCurriculum,
 } from '../data';
+import { LINE_HISTORY } from '../data/lineage';
 import {
   LEVEL_META,
   type DifficultyLevel,
@@ -83,10 +82,14 @@ export function LineClassroom({
     setTab('symbols');
   };
 
-  const symbols = useMemo(() => getSymbolsByLine(line.id), [line.id]);
+  const curriculum = useCurriculum([line.platformId]);
+  const symbols = useMemo(
+    () => curriculum.symbols.filter((s) => s.lineId === line.id),
+    [curriculum, line.id]
+  );
   const patterns = useMemo(
-    () => READING_PATTERNS.filter((p) => p.lineId === line.id),
-    [line.id]
+    () => curriculum.patterns.filter((p) => p.lineId === line.id),
+    [curriculum, line.id]
   );
 
   const siblingLines = useMemo(
@@ -589,12 +592,20 @@ export function LineClassroom({
         )}
 
         {tab === 'quiz' && (
-          <QuizView
-            line={line}
-            symbols={symbols}
-            progress={progress}
-            onCompleteQuiz={onCompleteQuiz}
-          />
+          <Suspense
+            fallback={
+              <p className="py-10 text-center text-sm text-slate-400" role="status">
+                出題中……
+              </p>
+            }
+          >
+            <QuizView
+              line={line}
+              symbols={symbols}
+              progress={progress}
+              onCompleteQuiz={onCompleteQuiz}
+            />
+          </Suspense>
         )}
 
         {tab === 'lab' && (

@@ -1,0 +1,110 @@
+import type { LineContent } from '../../../types/learning';
+
+// MK06 URL / URI 與網路定址線
+export const content: LineContent = {
+  symbols: [
+    {
+      id: 'url-scheme-auth',
+      lineId: 'url',
+      symbol: 'scheme://host:port',
+      unicode: 'U+003A U+002F U+002F',
+      renderMode: 'code',
+      nameZh: '協定分隔（://）與主機埠號（:port）',
+      nameEn: 'URI Scheme & Authority Delimiters',
+      spokenZh: '協定名稱＋雙斜線＋網域主機＋冒號連接埠',
+      spokenEn: 'scheme colon-slash-slash host colon port',
+      level: 'L1',
+      category: 'RFC 3986 網址結構',
+      summary: '網址最前端的固定格式：:// 宣告通訊協定（https、ssh、ws、file），:port 指定伺服器上的門牌埠號。',
+      explanation:
+        '雙斜線 // 代表後方接的是階層式網路權威主機（Authority，如 localhost:5173）；不需要主機的 URI（如 mailto:user@site.com）就只有單冒號沒有 //！',
+      example: {
+        expr: 'https://api.example.com:8443/v1/symbols',
+        renderMode: 'code',
+        readingZh: '透過 HTTPS 協定連線至 api.example.com 的 8443 埠，存取 /v1/symbols 資源。',
+      },
+    },
+    {
+      id: 'url-query-hash',
+      lineId: 'url',
+      symbol: '?k=v&k2=v2#hash',
+      unicode: 'U+003F / U+0026 / U+0023',
+      renderMode: 'code',
+      nameZh: '查詢字串（? &）與頁內錨點（#）',
+      nameEn: 'Query String & Fragment Identifier',
+      spokenZh: '問號開啟查詢參數、& 串接多組鍵值；井字號定位頁內片段（不送給伺服器）',
+      spokenEn: 'query parameters / fragment hash',
+      level: 'L1',
+      category: 'RFC 3986 網址結構',
+      summary: '? 與 & 負責傳遞參數給後端或搜尋篩選；# 之後的片段僅供瀏覽器本地捲動或前端路由使用，絕不會傳送給伺服器。',
+      explanation:
+        '這也是為何前端 SPA（包含 jh-learn.web.app 的 /nippon/#kana）常把頁面狀態放在 # 後面，切換分頁不會重新向伺服器要整頁 HTML！',
+      example: {
+        expr: 'https://site.dev/search?q=logic&level=L2#results',
+        renderMode: 'code',
+        readingZh: '帶入參數 q=logic 與 level=L2 請求 /search，載入後由瀏覽器跳到 #results 區塊。',
+      },
+    },
+    {
+      id: 'url-percent',
+      lineId: 'url',
+      symbol: '%20 / %E4%B8%AD',
+      unicode: 'U+0025',
+      renderMode: 'code',
+      nameZh: '百分號編碼（URL Percent-Encoding）',
+      nameEn: 'Percent-Encoding (UTF-8 Octets)',
+      spokenZh: '將空白、保留字元或中文字轉為 % 加兩位十六進位 UTF-8 位元組',
+      spokenEn: 'percent-encoded byte',
+      level: 'L2',
+      category: 'RFC 3986 網址結構',
+      summary: '網址只允許有限 ASCII 安全字元，空白會編成 %20，中文字則轉成一串 UTF-8 位元組（每個中文字佔 3 組 %XX）。',
+      explanation:
+        '如果參數值裡剛好含有 & 或 ? 本身，沒經過百分號編碼（如 %26）就會把網址參數整個切斷出錯！',
+      example: {
+        expr: 'hello world  ==>  hello%20world\n中 (UTF-8)    ==>  %E4%B8%AD',
+        renderMode: 'code',
+        readingZh: '空白 ASCII 0x20 編碼為 %20；中文字「中」轉為三組 UTF-8 十六進位編碼。',
+      },
+    },
+    {
+      id: 'url-glob-cidr',
+      lineId: 'url',
+      symbol: '**/*.ts / 192.168.1.0/24',
+      unicode: 'U+002A U+002A',
+      renderMode: 'code',
+      nameZh: '路徑萬用字元（Glob **）與網路子網（CIDR /n）',
+      nameEn: 'Glob Double-Star & CIDR Prefix Length',
+      spokenZh: '雙星號 ** 跨任意層子目錄；斜線 /24 代表前 24 個位元為網路位址',
+      spokenEn: 'globstar / CIDR slash-24',
+      level: 'L2',
+      category: '路徑與網路定址語法',
+      summary: '兩組工程必懂的定址微語法：.gitignore 與建置工具用 **/*.ts 遞迴配檔；防火牆與雲端 VPC 用 /24 劃分 IP 網段。',
+      explanation:
+        'Glob 的單星號 * 不跨資料夾，雙星號 ** 會往深層遞迴（別跟 Regex 的 .* 搞混！）。IPv4 共 32 位元，/24 代表固定前 24 位，留最後 8 位共 2⁸ = 256 個位址。',
+      example: {
+        expr: 'src/**/*.tsx          # 匹配 src 下任意深度的所有 tsx 檔\n10.0.0.0/16           # 固定前 16 位元（65,536 個 IP）',
+        renderMode: 'code',
+        readingZh: '用 Glob 遞迴選取所有 tsx 原始檔；用 CIDR 宣告包含 65,536 個位址的內網段。',
+      },
+    },
+  ],
+  patterns: [
+    {
+      id: 'pat-mk04-1',
+      lineId: 'url',
+      level: 'L1',
+      category: 'RFC 3986 完整網址拆解',
+      title: '逐段解構標準 URL 五大組成',
+      expr: 'https://learn.dev:443/symbols?line=LG01&q=%E9%82%8F%E8%BC%AF#quiz',
+      renderMode: 'code',
+      readingZh: '使用 HTTPS 連到 learn.dev 443 埠的 /symbols 路徑，帶入 line=LG01 與編碼後中文查詢詞，並定位到頁內 #quiz。',
+      tokens: [
+        { part: 'https://', role: '協定 Scheme', meaning: '加密超文本傳輸協定' },
+        { part: 'learn.dev:443', role: '主機與埠號', meaning: '網域名稱與連線埠' },
+        { part: '?line=LG01&q=%E9%82%8F%E8%BC%AF', role: '查詢參數', meaning: '? 開頭、& 分隔、%XX 為 UTF-8 編碼「邏輯」' },
+        { part: '#quiz', role: '頁內錨點', meaning: '瀏覽器本地捲動定位，不送給伺服器' },
+      ],
+      tip: '每個保留字元（://、/、?、&、#）都只各司其職切分一段，從左到右就能秒拆任意超長網址！',
+    },
+  ],
+};

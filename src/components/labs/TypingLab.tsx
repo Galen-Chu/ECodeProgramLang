@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Check, Eye, Keyboard, SkipForward, X } from 'lucide-react';
-import { ALL_SYMBOLS, LINE_MAP } from '../../data';
+import { ALL_PLATFORM_IDS, LINE_MAP, useCurriculum } from '../../data';
 import type { SymbolItem } from '../../types/learning';
 import { SymbolDisplay } from '../SymbolDisplay';
 
@@ -29,15 +29,17 @@ function pickRandom(pool: SymbolItem[], avoidId?: string): SymbolItem {
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
+function getPool(symbols: SymbolItem[], mode: DrillMode): SymbolItem[] {
+  return mode === 'latex'
+    ? symbols.filter((s) => Boolean(s.latex))
+    : symbols.filter((s) => s.symbol.length <= 12 && !/[｜|/]/.test(s.symbol));
+}
+
 export function TypingLab({ onEarnXp }: TypingLabProps) {
   const [mode, setMode] = useState<DrillMode>('symbol');
 
-  const pool = useMemo(() => {
-    if (mode === 'latex') return ALL_SYMBOLS.filter((s) => Boolean(s.latex));
-    return ALL_SYMBOLS.filter(
-      (s) => s.symbol.length <= 12 && !/[｜|/]/.test(s.symbol)
-    );
-  }, [mode]);
+  const { symbols } = useCurriculum(ALL_PLATFORM_IDS);
+  const pool = useMemo(() => getPool(symbols, mode), [symbols, mode]);
 
   const [current, setCurrent] = useState<SymbolItem | null>(() =>
     pool.length > 0 ? pool[0] : null
@@ -52,12 +54,7 @@ export function TypingLab({ onEarnXp }: TypingLabProps) {
   const switchMode = (next: DrillMode) => {
     if (next === mode) return;
     setMode(next);
-    const nextPool =
-      next === 'latex'
-        ? ALL_SYMBOLS.filter((s) => Boolean(s.latex))
-        : ALL_SYMBOLS.filter(
-            (s) => s.symbol.length <= 12 && !/[｜|/]/.test(s.symbol)
-          );
+    const nextPool = getPool(symbols, next);
     setCurrent(nextPool.length > 0 ? pickRandom(nextPool) : null);
     setInput('');
     setStatus('idle');

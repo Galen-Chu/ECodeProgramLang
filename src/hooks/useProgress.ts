@@ -34,8 +34,12 @@ function addDays(iso: string, days: number): string {
   return `${y}-${m}-${day}`;
 }
 
-/** 答對：間隔倍增（1→2→4→…，上限 64 天），下次到期日＝今天＋新間隔 */
+/**
+ * 答對：間隔倍增（1→2→4→…，上限 64 天），下次到期日＝今天＋新間隔。
+ * 還沒到期就再練，排程不變——否則同一天重複練習會把下次複習推到幾個月後。
+ */
 function nextReviewState(prev: ReviewState | undefined): ReviewState {
+  if (prev && prev.due > getTodayStr()) return prev;
   const interval = prev && prev.interval > 0 ? Math.min(prev.interval * 2, 64) : 1;
   return { interval, due: addDays(getTodayStr(), interval) };
 }
