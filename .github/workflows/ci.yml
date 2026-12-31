@@ -28,6 +28,11 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: 上傳網站檔案（與以下檢查的是同一份 dist）
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
       - name: 可及性檢查（axe，使用 runner 內建的 Chrome）
         run: npm run test:a11y
       - name: 離線與更新檢查
@@ -41,17 +46,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    # 只負責發佈：失敗時可單獨重跑，不會重複上傳同名檔案
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
