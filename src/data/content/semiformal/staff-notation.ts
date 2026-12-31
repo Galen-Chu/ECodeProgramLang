@@ -251,6 +251,54 @@ export const content: LineContent = {
         { symbol: '♩.', targetId: 'staff-notation-values', diff: '點在音符右邊是附點，時值加長；點在上方或下方才是斷奏，要彈短。' },
       ],
     },
+    {
+      id: 'staff-notation-figured-bass',
+      lineId: 'staff-notation',
+      symbol: '6 / ⁶₄ / 7',
+      renderMode: 'code',
+      nameZh: '數字低音',
+      nameEn: 'Figured Bass',
+      spokenZh: '低音下方的數字，說明上面疊哪些音程',
+      spokenEn: 'figured bass',
+      level: 'L3',
+      category: '專業分析記法',
+      summary: '巴洛克樂譜只寫低音，下方的數字表示要在它上面加哪些音程。',
+      explanation:
+        '沒有數字時預設是三度與五度，也就是原位三和弦。6 表示三度與六度，是第一轉位；6 和 4 上下並列是第二轉位；7 是七和弦原位。數字從低音往上算，不是從根音算。',
+      example: {
+        expr: '低音 E，標 6 → E G C',
+        renderMode: 'code',
+        readingZh: 'E 上方的三度是 G、六度是 C，合起來是 C 大三和弦的第一轉位（C/E）。',
+      },
+      confusables: [
+        { symbol: 'Cmaj7', targetId: 'staff-notation-chords', diff: '和弦代號從根音算起；數字低音從最低的音算起。' },
+        { symbol: '4/4', targetId: 'staff-notation-time', diff: '拍號在譜號之後；數字低音寫在音符下方。' },
+      ],
+    },
+    {
+      id: 'staff-notation-roman',
+      lineId: 'staff-notation',
+      symbol: 'V⁷/V → V → I',
+      renderMode: 'code',
+      nameZh: '羅馬數字分析與副屬和弦',
+      nameEn: 'Roman Numeral Analysis',
+      spokenZh: '斜線後面是暫時的目標和弦',
+      spokenEn: 'five seven of five',
+      level: 'L3',
+      category: '專業分析記法',
+      summary: '羅馬數字表示和弦的根音是調內第幾級；V⁷/V 是「五級的屬七和弦」。',
+      explanation:
+        '常見的寫法是大寫表示大三和弦、小寫表示小三和弦。在 C 大調裡，V 是 G；G 的屬七和弦是 D7，所以 V⁷/V 就是 D7，裡面的 F♯ 不在 C 大調，會把聽覺推向 G。換到別的調，級數寫法不變。',
+      example: {
+        expr: 'V⁷/V → V → I\nD7   → G → C（C 大調）',
+        renderMode: 'code',
+        readingZh: '先用 D7 推向 G，再由 G 回到主和弦 C。',
+      },
+      confusables: [
+        { symbol: 'Cmaj7/E', targetId: 'staff-notation-chords', diff: '和弦代號的斜線後面是低音；級數的斜線後面是要前往的和弦。' },
+        { symbol: '1 2 3', targetId: 'jianpu-scale', diff: '簡譜的數字是單音，羅馬數字是以該級為根音的整個和弦。' },
+      ],
+    },
   ],
   patterns: [
     {

@@ -192,6 +192,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '集合 {a, b} 的冪集包含 4 個子集：空集、{a}、{b} 與 {a, b}。',
       },
+      confusables: [
+        { symbol: 'P(A)', targetId: 'prob-stat-cond-prob', diff: '直體的 P(A) 多半是機率；花體 𝒫(A) 是所有子集。' },
+        { symbol: 'x ∈ A', targetId: 'set-theory-in', diff: '𝒫(A) 的元素是 A 的子集：A = {1, 2} 時，1 ∈ A，但在 𝒫(A) 裡的是 {1}。' },
+      ],
     },
     {
       id: 'set-theory-naturals',
@@ -214,6 +218,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '包含零的自然數集合。',
       },
+      confusables: [
+        { symbol: 'ℤ⁺', targetId: 'set-theory-integers', diff: 'ℤ⁺ 一定從 1 開始；ℕ 含不含 0 要看該書的約定。' },
+        { symbol: 'N ◁ G', targetId: 'algebra-normal-iso', diff: '普通的 N 常是子群的名字，雙線的 ℕ 才是自然數。' },
+      ],
     },
     {
       id: 'set-theory-integers',
@@ -236,6 +244,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '整數集向正負兩端無限延伸。',
       },
+      confusables: [
+        { symbol: 'ℤ/nℤ', targetId: 'algebra-quotient', diff: 'ℤ 有無限多個元素，ℤ/nℤ 只有 n 個。' },
+        { symbol: 'ℚ', targetId: 'set-theory-rationals', diff: 'ℤ 來自德文 Zahlen（數），ℚ 來自 quotient（商）；ℤ 包含於 ℚ。' },
+      ],
     },
     {
       id: 'set-theory-rationals',
@@ -258,6 +270,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '有理數集是由所有「p 除以 q，其中 p、q 為整數且 q 不為零」構成的集合。',
       },
+      confusables: [
+        { symbol: 'ℝ', targetId: 'set-theory-reals', diff: '√2 和 π 在 ℝ 裡，不在 ℚ 裡。' },
+        { symbol: 'ℵ₀', targetId: 'analysis-aleph', diff: 'ℚ 看起來比 ℕ 多很多，但兩者的大小都是 ℵ₀。' },
+      ],
     },
     {
       id: 'set-theory-reals',
@@ -280,6 +296,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '根號 2 屬於實數但非有理數（即無理數）。',
       },
+      confusables: [
+        { symbol: 'ℚ', targetId: 'set-theory-rationals', diff: 'ℚ 有縫隙，例如缺了 √2；ℝ 把縫隙全部補滿。' },
+        { symbol: 'sup', targetId: 'analysis-sup', diff: '有上界的非空集合必有 sup，這是 ℝ 才有的性質，ℚ 沒有。' },
+      ],
     },
     {
       id: 'set-theory-complex',
@@ -302,6 +322,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '歐拉恆等式：e 的 iπ 次方加 1 等於 0。',
       },
+      confusables: [
+        { symbol: 'ℝ', targetId: 'set-theory-reals', diff: 'ℝ 可以比大小，ℂ 不行：無法訂出和加法、乘法相容的大小順序。' },
+        { symbol: 'C(n, k)', targetId: 'analysis-binom', diff: '一般的 C 是組合數，雙線的 ℂ 是複數集。' },
+      ],
     },
     {
       id: 'set-theory-mapsto',
@@ -349,6 +373,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'f 合成 g 作用在 x 上，等於先把 x 代入 g，再代入 f。',
       },
+      confusables: [
+        { symbol: 'f · g', targetId: 'haskell-compose', diff: 'Haskell 用一個點表示合成；數學的點通常是相乘。' },
+        { symbol: 'f * g', targetId: 'math-physics-fourier-conv', diff: '* 是卷積，不是合成。' },
+      ],
       crossLang: [
         { lang: 'Haskell', syntax: '(f . g) x' },
         { lang: 'F# / Elixir', syntax: 'x |> g |> f (反向管線)' },
@@ -547,6 +575,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '越來越短的閉區間全部取交集，只剩下 0 這一點。',
       },
+      confusables: [
+        { symbol: '∪', targetId: 'set-theory-cup', diff: '小的 ∪ 接兩個集合，大的 ⋃ 一次接一整族，就像 + 和 ∑。' },
+        { symbol: '∑', targetId: 'analysis-sum', diff: '∑ 加的是數，⋃ 合併的是集合。' },
+      ],
     },
     {
       id: 'set-theory-bijection',
@@ -594,6 +626,56 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[a, b]', targetId: 'set-theory-interval', diff: '有兩個端點的方括號是閉區間；只有一個元素的 [x] 是等價類。' },
+      ],
+    },
+    {
+      id: 'set-theory-ordinal',
+      lineId: 'set-theory',
+      symbol: 'ω / ω + 1',
+      latex: '1 + \\omega = \\omega \\ne \\omega + 1',
+      renderMode: 'katex',
+      nameZh: '序數',
+      nameEn: 'Ordinal Numbers',
+      spokenZh: '比所有自然數都後面的第一個位置',
+      spokenEn: 'omega, omega plus one',
+      level: 'L3',
+      category: '無窮的大小與順序',
+      summary: '序數記錄排隊的順序：ω 排在所有自然數之後，ω + 1 再往後一個。',
+      explanation:
+        '加法和順序有關。在隊伍最前面插一個人，隊伍仍是 0, 1, 2, … 的樣子，所以 1 + ω = ω；在最後面加一個人，就多了一個「排在所有人之後」的位置，所以 ω + 1 比 ω 大。不過兩條隊伍的人數相同，都是 ℵ₀。',
+      example: {
+        expr: '0,\\, 1,\\, 2,\\, \\dots,\\; \\omega,\\; \\omega+1,\\; \\dots,\\; \\omega\\cdot 2,\\; \\dots',
+        renderMode: 'katex',
+        readingZh: '先數完所有自然數，再從 ω 繼續往下數。',
+      },
+      confusables: [
+        { symbol: 'ℵ₀', targetId: 'analysis-aleph', diff: 'ℵ₀ 是基數，只看有幾個；ω 是序數，看怎麼排。' },
+        { symbol: 'ω(n)', targetId: 'category-little-o', diff: '後面接函數的 ω(n) 是嚴格下界記法。' },
+      ],
+    },
+    {
+      id: 'set-theory-choice',
+      lineId: 'set-theory',
+      symbol: '∏ Aᵢ ≠ ∅',
+      latex: '(\\forall i\\in I\\; A_i \\ne \\varnothing) \\implies \\prod_{i\\in I} A_i \\ne \\varnothing',
+      renderMode: 'katex',
+      nameZh: '選擇公理',
+      nameEn: 'Axiom of Choice',
+      spokenZh: '從每個非空集合各挑一個，永遠做得到',
+      spokenEn: 'axiom of choice',
+      level: 'L3',
+      category: '無窮的大小與順序',
+      summary: '無限多個非空集合，可以同時從每一個裡面挑出一個元素。',
+      explanation:
+        '有限多個集合時不需要這條公理。無限多個又沒有挑選規則時才需要：無限雙鞋可以規定都拿左腳，無限雙一模一樣的襪子就說不出規則。它和「任何集合都能良序排列」「佐恩引理」等價，也獨立於其他公理，所以證明中常註明用到 AC。',
+      example: {
+        expr: 'f: I \\to \\bigcup_{i\\in I} A_i,\\quad f(i) \\in A_i',
+        renderMode: 'katex',
+        readingZh: '存在一個選擇函數 f，對每個 i 都從 Aᵢ 裡挑出一個元素。',
+      },
+      confusables: [
+        { symbol: '∏', targetId: 'analysis-prod', diff: '數字的 ∏ 是連乘；集合的 ∏ 是笛卡兒積，元素是「每格各選一個」的一整組。' },
+        { symbol: '⋃', targetId: 'set-theory-big-union', diff: '⋃ 把所有元素倒在一起；∏ 是從每個集合各取一個。' },
       ],
     },
   ],

@@ -259,6 +259,56 @@ export const content: LineContent = {
         { symbol: '式（AAA、EAE…）', targetId: 'syllogism-aeio', diff: '式說明三個命題的類型，格說明中詞的位置，兩個都要寫才完整。' },
       ],
     },
+    {
+      id: 'syllogism-predicate',
+      lineId: 'syllogism',
+      symbol: 'SaP ⇝ ∀x(Sx → Px)',
+      latex: 'SaP \\leadsto \\forall x\\,(Sx \\to Px)',
+      renderMode: 'katex',
+      nameZh: '直言命題的述詞邏輯翻譯',
+      nameEn: 'Categorical Propositions in Predicate Logic',
+      spokenZh: '全稱配蘊涵，特稱配而且',
+      spokenEn: 'translation into predicate logic',
+      level: 'L3',
+      category: '與現代邏輯接軌',
+      summary: 'A、E 用 ∀ 配 →，I、O 用 ∃ 配 ∧，四種命題都能翻成一階邏輯。',
+      explanation:
+        '翻譯之後可以看出傳統邏輯的隱藏前提：S 沒有任何成員時，∀x(Sx → Px) 自動為真，∃x(Sx ∧ Px) 卻為假，所以由 A 推出 I 的差等關係不再成立。現代有效的論式因此從 24 種減為 15 種。',
+      example: {
+        expr: '\\begin{aligned} A &: \\forall x(Sx \\to Px) & E &: \\forall x(Sx \\to \\neg Px) \\\\ I &: \\exists x(Sx \\land Px) & O &: \\exists x(Sx \\land \\neg Px) \\end{aligned}',
+        renderMode: 'katex',
+        readingZh: '四種命題的翻譯；A 與 O、E 與 I 互為否定，和對當方陣一致。',
+      },
+      confusables: [
+        { symbol: 'SaP ⇒ SiP', targetId: 'syllogism-subaltern', diff: '傳統邏輯預設 S 有成員，才能由 A 推出 I；現代的翻譯沒有這個預設。' },
+        { symbol: '∃x(Sx → Px)', targetId: 'fol-exists', diff: '常見錯誤：∃ 要配 ∧。寫成 → 時，只要有一個不是 S 的東西就成立。' },
+      ],
+    },
+    {
+      id: 'syllogism-reduction',
+      lineId: 'syllogism',
+      symbol: 's / p / m / c',
+      latex: '\\text{Ce}\\mathbf{s}\\text{are} \\;\\to\\; \\text{Celarent}',
+      renderMode: 'katex',
+      nameZh: '論式名稱裡的化歸密碼',
+      nameEn: 'Reduction to the First Figure',
+      spokenZh: '名字裡的子音，教你怎麼變回第一格',
+      spokenEn: 'reduction letters s, p, m, c',
+      level: 'L3',
+      category: '與現代邏輯接軌',
+      summary: '中世紀的論式名稱不只記母音，子音還寫明如何化成第一格的論式。',
+      explanation:
+        '開頭的字母指出要化成第一格的哪一個：B 是 Barbara，C 是 Celarent，D 是 Darii，F 是 Ferio。s 是把前一個命題簡單換位，p 是限量換位（全稱變特稱），m 是對調兩個前提，c 是改用歸謬法。',
+      example: {
+        expr: '\\begin{gathered} PeM,\\, SaM \\therefore SeP \\\\ {\\downarrow}\\,s \\\\ MeP,\\, SaM \\therefore SeP \\end{gathered}',
+        renderMode: 'katex',
+        readingZh: 'Cesare 的 s 跟在第一個 e 後面：把大前提 PeM 換位成 MeP，就成了第一格的 Celarent。',
+      },
+      confusables: [
+        { symbol: 'AEIO', targetId: 'syllogism-aeio', diff: '母音記的是三個命題的類型；子音記的是操作步驟。' },
+        { symbol: 'SeP ⇔ PeS', targetId: 'syllogism-conversion', diff: 's 就是這種簡單換位，只適用 E 和 I；A 只能用 p 換成 PiS。' },
+      ],
+    },
   ],
   patterns: [
     {

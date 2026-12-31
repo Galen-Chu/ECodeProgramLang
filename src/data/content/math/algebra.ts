@@ -51,6 +51,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '模 12 整數商群由 12 個同餘類構成，就像 12 小時制的鐘面循環。',
       },
+      confusables: [
+        { symbol: 'p/q', targetId: 'set-theory-rationals', diff: '分數線是兩個數相除，得到一個數；ℤ/nℤ 的斜線是把整群元素歸類，得到一個新結構。' },
+        { symbol: '[x]', targetId: 'set-theory-equivalence', diff: '[x] 是其中一類，ℤ/nℤ 是所有類別組成的集合。' },
+      ],
     },
     {
       id: 'algebra-normal-iso',
@@ -98,6 +102,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '若 a 與 n 互質，則 a 的 φ(n) 次方模 n 必同餘於 1（歐拉定理）。',
       },
+      confusables: [
+        { symbol: 'φ: G → H', targetId: 'algebra-ker-im', diff: '在同態那裡 φ 只是映射的名字；φ(n) 是數出來的個數。' },
+        { symbol: 'gcd(a, b)', targetId: 'algebra-gcd', diff: 'gcd 檢查一對數是否互質，φ(n) 數出有多少個和 n 互質。' },
+      ],
     },
     {
       id: 'algebra-ker-im',
@@ -120,6 +128,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '群同態 φ 是一對一單射，若且唯若它的核只包含單位元素 e_G。',
       },
+      confusables: [
+        { symbol: 'G / ker(φ)', targetId: 'algebra-quotient', diff: '核是來源 G 裡的子群；把它摺疊掉得到的商群，才會和像同構。' },
+        { symbol: 'arg max', targetId: 'analysis-argmax', diff: '核和 arg max 都是輸入值的集合；像則是輸出值的集合。' },
+      ],
     },
     {
       id: 'algebra-semidirect',
@@ -142,6 +154,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '正 n 邊形對稱群 Dₙ 同構於旋轉子群 ℤₙ 與鏡射群 ℤ₂ 的半直積。',
       },
+      confusables: [
+        { symbol: 'A × B', targetId: 'set-theory-product', diff: '笛卡兒積只是配對；群的直積另外規定怎麼相乘。' },
+        { symbol: 'N ◁ G', targetId: 'algebra-normal-iso', diff: '◁ 是一句話（N 是正規子群）；⋊ 是運算，會造出新的群。' },
+      ],
     },
     {
       id: 'algebra-gcd',
@@ -187,6 +203,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '整數在加法下是群，a 的反元素是 −a。',
       },
+      confusables: [
+        { symbol: '(T, η, μ)', targetId: 'category-monad', diff: '同樣用括號列出組成零件；單子的零件是函子和自然變換。' },
+        { symbol: '⟨g⟩', targetId: 'algebra-order', diff: '(G, ·, e) 是整個群的定義，⟨g⟩ 是由一個元素生成的子群。' },
+      ],
     },
     {
       id: 'algebra-modinv',
@@ -208,6 +228,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '3 乘 5 是 15，除以 7 餘 1，所以 3 的反元素是 5。',
       },
+      confusables: [
+        { symbol: 'A⁻¹', targetId: 'prob-stat-matinv', diff: '同樣是反元素，但矩陣看行列式是否為 0，模 n 看是否與 n 互質。' },
+        { symbol: 'a % n', targetId: 'prog-universal-mod', diff: '% 算的是餘數；a⁻¹ mod n 要找一個數，乘上 a 之後餘 1。' },
+      ],
       crossLang: [
         { lang: 'Python', syntax: 'pow(3, -1, 7)', note: '結果是 5' },
       ],

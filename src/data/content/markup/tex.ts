@@ -249,6 +249,54 @@ export const content: LineContent = {
         { symbol: 'lim', targetId: 'analysis-limit', diff: '\\lim 是印出極限符號；\\limits 是調整上下標位置，不會印出任何東西。' },
       ],
     },
+    {
+      id: 'tex-atom-class',
+      lineId: 'tex',
+      symbol: '\\mathrel / \\mathbin / \\mathop',
+      renderMode: 'code',
+      nameZh: '符號的角色決定間距',
+      nameEn: 'Math Atom Classes',
+      spokenZh: '告訴 TeX 這個符號是關係、運算還是大型運算子',
+      spokenEn: 'math atom classes',
+      level: 'L3',
+      category: '進階排版機制',
+      summary: 'TeX 依符號的角色自動加間距：關係符號兩側最寬，二元運算次之，一般字母沒有。',
+      explanation:
+        '所以自己組合的符號要標明角色，例如用 R 當關係時寫 a \\mathrel{R} b，間距才會和 a = b 一樣。\\mathop 會把內容當成 \\sum 一類的運算子，可以加 \\limits。大括號包住逗號會變成一般符號：1{,}000 就不會在逗號後多出空白。',
+      example: {
+        expr: 'a \\mathrel{R} b,\\quad a \\mathbin{\\star} b,\\quad 1{,}000',
+        renderMode: 'code',
+        readingZh: 'R 兩側的間距和等號相同，★ 兩側和加號相同，千分位逗號後面沒有空白。',
+      },
+      confusables: [
+        { symbol: '\\, \\; \\quad', targetId: 'tex-spacing', diff: '間距指令是手動加空白；標明角色之後，間距由 TeX 自動決定。' },
+        { symbol: '\\mathbb / \\mathbf', targetId: 'tex-mathfonts', diff: '字體指令改變長相，\\mathrel 這一類只改變間距。' },
+      ],
+    },
+    {
+      id: 'tex-expansion',
+      lineId: 'tex',
+      symbol: '\\def / \\let / \\expandafter',
+      renderMode: 'code',
+      nameZh: '巨集的展開順序',
+      nameEn: 'Macro Expansion',
+      spokenZh: 'def 之後才查，let 當場複製',
+      spokenEn: 'def, let, expandafter',
+      level: 'L3',
+      category: '進階排版機制',
+      summary: '\\def 記住寫法，用到時才展開；\\let 立刻複製目前的意思；\\expandafter 讓後面的先展開一次。',
+      explanation:
+        '\\let 常用來保存舊定義：先 \\let\\old=\\foo 再重新定義 \\foo，新版本裡仍可呼叫 \\old。若改用 \\def\\old{\\foo}，之後 \\foo 會呼叫 \\old、\\old 又呼叫 \\foo，永遠停不下來。平常寫文件用 \\newcommand 就夠了，它遇到重複的名字會報錯，\\def 則直接蓋掉。',
+      example: {
+        expr: '\\def\\a{1} \\let\\b=\\a\n\\def\\a{2} \\b\\a',
+        renderMode: 'code',
+        readingZh: '輸出 12：\\b 在複製當下得到 1，之後 \\a 改成 2 也不影響它。',
+      },
+      confusables: [
+        { symbol: '\\newcommand', targetId: 'tex-newcommand', diff: '\\newcommand 會檢查名稱是否已存在；\\def 不檢查。' },
+        { symbol: '\\def 與 \\let', targetId: 'prog-universal-assign', diff: '\\let 像立刻取值的賦值；\\def 像定義一個沒有參數的函式。' },
+      ],
+    },
   ],
   patterns: [
     {

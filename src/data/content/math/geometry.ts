@@ -24,6 +24,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '兩向量互相垂直（正交），若且唯若它們的內積為零。',
       },
+      confusables: [
+        { symbol: '⊥', targetId: 'fol-bot', diff: '單獨出現的 ⊥ 是矛盾；夾在兩條線之間才是垂直。' },
+        { symbol: 'a || b', targetId: 'prog-universal-or', diff: '程式的 || 是「或」；幾何的 ∥ 是平行。' },
+      ],
     },
     {
       id: 'geometry-topo-closure',
@@ -72,6 +76,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '磁場散度恆為零（不存在磁單極）；電場旋度等於磁場隨時間變化率的負值（法拉第定律）。',
       },
+      confusables: [
+        { symbol: '∇f', targetId: 'analysis-nabla', diff: '∇f 沒有點也沒有叉：吃純量，給向量（梯度）。' },
+        { symbol: 'u · v / u × v', targetId: 'geometry-cross', diff: '結果的型態一樣：點給純量（散度），叉給向量（旋度）。' },
+      ],
     },
     {
       id: 'geometry-oint-wedge',
@@ -119,6 +127,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '溫度隨時間的變化率，正比於空間上的拉普拉斯算子 ∇²u。',
       },
+      confusables: [
+        { symbol: 'Δx', targetId: 'analysis-delta', diff: 'Δx 是變化量；作用在函數上的 Δf 是拉普拉斯算子。' },
+        { symbol: '≈', targetId: 'set-theory-approx', diff: '數字之間的 ≈ 是約等於；空間之間的 ≈ 是同胚。' },
+      ],
     },
     {
       id: 'geometry-sim-cong',
@@ -141,6 +153,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '兩三角形相似，則其三組對應邊長必成固定比例。',
       },
+      confusables: [
+        { symbol: 'G ≅ H', targetId: 'algebra-normal-iso', diff: '代數的 ≅ 是同構：結構相同，不談大小。' },
+        { symbol: 'X ~ N(0, 1)', targetId: 'prob-stat-dist', diff: '統計的 ~ 是「服從分佈」；三角形之間的 ∼ 是相似。' },
+      ],
     },
     {
       id: 'geometry-radian',
@@ -162,6 +178,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '弧長等於半徑乘上弧度；直角是二分之 π。',
       },
+      confusables: [
+        { symbol: 'ω', targetId: 'math-physics-phasor', diff: 'ω 是每秒轉幾弧度，θ 是已經轉了多少弧度。' },
+        { symbol: 'θ̂', targetId: 'prob-stat-estimator', diff: '統計的 θ 是未知參數，戴帽子的是估計值，都不是角度。' },
+      ],
     },
     {
       id: 'geometry-cross',
@@ -208,6 +228,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '點 (1, 0) 逆時針轉 90 度，到達 (0, 1)。',
       },
+      confusables: [
+        { symbol: 'Aᵀ', targetId: 'prob-stat-transpose', diff: '旋轉矩陣的轉置就是反矩陣；一般矩陣沒有這個性質。' },
+        { symbol: 'e^{iθ}', targetId: 'math-physics-phasor', diff: '乘上 e^{iθ} 也是旋轉，用一個複數代替 2×2 矩陣。' },
+      ],
     },
     {
       id: 'geometry-metric',
@@ -229,6 +253,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '三角不等式：直接去，不會比經過 y 更遠。',
       },
+      confusables: [
+        { symbol: 'ds²', targetId: 'geometry-tangent', diff: 'ds² 量的是極短的一小段；d(x, y) 直接給兩點的距離。' },
+        { symbol: '‖v‖', targetId: 'analysis-norm', diff: '範數量一個向量的長度；d(x, y) = ‖x − y‖ 就是由它做出的距離。' },
+      ],
     },
     {
       id: 'geometry-ball',
@@ -250,6 +278,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '數線上以 0 為中心、半徑 1 的開球，就是開區間 −1 到 1。',
       },
+      confusables: [
+        { symbol: '[a, b)', targetId: 'set-theory-interval', diff: '開球不含邊界，在數線上是兩邊都用圓括號的區間。' },
+        { symbol: 'Ā', targetId: 'geometry-topo-closure', diff: '加上邊界的閉包，才會把外殼包進來。' },
+      ],
     },
     {
       id: 'geometry-euler-char',
@@ -271,6 +303,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '立方體有 8 個頂點、12 條邊、6 個面。',
       },
+      confusables: [
+        { symbol: 'φ(n)', targetId: 'algebra-euler-phi', diff: '都以歐拉命名：χ 數頂點、邊、面，φ(n) 數互質的數。' },
+        { symbol: 'G = (V, E)', targetId: 'category-graph', diff: '圖論的 V、E 是集合；這裡的 V、E、F 是個數。' },
+      ],
     },
     {
       id: 'geometry-tangent',
@@ -292,6 +328,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '同一個平面的微小距離平方，用直角座標和極座標各寫一次。',
       },
+      confusables: [
+        { symbol: 'η_{μν}', targetId: 'math-physics-minkowski', diff: 'η 是平直時空的度規，處處相同；一般的 g 隨位置改變。' },
+        { symbol: 'Aᵀ', targetId: 'prob-stat-transpose', diff: 'TₚM 的 T 是切空間（tangent），上標的 T 是轉置。' },
+      ],
     },
   ],
   patterns: [

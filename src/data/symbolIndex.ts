@@ -5,7 +5,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'syllogism': {
     L1: ["syllogism-aeio","syllogism-spm","syllogism-square","syllogism-because","syllogism-valid-sound"],
     L2: ["syllogism-conversion","syllogism-distribution","syllogism-subaltern","syllogism-obversion","syllogism-figures"],
-    L3: [],
+    L3: ["syllogism-predicate","syllogism-reduction"],
   },
   'fol': {
     L1: ["fol-neg","fol-and","fol-or","fol-implies","fol-iff","fol-forall","fol-exists","fol-therefore","fol-contrapositive"],
@@ -30,7 +30,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'set-theory': {
     L1: ["set-theory-in","set-theory-subseteq","set-theory-cup","set-theory-cap","set-theory-emptyset","set-theory-naturals","set-theory-integers","set-theory-rationals","set-theory-reals","set-theory-approx","set-theory-define","set-theory-cardinality","set-theory-complement","set-theory-product","set-theory-interval"],
     L2: ["set-theory-setminus","set-theory-complex","set-theory-mapsto","set-theory-compose","set-theory-congruent","set-theory-big-union","set-theory-bijection","set-theory-equivalence"],
-    L3: ["set-theory-powerset"],
+    L3: ["set-theory-powerset","set-theory-ordinal","set-theory-choice"],
   },
   'analysis': {
     L1: ["analysis-sum","analysis-int","analysis-epsilon","analysis-infinity","analysis-limit","analysis-derivative","analysis-delta","analysis-log"],
@@ -225,7 +225,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'tex': {
     L1: ["tex-cmd-math","tex-sub-sup","tex-leftright","tex-spacing"],
     L2: ["tex-align-env","tex-mathfonts","tex-comment-pkg","tex-newcommand","tex-ref","tex-limits"],
-    L3: [],
+    L3: ["tex-atom-class","tex-expansion"],
   },
   'html-xml': {
     L1: ["html-xml-tags","html-xml-entity","html-xml-doctype","html-xml-attr"],
@@ -265,7 +265,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'staff-notation': {
     L1: ["staff-notation-clefs","staff-notation-accidentals","staff-notation-values","staff-notation-time","staff-notation-rests","staff-notation-dynamics","staff-notation-tempo"],
     L2: ["staff-notation-chords","staff-notation-repeat","staff-notation-keysig","staff-notation-artic"],
-    L3: [],
+    L3: ["staff-notation-figured-bass","staff-notation-roman"],
   },
   'chemistry': {
     L1: ["chemistry-equil","chemistry-bonds","chemistry-gas-ppt","chemistry-periodic","chemistry-coef","chemistry-hydrate"],
@@ -305,7 +305,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'jianpu': {
     L1: ["jianpu-scale","jianpu-octave-dots","jianpu-duration","jianpu-rest","jianpu-key"],
     L2: ["jianpu-accidentals","jianpu-barlines","jianpu-slur","jianpu-triplet","jianpu-minor"],
-    L3: [],
+    L3: ["jianpu-modulation","jianpu-grace"],
   },
   'xiangqi': {
     L1: ["xiangqi-pieces","xiangqi-files","xiangqi-moves","xiangqi-opening-read","xiangqi-board"],
@@ -315,7 +315,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'esperanto': {
     L1: ["esperanto-word-classes","esperanto-tense-endings","esperanto-j-n","esperanto-mal","esperanto-supersignoj"],
     L2: ["esperanto-correlatives","esperanto-ig-igh","esperanto-deriv-suffix","esperanto-compound"],
-    L3: [],
+    L3: ["esperanto-participles","esperanto-direction-n"],
   },
   'lojban': {
     L1: ["lojban-bridi","lojban-cu","lojban-connectives","lojban-attitudinal"],

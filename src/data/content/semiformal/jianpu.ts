@@ -230,6 +230,54 @@ export const content: LineContent = {
         readingZh: '從 6 開始唱，就是 A 小調音階的前五個音。',
       },
     },
+    {
+      id: 'jianpu-modulation',
+      lineId: 'jianpu',
+      symbol: '前5 = 後1',
+      renderMode: 'code',
+      nameZh: '轉調記號',
+      nameEn: 'Modulation Mark',
+      spokenZh: '同一個音，換一個數字來唱',
+      spokenEn: 'modulation pivot',
+      level: 'L3',
+      category: '簡譜專業記法',
+      summary: '轉調的地方，同一個音高要用新調的數字重新稱呼。',
+      explanation:
+        '例如從 1=C 轉到 1=G：原本的 5 就是 G 音，在新調裡變成 1，所以寫「前5=後1」。唱的時候音高不變，只換唱名。有些樂譜把兩個數字上下並列，意思相同。',
+      example: {
+        expr: '1=C　5 6 7 1̇  →  1=G（前5=後1）　1 2 3 4',
+        renderMode: 'code',
+        readingZh: '前半是 G A B C；後半唱名不同，音高也是 G A B C。',
+      },
+      confusables: [
+        { symbol: '1 = C', targetId: 'jianpu-key', diff: '開頭的調號決定整首；轉調記號從它出現的地方開始生效。' },
+        { symbol: '♯4', targetId: 'jianpu-accidentals', diff: '臨時記號只改一個音、一個小節；轉調會改變之後每個數字的意思。' },
+      ],
+    },
+    {
+      id: 'jianpu-grace',
+      lineId: 'jianpu',
+      symbol: '⁵6（小數字）',
+      renderMode: 'code',
+      nameZh: '倚音',
+      nameEn: 'Grace Note',
+      spokenZh: '主音前面的小數字，輕輕帶過',
+      spokenEn: 'grace note',
+      level: 'L3',
+      category: '簡譜專業記法',
+      summary: '寫在主音左上方的小數字，表示先快速唱過它，再落到主音。',
+      explanation:
+        '倚音不計入小節的拍數，時間是從主音借來的，所以檢查拍數時要略過它。常見的短倚音唱得很快；長倚音會占去主音一部分時間，要看樂曲風格。',
+      example: {
+        expr: '1 = C　2/4　| ⁵6 5 |',
+        renderMode: 'code',
+        readingZh: '小節裡只有 6 和 5 兩拍，前面的小 5 不算。',
+      },
+      confusables: [
+        { symbol: '5̲ 6', targetId: 'jianpu-duration', diff: '有底線的 5 占半拍，要算進小節；小字的倚音不算。' },
+        { symbol: '5̇', targetId: 'jianpu-octave-dots', diff: '數字上方的點是高八度，不是裝飾音。' },
+      ],
+    },
   ],
   patterns: [
     {
