@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ALL_SYMBOLS } from '../data/all';
 import { CODE_EXERCISES } from '../data/codeExercises';
+import { FORMULA_EXERCISES } from '../data/formulaExercises';
 import { LINE_MAP } from '../data/lines';
 import type { UserProgress } from '../types/learning';
 import { QuizView } from './QuizView';
@@ -52,7 +53,31 @@ describe('程式實戰模式', () => {
   });
 
   it('沒有程式題的路線不顯示這個模式', async () => {
-    await openQuiz('fol');
+    await openQuiz('morse');
     expect(screen.queryByText('預測輸出與填空')).toBeNull();
+    expect(screen.queryByText('求值與填空')).toBeNull();
+  });
+});
+
+describe('演算實戰模式', () => {
+  it('選對與選錯分別記到題目對應的符號，填空題作答後顯示答案', async () => {
+    const onCompleteQuiz = await openQuiz('fol');
+    fireEvent.click(screen.getByText('求值與填空'));
+    // 選項另附純文字（.sr-only），用它比對
+    const option = (tex: string) => screen.queryByText(tex, { selector: 'button .sr-only' });
+    const exercises = FORMULA_EXERCISES.filter((e) => e.symbolId.startsWith('fol-'));
+    const right: string[] = [];
+    let wrong = '';
+    for (let i = 0; i < exercises.length; i++) {
+      const e = exercises.find((x) => [x.answer, ...x.wrong].every(option));
+      if (!e) throw new Error('找不到題目');
+      fireEvent.click(option(i === 0 ? e.wrong[0] : e.answer)!.closest('button')!);
+      expect(screen.getByText(e.why)).toBeTruthy();
+      if (e.kind === 'blank') expect(document.body.innerHTML).toContain(`\\boxed{${e.answer}}`);
+      if (i === 0) wrong = e.symbolId;
+      else right.push(e.symbolId);
+      fireEvent.click(screen.getByText(/下一題|查看結算/));
+    }
+    expect(onCompleteQuiz).toHaveBeenCalledWith(right, [wrong], false);
   });
 });

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (and other AI coding assistants) when
 
 ## Project Overview
 
-SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 676 graded symbols (L1 268 / L2 284 / L3 124), and 155 reading patterns across:
+SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 750 graded symbols (L1 291 / L2 324 / L3 135), and 167 reading patterns across:
 1. **1番線 Philosophical Logic** (`syllogism`, `fol`, `modal`, `proof-theory`, `fuzzy-linear`)
 2. **2番線 Mathematical Notation** (`set-theory`, `analysis`, `prob-stat`, `algebra`, `geometry`, `category`, `math-physics`)
 3. **3番線 Programming Languages** (30 lines: `prog-universal` core + 29 language lines across 7 evolutionary systems, e.g. `python`, `rust`, `lean`, `apl`; display codes `PR00`–`PR29` follow array order)
@@ -39,6 +39,7 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px (run aft
   - `lineage.ts` — 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
   - `learningTracks.ts` — `LEARNING_TRACKS` (11 curated tracks), `LINE_PREREQUISITES`, `getLineDepthBadge`.
   - `codeExercises.ts` — 112 predict-output / fill-in questions for quiz mode D (one per symbol, 4 per programming line except `prog-universal` and `rattle`). Execute the answer and every wrong option before adding or editing one.
+  - `formulaExercises.ts` — 56 evaluate / fill-in questions (KaTeX) for quiz mode D on the logic and math lines (one per symbol, at least 4 per line). Verify the answer and every wrong option by computation before adding or editing one.
   - `codeComparison.ts` — Cross-language comparison table (12 concepts × 11 languages) shown at `#/atlas/compare`. Execute every snippet before adding or editing one.
   - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Each platform's `index.ts` lists its lines.
   - `curriculum.ts` — Loads content per platform on demand (`useCurriculum` suspends; `useBackgroundCurriculum` does not).

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { SYMBOL_MAP } from './all';
 import { COMPARISON_CONCEPTS, COMPARISON_LANGUAGES } from './codeComparison';
 import { BLANK, CODE_EXERCISES } from './codeExercises';
+import katex from 'katex';
+import { FORMULA_EXERCISES } from './formulaExercises';
 import { LEARNING_TRACKS } from './learningTracks';
 import { LINE_MAP, LINES } from './lines';
 
@@ -28,6 +30,29 @@ describe('程式實戰題', () => {
     for (const id of lines.filter((l) => l !== 'rattle' && l !== 'prog-universal')) {
       const kinds = CODE_EXERCISES.filter((e) => SYMBOL_MAP[e.symbolId]?.lineId === id).map((e) => e.kind);
       expect(new Set(kinds).size, id).toBe(2);
+    }
+  });
+});
+
+describe('演算實戰題', () => {
+  it('每題對應到邏輯或數學路線的符號，同一符號只出一題，每條路線至少四題', () => {
+    const ids = FORMULA_EXERCISES.map((e) => e.symbolId);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(SYMBOL_MAP[id], id).toBeDefined();
+    const lineOf = ids.map((id) => SYMBOL_MAP[id]!.lineId);
+    const lines = LINES.filter((l) => l.platformId === 'logic' || l.platformId === 'math').map((l) => l.id);
+    expect(new Set(lineOf)).toEqual(new Set(lines));
+    for (const id of lines) expect(lineOf.filter((l) => l === id).length, id).toBeGreaterThanOrEqual(4);
+  });
+
+  it('選項互不相同、填空題恰有一個空格，且題目、選項與填入後的式子都能顯示', () => {
+    for (const e of FORMULA_EXERCISES) {
+      expect(new Set([e.answer, ...e.wrong]).size, e.symbolId).toBe(4);
+      expect(e.expr.split(BLANK).length - 1, e.symbolId).toBe(e.kind === 'blank' ? 1 : 0);
+      const shown = [e.answer, ...e.wrong, e.expr.replace(BLANK, () => `\\boxed{${e.answer}}`)];
+      for (const tex of shown) {
+        expect(() => katex.renderToString(tex, { throwOnError: true, strict: false }), e.symbolId).not.toThrow();
+      }
     }
   });
 });

@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { BLANK, CODE_EXERCISES, type CodeExercise } from '../data/codeExercises';
+import { FORMULA_EXERCISES, type FormulaExercise } from '../data/formulaExercises';
 import { platformsOfSymbols, useCurriculum } from '../data';
 import {
   LEVEL_META,
@@ -25,6 +26,7 @@ type QuizMode =
   | 'meaning-to-symbol'
   | 'confusable-trap'
   | 'code-practice'
+  | 'formula-practice'
   | 'mistake-monster';
 
 interface SymbolQuestion {
@@ -40,9 +42,16 @@ interface CodeQuestion {
   options: string[];
 }
 
-type QuizQuestion = SymbolQuestion | CodeQuestion;
+interface FormulaQuestion {
+  target: SymbolItem;
+  mode: 'formula';
+  exercise: FormulaExercise;
+  options: string[];
+}
 
-const answerOf = (q: QuizQuestion) => (q.mode === 'code' ? q.exercise.answer : q.target.id);
+type QuizQuestion = SymbolQuestion | CodeQuestion | FormulaQuestion;
+
+const answerOf = (q: QuizQuestion) => ('exercise' in q ? q.exercise.answer : q.target.id);
 
 interface QuizViewProps {
   line: LineConfig;
@@ -67,7 +76,7 @@ function shuffleArray<T>(items: T[]): T[] {
 function buildQuestions(
   pool: SymbolItem[],
   distractorPool: SymbolItem[],
-  mode: Exclude<QuizMode, 'code-practice'>,
+  mode: Exclude<QuizMode, 'code-practice' | 'formula-practice'>,
   symbolMap: Record<string, SymbolItem | undefined>,
   maxCount = 8
 ): SymbolQuestion[] {
@@ -115,6 +124,34 @@ function buildCodeQuestions(
     const options = shuffleArray([exercise.answer, ...exercise.wrong]);
     return [{ target, mode: 'code' as const, exercise, options }];
   });
+}
+
+function buildFormulaQuestions(
+  exercises: FormulaExercise[],
+  symbolMap: Map<string, SymbolItem>
+): FormulaQuestion[] {
+  return shuffleArray(exercises).flatMap((exercise) => {
+    const target = symbolMap.get(exercise.symbolId);
+    if (!target) return [];
+    const options = shuffleArray([exercise.answer, ...exercise.wrong]);
+    return [{ target, mode: 'formula' as const, exercise, options }];
+  });
+}
+
+function FormulaPrompt({ exercise, revealed }: { exercise: FormulaExercise; revealed: boolean }) {
+  const filled = revealed ? `\\boxed{${exercise.answer}}` : '\\boxed{\\;?\\;}';
+  return (
+    <div className="my-5 space-y-3 text-center">
+      <p className="text-left text-sm font-bold text-slate-900">{exercise.ask ?? '結果是多少？'}</p>
+      <div className="rounded-2xl bg-slate-50 px-3 py-3 text-sm text-slate-900 ring-1 sm:text-lg ring-slate-200">
+        <SymbolDisplay
+          value={exercise.expr.replace(BLANK, () => filled)}
+          renderMode="katex"
+          size="block"
+        />
+      </div>
+    </div>
+  );
 }
 
 function CodePrompt({ exercise, revealed }: { exercise: CodeExercise; revealed: boolean }) {
@@ -190,6 +227,11 @@ export function QuizView({
     return CODE_EXERCISES.filter((e) => ids.has(e.symbolId));
   }, [symbols]);
 
+  const formulaExercises = useMemo(() => {
+    const ids = new Set(symbols.map((s) => s.id));
+    return FORMULA_EXERCISES.filter((e) => ids.has(e.symbolId));
+  }, [symbols]);
+
   const beginQuestions = (mode: QuizMode, qs: QuizQuestion[]) => {
     setQuizMode(mode);
     setQuestions(qs);
@@ -203,6 +245,11 @@ export function QuizView({
   const startQuiz = (mode: QuizMode) => {
     if (mode === 'code-practice') {
       beginQuestions(mode, buildCodeQuestions(codeExercises, new Map(symbols.map((s) => [s.id, s]))));
+      return;
+    }
+
+    if (mode === 'formula-practice') {
+      beginQuestions(mode, buildFormulaQuestions(formulaExercises, new Map(symbols.map((s) => [s.id, s]))));
       return;
     }
 
@@ -394,6 +441,33 @@ export function QuizView({
           </button>
         )}
 
+        {/* Formula practice: evaluate / fill in the blank */}
+        {formulaExercises.length > 0 && (
+          <button
+            type="button"
+            onClick={() => startQuiz('formula-practice')}
+            className={`group flex w-full flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:items-center ${accent.hoverBorder}`}
+          >
+            <div>
+              <span
+                className={`inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${accent.softBg} ${accent.text}`}
+              >
+                模式 D・演算實戰
+              </span>
+              <h4 className="mt-3 text-base font-extrabold text-slate-900">
+                求值與填空
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                讀一條式子，算出結果，或補上缺少的符號。答案都用程式驗算過。
+              </p>
+            </div>
+            <div className={`inline-flex shrink-0 items-center gap-1 text-xs font-bold ${accent.text}`}>
+              開始挑戰 ({formulaExercises.length} 題)
+              <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+            </div>
+          </button>
+        )}
+
         {/* Mistake Monster Card */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-rose-200 bg-gradient-to-r from-rose-50 via-white to-amber-50/40 p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3.5">
@@ -495,7 +569,9 @@ export function QuizView({
               ? '⚔️ 易混淆專項陷阱'
               : quizMode === 'code-practice'
                 ? '⌨️ 程式實戰'
-                : '限時無壓測驗'}
+                : quizMode === 'formula-practice'
+                  ? '🧮 演算實戰'
+                  : '限時無壓測驗'}
           ・第 {currentIdx + 1} / {questions.length} 題
         </span>
         <span className="text-emerald-700">目前答對 {correctIds.length} 題</span>
@@ -520,6 +596,10 @@ export function QuizView({
               ? [q.exercise.kind === 'output' ? '預測輸出' : '填空', q.exercise.lang]
                   .filter(Boolean)
                   .join('・')
+              : q.mode === 'formula'
+                ? q.exercise.kind === 'value'
+                  ? '求值與判斷'
+                  : '填空'
               : q.mode === 'symbol-to-meaning'
                 ? '請問這個符號的意義是？'
                 : '哪個符號符合下列描述？'}
@@ -527,10 +607,11 @@ export function QuizView({
         </div>
 
         {q.mode === 'code' && <CodePrompt exercise={q.exercise} revealed={isAnswered} />}
+        {q.mode === 'formula' && <FormulaPrompt exercise={q.exercise} revealed={isAnswered} />}
 
         <div
           className={
-            q.mode === 'code' ? 'hidden' : 'my-6 flex flex-col items-center justify-center text-center'
+            'exercise' in q ? 'hidden' : 'my-6 flex flex-col items-center justify-center text-center'
           }
         >
           {q.mode === 'symbol-to-meaning' ? (
@@ -584,7 +665,11 @@ export function QuizView({
                 onClick={() => handleSelectOption(optId)}
                 className={`flex min-h-20 flex-col items-start justify-center rounded-2xl border-2 p-4 text-left transition ${stateStyle}`}
               >
-                {typeof opt === 'string' ? (
+                {typeof opt === 'string' && q.mode === 'formula' ? (
+                  <div className="flex w-full items-center justify-center text-lg text-slate-900">
+                    <SymbolDisplay value={opt} renderMode="katex" size="tile" />
+                  </div>
+                ) : typeof opt === 'string' ? (
                   <code className="font-code w-full text-center text-sm font-bold whitespace-pre-wrap text-slate-900 code-plain [overflow-wrap:anywhere]">
                     {opt}
                   </code>
@@ -632,7 +717,12 @@ export function QuizView({
                 <>
                   <XCircle className="h-5 w-5 text-rose-600" />
                   <span className="text-rose-900">
-                    {q.mode === 'code'
+                    {q.mode === 'formula' ? (
+                      <>
+                        差一點！正確答案是{' '}
+                        <SymbolDisplay value={q.exercise.answer} renderMode="katex" />
+                      </>
+                    ) : q.mode === 'code'
                       ? `差一點！正確答案是 ${q.exercise.answer}`
                       : `差一點！正確答案是「${q.target.nameZh}」（${q.target.symbol}）`}
                   </span>
@@ -640,12 +730,12 @@ export function QuizView({
               )}
             </div>
             <p className="mt-2 text-xs leading-relaxed text-slate-700">
-              {q.mode === 'code' ? q.exercise.why : q.target.explanation}
+              {'exercise' in q ? q.exercise.why : q.target.explanation}
             </p>
             <div className="mt-3 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                {q.mode === 'code'
+                {'exercise' in q
                   ? `相關符號：${q.target.symbol}（${q.target.nameZh}）`
                   : `讀法：${q.target.spokenZh} (${q.target.spokenEn})`}
               </span>
