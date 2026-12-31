@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReviewState, UserProgress } from '../types/learning';
 import { getDueReviewIds, getLevelInfo, useProgress } from './useProgress';
 
@@ -99,6 +99,91 @@ describe('連續天數 streak', () => {
     );
     const { result } = renderHook(() => useProgress());
     expect(result.current.progress.streakDays).toBe(1);
+  });
+});
+
+describe('跨過午夜不關網頁', () => {
+  afterEach(() => vi.useRealTimers());
+
+  function openAt(iso: string) {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(iso));
+    return renderHook(() => useProgress());
+  }
+
+  it('隔天第一次練習時 streak +1，同一天只加一次', () => {
+    const { result } = openAt('2026-03-10T23:50:00');
+    act(() => result.current.recordPractice('a'));
+    vi.setSystemTime(new Date('2026-03-11T00:10:00'));
+    act(() => result.current.recordPractice('b'));
+    act(() => result.current.recordQuizOutcome(['b'], [], false));
+    expect(result.current.progress.streakDays).toBe(2);
+    expect(result.current.progress.lastActiveDate).toBe('2026-03-11');
+  });
+
+  it('隔天回到網頁就更新，不必等到練習', () => {
+    const { result } = openAt('2026-03-10T23:50:00');
+    vi.setSystemTime(new Date('2026-03-11T08:00:00'));
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    expect(result.current.progress.streakDays).toBe(2);
+    expect(JSON.parse(window.localStorage.getItem(KEY) ?? '{}').streakDays).toBe(2);
+  });
+
+  it('隔了兩天以上才回來 → 歸 1', () => {
+    const { result } = openAt('2026-03-10T12:00:00');
+    act(() => result.current.importProgress({ ...result.current.progress, streakDays: 5 }));
+    vi.setSystemTime(new Date('2026-03-13T12:00:00'));
+    act(() => result.current.addXp(5));
+    expect(result.current.progress.streakDays).toBe(1);
+  });
+});
+
+describe('同時開兩個分頁', () => {
+  it('後寫的分頁不會蓋掉另一個分頁的進度', () => {
+    const a = renderHook(() => useProgress());
+    const b = renderHook(() => useProgress());
+    act(() => a.result.current.recordQuizOutcome(['from-a'], [], false));
+    act(() => b.result.current.recordQuizOutcome(['from-b'], [], false));
+    const stored = JSON.parse(window.localStorage.getItem(KEY) ?? '{}');
+    expect(stored.masteredIds).toEqual(['from-a', 'from-b']);
+    expect(stored.xp).toBe(20);
+  });
+
+  it('另一個分頁寫入後，畫面跟著更新', () => {
+    const { result } = renderHook(() => useProgress());
+    window.localStorage.setItem(KEY, JSON.stringify(seedProgress({ xp: 120 })));
+    act(() => void window.dispatchEvent(new StorageEvent('storage', { key: KEY })));
+    expect(result.current.progress.xp).toBe(120);
+  });
+
+  it('無法寫入 localStorage 時，進度仍保留在記憶體', () => {
+    window.localStorage.setItem(KEY, JSON.stringify(seedProgress({ xp: 50 })));
+    const { result } = renderHook(() => useProgress());
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError');
+    });
+    act(() => result.current.addXp(5));
+    act(() => result.current.addXp(5));
+    spy.mockRestore();
+    expect(result.current.progress.xp).toBe(60);
+  });
+});
+
+describe('重複切換不能刷分', () => {
+  it('「已記住」與「讀過」取消時收回分數', () => {
+    const { result } = renderHook(() => useProgress());
+    for (let i = 0; i < 5; i++) act(() => result.current.toggleMemorized('a'));
+    expect(result.current.progress.xp).toBe(10);
+    for (let i = 0; i < 4; i++) act(() => result.current.toggleReadPattern('p'));
+    expect(result.current.progress.xp).toBe(10);
+    expect(result.current.progress.readPatternIds).toEqual([]);
+  });
+
+  it('收回分數不會低於 0', () => {
+    const { result } = renderHook(() => useProgress());
+    act(() => result.current.importProgress(seedProgress({ memorizedIds: ['a'], xp: 3 })));
+    act(() => result.current.toggleMemorized('a'));
+    expect(result.current.progress.xp).toBe(0);
   });
 });
 

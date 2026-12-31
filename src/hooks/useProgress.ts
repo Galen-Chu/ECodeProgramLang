@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReviewState, UserProgress } from '../types/learning';
 
 const STORAGE_KEY = 'symboline_progress_v1';
 
-function getTodayStr(): string {
+export function getTodayStr(): string {
   const now = new Date();
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -57,38 +57,42 @@ export function getDueReviewIds(progress: UserProgress): string[] {
     .map(([id]) => id);
 }
 
-function loadProgress(): UserProgress {
-  if (typeof window === 'undefined') return DEFAULT_PROGRESS;
+/** 換日：昨天有紀錄則連續天數 +1，中斷兩天以上歸 1；同一天不變 */
+function rollDay(progress: UserProgress): UserProgress {
+  const today = getTodayStr();
+  if (progress.lastActiveDate === today) return progress;
+  const last = new Date(`${progress.lastActiveDate}T00:00:00`).getTime();
+  const diffDays = Math.round((new Date(`${today}T00:00:00`).getTime() - last) / 86_400_000);
+  let streakDays = progress.streakDays;
+  if (diffDays === 1) streakDays += 1;
+  else if (diffDays > 1) streakDays = 1;
+  return { ...progress, streakDays, lastActiveDate: today };
+}
+
+/** 讀取已存的進度；沒有紀錄、損壞或無法存取時回 null */
+function readStored(): UserProgress | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PROGRESS;
-    const parsed = JSON.parse(raw) as Partial<UserProgress>;
-    const today = getTodayStr();
-    let streak = parsed.streakDays ?? 1;
-    const last = parsed.lastActiveDate ?? today;
-
-    if (last !== today) {
-      const lastDate = new Date(last + 'T00:00:00');
-      const todayDate = new Date(today + 'T00:00:00');
-      const diffDays = Math.round(
-        (todayDate.getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24)
-      );
-      if (diffDays === 1) {
-        streak += 1;
-      } else if (diffDays > 1) {
-        streak = 1;
-      }
-    }
-
-    return {
-      ...DEFAULT_PROGRESS,
-      ...parsed,
-      streakDays: streak,
-      lastActiveDate: today,
-    };
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<UserProgress> | null;
+    if (typeof parsed !== 'object' || parsed === null) return null;
+    return { ...DEFAULT_PROGRESS, lastActiveDate: getTodayStr(), ...parsed };
   } catch {
-    return DEFAULT_PROGRESS;
+    return null;
   }
+}
+
+function writeStored(progress: UserProgress): boolean {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function loadProgress(): UserProgress {
+  return rollDay(readStored() ?? { ...DEFAULT_PROGRESS, lastActiveDate: getTodayStr() });
 }
 
 export function getLevelInfo(xp: number): {
@@ -117,17 +121,54 @@ export function getLevelInfo(xp: number): {
 
 export function useProgress() {
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
+  const memory = useRef(progress);
+  /** 上次寫入失敗時，記憶體比 localStorage 新 */
+  const memoryIsNewer = useRef(false);
+
+  const latest = useCallback(
+    () => (memoryIsNewer.current ? memory.current : (readStored() ?? memory.current)),
+    []
+  );
+
+  /** 每次都從 localStorage 的最新內容改起，多個分頁才不會互相覆蓋 */
+  const update = useCallback(
+    (change: (prev: UserProgress) => UserProgress) => {
+      const next = rollDay(change(rollDay(latest())));
+      memory.current = next;
+      memoryIsNewer.current = !writeStored(next);
+      setProgress(next);
+    },
+    [latest]
+  );
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [progress]);
+    // 只在換日或還沒有紀錄時寫入；同步別的分頁時不回寫，避免互相觸發
+    const refresh = () => {
+      const current = latest();
+      const next = rollDay(current);
+      memory.current = next;
+      if (next !== current || readStored() === null) memoryIsNewer.current = !writeStored(next);
+      setProgress((shown) => (JSON.stringify(shown) === JSON.stringify(next) ? shown : next));
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) refresh();
+    };
+    refresh();
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', refresh);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [latest]);
 
   const recordPractice = useCallback((symbolId: string) => {
-    setProgress((prev) => {
+    update((prev) => {
       const current = prev.practiceCounts[symbolId] ?? 0;
       const nextCount = Math.min(3, current + 1);
       const addedXp = nextCount > current ? 5 : 1;
@@ -139,13 +180,12 @@ export function useProgress() {
           [symbolId]: nextReviewState(prev.review[symbolId]),
         },
         xp: prev.xp + addedXp,
-        lastActiveDate: getTodayStr(),
       };
     });
-  }, []);
+  }, [update]);
 
   const toggleMemorized = useCallback((symbolId: string) => {
-    setProgress((prev) => {
+    update((prev) => {
       const exists = prev.memorizedIds.includes(symbolId);
       const memorizedIds = exists
         ? prev.memorizedIds.filter((id) => id !== symbolId)
@@ -153,13 +193,13 @@ export function useProgress() {
       return {
         ...prev,
         memorizedIds,
-        xp: exists ? prev.xp : prev.xp + 10,
+        xp: exists ? Math.max(0, prev.xp - 10) : prev.xp + 10,
       };
     });
-  }, []);
+  }, [update]);
 
   const toggleReadPattern = useCallback((patternId: string) => {
-    setProgress((prev) => {
+    update((prev) => {
       const exists = prev.readPatternIds.includes(patternId);
       const readPatternIds = exists
         ? prev.readPatternIds.filter((id) => id !== patternId)
@@ -167,14 +207,14 @@ export function useProgress() {
       return {
         ...prev,
         readPatternIds,
-        xp: exists ? prev.xp : prev.xp + 15,
+        xp: exists ? Math.max(0, prev.xp - 15) : prev.xp + 15,
       };
     });
-  }, []);
+  }, [update]);
 
   const recordQuizOutcome = useCallback(
     (correctIds: string[], wrongIds: string[], isPerfect: boolean) => {
-      setProgress((prev) => {
+      update((prev) => {
         const masteredSet = new Set(prev.masteredIds);
         const mistakeSet = new Set(prev.mistakeIds);
         const review = { ...prev.review };
@@ -199,33 +239,31 @@ export function useProgress() {
           quizzesCompleted: prev.quizzesCompleted + 1,
           perfectQuizzes: prev.perfectQuizzes + (isPerfect ? 1 : 0),
           xp: prev.xp + gainedXp,
-          lastActiveDate: getTodayStr(),
         };
       });
     },
-    []
+    [update]
   );
 
   const addXp = useCallback((amount: number) => {
     if (amount <= 0) return;
-    setProgress((prev) => ({
+    update((prev) => ({
       ...prev,
       xp: prev.xp + amount,
-      lastActiveDate: getTodayStr(),
     }));
-  }, []);
+  }, [update]);
 
   const resetProgress = useCallback(() => {
     const fresh: UserProgress = {
       ...DEFAULT_PROGRESS,
       lastActiveDate: getTodayStr(),
     };
-    setProgress(fresh);
-  }, []);
+    update(() => fresh);
+  }, [update]);
 
   const importProgress = useCallback((data: UserProgress) => {
-    setProgress({ ...DEFAULT_PROGRESS, ...data });
-  }, []);
+    update(() => ({ ...DEFAULT_PROGRESS, ...data }));
+  }, [update]);
 
   return {
     progress,
