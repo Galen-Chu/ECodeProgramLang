@@ -142,10 +142,56 @@ export interface ReadingPattern {
   tip: string;
 }
 
+/** 實戰題的空格標記 */
+export const BLANK = '▢';
+
+/**
+ * 測驗模式 D 的實戰題：預測結果（output）與填空（blank）。
+ * 程式語言題的答案與每個錯誤選項都實際執行過；標記語言用解析器或瀏覽器驗證過；
+ * 專門記號與人工語言能計算的都驗算過，規則題與課文對照。新增或修改時請同樣先確認。
+ */
+export interface CodeExercise {
+  /** 這題考的符號；答對或答錯會記到它的進度 */
+  symbolId: string;
+  /** 路線包含多種語言或方言時，標明程式碼用的是哪一種 */
+  lang?: string;
+  kind: 'output' | 'blank';
+  /** 填空題以 ▢ 標示空格 */
+  code: string;
+  /** 不使用預設問句時的題目 */
+  ask?: string;
+  answer: string;
+  /** 填空題填對之後的輸出；用 ask 說明目標時可省略 */
+  output?: string;
+  wrong: string[];
+  why: string;
+}
+
+/**
+ * 邏輯與數學路線的「演算實戰」題：求值或判斷（value）與填空（blank）。
+ * 每題的答案與錯誤選項都用程式驗算過；新增或修改時請同樣先驗算。
+ * expr、answer、wrong 都是 KaTeX 字串；填空題以 ▢ 標示空格。
+ */
+export interface FormulaExercise {
+  /** 這題考的符號；答對或答錯會記到它的進度 */
+  symbolId: string;
+  kind: 'value' | 'blank';
+  /** 不使用預設問句「結果是多少？」時的題目 */
+  ask?: string;
+  expr: string;
+  answer: string;
+  wrong: string[];
+  why: string;
+}
+
 /** 單一路線的課程內容（src/data/content/<月台>/<路線>.ts） */
 export interface LineContent {
   symbols: SymbolItem[];
   patterns: ReadingPattern[];
+  /** 程式、標記、專門記號與人工語言路線的實戰題 */
+  codeExercises?: CodeExercise[];
+  /** 邏輯與數學路線的實戰題 */
+  formulaExercises?: FormulaExercise[];
 }
 
 export interface ReviewState {

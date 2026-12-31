@@ -30,6 +30,8 @@ jobs:
       - run: npm run build
       - name: 可及性檢查（axe，使用 runner 內建的 Chrome）
         run: npm run test:a11y
+      - name: 離線與更新檢查
+        run: npm run test:offline
 
   deploy-pages:
     name: 部署 GitHub Pages

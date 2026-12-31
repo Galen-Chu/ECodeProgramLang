@@ -1,5 +1,11 @@
 import { use, useEffect, useState } from 'react';
-import type { LineContent, ReadingPattern, SymbolItem } from '../types/learning';
+import type {
+  CodeExercise,
+  FormulaExercise,
+  LineContent,
+  ReadingPattern,
+  SymbolItem,
+} from '../types/learning';
 import { LINES } from './lines';
 import { SYMBOL_INDEX } from './symbolIndex';
 
@@ -7,6 +13,8 @@ import { SYMBOL_INDEX } from './symbolIndex';
 export interface Curriculum {
   symbols: SymbolItem[];
   patterns: ReadingPattern[];
+  codeExercises: CodeExercise[];
+  formulaExercises: FormulaExercise[];
   symbolMap: Record<string, SymbolItem | undefined>;
 }
 
@@ -38,6 +46,8 @@ export function loadCurriculum(lineIds: readonly string[]): Promise<Curriculum> 
     return {
       symbols,
       patterns: contents.flatMap((c) => c.patterns),
+      codeExercises: contents.flatMap((c) => c.codeExercises ?? []),
+      formulaExercises: contents.flatMap((c) => c.formulaExercises ?? []),
       symbolMap: Object.fromEntries(symbols.map((s) => [s.id, s])),
     };
   });

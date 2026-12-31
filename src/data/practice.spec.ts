@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { SYMBOL_MAP } from './all';
+import {
+  CODE_EXERCISES,
+  FORMULA_EXERCISES,
+  MARKUP_EXERCISES,
+  NOTATION_EXERCISES,
+  SYMBOL_MAP,
+} from './all';
 import { COMPARISON_CONCEPTS, COMPARISON_LANGUAGES } from './codeComparison';
-import { BLANK, CODE_EXERCISES } from './codeExercises';
-import { NOTATION_EXERCISES } from './notationExercises';
-import { MARKUP_EXERCISES } from './markupExercises';
 import katex from 'katex';
-import { FORMULA_EXERCISES } from './formulaExercises';
 import { LEARNING_TRACKS, LINE_PREREQUISITES } from './learningTracks';
 import { LINE_MAP, LINES } from './lines';
+import { BLANK } from '../types/learning';
 
 describe('程式實戰題', () => {
   it('每題對應到程式語言路線的符號，且同一符號只出一題', () => {

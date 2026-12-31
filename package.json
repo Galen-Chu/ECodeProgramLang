@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "gen:index": "node scripts/gen-symbol-index.mjs",
-    "test:a11y": "node scripts/a11y.mjs"
+    "test:a11y": "node scripts/a11y.mjs",
+    "test:offline": "node scripts/offline.mjs"
   },
   "dependencies": {
     "katex": "^0.19.1",

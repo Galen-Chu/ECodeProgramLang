@@ -8,14 +8,13 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import { BLANK, CODE_EXERCISES, type CodeExercise } from '../data/codeExercises';
-import { NOTATION_EXERCISES } from '../data/notationExercises';
-import { MARKUP_EXERCISES } from '../data/markupExercises';
-import { FORMULA_EXERCISES, type FormulaExercise } from '../data/formulaExercises';
 import { linesOfSymbols, useCurriculum } from '../data';
 import {
+  BLANK,
   LEVEL_META,
+  type CodeExercise,
   type DifficultyLevel,
+  type FormulaExercise,
   type LineConfig,
   type PlatformId,
   type SymbolItem,
@@ -268,15 +267,7 @@ export function QuizView({
   const isNotation = line.platformId === 'semiformal';
   const practice = PRACTICE_COPY[line.platformId] ?? CODE_COPY;
 
-  const codeExercises = useMemo(() => {
-    const ids = new Set(symbols.map((s) => s.id));
-    return [...CODE_EXERCISES, ...MARKUP_EXERCISES, ...NOTATION_EXERCISES].filter((e) => ids.has(e.symbolId));
-  }, [symbols]);
-
-  const formulaExercises = useMemo(() => {
-    const ids = new Set(symbols.map((s) => s.id));
-    return FORMULA_EXERCISES.filter((e) => ids.has(e.symbolId));
-  }, [symbols]);
+  const { codeExercises, formulaExercises } = useCurriculum([line.id]);
 
   const beginQuestions = (mode: QuizMode, qs: QuizQuestion[]) => {
     setQuizMode(mode);
