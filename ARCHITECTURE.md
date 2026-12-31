@@ -26,7 +26,7 @@ Every platform is ordered chronologically so learners absorb **why** a symbol wa
 ```text
 App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbol modal)
  ├── StationHub.tsx          — Platform/line directory, global symbol search, broadcast ticker
- ├── LearningTracksView.tsx  — 11 curated tracks (data: src/data/learningTracks.ts)
+ ├── LearningTracksView.tsx  — 17 curated tracks (data: src/data/learningTracks.ts)
  ├── LanguageAtlasView.tsx   — Spectrum guide, 1936–1987 EvolutionTreePanel, Platform 4 inventory
  ├── LabsHubView.tsx         — TruthTableLab, RegexTesterLab, ConfusableDuelLab, TypingLab
  ├── ProgressView.tsx        — XP, level titles, streaks, badges, Mistake Monster pool
@@ -42,7 +42,7 @@ App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbo
 
 ### Curriculum Loading
 
-The hub loads only `lines.ts` and the generated `symbolIndex.ts` (ids and levels, enough for progress bars). Course content lives in `src/data/content/<platformId>/<lineId>.ts` and is code-split per platform: a classroom loads its own platform, the quiz adds platforms referenced by `confusables`, and global search loads everything on first focus.
+The hub loads only `lines.ts` and the generated `symbolIndex.ts` (ids and levels, enough for progress bars). Course content lives in `src/data/content/<platformId>/<lineId>.ts` and is code-split per line: a classroom loads its own line, the quiz adds lines referenced by `confusables`, and global search loads everything on first focus.
 
 ### Three-Engine Symbol Rendering (`src/components/SymbolDisplay.tsx`)
 1. **SVG Mode (`svgKey`)**: Custom crisp vector graphics (`LabanSvgGlyph.tsx`) for multi-dimensional notations like Labanotation.
@@ -52,3 +52,5 @@ The hub loads only `lines.ts` and the generated `symbolIndex.ts` (ids and levels
 ## 4. State Persistence
 
 `src/hooks/useProgress.ts` persists `UserProgress` under `localStorage["symboline_progress_v1"]`, tracking per-symbol 3-dot practice counts, mastered IDs, manual memorized flags, read reading-patterns, Mistake Monster IDs, XP, quiz totals, daily activity streaks, and a lightweight SM-2-style review schedule (`review`: correct answers double the interval up to 64 days, wrong answers reset to 0 / due today). `getDueReviewIds()` powers the "今日複習" (due-today review) panel on the Station Hub.
+
+Every change starts from the latest stored value rather than React state, so several open tabs never overwrite each other; a `storage` listener keeps the other tabs' screens in sync. The day rollover (streak) runs on every change and whenever the page regains focus. Un-marking "memorized" or "read" takes back the XP it gave.

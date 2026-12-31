@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![線上版](https://img.shields.io/badge/線上版-GitHub%20Pages-10b981.svg)](https://galen-chu.github.io/ECodeProgramLang/)
 
-一款受到 [史貝爾的學習天地 (jh-learn.web.app)](https://jh-learn.web.app/) 啟發的**形式與半形式語言分級互動學習 Web App**。以「鐵道車站與演化譜系」為主軸，系統化整理**哲學邏輯、數學語言、程式語言（六大演化系統）、標記／樣式／查詢／定址語法、半形式領域記譜（五線譜・化學・棋譜・IPA・拉邦舞譜），以及人工自然語言（世界語・邏輯語・道本語）**。
+一款受到 [史貝爾的學習天地 (jh-learn.web.app)](https://jh-learn.web.app/) 啟發的**形式與半形式語言分級互動學習 Web App**。以「鐵道車站與演化譜系」為主軸，系統化整理**哲學邏輯、數學語言、程式語言（七大演化系統）、標記／樣式／查詢／定址語法、半形式領域記譜（五線譜・化學・棋譜・IPA・拉邦舞譜），以及人工自然語言（世界語・邏輯語・道本語）**。
 
 ---
 

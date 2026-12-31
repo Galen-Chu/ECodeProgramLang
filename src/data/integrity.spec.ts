@@ -4,8 +4,10 @@ import katex from 'katex';
 import { ALL_SYMBOLS, READING_PATTERNS, SYMBOL_MAP } from './all';
 import { LINE_CONTENTS as programming } from './content/programming';
 import { ALL_LINE_IDS, getLineSymbolRefs, loadCurriculum, linesOfSymbols, TOTAL_SYMBOLS } from './curriculum';
+import { LEARNING_TRACKS } from './learningTracks';
 import { LINE_HISTORY } from './lineage';
 import { LINE_MAP, LINES } from './lines';
+import { PROG_SYSTEMS } from './progSystems';
 
 // 文件宣稱的課程規模——內容異動時請同步更新 README／CLAUDE.md 與此處數字（本測試即防漂移守門員）
 const DOC_TOTAL_SYMBOLS = 762;
@@ -192,6 +194,14 @@ describe('內容顯示', () => {
 });
 
 describe('文件數字同步', () => {
+  it('學習路徑與演化系統的數量和文件一致', () => {
+    const readme = readFileSync('README.md', 'utf8');
+    const architecture = readFileSync('ARCHITECTURE.md', 'utf8');
+    expect(architecture).toContain(`${LEARNING_TRACKS.length} curated tracks`);
+    expect(PROG_SYSTEMS).toHaveLength(7);
+    expect(readme).toContain('程式語言（七大演化系統）');
+  });
+
   it('README.md 與 CLAUDE.md 宣稱的規模與資料一致', () => {
     const readme = readFileSync('README.md', 'utf8');
     const claude = readFileSync('CLAUDE.md', 'utf8');

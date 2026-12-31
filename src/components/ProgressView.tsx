@@ -15,7 +15,7 @@ import {
   linesOfSymbols,
   useBackgroundCurriculum,
 } from '../data';
-import { getLevelInfo } from '../hooks/useProgress';
+import { getLevelInfo, getTodayStr } from '../hooks/useProgress';
 import type { SymbolItem, UserProgress } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { SymbolDisplay } from './SymbolDisplay';
@@ -58,7 +58,7 @@ export function ProgressView({
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `symboline-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    anchor.download = `symboline-progress-${getTodayStr()}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
   };
@@ -94,7 +94,7 @@ export function ProgressView({
       quizzesCompleted: parsed.quizzesCompleted ?? 0,
       perfectQuizzes: parsed.perfectQuizzes ?? 0,
       streakDays: parsed.streakDays ?? 1,
-      lastActiveDate: parsed.lastActiveDate ?? new Date().toISOString().slice(0, 10),
+      lastActiveDate: parsed.lastActiveDate ?? getTodayStr(),
       review: parsed.review ?? {},
     });
   };
