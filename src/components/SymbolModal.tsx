@@ -71,7 +71,7 @@ export function SymbolModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-xs sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-xs sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`${symbol.nameZh}（${symbol.symbol}）符號詳解`}

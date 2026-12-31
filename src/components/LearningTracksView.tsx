@@ -58,8 +58,8 @@ export function LearningTracksView({
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 pt-6 sm:px-6">
         {/* Hero */}
-        <section className="rounded-3xl bg-slate-900 p-6 text-white shadow-md sm:p-7">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-emerald-200">
+        <section className="rounded-3xl bg-panel p-6 text-white shadow-md sm:p-7">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-glow/10 px-3 py-1 text-xs font-bold text-emerald-200">
             <Target className="h-3.5 w-3.5" />
             {LINES.length} 條路線不知道從哪裡開始？依目標挑選你的專屬修課路線！
           </div>

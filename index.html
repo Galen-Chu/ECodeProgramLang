@@ -8,6 +8,18 @@
       name="description"
       content="SymboLine 符號車站：以鐵道演化譜系串起哲學邏輯、數學、程式語言、標記語法、半形式記譜（五線譜、化學、盲文、摩斯電碼、鐵路號誌、棋譜、IPA、拉邦舞譜、簡譜、象棋）與人工自然語言（世界語、邏輯語、道本語）的分級互動學習站，762 個核心符號＋句型拆解＋測驗與實驗室。"
     />
+    <script>
+      // 畫面出現前先套用外觀，避免深色模式閃一下白底（規則同 src/utils/theme.ts）
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('symboline_theme');
+        } catch (e) {}
+        var dark =
+          saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <meta name="theme-color" content="#0f172a" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />

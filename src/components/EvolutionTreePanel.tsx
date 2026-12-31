@@ -72,7 +72,7 @@ export function EvolutionTreePanel({ onSelectLine }: EvolutionTreePanelProps) {
                   </span>
                   <span
                     className={`mt-1 line-clamp-2 max-w-28 text-xs font-bold transition ${
-                      active ? 'text-slate-950' : 'text-slate-700 group-hover:text-slate-950'
+                      active ? 'text-slate-900' : 'text-slate-700 group-hover:text-slate-900'
                     }`}
                   >
                     {anc.name}

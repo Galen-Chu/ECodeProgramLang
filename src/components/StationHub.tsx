@@ -39,6 +39,7 @@ import {
 import { ACCENT_STYLES } from '../utils/accent';
 import type { AtlasTab } from './LanguageAtlasView';
 import type { LabTabId } from './LabsHubView';
+import { ThemeToggle } from './ThemeToggle';
 import { SymbolDisplay } from './SymbolDisplay';
 
 interface StationHubProps {
@@ -129,7 +130,7 @@ function LineCard({
                   </span>
                 )}
               </div>
-              <h3 className="mt-0.5 text-base font-extrabold text-slate-900 group-hover:text-slate-950">
+              <h3 className="mt-0.5 text-base font-extrabold text-slate-900">
                 {line.name}
               </h3>
             </div>
@@ -282,6 +283,7 @@ export function StationHub({
               <Flame className="h-3.5 w-3.5 text-amber-500" />
               {progress.streakDays} 天
             </div>
+            <ThemeToggle />
             <button
               type="button"
               onClick={onOpenTracks}
@@ -368,13 +370,13 @@ export function StationHub({
         )}
 
         {/* Hero Banner + Global Symbol Search */}
-        <section className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-8 text-white shadow-lg sm:px-8">
+        <section className="relative overflow-hidden rounded-3xl bg-panel px-6 py-8 text-white shadow-lg sm:px-8">
           <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" />
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200 ring-1 ring-white/15">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-glow/10 px-3 py-1 text-xs font-semibold text-indigo-200 ring-1 ring-glow/15">
                 <Sparkles className="h-3.5 w-3.5" />
                 {PLATFORMS.length} 大月台・{LINES.length} 條路線・{TOTAL_SYMBOLS} 個核心符號（L1 入門 → L3 專業）
               </div>
@@ -387,7 +389,7 @@ export function StationHub({
 
               {/* Global Search */}
               <div className="relative pt-1">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   value={globalQuery}
@@ -397,7 +399,7 @@ export function StationHub({
                     setGlobalQuery(e.target.value);
                   }}
                   placeholder="全站即時查符號：試試輸入 ∀、⊢、∈、\nabla、:=、?.、>>= 或「借用」..."
-                  className="w-full rounded-2xl border border-white/15 bg-white/10 py-3 pr-4 pl-10 text-sm text-white placeholder-slate-400 backdrop-blur-sm outline-none transition focus:border-indigo-400 focus:bg-white/15"
+                  className="w-full rounded-2xl border border-glow/15 bg-glow/10 py-3 pr-4 pl-10 text-sm text-white placeholder-slate-400 backdrop-blur-sm outline-none transition focus:border-indigo-400 focus:bg-glow/15"
                 />
 
                 {globalQuery.trim() && !searchCurriculum && (
@@ -454,7 +456,7 @@ export function StationHub({
             </div>
 
             {/* Quick Progress Card */}
-            <div className="grid shrink-0 grid-cols-3 gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 lg:w-72 lg:grid-cols-1">
+            <div className="grid shrink-0 grid-cols-3 gap-3 rounded-2xl bg-glow/10 p-4 ring-1 ring-glow/15 lg:w-72 lg:grid-cols-1">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-300">目前稱號</span>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-300">
@@ -789,7 +791,7 @@ export function StationHub({
         role="region"
         aria-label="車站廣播"
         tabIndex={0}
-        className="fixed right-0 bottom-0 left-0 z-20 overflow-hidden border-t border-slate-200 motion-reduce:overflow-x-auto bg-slate-900 py-2 text-xs font-medium text-slate-200"
+        className="fixed right-0 bottom-0 left-0 z-20 overflow-hidden border-t border-slate-200 motion-reduce:overflow-x-auto bg-panel py-2 text-xs font-medium text-slate-200"
       >
         <div className="animate-marquee">
           {[...BROADCAST_MESSAGES, ...BROADCAST_MESSAGES].map((msg, i) => (
