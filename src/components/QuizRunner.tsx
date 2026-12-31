@@ -375,7 +375,7 @@ export function QuizRunner({
             </p>
             <div className="mt-3 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600">
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
                 {'exercise' in q
                   ? `相關符號：${q.target.symbol}（${q.target.nameZh}）`
                   : `讀法：${q.target.spokenZh} (${q.target.spokenEn})`}
@@ -384,7 +384,7 @@ export function QuizRunner({
                 type="button"
                 ref={nextRef}
                 onClick={quiz.next}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold ${accent.solidBg}`}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap ${accent.solidBg}`}
               >
                 {index + 1 >= questions.length ? '查看結算' : '下一題'}
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -83,14 +83,14 @@ it('README 與 CLAUDE.md 的題數與資料一致', () => {
 });
 
 describe('演算實戰題', () => {
-  it('每題對應到邏輯或數學路線的符號，同一符號只出一題，每條路線至少四題', () => {
+  it('邏輯與數學路線的每個符號恰好一題', () => {
     const ids = FORMULA_EXERCISES.map((e) => e.symbolId);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(SYMBOL_MAP[id], id).toBeDefined();
-    const lineOf = ids.map((id) => SYMBOL_MAP[id]!.lineId);
-    const lines = LINES.filter((l) => l.platformId === 'logic' || l.platformId === 'math').map((l) => l.id);
-    expect(new Set(lineOf)).toEqual(new Set(lines));
-    for (const id of lines) expect(lineOf.filter((l) => l === id).length, id).toBeGreaterThanOrEqual(4);
+    const lines = new Set(
+      LINES.filter((l) => l.platformId === 'logic' || l.platformId === 'math').map((l) => l.id),
+    );
+    const symbolIds = Object.values(SYMBOL_MAP).flatMap((s) => (s && lines.has(s.lineId) ? [s.id] : []));
+    expect([...ids].sort()).toEqual(symbolIds.sort());
   });
 
   it('選項互不相同、填空題恰有一個空格，且題目、選項與填入後的式子都能顯示', () => {
