@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告變數 $user，並在雙引號字串裡直接內嵌展開其值。',
       },
+      confusables: [
+        { symbol: '$VAR', targetId: 'shell-cmd-sub', diff: 'Shell 只在讀取時加 $，賦值時不加；PHP 兩種情況都要加。' },
+        { symbol: '$1', targetId: 'sql-placeholder', diff: 'SQL 的 $1 是參數的位置，不是變數名。' },
+      ],
     },
     {
       id: 'php-dot-concat',
@@ -68,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '以 PHP 8 空安全箭頭逐層取值，任一層為 null 時由 ?? 補上預設字串。',
       },
+      confusables: [
+        { symbol: '=>', targetId: 'php-array-arrow', diff: '-> 取物件的成員，=> 連接鍵和值。' },
+        { symbol: '.', targetId: 'php-dot-concat', diff: 'PHP 的點是字串相接，不能用來取成員。' },
+      ],
     },
     {
       id: 'php-array-arrow',
@@ -89,6 +97,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '建立關聯陣列，並以短箭頭函式將陣列元素各自乘以 2。',
       },
+      confusables: [
+        { symbol: '->', targetId: 'php-obj-arrow', diff: '細箭頭 -> 用在物件，胖箭頭 => 用在陣列、match 和短函式。' },
+        { symbol: 'fn 與 function', targetId: 'typescript-arrow', diff: 'TypeScript 的 => 可以接多行大括號；PHP 的 fn 只能寫一個運算式。' },
+      ],
     },
     {
       id: 'php-strict-eq',
@@ -133,6 +145,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用雙冒號 :: 呼叫 User 類別靜態方法啟動查詢，再以 -> 串接實體方法取出首筆。',
       },
+      confusables: [
+        { symbol: '->', targetId: 'php-obj-arrow', diff: ':: 前面是類別，-> 前面是物件。' },
+        { symbol: '::', targetId: 'cpp-scope', diff: 'C++ 的 :: 也用於命名空間；PHP 的命名空間用反斜線 \\。' },
+      ],
     },
     {
       id: 'php-null-spaceship',
@@ -154,6 +170,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '安全取得分頁參數預設為 1；用太空船運算子依分數升冪排序。',
       },
+      confusables: [
+        { symbol: '?:', targetId: 'prog-universal-ternary', diff: 'PHP 可以省略中間寫成 ?:，遇到 0、空字串也會換成備用值；?? 只在 null 或未定義時才換。' },
+        { symbol: '<>', targetId: 'sql-neq', diff: '<> 是不等於，<=> 是比大小，回傳 -1、0 或 1。' },
+      ],
     },
     {
       id: 'php-match',

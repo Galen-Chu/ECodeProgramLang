@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '依序走訪 1 到 5（包含 5）並列印。',
       },
+      confusables: [
+        { symbol: '..', targetId: 'lua-concat', diff: 'Lua 的兩個點是字串相接。' },
+        { symbol: '...', targetId: 'swift-range', diff: 'Swift 的三個點包含終點，相當於 Rust 的 ..=。' },
+      ],
     },
     {
       id: 'rust-macro',
@@ -68,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '透過 vec! 巨集建立動態陣列，並用 println! 巨集格式化輸出。',
       },
+      confusables: [
+        { symbol: '!x', targetId: 'fol-neg', diff: '! 在名稱後面是巨集，在值前面是邏輯非。' },
+        { symbol: 'save!', targetId: 'ruby-pred-bang', diff: 'Ruby 的 ! 只是名稱的一部分，執行方式和一般方法相同。' },
+      ],
     },
     {
       id: 'rust-let-mut',
@@ -279,6 +287,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '回傳值的生命週期綁定到輸入參數 x 的生命週期 \'a。',
       },
+      confusables: [
+        { symbol: '\'a\'', targetId: 'vhdl-literal', diff: '\'a 只有前面一個引號，是生命週期；\'a\' 前後都有，是字元。' },
+        { symbol: '\'a -> \'b', targetId: 'ocaml-fsharp-poly-tick', diff: 'OCaml 的 \'a 是任意型別，Rust 的 \'a 是存活範圍。' },
+      ],
     },
     {
       id: 'rust-turbofish',
@@ -300,6 +312,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '明確指定要把字串 "42" 解析成 i32 整數型別。',
       },
+      confusables: [
+        { symbol: '<T>', targetId: 'prog-universal-generics', diff: '型別裡直接寫 Vec<i32>；運算式裡要多寫 ::，否則 < 會被當成小於。' },
+        { symbol: '::', targetId: 'cpp-scope', diff: '後面接名稱是路徑，後面接 <…> 是指定型別。' },
+      ],
     },
     {
       id: 'rust-box-dyn',

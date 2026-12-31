@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告 parsePort 函式，可能回傳 16 位元無號整數 u16 或自動推斷的錯誤集合。',
       },
+      confusables: [
+        { symbol: 'name!(...)', targetId: 'rust-macro', diff: 'Rust 的 ! 在名稱後面，是巨集；Zig 的 ! 在型別前面，是「可能出錯」。' },
+        { symbol: '?T', targetId: 'zig-opt-orelse', diff: '!T 失敗時說明原因，?T 只說有沒有值。' },
+      ],
     },
     {
       id: 'zig-try-catch',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行解析失敗改用預設 8080；第二行轉換失敗則由 try 立刻回傳錯誤。',
       },
+      confusables: [
+        { symbol: '?', targetId: 'rust-try', diff: 'Zig 的 try 寫在前面，作用和 Rust 寫在後面的 ? 相同。' },
+        { symbol: 'orelse', targetId: 'zig-opt-orelse', diff: 'catch 處理錯誤，orelse 處理沒有值。' },
+      ],
     },
     {
       id: 'zig-opt-orelse',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告可能為空的位元組切片，若為 null 則透過 orelse 取用 "guest"。',
       },
+      confusables: [
+        { symbol: 'T?', targetId: 'swift-optional', diff: 'Swift 和 Kotlin 的問號在後面，Zig 在前面。' },
+        { symbol: '?', targetId: 'rust-try', diff: 'Rust 的 ? 是傳遞錯誤，Zig 的 ? 是「可能沒有值」。' },
+      ],
     },
     {
       id: 'zig-const-var',
@@ -133,6 +145,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '透過 .{...} 初始化 Point 結構體，並以匿名元組傳入格式化輸出。',
       },
+      confusables: [
+        { symbol: '.tag', targetId: 'swift-enum', diff: 'Swift 也能只寫 .north，由型別推出是哪個列舉。' },
+        { symbol: '{1, 2}', targetId: 'wolfram-list', diff: 'Zig 省略型別名稱時要寫成 .{ }；單獨的大括號是程式區塊。' },
+      ],
     },
     {
       id: 'zig-comptime',
@@ -154,6 +170,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 comptime 接收型別 T 當普通參數，零額外語法就寫出泛型 max 函式！',
       },
+      confusables: [
+        { symbol: '@', targetId: 'python-decorator', diff: 'Zig 的 @ 開頭是內建函式，不是裝飾器。' },
+        { symbol: '<T>', targetId: 'prog-universal-generics', diff: '其他語言另外用角括號寫型別；Zig 把型別當成一般參數。' },
+      ],
     },
     {
       id: 'zig-defer',
@@ -246,6 +266,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '明確區分指向單一 u32 的指標與攜帶長度的唯讀位元組切片。',
       },
+      confusables: [
+        { symbol: '*p', targetId: 'cpp-deref', diff: 'C 用 *p 取值；Zig 的 * 只寫在型別裡，取值要寫 p.*。' },
+        { symbol: '[]T', targetId: 'go-slice', diff: '兩者都記錄位置和長度；Go 的切片還能用 append 變長，Zig 的長度固定。' },
+      ],
     },
     {
       id: 'zig-allocator',

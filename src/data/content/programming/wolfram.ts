@@ -22,6 +22,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '整串自動加一（串列性運算）；大括號的完整形式就是 List[...]。',
       },
+      confusables: [
+        { symbol: 'list[[2]]', targetId: 'wolfram-part', diff: '大括號建立串列，雙方括號取出其中一項。' },
+        { symbol: '{1, 2, 2}', targetId: 'set-theory-in', diff: '數學的大括號是集合，不分順序、不重複；Wolfram 的有順序，也可以重複。' },
+      ],
     },
     {
       id: 'wolfram-call',
@@ -115,6 +119,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: 'Python', syntax: 'lambda x: x**2', note: 'lambda 對應 & 純函數、參數名對應 #。' },
       ],
+      confusables: [
+        { symbol: '&x', targetId: 'cpp-addr', diff: 'C++ 的 & 在變數前面；Wolfram 的 & 在最後面，表示「以上是一個函式」。' },
+        { symbol: '&1', targetId: 'erlang-elixir-capture-actor', diff: 'Elixir 用 &1 代表第一個參數、& 放前面；Wolfram 用 #1、& 放後面。' },
+      ],
     },
     {
       id: 'wolfram-map-apply',
@@ -135,6 +143,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '換頭套 Plus 即求和；斜線小老鼠逐元素映射。',
       },
+      confusables: [
+        { symbol: '@', targetId: 'wolfram-sugar', diff: 'f @ x 只是 f[x]；/@ 對每個元素各做一次，@@ 把所有元素當成參數一次傳入。' },
+        { symbol: '¨', targetId: 'apl-each', diff: 'APL 的 ¨ 和 /@ 都是逐個處理；/@ 的函式在左邊。' },
+      ],
     },
     {
       id: 'wolfram-rule',
@@ -156,6 +168,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '代入 x=1、y=2 得 3；解方程直接回傳可代入的規則。',
       },
+      confusables: [
+        { symbol: '->', targetId: 'haskell-fn-arrow', diff: 'Haskell 的 -> 連接參數和結果；Wolfram 的 -> 是「換成」。' },
+        { symbol: '=', targetId: 'wolfram-setdelay', diff: 'x = 3 從此改變 x；/. x -> 3 只影響這一個式子。' },
+      ],
     },
     {
       id: 'wolfram-setdelay',
@@ -176,6 +192,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '等號立即算、冒號等號延遲算——求值策略一線之隔。',
       },
+      confusables: [
+        { symbol: ':=', targetId: 'go-short-decl', diff: 'Go 的 := 立刻計算並宣告變數；Wolfram 的 := 等到使用時才計算。' },
+        { symbol: '==', targetId: 'wolfram-equal', diff: '= 是指定，== 是方程式或比較，=== 檢查是否完全相同。' },
+      ],
     },
     {
       id: 'wolfram-pattern',
@@ -244,6 +264,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '三種寫法同值——挑你讀起來最順的方向。',
       },
+      confusables: [
+        { symbol: '//', targetId: 'python-floor-div', diff: 'Python 的 // 是整數除法，C 的 // 是註解；Wolfram 的是「把左邊交給右邊的函式」。' },
+        { symbol: '/@', targetId: 'wolfram-map-apply', diff: '多一條斜線就變成對每個元素各做一次。' },
+      ],
     },
     {
       id: 'wolfram-module',

@@ -190,6 +190,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將字串 \'42\' 轉為整數，並把時間戳 created_at 截斷轉成日期型別。',
       },
+      confusables: [
+        { symbol: '::', targetId: 'cpp-scope', diff: 'C++ 的 :: 是存取範圍內的名稱，PostgreSQL 的是轉換型別。' },
+        { symbol: '::', targetId: 'haskell-type-sig', diff: 'Haskell 的 :: 只是標明型別，不會轉換值。' },
+      ],
     },
     {
       id: 'sql-group-by',
@@ -213,6 +217,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: 'Python（pandas）', syntax: 'df.groupby("user_id")["amount"].sum()' },
         { lang: 'R（dplyr）', syntax: 'orders |> group_by(user_id) |> summarise(total = sum(amount))' },
+      ],
+      confusables: [
+        { symbol: 'PARTITION BY', targetId: 'sql-window', diff: 'GROUP BY 每組只剩一列；PARTITION BY 保留每一列，只是分組計算。' },
+        { symbol: 'COUNT(*)', targetId: 'sql-star', diff: 'COUNT(*) 算組內的列數；COUNT(欄位) 不算 NULL。' },
       ],
     },
     {
@@ -304,6 +312,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先從 JSON 欄位 payload 取出 user 物件，再以純文字取出其中的 name。',
       },
+      confusables: [
+        { symbol: '->', targetId: 'cpp-member-arrow', diff: 'C++ 的 -> 透過指標取成員；SQL 的 -> 從 JSON 取一個鍵。' },
+        { symbol: '->>', targetId: 'shell-redirect', diff: '兩個大於表示「取成文字」，不是附加到檔案。' },
+      ],
     },
     {
       id: 'sql-window',

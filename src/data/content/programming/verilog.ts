@@ -50,6 +50,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告 8 位元遮罩為十六進位 F0；宣告 4 位元訊號高兩位為 10、低兩位為高阻抗 z。',
       },
+      confusables: [
+        { symbol: '\'1\'', targetId: 'vhdl-literal', diff: 'VHDL 用單引號包一個位元、雙引號包多個；Verilog 的單引號夾在位寬和進制之間。' },
+        { symbol: '0xF0', targetId: 'assembly-hex-mmio', diff: 'C 的 0xF0 沒有寫明位寬；8\'hF0 明確是 8 條線。' },
+      ],
     },
     {
       id: 'verilog-posedge',
@@ -71,6 +75,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '建立含非同步低電位重置的 D 型正反器：重置時歸零，否則於時脈正緣鎖存輸入 d。',
       },
+      confusables: [
+        { symbol: '@', targetId: 'python-decorator', diff: 'Python 的 @ 附加在函式上；Verilog 的 @ 是「等到這件事發生」。' },
+        { symbol: '#10', targetId: 'verilog-delay', diff: '# 等一段時間，只用於模擬；@ 等一個事件。' },
+      ],
     },
     {
       id: 'verilog-blocking',
@@ -236,6 +244,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '檢查訊號是否精確處於高阻抗浮接態；下方將 bus 所有位元縮減做 AND 檢查是否全 1。',
       },
+      confusables: [
+        { symbol: '==', targetId: 'prog-universal-eq', diff: 'Verilog 的 == 遇到 X 或 Z 時，結果可能是 X；=== 一定得到 0 或 1。' },
+        { symbol: '===', targetId: 'typescript-strict-eq', diff: 'JavaScript 的 === 是不轉換型別；Verilog 的 === 是連 X、Z 都要相同。' },
+      ],
     },
     {
       id: 'verilog-generate',

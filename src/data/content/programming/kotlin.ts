@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從 1 到 10 篩選出偶數，再把每個元素 it 各自平方。',
       },
+      confusables: [
+        { symbol: '$0', targetId: 'swift-shorthand', diff: 'it 只代表唯一的參數；Swift 還有 $1、$2。' },
+        { symbol: '..<', targetId: 'swift-range', diff: 'Kotlin 與 Swift 的 ..< 都不含終點；含終點時 Kotlin 寫 ..，Swift 寫 ...。' },
+      ],
     },
     {
       id: 'kotlin-val-var',
@@ -115,6 +119,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '嘗試安全把 raw 轉成 Int，若型別不合則回傳預設值 -1。',
       },
+      confusables: [
+        { symbol: 'x as T', targetId: 'typescript-as-const', diff: 'TypeScript 的 as 不檢查；Kotlin 的 as 會檢查，失敗就丟例外，as? 則給 null。' },
+        { symbol: '?:', targetId: 'kotlin-elvis', diff: '!! 遇到 null 就丟例外，?: 會改用備用值。' },
+      ],
     },
     {
       id: 'kotlin-scope-let',
@@ -136,6 +144,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '只在 email 非空時寄出歡迎信；下方用 apply 區塊就地初始化 Config 屬性。',
       },
+      confusables: [
+        { symbol: 'let x = 1', targetId: 'swift-let-var', diff: 'Swift 和 Rust 的 let 宣告變數；Kotlin 的 let 是函式。' },
+        { symbol: 'it 與 this', targetId: 'kotlin-it-range', diff: 'let 用 it 指物件，回傳最後一行；apply 用 this，回傳物件本身。' },
+      ],
     },
     {
       id: 'kotlin-member-ref',
@@ -157,6 +169,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用雙冒號參考直接篩選啟用中用戶並抽出每個人的 name 屬性。',
       },
+      confusables: [
+        { symbol: 'Class::method', targetId: 'java-csharp-method-ref', diff: 'Java 的 :: 只能指向方法和建構子，Kotlin 還能指向屬性。' },
+        { symbol: 'std::', targetId: 'cpp-scope', diff: 'C++ 的 :: 是存取裡面的名稱；Kotlin 的 :: 是把函式當成值。' },
+      ],
     },
     {
       id: 'kotlin-destruct-when',
@@ -178,6 +194,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '解構取得 code 與 name；用 when 區間分支搭配箭頭 -> 計算等第。',
       },
+      confusables: [
+        { symbol: 'switch', targetId: 'java-csharp-switch-expr', diff: '新式 Java 的 switch 也能當運算式；舊式的 case: 會繼續往下執行，when 不會。' },
+        { symbol: '->', targetId: 'kotlin-it-range', diff: 'when 裡的 -> 接結果；Lambda 裡的 -> 前面是參數。' },
+      ],
     },
     {
       id: 'kotlin-data-class',

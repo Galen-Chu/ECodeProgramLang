@@ -47,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行建立並覆寫 run.log；第二行將 "Done" 附加在檔案末尾。',
       },
+      confusables: [
+        { symbol: '|', targetId: 'shell-pipe', diff: '> 寫進檔案，| 交給下一個程式。' },
+        { symbol: '>>', targetId: 'prog-universal-shift', diff: '程式語言的 >> 是右移；Shell 的 >> 是附加到檔尾。' },
+      ],
     },
     {
       id: 'shell-chain',
@@ -68,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '測試通過才執行建置；若任一步失敗就印出「建置中止」。',
       },
+      confusables: [
+        { symbol: '|', targetId: 'shell-pipe', diff: '|| 是「失敗才執行」，| 是「把輸出傳過去」。' },
+        { symbol: '&&', targetId: 'prog-universal-and', diff: '規則相通：左邊失敗就不執行右邊；但 Shell 以 0 為成功，和多數語言以 0 為假相反。' },
+      ],
     },
     {
       id: 'shell-shebang',
@@ -158,6 +166,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將建置的正常輸出與所有錯誤訊息全部合併寫入 build.log。',
       },
+      confusables: [
+        { symbol: '2>1', targetId: 'shell-redirect', diff: '少了 & 就會寫進名叫 1 的檔案。' },
+        { symbol: 'cmd &', targetId: 'shell-bg', diff: '2>&1 的 & 表示後面是編號；放在指令最後的 & 是背景執行。' },
+      ],
     },
     {
       id: 'shell-cmd-sub',
@@ -179,6 +191,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先執行 date 指令取得今日日期，連同環境變數 USER 一起嵌入字串印出。',
       },
+      confusables: [
+        { symbol: '<(cmd)', targetId: 'shell-process-sub', diff: '$(…) 換成輸出的文字，<(…) 換成一個可以讀的檔名。' },
+        { symbol: '${VAR}', targetId: 'shell-param-default', diff: '大括號取變數，圓括號執行指令。' },
+      ],
     },
     {
       id: 'shell-bg',
@@ -200,6 +216,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在背景啟動簡易本機伺服器，同時可繼續在同一個終端機下其他指令。',
       },
+      confusables: [
+        { symbol: '&&', targetId: 'shell-chain', diff: '一個 & 是不等它做完，兩個 & 是等它成功再做下一個。' },
+        { symbol: '&x', targetId: 'cpp-addr', diff: 'C++ 的 & 放在變數前面，是取位址。' },
+      ],
     },
     {
       id: 'shell-status',

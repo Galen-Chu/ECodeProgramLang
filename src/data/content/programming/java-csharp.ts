@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '標示覆寫父類方法（Java），或將方法標記為 HTTP GET 路由（C#）。',
       },
+      confusables: [
+        { symbol: '@', targetId: 'python-decorator', diff: 'Python 的 @ 會立刻執行並替換函式；Java 的 @ 只是標記，由編譯器或框架解讀。' },
+        { symbol: '#[...]', targetId: 'rust-derive', diff: 'Rust 的 #[…]、C# 的 […] 和 Java 的 @ 都是附加在程式碼上的標記。' },
+      ],
     },
     {
       id: 'java-csharp-var',
@@ -95,6 +99,10 @@ export const content: LineContent = {
         { lang: 'Go', syntax: 'for _, n := range nums { }' },
         { lang: 'C++', syntax: 'for (int n : nums) { }' },
       ],
+      confusables: [
+        { symbol: 'for (auto& x : xs)', targetId: 'cpp-range-for', diff: 'C++ 可以用 & 直接修改容器內的元素；Java 對 x 重新賦值不影響陣列。' },
+        { symbol: 'in', targetId: 'python-in', diff: 'C# 的 in 只在 foreach 裡分隔變數和集合；Python 的 in 還能判斷是否包含。' },
+      ],
     },
     {
       id: 'java-csharp-null-ops',
@@ -163,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 => 定義唯讀計算屬性 FullName；若 cache 為 null 才載入設定並賦值。',
       },
+      confusables: [
+        { symbol: '=>', targetId: 'java-csharp-lambda', diff: '接在成員名稱後面是「本體只有這一行」，接在參數後面是 Lambda。' },
+        { symbol: '??', targetId: 'java-csharp-null-ops', diff: 'a ?? b 只是取值，a 不變；a ??= b 會把結果存回 a。' },
+      ],
     },
     {
       id: 'java-csharp-record',
@@ -302,6 +314,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '接受任何元素型別為 Number 子類的串列，並安全讀取其中的數值。',
       },
+      confusables: [
+        { symbol: '<T>', targetId: 'prog-universal-generics', diff: '<T> 給型別取名，後面可以再用；? 是不指明的型別，無法再提到它。' },
+        { symbol: '<:', targetId: 'julia-subtype', diff: 'Julia 的 T <: Real 相當於 Java 的 T extends Number 這種上界。' },
+      ],
     },
     {
       id: 'java-csharp-range',

@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '把串列先過濾出偶數，再把每個元素乘以 10（注意 OCaml/F# 串列元素以分號 ; 分隔！）。',
       },
+      confusables: [
+        { symbol: '>>', targetId: 'shell-redirect', diff: 'Shell 的 >> 附加到檔案；F# 的 >> 把兩個函式接成一個（OCaml 沒有這個運算子）。' },
+        { symbol: '|> 與 >>', targetId: 'haskell-compose', diff: '|> 左邊是資料，立刻執行；>> 左邊是函式，得到新函式。' },
+      ],
     },
     {
       id: 'ocaml-fsharp-poly-tick',
@@ -68,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '比對 opt：若有值 Some v 就回傳兩倍，若為 None 則回傳 0。',
       },
+      confusables: [
+        { symbol: 'type t = A | B', targetId: 'ocaml-fsharp-variant', diff: '定義型別時的 | 列出有哪幾種，match 裡的 | 列出每種怎麼處理。' },
+        { symbol: '=>', targetId: 'rust-match', diff: 'Rust 的分支用 =>，OCaml 用 ->。' },
+      ],
     },
     {
       id: 'ocaml-fsharp-let-rec',
@@ -112,6 +120,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '使用浮點乘法 *.，不寫任何型別標註，編譯器自動推斷 area 吃浮點回浮點。',
       },
+      confusables: [
+        { symbol: '.+', targetId: 'julia-broadcast', diff: 'Julia 的點在前面，表示逐元素；OCaml 的點在後面，表示浮點數。' },
+        { symbol: '^', targetId: 'prog-universal-bit-xor', diff: 'OCaml 每個符號只管一種型別：+ 是整數、+. 是浮點數、^ 是字串相接（不是 XOR）。' },
+      ],
     },
     {
       id: 'ocaml-fsharp-ref-mut',
@@ -157,6 +169,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 :: 將 0 前插到分號分隔的整數串列 [1; 2; 3] 前端。',
       },
+      confusables: [
+        { symbol: '::', targetId: 'haskell-type-sig', diff: '剛好相反：Haskell 用 :: 標型別、用 : 接串列；OCaml 用 : 標型別、用 :: 接串列。' },
+        { symbol: '@', targetId: 'python-decorator', diff: ':: 在前面加一個元素；要接兩個串列得用 @。' },
+      ],
     },
     {
       id: 'ocaml-fsharp-variant',

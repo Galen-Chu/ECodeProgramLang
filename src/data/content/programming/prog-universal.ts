@@ -91,6 +91,10 @@ export const content: LineContent = {
         { lang: 'JS / C / Rust', syntax: '-1 % 5 == -1 (餘數)' },
         { lang: '數學記法', syntax: 'a mod n' },
       ],
+      confusables: [
+        { symbol: '//', targetId: 'python-floor-div', diff: '// 是商，% 是餘數：7 // 2 是 3，7 % 2 是 1。' },
+        { symbol: '%', targetId: 'sql-like-wildcards', diff: 'SQL 的 LIKE 裡，% 代表任意長度的文字。' },
+      ],
     },
     {
       id: 'prog-universal-and',
@@ -291,6 +295,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '只擷取緊跟在「元」前面的數字，但結果不包含「元」字本身。',
       },
+      confusables: [
+        { symbol: '?', targetId: 'prog-universal-regex-quant', diff: '單獨的 ? 是「零或一次」；緊接在左括號後的 ?= 是先行斷言。' },
+        { symbol: '^ … $', targetId: 'prog-universal-regex-anchors', diff: '兩者都不消耗字元：錨點檢查頭尾，斷言檢查後面的內容。' },
+      ],
     },
     {
       id: 'prog-universal-generics',
@@ -318,6 +326,10 @@ export const content: LineContent = {
         { lang: 'Python / Go / Scala', syntax: 'list[T]' },
         { lang: 'Haskell', syntax: '[a] 或 Maybe a (空白套用)' },
       ],
+      confusables: [
+        { symbol: 'a < b', targetId: 'cpp-template', diff: '同樣的角括號，接在型別或函式名後面是型別參數，在兩個值之間是比大小。' },
+        { symbol: '[T any]', targetId: 'go-generics', diff: 'Go 和 Python 改用方括號寫型別參數。' },
+      ],
     },
     {
       id: 'prog-universal-pipe',
@@ -344,6 +356,10 @@ export const content: LineContent = {
         { lang: 'Elixir / F# / OCaml', syntax: 'x |> f |> g' },
         { lang: '數學函數合成', syntax: '(g ∘ f)(x) (順序相反)' },
       ],
+      confusables: [
+        { symbol: '|', targetId: 'shell-pipe', diff: 'Shell 的 | 傳的是文字串流，兩邊同時執行；|> 傳的是一個值。' },
+        { symbol: '||', targetId: 'prog-universal-or', diff: '|| 是邏輯「或」，|> 是把值往右傳。' },
+      ],
     },
     {
       id: 'prog-universal-ternary',
@@ -369,6 +385,10 @@ export const content: LineContent = {
         { lang: 'C / JS / TS / Java', syntax: 'cond ? a : b' },
         { lang: 'Python', syntax: 'a if cond else b' },
         { lang: 'Rust', syntax: 'if cond { a } else { b }' },
+      ],
+      confusables: [
+        { symbol: '??', targetId: 'typescript-nullish', diff: '? : 依條件二選一；?? 只看左邊是不是空值。' },
+        { symbol: '?:', targetId: 'kotlin-elvis', diff: 'Kotlin 的 ?: 中間沒有值，是空值備援；Kotlin 沒有三元運算子。' },
       ],
     },
   ],

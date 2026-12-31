@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將 GPIOA 輸出資料暫存器的第 5 個位元置為 1，其餘腳位不受干擾。',
       },
+      confusables: [
+        { symbol: '&= ~(1U << n)', targetId: 'assembly-bit-clear', diff: '|= 把那一位變成 1，&= ~ 把那一位變成 0。' },
+        { symbol: '||', targetId: 'prog-universal-or', diff: '|| 判斷真假，結果只有 0 或 1；| 是每個位元各自運算。' },
+      ],
     },
     {
       id: 'assembly-bit-clear',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行精準把第 5 位清零；第二行用互斥或反轉第 5 位狀態。',
       },
+      confusables: [
+        { symbol: '^=', targetId: 'prog-universal-bit-xor', diff: '^= 是切換：原本是 1 變 0，是 0 變 1；&= ~ 一定變成 0。' },
+        { symbol: '!', targetId: 'fol-neg', diff: '! 把整個數當成真假反轉，~ 反轉每一個位元：!5 是 0，~5 是 -6。' },
+      ],
     },
     {
       id: 'assembly-hex-mmio',
@@ -66,6 +74,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將位址 0x40020014 轉型為指向易變 32 位元無號整數的指標並解參考，直接操作硬體暫存器。',
       },
+      confusables: [
+        { symbol: '$1', targetId: 'assembly-att', diff: 'AT&T 語法的 $ 標示常數，0x 標示十六進位，可以合用：$0x10。' },
+        { symbol: 'x"FF"', targetId: 'vhdl-literal', diff: 'VHDL 用 x"FF" 寫十六進位，C 用 0xFF。' },
+      ],
     },
     {
       id: 'assembly-mov',
@@ -134,6 +146,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從基底位址 R0+4 載入資料到 R1，接著將 R1 加上立即常數 1。',
       },
+      confusables: [
+        { symbol: 'lea', targetId: 'assembly-lea', diff: '同樣寫方括號，lea 只算出位址，不去讀記憶體。' },
+        { symbol: '#define', targetId: 'cpp-define', diff: 'ARM 組合語言的 # 表示常數；C 行首的 # 是前置處理指令。' },
+      ],
     },
     {
       id: 'assembly-asm-label',
@@ -155,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '定義 loop 標籤，每次將 R0 減 1，只要結果不為 0 就跳回 loop 繼續執行。',
       },
+      confusables: [
+        { symbol: ';', targetId: 'shell-chain', diff: '組合語言的 ; 開始一段註解（依組譯器而定）；Shell 的 ; 分隔兩個指令。' },
+        { symbol: 'outer:', targetId: 'swift-label', diff: '組合語言的「名稱:」是跳躍目標；Swift 函式參數裡的「名稱:」是引數標籤。' },
+      ],
     },
     {
       id: 'assembly-xor-zero',
