@@ -217,5 +217,22 @@ export const content: LineContent = {
       ],
       tip: '讀舞譜時先看最靠近中線的支撐欄：有符號是踩地，空白是在空中。',
     },
+    {
+      id: 'labanotation-pattern-walk',
+      lineId: 'labanotation',
+      level: 'L1',
+      category: '行走',
+      title: '向前走兩步',
+      expr: '左支撐：向前・中位（1 拍）\n右支撐：向前・中位（1 拍）',
+      renderMode: 'code',
+      readingZh: '左腳往前一步，右腳再往前一步，各一拍。',
+      tokens: [
+        { part: '左支撐', role: '中線左側第一欄', meaning: '由左腳承受體重' },
+        { part: '向前', role: '符號形狀', meaning: '移動的方向' },
+        { part: '中位', role: '圓點', meaning: '膝蓋自然伸直的正常步行高度' },
+        { part: '1 拍', role: '符號長度', meaning: '兩步一樣長，速度均勻' },
+      ],
+      tip: '這裡依時間先後由上往下列出；畫成舞譜時要反過來，由下往上排，左右兩欄交錯，就像踩在紙上的腳印。',
+    },
   ],
 };

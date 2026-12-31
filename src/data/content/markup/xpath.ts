@@ -269,5 +269,22 @@ export const content: LineContent = {
       ],
       tip: '依「畫面上看得到的文字」定位，比依 class 名稱穩定，網頁改版後較不容易失效。',
     },
+    {
+      id: 'xpath-pattern-jp-orders',
+      lineId: 'xpath',
+      level: 'L2',
+      category: 'JSONPath 過濾',
+      title: '用 JSONPath 找出符合條件的訂單',
+      expr: '$.orders[?(@.paid == true && @.total > 1000)].items[0].name',
+      renderMode: 'code',
+      readingZh: '找出已付款且金額超過 1000 的訂單，各取第一項商品的名稱。',
+      tokens: [
+        { part: '$.orders', role: '起點', meaning: '由根物件取出 orders 陣列' },
+        { part: '[?(…)]', role: '過濾', meaning: '逐筆檢查，留下條件成立的' },
+        { part: '@.paid == true && @.total > 1000', role: '條件', meaning: '@ 是正在檢查的那一筆；&& 是「而且」' },
+        { part: '.items[0].name', role: '取值', meaning: '索引從 0 開始，[0] 是第一項' },
+      ],
+      tip: '結果是一份清單：有幾筆訂單符合，就有幾個名稱。都不符合時是空清單，不是錯誤。',
+    },
   ],
 };

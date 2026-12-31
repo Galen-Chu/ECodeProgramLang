@@ -327,5 +327,21 @@ export const content: LineContent = {
       ],
       tip: '用圓面積檢查：r 從 0 積到 R 得到 R²/2，再乘上 2π，正好是 πR²。',
     },
+    {
+      id: 'geometry-pattern-angle',
+      lineId: 'geometry',
+      level: 'L1',
+      category: '點積應用',
+      title: '用點積求夾角',
+      expr: '\\cos\\theta = \\frac{\\mathbf{u}\\cdot\\mathbf{v}}{\\|\\mathbf{u}\\|\\,\\|\\mathbf{v}\\|}',
+      renderMode: 'katex',
+      readingZh: '兩個向量夾角的餘弦，等於點積除以兩者長度的乘積。',
+      tokens: [
+        { part: '\\mathbf{u}\\cdot\\mathbf{v}', renderMode: 'katex', role: '點積', meaning: '對應分量相乘再相加，結果是一個數' },
+        { part: '\\|\\mathbf{u}\\|', renderMode: 'katex', role: '長度', meaning: '各分量平方和的平方根' },
+        { part: '\\cos\\theta', renderMode: 'katex', role: '餘弦', meaning: '0 表示垂直，1 表示同方向，−1 表示反方向' },
+      ],
+      tip: '例如 u = (1, 0)、v = (1, 1)：點積是 1，長度是 1 和 √2，所以 cos θ = 1/√2，夾角 45°。',
+    },
   ],
 };

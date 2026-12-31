@@ -336,5 +336,22 @@ export const content: LineContent = {
       ],
       tip: '右邊括號整個就是哈密頓算符 Ĥ，所以可以縮寫成 iħ ∂Ψ/∂t = ĤΨ。',
     },
+    {
+      id: 'math-physics-pattern-euler-lagrange',
+      lineId: 'math-physics',
+      level: 'L3',
+      category: '分析力學',
+      title: '由拉格朗日量推出牛頓第二定律',
+      expr: '\\begin{gathered} \\frac{d}{dt}\\frac{\\partial L}{\\partial \\dot{x}} - \\frac{\\partial L}{\\partial x} = 0 \\\\ L = \\tfrac{1}{2}m\\dot{x}^2 - V(x) \\end{gathered}',
+      renderMode: 'katex',
+      readingZh: '把動能減位能代進尤拉—拉格朗日方程，就得到質量乘加速度等於力。',
+      tokens: [
+        { part: '\\dot{x}', renderMode: 'katex', role: '速度', meaning: '上面一點表示對時間微分一次' },
+        { part: '\\frac{\\partial L}{\\partial \\dot{x}}', renderMode: 'katex', role: '動量', meaning: '對 L 微分得到 mẋ' },
+        { part: '\\frac{\\partial L}{\\partial x}', renderMode: 'katex', role: '力', meaning: '得到 −V′(x)，也就是保守力' },
+        { part: '\\frac{d}{dt}', renderMode: 'katex', role: '對時間微分', meaning: '動量的變化率 mẍ' },
+      ],
+      tip: '合起來是 mẍ = −V′(x)。好處是換成角度等其他座標時，方程式的形式不變。',
+    },
   ],
 };

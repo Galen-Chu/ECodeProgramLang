@@ -293,5 +293,21 @@ export const content: LineContent = {
       ],
       tip: '把中詞換成具體的詞最快：若能找到前提都真、結論卻假的例子，這個形式就無效。',
     },
+    {
+      id: 'syllogism-pattern-cesare',
+      lineId: 'syllogism',
+      level: 'L1',
+      category: '有效論式',
+      title: '第二格的有效論式：Cesare（EAE-2）',
+      expr: 'PeM,\\; SaM \\;\\therefore\\; SeP',
+      renderMode: 'katex',
+      readingZh: '凡 P 都不是 M，凡 S 都是 M，所以凡 S 都不是 P。',
+      tokens: [
+        { part: 'PeM', renderMode: 'katex', role: '大前提（E 命題）', meaning: '例如「沒有魚是哺乳類」' },
+        { part: 'SaM', renderMode: 'katex', role: '小前提（A 命題）', meaning: '例如「所有鯨都是哺乳類」' },
+        { part: 'SeP', renderMode: 'katex', role: '結論（E 命題）', meaning: '所以「沒有鯨是魚」' },
+      ],
+      tip: '中詞 M 在兩個前提都是述語，這叫第二格。它在否定命題 PeM 中周延，所以論證有效。',
+    },
   ],
 };

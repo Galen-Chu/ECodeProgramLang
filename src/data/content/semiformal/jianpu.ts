@@ -267,5 +267,23 @@ export const content: LineContent = {
       ],
       tip: '這是〈生日快樂〉的第一句。弱起少掉的拍數，由最後一小節補齊。',
     },
+    {
+      id: 'jianpu-pattern-repeat',
+      lineId: 'jianpu',
+      level: 'L1',
+      category: '反復記號',
+      title: '讀懂附底線與休止的反復段',
+      expr: '1=G　2/4　‖: 5̲ 5̲ 3̲ 1̲ | 2 0 :‖',
+      renderMode: 'code',
+      readingZh: 'G 大調、四二拍：唱 sol sol mi do，再唱 re 休一拍，整段重複一次。',
+      tokens: [
+        { part: '1=G', role: '調號', meaning: 'do 唱成 G，所以 5 是 D、3 是 B、2 是 A' },
+        { part: '2/4', role: '拍號', meaning: '每小節兩拍' },
+        { part: '5̲ 5̲ 3̲ 1̲', role: '第一小節', meaning: '四個半拍，合計兩拍' },
+        { part: '2 0', role: '第二小節', meaning: '唱一拍、休一拍' },
+        { part: '‖: … :‖', role: '反復', meaning: '從頭再唱一次' },
+      ],
+      tip: '數拍時先看底線：加一條底線就是半拍。每小節加起來要等於拍號的上面那個數字。',
+    },
   ],
 };

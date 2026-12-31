@@ -449,5 +449,22 @@ export const content: LineContent = {
       ],
       tip: '95% 說的是方法：重複抽樣很多次，約 95% 的區間會包含真實平均；不是「這一個區間有 95% 機率包含它」。',
     },
+    {
+      id: 'prob-stat-pattern-bayes',
+      lineId: 'prob-stat',
+      level: 'L1',
+      category: '貝氏定理',
+      title: '篩檢陽性，真的生病的機率是多少',
+      expr: 'P(D \\mid +) = \\frac{0.99 \\times 0.01}{0.99 \\times 0.01 + 0.05 \\times 0.99} \\approx 0.17',
+      renderMode: 'katex',
+      readingZh: '盛行率 1%、敏感度 99%、偽陽性率 5% 時，檢驗陽性的人約只有 17% 真的生病。',
+      tokens: [
+        { part: 'P(D \\mid +)', renderMode: 'katex', role: '所求', meaning: '已知陽性，生病的機率' },
+        { part: '0.99 \\times 0.01', renderMode: 'katex', role: '真陽性', meaning: '生病的 1% 中，99% 驗出陽性' },
+        { part: '0.05 \\times 0.99', renderMode: 'katex', role: '偽陽性', meaning: '健康的 99% 中，5% 被誤判為陽性' },
+        { part: '0.99 \\times 0.01 + 0.05 \\times 0.99', renderMode: 'katex', role: '分母', meaning: '所有陽性的人' },
+      ],
+      tip: '豎線兩邊不能互換：P(+ | D) 是 99%，P(D | +) 只有 17%。疾病越罕見，差距越大。',
+    },
   ],
 };

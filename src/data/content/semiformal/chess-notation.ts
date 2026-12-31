@@ -274,5 +274,23 @@ export const content: LineContent = {
       ],
       tip: '每個編號有兩步：先白後黑。只寫一步就停，表示下一步輪到黑方。',
     },
+    {
+      id: 'chess-notation-pattern-fen',
+      lineId: 'chess-notation',
+      level: 'L2',
+      category: '局面字串',
+      title: '讀懂一行 FEN',
+      expr: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3',
+      renderMode: 'code',
+      readingZh: '1. e4 e5 2. Nf3 Nc6 之後的局面，輪到白方走第 3 回合。',
+      tokens: [
+        { part: 'r1bqkbnr', role: '第 8 橫行', meaning: '小寫是黑子；1 是一個空格，b8 的騎士已經離開' },
+        { part: '2n5', role: '第 6 橫行', meaning: '兩個空格、黑騎士在 c6、再五個空格' },
+        { part: '5N2', role: '第 3 橫行', meaning: '白騎士在 f3' },
+        { part: 'w KQkq -', role: '狀態', meaning: '輪到白方；雙方都還能往兩邊易位；沒有可吃的過路兵' },
+        { part: '2 3', role: '計數', meaning: '已連續 2 個半回合沒動兵也沒吃子；現在是第 3 回合' },
+      ],
+      tip: '每一橫行的數字加字母數一定是 8，可以用來檢查有沒有抄錯。',
+    },
   ],
 };

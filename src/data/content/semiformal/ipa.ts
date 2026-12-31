@@ -272,5 +272,22 @@ export const content: LineContent = {
       ],
       tip: '先切音節（小數點），每個音節再依聲母、韻母、聲調三段讀。',
     },
+    {
+      id: 'ipa-pattern-minimal-pairs',
+      lineId: 'ipa',
+      level: 'L1',
+      category: '最小對比',
+      title: '只差一個音，意思就不同',
+      expr: 'think /θɪŋk/ | sink /sɪŋk/ | sing /sɪŋ/',
+      renderMode: 'code',
+      readingZh: 'think 與 sink 只差開頭的音；sink 與 sing 只差結尾有沒有 k。',
+      tokens: [
+        { part: 'θ', role: '齒擦音', meaning: '舌尖輕觸上齒，氣流從縫隙通過' },
+        { part: 's', role: '齒齦擦音', meaning: '舌尖靠近上排牙齒後方' },
+        { part: 'ɪ', role: '短母音', meaning: '比 iː 更鬆、更短' },
+        { part: 'ŋk 與 ŋ', role: '結尾', meaning: 'sink 最後有 k；sing 只有 ŋ，字母 g 不發音' },
+      ],
+      tip: '這種只差一個音的詞叫「最小對比」，可以證明那兩個音在這個語言裡是不同的音位。',
+    },
   ],
 };

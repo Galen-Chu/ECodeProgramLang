@@ -407,5 +407,22 @@ export const content: LineContent = {
       ],
       tip: '為何不用 ||？因為空字串、0、false 都會被 || 吞掉，而 ?? 只攔 null/undefined——「合法的空」與「缺席」是兩回事。',
     },
+    {
+      id: 'prog-universal-pattern-pipeline',
+      lineId: 'prog-universal',
+      level: 'L1',
+      category: '集合處理',
+      title: '先篩選再加總',
+      expr: 'const total = items\n  .filter((x) => x.paid)\n  .reduce((sum, x) => sum + x.price, 0);',
+      renderMode: 'code',
+      readingZh: '從項目中留下已付款的，再把價格全部加起來。',
+      tokens: [
+        { part: '(x) => x.paid', role: '匿名函式', meaning: '收下 x，傳回它的 paid 欄位' },
+        { part: '.filter(…)', role: '篩選', meaning: '留下函式傳回真的元素' },
+        { part: '.reduce(…, 0)', role: '歸納', meaning: '從 0 開始，逐個累加成一個值' },
+        { part: '(sum, x) => sum + x.price', role: '累加規則', meaning: 'sum 是目前的總和' },
+      ],
+      tip: 'reduce 的初始值 0 不要省略：陣列是空的時候，沒有初始值會直接出錯。',
+    },
   ],
 };

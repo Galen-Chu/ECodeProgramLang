@@ -320,5 +320,22 @@ export const content: LineContent = {
       ],
       tip: '對照煉金圖像與現代字母公式，就能一眼感受 1813 年貝采利烏斯記法帶來的量化革命！',
     },
+    {
+      id: 'chemistry-pattern-combustion',
+      lineId: 'chemistry',
+      level: 'L1',
+      category: '方程式配平',
+      title: '配平甲烷燃燒',
+      expr: '\\mathrm{CH_4 + 2\\,O_2 \\;\\to\\; CO_2 + 2\\,H_2O}',
+      renderMode: 'katex',
+      readingZh: '一個甲烷分子和兩個氧分子反應，產生一個二氧化碳和兩個水。',
+      tokens: [
+        { part: '\\mathrm{CH_4}', renderMode: 'katex', role: '甲烷', meaning: '1 個 C、4 個 H' },
+        { part: '\\mathrm{2\\,O_2}', renderMode: 'katex', role: '氧氣', meaning: '係數 2 乘上下標 2，共 4 個 O' },
+        { part: '\\mathrm{2\\,H_2O}', renderMode: 'katex', role: '水', meaning: '4 個 H、2 個 O' },
+        { part: '\\mathrm{CO_2}', renderMode: 'katex', role: '二氧化碳', meaning: '1 個 C、2 個 O，和水合計 4 個 O' },
+      ],
+      tip: '先配 C 和 H，最後配 O₂，通常最快。配平只能改係數，不能改下標：改了下標就是另一種物質。',
+    },
   ],
 };

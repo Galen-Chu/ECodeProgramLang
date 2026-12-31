@@ -245,5 +245,23 @@ export const content: LineContent = {
       ],
       tip: '號誌的顏色是結果，不是原因：一定是先確認區間淨空、進路鎖定，才會變成綠燈。',
     },
+    {
+      id: 'railway-signalling-pattern-slowdown',
+      lineId: 'railway-signalling',
+      level: 'L2',
+      category: '逐級減速',
+      title: '日本五燈式：接近前車時的燈號變化',
+      expr: '🟢 → 🟡🟢 → 🟡 → 🟡🟡 → 🔴',
+      renderMode: 'code',
+      readingZh: '由進行、減速、注意、警戒，一路降到停止。',
+      tokens: [
+        { part: '🟢', role: '進行', meaning: '依該路段的最高速度行駛' },
+        { part: '🟡🟢', role: '減速', meaning: '例如降到 65 公里／時' },
+        { part: '🟡', role: '注意', meaning: '例如降到 45 公里／時' },
+        { part: '🟡🟡', role: '警戒', meaning: '例如降到 25 公里／時' },
+        { part: '🔴', role: '停止', meaning: '前方閉塞區間有列車，不可進入' },
+      ],
+      tip: '實際路線不一定五種都用，常見的是綠、黃、紅三種。單黃與雙黃容易記反：雙黃比單黃更慢。',
+    },
   ],
 };
