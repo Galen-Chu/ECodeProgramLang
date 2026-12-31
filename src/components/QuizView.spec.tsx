@@ -1,12 +1,15 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Suspense } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ALL_SYMBOLS, CODE_EXERCISES, FORMULA_EXERCISES } from '../data/all';
 import { LINE_MAP } from '../data/lines';
-import type { UserProgress } from '../types/learning';
+import { BLANK, type FormulaExercise, type UserProgress } from '../types/learning';
+import { PRACTICE_ROUND } from '../utils/quizQuestions';
 import { NotationText } from './NotationText';
 import { QuizView } from './QuizView';
+import { SymbolDisplay } from './SymbolDisplay';
 
 afterEach(cleanup);
 
@@ -129,14 +132,28 @@ describe('簡譜選項的報讀', () => {
 describe('演算實戰模式', () => {
   it('選對與選錯分別記到題目對應的符號，填空題作答後顯示答案', async () => {
     const onCompleteQuiz = await openQuiz('fol');
-    fireEvent.click(screen.getByText('求值與填空'));
     // 選項另附純文字（.sr-only），用它比對
     const option = (tex: string) => screen.queryByText(tex, { selector: 'button .sr-only' });
     const exercises = FORMULA_EXERCISES.filter((e) => e.symbolId.startsWith('fol-'));
+    // 不同題可能有相同的選項，所以題目的式子也要相符
+    const isShown = (e: FormulaExercise) => {
+      const probe = document.createElement('div');
+      const filled = e.kind === 'blank' ? e.expr.replace(BLANK, () => '\\boxed{\\;?\\;}') : e.expr;
+      probe.innerHTML = renderToStaticMarkup(
+        <SymbolDisplay value={filled} renderMode="katex" size="block" />,
+      );
+      return (
+        [e.answer, ...e.wrong].every(option) &&
+        document.body.textContent!.includes(probe.textContent!)
+      );
+    };
+    expect(exercises.length).toBeGreaterThan(PRACTICE_ROUND);
+    screen.getByText(/隨機/);
+    fireEvent.click(screen.getByText('求值與填空'));
     const right: string[] = [];
     let wrong = '';
-    for (let i = 0; i < exercises.length; i++) {
-      const e = exercises.find((x) => [x.answer, ...x.wrong].every(option));
+    for (let i = 0; i < PRACTICE_ROUND; i++) {
+      const e = exercises.find(isShown);
       if (!e) throw new Error('找不到題目');
       fireEvent.click(option(i === 0 ? e.wrong[0] : e.answer)!.closest('button')!);
       expect(screen.getByText(e.why)).toBeTruthy();
@@ -145,6 +162,7 @@ describe('演算實戰模式', () => {
       else right.push(e.symbolId);
       fireEvent.click(screen.getByText(/下一題|查看結算/));
     }
+    expect(right).toHaveLength(PRACTICE_ROUND - 1);
     expect(onCompleteQuiz).toHaveBeenCalledWith(right, [wrong], false);
   });
 });

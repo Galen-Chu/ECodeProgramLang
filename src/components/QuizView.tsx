@@ -11,10 +11,12 @@ import {
 } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import {
+  PRACTICE_ROUND,
   buildCodeQuestions,
   buildFormulaQuestions,
   buildQuestions,
   practiceCopy,
+  practiceCountLabel,
   type QuizMode,
 } from '../utils/quizQuestions';
 import { QuizRunner } from './QuizRunner';
@@ -65,12 +67,12 @@ export function QuizView({
 
   const startQuiz = (mode: Exclude<QuizMode, 'review'>) => {
     if (mode === 'code-practice') {
-      quiz.start(mode, buildCodeQuestions(codeExercises, new Map(symbols.map((s) => [s.id, s]))));
+      quiz.start(mode, buildCodeQuestions(codeExercises, new Map(symbols.map((s) => [s.id, s]))).slice(0, PRACTICE_ROUND));
       return;
     }
 
     if (mode === 'formula-practice') {
-      quiz.start(mode, buildFormulaQuestions(formulaExercises, new Map(symbols.map((s) => [s.id, s]))));
+      quiz.start(mode, buildFormulaQuestions(formulaExercises, new Map(symbols.map((s) => [s.id, s]))).slice(0, PRACTICE_ROUND));
       return;
     }
 
@@ -231,7 +233,7 @@ export function QuizView({
               </p>
             </div>
             <div className={`inline-flex shrink-0 items-center gap-1 text-xs font-bold ${accent.text}`}>
-              開始挑戰 ({codeExercises.length} 題)
+              開始挑戰 ({practiceCountLabel(codeExercises.length)})
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
             </div>
           </button>
@@ -254,11 +256,11 @@ export function QuizView({
                 求值與填空
               </h4>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                讀一條式子，算出結果，或補上缺少的符號。答案都用程式驗算過。
+                讀一條式子，算出結果，或補上缺少的符號。
               </p>
             </div>
             <div className={`inline-flex shrink-0 items-center gap-1 text-xs font-bold ${accent.text}`}>
-              開始挑戰 ({formulaExercises.length} 題)
+              開始挑戰 ({practiceCountLabel(formulaExercises.length)})
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
             </div>
           </button>

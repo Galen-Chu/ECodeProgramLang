@@ -169,7 +169,7 @@ export interface CodeExercise {
 
 /**
  * 邏輯與數學路線的「演算實戰」題：求值或判斷（value）與填空（blank）。
- * 每題的答案與錯誤選項都用程式驗算過；新增或修改時請同樣先驗算。
+ * 能計算的題目，答案與錯誤選項都用程式驗算過；概念題對照定義檢查。新增或修改時請同樣先驗算。
  * expr、answer、wrong 都是 KaTeX 字串；填空題以 ▢ 標示空格。
  */
 export interface FormulaExercise {

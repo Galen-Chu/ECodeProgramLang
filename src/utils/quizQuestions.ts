@@ -113,6 +113,12 @@ const NOTATION_COPY: Partial<Record<PlatformId, typeof CODE_COPY>> = {
   },
 };
 
+/** 實戰題一輪最多幾題；題目較多的路線每輪隨機抽 */
+export const PRACTICE_ROUND = 10;
+
+export const practiceCountLabel = (total: number) =>
+  total > PRACTICE_ROUND ? `隨機 ${PRACTICE_ROUND} 題，共 ${total} 題` : `${total} 題`;
+
 export function buildCodeQuestions(
   exercises: CodeExercise[],
   symbolMap: Map<string, SymbolItem>
