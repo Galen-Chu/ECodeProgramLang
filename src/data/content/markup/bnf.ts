@@ -38,7 +38,7 @@ export const content: LineContent = {
       category: 'EBNF 擴充元語法',
       summary: 'Niklaus Wirth 簡化 BNF 的神來之筆：省去冗長遞迴，直接用 [...]（等同 Regex ?）與 {...}（等同 Regex *）寫清重複結構！',
       explanation:
-        '當你在閱讀 RFC（如 URL、JSON、SQL、Python 官方語法規格）時，看到 [ "else" block ] 立刻明白 else 區塊是選填的！',
+        '在程式語言手冊或 SQL 語法圖說裡看到 [ "else" block ]，就知道 else 區塊是選填的。IETF 的 RFC 則多用另一套 ABNF（見本線的 ABNF 卡）。',
       example: {
         expr: 'signed_int = [ "+" | "-" ] , digit , { digit } ;',
         renderMode: 'code',
@@ -59,7 +59,7 @@ export const content: LineContent = {
       category: 'BNF 巴科斯-諾爾範式',
       summary: '與 <非終端規則> 相對，加引號的字元代表實際出現在原始碼中的字面文字（如 "if"、"+"）。',
       explanation:
-        '一份文法由「非終端規則（語法樹內部節點）」與「終端符號（語法樹葉子）」組成；解析器不斷展開非終端，直到全變成終端字元串為止。',
+        '一份文法由「非終端規則（語法樹內部節點）」與「終端符號（語法樹葉子）」組成；解析器不斷展開非終端，直到全變成終端字元串為止。注意 "a".."z" 這種區間寫法是後來工具加上的擴充，1960 年的原始 BNF 並沒有。',
       example: {
         expr: 'letter ::= "a".."z" | "A".."Z"\nbool   ::= "true" | "false"',
         renderMode: 'code',
@@ -99,7 +99,7 @@ export const content: LineContent = {
       spokenEn: 'zero or more / one or more / optional',
       level: 'L2',
       category: 'EBNF 擴充元語法',
-      summary: '現代 W3C 規格書（如 XML、XPath、GraphQL）直接借用 Regex 量詞取代大括號與方括號，讀起來更緊湊！',
+      summary: 'W3C 規格書（如 XML、XPath）直接借用 Regex 量詞取代大括號與方括號，讀起來更緊湊！',
       explanation:
         '看規格書先瞄一眼符號風格：ISO 派用 [x] 與 {x}；W3C / ANTLR 派則直接寫 x?、x* 與 x+。',
       example: {
@@ -128,6 +128,69 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'RFC 3986 原文定義：百分號編碼為 % 後接兩位十六進位；埠號為零或多個數字。',
       },
+    },
+    {
+      id: 'bnf-precedence',
+      lineId: 'bnf',
+      symbol: 'expr / term / factor',
+      renderMode: 'code',
+      nameZh: '用層次表達優先順序',
+      nameEn: 'Precedence by Grammar Layers',
+      spokenZh: '越晚展開的規則，結合得越緊',
+      spokenEn: 'expr term factor',
+      level: 'L2',
+      category: 'EBNF 擴充元語法',
+      summary: '把加減、乘除、括號分成三層規則，文法本身就決定了先乘除後加減，不需要額外說明。',
+      explanation:
+        '解析 1+2*3 時，expr 只能在 + 處切開，2*3 會先被 term 收成一組。想加入次方，就在 term 與 factor 之間再插一層。',
+      example: {
+        expr: 'expr   = term , { ("+" | "-") , term } ;\nterm   = factor , { ("*" | "/") , factor } ;\nfactor = digit | "(" , expr , ")" ;',
+        renderMode: 'code',
+        readingZh: '1+2*3 會被分成 1 與 2*3；寫成 (1+2)*3 才會先加。',
+      },
+    },
+    {
+      id: 'bnf-recursion',
+      lineId: 'bnf',
+      symbol: '<e> ::= <e> "-" <n>',
+      renderMode: 'code',
+      nameZh: '左遞迴與右遞迴',
+      nameEn: 'Left vs Right Recursion',
+      spokenZh: '自己寫在左邊，就是左結合',
+      spokenEn: 'left recursion',
+      level: 'L2',
+      category: 'BNF 巴科斯-諾爾範式',
+      summary: '左遞迴讓 8-3-2 讀成 (8-3)-2 = 3；右遞迴會讀成 8-(3-2) = 7。遞迴的位置決定結合方向。',
+      explanation:
+        '手寫的遞迴下降解析器遇到左遞迴會無限呼叫自己，因此常改寫成 { ... } 重複。LR 解析器（如 yacc、bison）則能直接處理。',
+      example: {
+        expr: '<e> ::= <e> "-" <n> | <n>\n8 - 3 - 2  →  (8 - 3) - 2  →  3',
+        renderMode: 'code',
+        readingZh: '減法必須左結合，所以規則把 <e> 放在減號左邊。',
+      },
+    },
+    {
+      id: 'bnf-peg',
+      lineId: 'bnf',
+      symbol: 'a / b · &e · !e',
+      renderMode: 'code',
+      nameZh: 'PEG 有序選擇與預看',
+      nameEn: 'Parsing Expression Grammar',
+      spokenZh: '斜線是「依序嘗試」，第一個成功就定案',
+      spokenEn: 'ordered choice',
+      level: 'L3',
+      category: 'EBNF 擴充元語法',
+      summary: 'PEG 用 / 取代 |：由左到右嘗試，成功就不再看後面，因此不會有歧義。&e 與 !e 只往前看，不吃掉文字。',
+      explanation:
+        '順序寫錯會有問題："a" / "ab" 遇到 ab 永遠只會取到 a，長的要放前面。Python 從 3.9 起改用 PEG 解析器。',
+      example: {
+        expr: 'Name = !Keyword [a-z]+\nKeyword = ("if" / "else") ![a-z]',
+        renderMode: 'code',
+        readingZh: '名稱是一串小寫字母，但不能剛好是關鍵字；iffy 可以，因為 if 後面還有字母。',
+      },
+      crossLang: [
+        { lang: 'Regex', syntax: '(?=…) / (?!…)', note: '同樣是「只看不吃」的預看。' },
+      ],
     },
   ],
   patterns: [

@@ -1176,7 +1176,7 @@ export const LINES: LineConfig[] = [
     platformId: 'semiformal',
     name: '象棋中文棋譜線',
     enName: 'Chinese Chess (Xiangqi) Notation',
-    tagline: '紅中文黑數字的鏡像縱線、進退平三動詞、前後消歧、走法口訣與 WXF 國際座標',
+    tagline: '紅中文黑數字的鏡像縱線、進退平三動詞、前後消歧、走法口訣與 ICCS 國際座標',
     badgeGlyph: '炮二平五',
     accent: 'rose',
     mascot: {

@@ -14,6 +14,9 @@
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-variant-ligatures: contextual;
   }
+  .font-ipa {
+    font-family: 'Noto Sans', 'Segoe UI', 'Helvetica Neue', 'DejaVu Sans', sans-serif;
+  }
 
   .font-math {
     font-family: 'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;

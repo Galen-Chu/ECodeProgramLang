@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (and other AI coding assistants) when
 
 ## Project Overview
 
-SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 591 graded symbols (L1 245 / L2 240 / L3 106), and 138 reading patterns across:
+SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 676 graded symbols (L1 268 / L2 284 / L3 124), and 155 reading patterns across:
 1. **1番線 Philosophical Logic** (`syllogism`, `fol`, `modal`, `proof-theory`, `fuzzy-linear`)
 2. **2番線 Mathematical Notation** (`set-theory`, `analysis`, `prob-stat`, `algebra`, `geometry`, `category`, `math-physics`)
 3. **3番線 Programming Languages** (30 lines: `prog-universal` core + 29 language lines across 7 evolutionary systems, e.g. `python`, `rust`, `lean`, `apl`; display codes `PR00`–`PR29` follow array order)
@@ -44,7 +44,7 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px (run aft
   - `curriculum.ts` — Loads content per platform on demand (`useCurriculum` suspends; `useBackgroundCurriculum` does not).
   - `symbolIndex.ts` — **Generated** id/level index so the hub can show progress without loading content. Run `npm run gen:index` after adding, removing, or re-levelling symbols.
   - `index.ts` — Light entry point for components. `all.ts` loads everything synchronously: tests and `scripts/` only, never components.
-- `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `CodeComparisonPanel`, `LineHistoryCard`, `SymbolDisplay`, `LabanSvgGlyph`).
+- `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `CodeComparisonPanel`, `LineHistoryCard`, `SymbolDisplay`, `NotationText`, `LabanSvgGlyph`).
 - `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`, `TypingLab`).
 - `src/utils/` — `logicParser.ts` (recursive-descent propositional parser, zero `eval`), `accent.ts` (static Tailwind class map), `speech.ts` (Web Speech API).
 
