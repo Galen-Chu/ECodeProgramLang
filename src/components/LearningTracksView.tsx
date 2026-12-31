@@ -45,7 +45,7 @@ export function LearningTracksView({
               <TrainFront className="h-3.5 w-3.5" />
               返回車站
             </button>
-            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2 py-1 text-xs font-extrabold text-white">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2 py-1 text-xs font-extrabold text-white">
               <Compass className="h-3.5 w-3.5" />
               TRACKS
             </span>
@@ -184,11 +184,11 @@ export function LearningTracksView({
                               {idx + 1}
                             </span>
                           )}
-                          <span className="font-code text-[11px] opacity-75">
+                          <span className="font-code text-[11px]">
                             {st.line.code}
                           </span>
                           <span>{st.line.name}</span>
-                          <span className="text-[10px] opacity-70">
+                          <span className="text-[10px]">
                             ({st.done}/{st.total})
                           </span>
                           <span

@@ -274,9 +274,9 @@ export function LineClassroom({
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                         active
-                          ? 'bg-white/25 text-white'
+                          ? 'bg-white text-slate-700'
                           : t.id === 'quiz'
-                            ? 'bg-rose-500 text-white'
+                            ? 'bg-rose-600 text-white'
                             : 'bg-white text-slate-500'
                       }`}
                     >
@@ -384,7 +384,7 @@ export function LineClassroom({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[11px] font-extrabold text-slate-400">
+                        <span className="text-[11px] font-extrabold text-slate-500">
                           STEP {idx + 1}
                         </span>
                         {step.done ? (
@@ -418,7 +418,7 @@ export function LineClassroom({
                 <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold tracking-wide text-slate-400 uppercase">
+                      <span className="text-xs font-extrabold tracking-wide text-slate-500 uppercase">
                         今日精選符號
                       </span>
                       <span
@@ -594,7 +594,7 @@ export function LineClassroom({
         {tab === 'quiz' && (
           <Suspense
             fallback={
-              <p className="py-10 text-center text-sm text-slate-400" role="status">
+              <p className="py-10 text-center text-sm text-slate-500" role="status">
                 出題中……
               </p>
             }

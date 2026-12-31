@@ -36,7 +36,8 @@
   animation: marquee 38s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee:hover,
+:focus > .animate-marquee {
   animation-play-state: paused;
 }
 
@@ -70,4 +71,15 @@
 .code-plain code {
   font-variant-ligatures: none;
   font-feature-settings: 'calt' 0, 'liga' 0;
+}
+
+/* 尊重系統的「減少動態效果」設定：停用跑馬燈、位移與轉場 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

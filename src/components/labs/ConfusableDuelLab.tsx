@@ -233,7 +233,7 @@ export function ConfusableDuelLab({ onEarnXp }: ConfusableDuelLabProps) {
         </h3>
         <p className="mt-2 text-sm text-slate-600">
           你成功識破了{' '}
-          <span className="font-extrabold text-emerald-600">{score}</span> /{' '}
+          <span className="font-extrabold text-emerald-700">{score}</span> /{' '}
           {questions.length} 個長相極相似的跨領域陷阱符號！
         </p>
         <button
@@ -283,7 +283,7 @@ export function ConfusableDuelLab({ onEarnXp }: ConfusableDuelLabProps) {
               } else if (isPicked) {
                 style = 'border-rose-500 bg-rose-50 ring-1 ring-rose-500';
               } else {
-                style = 'border-slate-200 bg-slate-50 opacity-55';
+                style = 'border-slate-200 bg-slate-100';
               }
             }
             return (

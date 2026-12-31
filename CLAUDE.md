@@ -14,7 +14,7 @@ SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web applicat
 
 ## Tech Stack & Commands
 
-- **Framework**: React 19 + TypeScript (`strict: true`) + Vite 6 + Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Framework**: React 19 + TypeScript (`strict: true`) + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Rendering**: KaTeX (`katex.renderToString`), `JetBrains Mono` monospace ligatures, and custom inline SVG (`LabanSvgGlyph.tsx`)
 - **Persistence**: Client-side `localStorage` (`symboline_progress_v1`) via `src/hooks/useProgress.ts`
 
@@ -25,6 +25,7 @@ npm run lint     # ESLint (required before finishing edits)
 npm test         # Vitest unit + data-integrity tests (required before finishing edits)
 npm run build    # Strict tsc -b && vite build (required before finishing edits)
 npm run preview  # Preview dist/ bundle
+npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px (run after build; `-- --all` for every line; CHROME_PATH if Chrome is not installed system-wide)
 ```
 
 > **Windows Note**: In Windows PowerShell with restricted script execution policies, invoke `npm.cmd` instead of `npm`.
@@ -54,3 +55,4 @@ npm run preview  # Preview dist/ bundle
 3. **Tailwind v4 Safety**: Never construct dynamic Tailwind classes like ``bg-${accent}-500``. Always read static class bundles from `ACCENT_STYLES` in `src/utils/accent.ts`.
 4. **KaTeX Safety**: Every `latex` string and KaTeX `example.expr` must render cleanly with KaTeX (`0` `.katex-error` nodes). Note that KaTeX does not bundle `mhchem` (`\ce{}`), so chemical equations use standard `\mathrm{...}`, `\xrightleftharpoons`, and `{}^A_Z`.
 5. **No `eval` in Labs**: `src/utils/logicParser.ts` uses an explicit tokenizer + recursive-descent AST evaluator; keep all user-input parsers sandboxed and bounded (max 4 propositional variables = 16 rows; Regex loop guards against zero-length matches).
+6. **Contrast**: White text needs `-600` for indigo/violet/fuchsia/rose and `-700` for every other hue; body text on light backgrounds is `text-slate-500` or darker. `npm run test:a11y` enforces this in CI.

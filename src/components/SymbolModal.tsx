@@ -113,7 +113,7 @@ export function SymbolModal({
                   {symbol.category}
                 </span>
                 {isMastered && (
-                  <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded-md bg-emerald-700 px-2 py-0.5 text-xs font-bold text-white">
                     ✓ 測驗精熟
                   </span>
                 )}
@@ -335,7 +335,7 @@ export function SymbolModal({
               onClick={() => onToggleMemorized(symbol.id)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
                 isMemorized
-                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                  ? 'bg-emerald-700 text-white hover:bg-emerald-800'
                   : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
               }`}
             >

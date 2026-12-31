@@ -121,7 +121,7 @@ export function TruthTableLab() {
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <span className="mr-1 text-[10px] opacity-70">{p.level}</span>
+              <span className="mr-1 text-[10px]">{p.level}</span>
               {p.label}
             </button>
           ))}
@@ -178,7 +178,7 @@ export function TruthTableLab() {
           {/* KaTeX Rendered Formula + Classification Banner */}
           <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center">
             <div className="space-y-1">
-              <div className="text-xs font-bold text-slate-400">
+              <div className="text-xs font-bold text-slate-500">
                 標準化形式公式（KaTeX 即時排版）
               </div>
               <div className="text-slate-900">
@@ -230,7 +230,7 @@ export function TruthTableLab() {
 
           {/* Truth Table Grid */}
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="真值表">
               <table className="w-full border-collapse text-center text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50">
@@ -294,7 +294,7 @@ export function TruthTableLab() {
                               className={`inline-flex h-6 min-w-7 items-center justify-center rounded-md px-1.5 text-xs font-extrabold ${
                                 isFinal
                                   ? val
-                                    ? 'bg-emerald-600 text-white shadow-2xs'
+                                    ? 'bg-emerald-700 text-white shadow-2xs'
                                     : 'bg-rose-600 text-white shadow-2xs'
                                   : val
                                     ? 'bg-emerald-50 text-emerald-700'

@@ -109,7 +109,7 @@ export function CodeComparisonPanel({ onSelectLine }: { onSelectLine: (lineId: s
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
-              <pre className="font-code flex-1 overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-[13px] leading-relaxed text-slate-100 code-plain">
+              <pre tabIndex={0} className="font-code flex-1 overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-[13px] leading-relaxed text-slate-100 code-plain">
                 <code>{concept.code[l.id]}</code>
               </pre>
             </article>

@@ -113,7 +113,7 @@ export function LabsHubView({
         {tab === 'typing' && (
           <Suspense
             fallback={
-              <p className="py-10 text-center text-sm text-slate-400" role="status">
+              <p className="py-10 text-center text-sm text-slate-500" role="status">
                 載入題庫中……
               </p>
             }

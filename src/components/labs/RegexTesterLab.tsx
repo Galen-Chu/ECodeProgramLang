@@ -180,7 +180,7 @@ export function RegexTesterLab() {
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <span className="mr-1 text-[10px] opacity-70">{p.level}</span>
+              <span className="mr-1 text-[10px]">{p.level}</span>
               {p.label}
             </button>
           ))}
@@ -189,9 +189,10 @@ export function RegexTesterLab() {
         {/* Pattern + Flags Input */}
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="flex flex-1 items-center rounded-xl border border-slate-300 bg-slate-50 px-3 focus-within:border-amber-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-amber-100">
-            <span className="font-code text-base font-bold text-slate-400">/</span>
+            <span className="font-code text-base font-bold text-slate-500">/</span>
             <input
               type="text"
+              aria-label="正規表達式"
               value={pattern}
               onChange={(e) => {
                 setPattern(e.target.value);
@@ -200,7 +201,7 @@ export function RegexTesterLab() {
               placeholder="輸入正規表達式..."
               className="font-code w-full bg-transparent px-2 py-2.5 text-sm font-semibold text-slate-900 outline-none"
             />
-            <span className="font-code text-base font-bold text-slate-400">
+            <span className="font-code text-base font-bold text-slate-500">
               /{flags}
             </span>
           </div>
@@ -219,7 +220,7 @@ export function RegexTesterLab() {
                   onClick={() => toggleFlag(item.f)}
                   className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
                     on
-                      ? 'border-amber-500 bg-amber-500 text-white'
+                      ? 'border-amber-500 bg-amber-700 text-white'
                       : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                   }`}
                 >
@@ -261,6 +262,7 @@ export function RegexTesterLab() {
           </div>
           <textarea
             rows={5}
+            aria-label="測試文字"
             value={sample}
             onChange={(e) => setSample(e.target.value)}
             className="font-code w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-800 outline-none focus:border-amber-500 focus:bg-white"

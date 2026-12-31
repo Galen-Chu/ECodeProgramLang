@@ -126,7 +126,7 @@ function CodePrompt({ exercise, revealed }: { exercise: CodeExercise; revealed: 
   return (
     <div className="my-5 space-y-3">
       <p className="text-sm font-bold text-slate-900">{question}</p>
-      <pre className="font-code overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-left text-sm leading-relaxed text-slate-100 code-plain">
+      <pre tabIndex={0} className="font-code overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-left text-sm leading-relaxed text-slate-100 code-plain">
         <code>
           {before}
           {isBlank && (
@@ -350,7 +350,7 @@ export function QuizView({
             className="group flex flex-col justify-between rounded-2xl border-2 border-amber-200 bg-amber-50/40 p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md disabled:opacity-50"
           >
             <div>
-              <span className="inline-block rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-bold text-white">
+              <span className="inline-block rounded-lg bg-amber-700 px-2.5 py-1 text-xs font-bold text-white">
                 模式 C・專項陷阱
               </span>
               <h4 className="mt-3 text-base font-extrabold text-slate-900">
@@ -446,8 +446,8 @@ export function QuizView({
           {isPerfect ? '滿分通關！太神啦！' : '測驗完成！'}
         </h3>
         <p className="mt-2 text-sm text-slate-600">
-          本次答對 <span className="font-extrabold text-emerald-600">{score}</span> / {total} 題，獲得{' '}
-          <span className="font-extrabold text-amber-600">
+          本次答對 <span className="font-extrabold text-emerald-700">{score}</span> / {total} 題，獲得{' '}
+          <span className="font-extrabold text-amber-700">
             +{score * 10 + (isPerfect ? 30 : 0)} XP
           </span>
         </p>
@@ -498,7 +498,7 @@ export function QuizView({
                 : '限時無壓測驗'}
           ・第 {currentIdx + 1} / {questions.length} 題
         </span>
-        <span className="text-emerald-600">目前答對 {correctIds.length} 題</span>
+        <span className="text-emerald-700">目前答對 {correctIds.length} 題</span>
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
         <div
@@ -515,7 +515,7 @@ export function QuizView({
           >
             {LEVEL_META[q.target.level].shortLabel}
           </span>
-          <span className="text-xs font-semibold text-slate-400">
+          <span className="text-xs font-semibold text-slate-500">
             {q.mode === 'code'
               ? [q.exercise.kind === 'output' ? '預測輸出' : '填空', q.exercise.lang]
                   .filter(Boolean)
@@ -549,7 +549,7 @@ export function QuizView({
                 {q.target.nameZh}
               </div>
               <p className="max-w-lg text-sm text-slate-600">{q.target.summary}</p>
-              <div className="text-xs font-semibold text-slate-400">
+              <div className="text-xs font-semibold text-slate-500">
                 口語讀法：{q.target.spokenZh}
               </div>
             </div>
@@ -572,7 +572,7 @@ export function QuizView({
                 stateStyle =
                   'border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500';
               } else {
-                stateStyle = 'border-slate-200 bg-slate-50 opacity-55';
+                stateStyle = 'border-slate-200 bg-slate-100';
               }
             }
 
@@ -643,7 +643,7 @@ export function QuizView({
               {q.mode === 'code' ? q.exercise.why : q.target.explanation}
             </p>
             <div className="mt-3 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500" />
                 {q.mode === 'code'
                   ? `相關符號：${q.target.symbol}（${q.target.nameZh}）`

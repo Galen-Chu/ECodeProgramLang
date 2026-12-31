@@ -105,7 +105,7 @@ export function ReadingGuideView({
                     onClick={() => onToggleRead(pat.id)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                       isRead
-                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        ? 'bg-emerald-700 text-white hover:bg-emerald-800'
                         : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
                     }`}
                   >

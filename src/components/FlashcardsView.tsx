@@ -174,7 +174,7 @@ export function FlashcardsView({
             </span>
             <span className="font-semibold text-slate-500">{card.category}</span>
           </div>
-          <span className="font-bold text-slate-400">
+          <span className="font-bold text-slate-500">
             {safeIndex + 1} / {deck.length}
           </span>
         </div>
@@ -192,7 +192,7 @@ export function FlashcardsView({
                     size="hero"
                   />
                 </div>
-                <p className="text-xs font-medium text-slate-400">
+                <p className="text-xs font-medium text-slate-500">
                   想一想它的名稱、口語讀法與意義，點擊卡片翻面
                 </p>
               </>
@@ -205,7 +205,7 @@ export function FlashcardsView({
                   {card.nameEn}
                 </div>
                 <p className="max-w-md text-sm text-slate-700">{card.summary}</p>
-                <p className="mt-5 text-xs font-medium text-slate-400">
+                <p className="mt-5 text-xs font-medium text-slate-500">
                   在心中畫出對應的符號，點擊卡片揭曉
                 </p>
               </>
@@ -269,13 +269,13 @@ export function FlashcardsView({
           </div>
         )}
 
-        <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="flex items-center justify-between text-xs text-slate-500">
           <span className="inline-flex items-center gap-1">
             <RotateCw className="h-3.5 w-3.5" />
             點擊翻轉卡片
           </span>
           {card.latex && (
-            <code className="font-code text-slate-400">LaTeX: {card.latex}</code>
+            <code className="font-code text-slate-500">LaTeX: {card.latex}</code>
           )}
         </div>
       </div>
@@ -296,7 +296,7 @@ export function FlashcardsView({
           onClick={() => onToggleMemorized(card.id)}
           className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold shadow-xs transition ${
             isMemorized
-              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+              ? 'bg-emerald-700 text-white hover:bg-emerald-800'
               : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >

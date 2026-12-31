@@ -154,7 +154,7 @@ export function ProgressView({
             <button
               type="button"
               onClick={handleExport}
-              aria-label="將學習進度匯出為 JSON 備份檔"
+              title="將學習進度匯出為 JSON 備份檔"
               className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function ProgressView({
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              aria-label="從 JSON 備份檔匯入學習進度"
+              title="從 JSON 備份檔匯入學習進度"
               className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
@@ -262,12 +262,15 @@ export function ProgressView({
                 className={`rounded-2xl border p-3.5 text-center transition ${
                   b.unlocked
                     ? 'border-amber-200 bg-amber-50/60'
-                    : 'border-slate-200 bg-slate-50 opacity-50 grayscale'
+                    : 'border-slate-200 bg-slate-50'
                 }`}
               >
-                <div className="text-2xl">{b.emoji}</div>
+                <div className={`text-2xl ${b.unlocked ? '' : 'opacity-40 grayscale'}`}>
+                  {b.emoji}
+                </div>
                 <div className="mt-1.5 text-xs font-extrabold text-slate-900">
                   {b.title}
+                  {!b.unlocked && <span className="text-slate-500">（未解鎖）</span>}
                 </div>
                 <div className="mt-0.5 text-[11px] text-slate-500">{b.desc}</div>
               </div>
