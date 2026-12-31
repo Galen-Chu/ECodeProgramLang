@@ -24,6 +24,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '定義帶有 data-id 屬性的 article 根節點，內含標題 h1 與自閉合分隔線 hr。',
       },
+      confusables: [
+        { symbol: '<T>', targetId: 'prog-universal-generics', diff: 'HTML 的 <p> 是標籤，要有 </p>；程式的 <T> 是型別參數，不需要結尾。' },
+        { symbol: '<br>', targetId: 'html-xml-void', diff: '空元素沒有內容，所以沒有結尾標籤。' },
+      ],
     },
     {
       id: 'html-xml-entity',
@@ -45,6 +49,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '安全在段落文字中顯示「a < b && b > 0」，不讓 < 被當作新標籤開頭。',
       },
+      confusables: [
+        { symbol: '%20', targetId: 'url-percent', diff: '&nbsp; 用在網頁內容；%20 用在網址。兩者都和空白有關，但不能互換。' },
+        { symbol: '&&', targetId: 'prog-universal-and', diff: 'HTML 文字裡的 & 要寫成 &amp;；程式裡的 && 是「而且」。' },
+      ],
     },
     {
       id: 'html-xml-comment-cdata',
@@ -66,6 +74,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '標記註解不會渲染；CDATA 讓內部的小於符號 < 不被 XML 誤判為標籤。',
       },
+      confusables: [
+        { symbol: '--', targetId: 'lua-comment-vararg', diff: 'HTML 註解要用 <!-- 和 --> 包住；SQL 與 Lua 寫 --，到行尾為止都是註解。' },
+        { symbol: '<!DOCTYPE html>', targetId: 'html-xml-doctype', diff: '都以 <! 開頭：<!-- 是註解，<!DOCTYPE 是文件宣告。' },
+      ],
     },
     {
       id: 'html-xml-xmlns',
@@ -87,6 +99,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告 SVG 預設命名空間與 xlink 前綴，安全引用外部屬性 xlink:href。',
       },
+      confusables: [
+        { symbol: '::', targetId: 'cpp-scope', diff: 'XML 用單冒號接前綴，如 svg:title；C++ 用雙冒號，如 std::vector。' },
+        { symbol: 'href="https://…"', targetId: 'html-xml-attr', diff: 'xmlns 的網址只是一個不重複的名字，瀏覽器不會去下載它。' },
+      ],
     },
     {
       id: 'html-xml-doctype',
@@ -107,6 +123,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '最小的完整 HTML 文件：宣告、根元素、標頭與內文。',
       },
+      confusables: [
+        { symbol: '<?xml version="1.0"?>', targetId: 'html-xml-xmldecl', diff: '<!DOCTYPE html> 用在 HTML；<?xml … ?> 是 XML 宣告，寫在 XML 檔案最前面。' },
+        { symbol: '<!ELEMENT … >', targetId: 'html-xml-dtd', diff: 'DOCTYPE 指定文件類型；ELEMENT 寫在 DTD 裡，規定元素的內容。' },
+      ],
     },
     {
       id: 'html-xml-attr',
@@ -127,6 +147,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '核取方塊預設勾選；按鈕仍然是停用狀態，因為 disabled 只看有沒有出現。',
       },
+      confusables: [
+        { symbol: 'disabled="false"', diff: '布林屬性只要出現就成立，寫 false 仍然是停用；要啟用必須整個拿掉。' },
+        { symbol: '@attr', targetId: 'xpath-attr-pred', diff: '標籤裡直接寫 name="value"；在 XPath 查詢時才加 @。' },
+      ],
     },
     {
       id: 'html-xml-void',
@@ -147,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'br 正確換行；<div /> 在 HTML 中沒有關閉，所以 span 成了它的子元素。',
       },
+      confusables: [
+        { symbol: '</br>', targetId: 'html-xml-tags', diff: '空元素沒有結尾標籤，</br> 是錯誤寫法；<br /> 則可以。' },
+        { symbol: '<div />', diff: 'HTML 會忽略這個斜線，把它當成還沒關閉的 <div>；只有 XML、JSX 才算自閉合。' },
+      ],
     },
     {
       id: 'html-xml-xmldecl',
@@ -167,6 +195,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告版本與編碼，再用單一根元素 line 包住全部內容。',
       },
+      confusables: [
+        { symbol: '<?php', diff: '兩者都以 <? 開頭：<?xml 是宣告，<?php 之後是要執行的程式。' },
+        { symbol: '<!DOCTYPE html>', targetId: 'html-xml-doctype', diff: 'XML 宣告說明版本與編碼；DOCTYPE 說明文件類型。' },
+      ],
     },
     {
       id: 'html-xml-dtd',
@@ -187,6 +219,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'book 必須先有一個 title，再有至少一個 author；這份文件符合規定。',
       },
+      confusables: [
+        { symbol: '* / + / ?', targetId: 'prog-universal-regex-quant', diff: '次數符號和 Regex 相同，但 DTD 比對的是子元素，不是字元。' },
+        { symbol: '::=', targetId: 'bnf-bnf-def', diff: '都在定義結構：DTD 規定 XML 元素，BNF 規定文字的文法。' },
+      ],
     },
   ],
   patterns: [

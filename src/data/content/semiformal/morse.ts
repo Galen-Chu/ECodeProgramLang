@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'E 一短、T 一長——頻率越高碼越短。',
       },
+      confusables: [
+        { symbol: '· 與 —', diff: '差別只在長度：長音是短音的 3 倍，不是音高或音量。' },
+        { symbol: '⠁', targetId: 'braille-letters', diff: '盲文是點的位置，摩斯是聲音的長短；兩者的「點」意義不同。' },
+      ],
     },
     {
       id: 'morse-spacing',
@@ -43,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '符號相同、間距不同，訊息就不同——分隔符本身就是語法。',
       },
+      confusables: [
+        { symbol: '·— 與 · —', targetId: 'morse-dot-dash', diff: '字內間隔 1 單位是 A；拉長到 3 單位就變成 E 和 T 兩個字母。' },
+        { symbol: '休止符', targetId: 'staff-notation-rests', diff: '兩者都把「沒有聲音」算進時間裡：摩斯用來分隔，樂譜用來表示節奏。' },
+      ],
     },
     {
       id: 'morse-sos',
@@ -63,6 +71,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'CQ 呼叫、DE 表示「這裡是」、K 表示「換你發話」——完整的通聯開場協議。',
       },
+      confusables: [
+        { symbol: '··· ——— ···', targetId: 'morse-spacing', diff: 'SOS 要連續發出，中間不留字母間隔；分開發就是 S、O、S 三個字母。' },
+        { symbol: 'CQ', diff: 'SOS 是求救，只能用在真正的緊急情況；CQ 是呼叫任何一台願意回應的電台。' },
+      ],
     },
     {
       id: 'morse-frequency-design',
@@ -83,6 +95,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '英文最高頻的定冠詞，剛好都是短碼——統計與編碼的完美聯姻。',
       },
+      confusables: [
+        { symbol: '五碼數字', targetId: 'morse-digits', diff: '字母長短不一，常用的較短；數字一律五碼，方便辨認。' },
+        { symbol: '⠿（六點）', targetId: 'braille-cell', diff: '盲文每格大小相同，是固定長度；摩斯每個字母長度不同。' },
+      ],
     },
     {
       id: 'morse-digits',
@@ -103,6 +119,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '2 是兩短三長、0 是五長、6 是一長四短——鏡像規律一目瞭然。',
       },
+      confusables: [
+        { symbol: '1 與 6', diff: '1 是 ·————，6 是 —····，兩者正好互為相反。' },
+        { symbol: '5 與 H', targetId: 'morse-frequency-design', diff: '5 是五個點，H 是四個點；抄收時要數清楚。' },
+        { symbol: '0 與 O', diff: '0 是五個長音，字母 O 是三個長音。' },
+      ],
     },
     {
       id: 'morse-chinese-telegraph',
@@ -123,6 +144,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先查碼本把漢字變四位數，再逐位以摩斯電碼上線——兩層編碼的中文通訊。',
       },
+      confusables: [
+        { symbol: 'Unicode 碼點', diff: '兩者都替漢字編號，但編號不同：「中」的電碼是 0022，Unicode 是 U+4E2D。' },
+        { symbol: '國語點字', targetId: 'braille-zhuyin', diff: '中文電碼看字形編號；國語點字拼的是讀音，同音字寫法相同。' },
+      ],
       crossLang: [
         { lang: '現代', syntax: 'Unicode／Big5', note: '中文電碼是漢字編碼史的先聲：離散化、碼本、定長欄位三概念俱全。' },
       ],
@@ -146,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'QRZ＝誰在叫我？——Q 簡語（Q-code）把常見問答也壓成三字母。',
       },
+      confusables: [
+        { symbol: 'CW 與 SOS', targetId: 'morse-sos', diff: 'CW 是「用連續波發電碼」這種通訊方式，不是一則訊息。' },
+        { symbol: 'MHz 與 WPM', targetId: 'morse-wpm', diff: 'MHz 是發射頻率，WPM 是發報速度。' },
+      ],
     },
     {
       id: 'morse-prosign',
@@ -166,6 +195,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '前兩個是把字母連在一起發送；K 就是單一字母 K。',
       },
+      confusables: [
+        { symbol: 'AR 與 SK', diff: 'AR 是這一則訊息結束，後面可能還有；SK 是整個通聯結束。' },
+        { symbol: 'K 與字母 K', targetId: 'morse-spacing', diff: '信號相同，都是 —·—；放在一段話的最後，才是「請發報」。' },
+        { symbol: 'QSL', targetId: 'morse-qcode', diff: '程序信號管理對話流程；Q 簡語傳遞內容。' },
+      ],
     },
     {
       id: 'morse-wpm',
@@ -186,6 +220,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '逐項相加剛好 50 單位；每分鐘 20 字時一個點長 60 毫秒。',
       },
+      confusables: [
+        { symbol: '♩ = 120', targetId: 'staff-notation-tempo', diff: 'WPM 是每分鐘幾個標準字；樂譜的速度是每分鐘幾拍。' },
+        { symbol: '字母數 ÷ 5', targetId: 'morse-spacing', diff: '打字速度常以 5 個字元算一個字；電碼以 PARIS 的 50 單位計算，因為字母長短不同。' },
+      ],
     },
     {
       id: 'morse-qcode',
@@ -206,6 +244,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '問與答用同一個代碼，差別只在問號。',
       },
+      confusables: [
+        { symbol: 'QTH 與 QTH?', diff: '加問號是詢問「你在哪裡」；不加是告知「我的位置是…」。' },
+        { symbol: 'QRZ? 與 K', targetId: 'morse-prosign', diff: 'QRZ? 是問「誰在呼叫我」；K 是請正在通聯的對方接著發報。' },
+      ],
     },
   ],
   patterns: [

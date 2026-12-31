@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告由左到右的流程圖：哲學邏輯實線連向數學，數學虛線連向圓角節點程式語言。',
       },
+      confusables: [
+        { symbol: 'A->>B', targetId: 'graph-syntax-sequence', diff: '流程圖的箭頭是 -->；時序圖的實線訊息是 ->>，虛線回應是 -->>。' },
+        { symbol: '-> 與 --（DOT）', targetId: 'category-digraph', diff: 'DOT 的有向圖用 ->，無向圖用 --，不能混用；Mermaid 流程圖的有向箭頭是 -->。' },
+      ],
     },
     {
       id: 'graph-syntax-svg-path',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '提筆移到 (10,10)，直線畫到 (90,10)，再畫到 (50,80)，最後用 Z 封閉成三角形。',
       },
+      confusables: [
+        { symbol: 'm / l / c', targetId: 'graph-syntax-svg-hv', diff: '大寫是畫布上的絕對座標，小寫是相對目前位置的位移。' },
+        { symbol: 'M 與 L', diff: 'M 只移動畫筆、不畫線；L 會畫一條直線過去。' },
+      ],
     },
     {
       id: 'graph-syntax-subgraph',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將 API 與圓柱狀資料庫節點包進名為「後端服務」的群組方框內。',
       },
+      confusables: [
+        { symbol: 'subgraph x 與 subgraph cluster_x', targetId: 'graph-syntax-dot-attr', diff: '在 DOT 裡，名稱以 cluster 開頭才會畫出外框；否則只是分組。' },
+        { symbol: '{ … } 與 end', diff: 'DOT 用大括號結束子圖；Mermaid 用 end。' },
+      ],
     },
     {
       id: 'graph-syntax-dot-attr',
@@ -86,6 +98,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '建立有向圖，從 A 指向 B 的虛線箭頭上標註「推導」。',
       },
+      confusables: [
+        { symbol: '[Text]', targetId: 'graph-syntax-graph-arrows', diff: 'DOT 的方括號放屬性；Mermaid 的 A[文字] 是方形節點裡的文字。' },
+        { symbol: '[attr="x"]', targetId: 'css-var-attr', diff: 'CSS 的方括號是「選取有這個屬性的元素」；DOT 的是「設定屬性」。' },
+      ],
     },
     {
       id: 'graph-syntax-svg-hv',
@@ -107,6 +123,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從 (10,10) 往右畫 80、往下畫 40、往左畫 80 再封閉，繪製出 80×40 矩形。',
       },
+      confusables: [
+        { symbol: 'L x y', targetId: 'graph-syntax-svg-path', diff: 'H 與 V 只給一個座標，另一個維持不變；L 要同時給 x 和 y。' },
+        { symbol: 'v 與 V', diff: 'v 20 是往下移 20；V 20 是移到 y = 20 的位置。' },
+      ],
     },
     {
       id: 'graph-syntax-svg-qa',
@@ -128,6 +148,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從 (10,80) 拉向控制點 (50,10) 再落到 (90,80)，畫出一道對稱拱形曲線。',
       },
+      confusables: [
+        { symbol: 'C', targetId: 'graph-syntax-svg-path', diff: 'Q 是二次曲線，一個控制點；C 是三次曲線，兩個控制點。' },
+        { symbol: 'T 與 S', diff: 'T 接續前一段 Q，S 接續前一段 C，控制點由前一段推算。' },
+      ],
     },
     {
       id: 'graph-syntax-sequence',
@@ -148,6 +172,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '瀏覽器送出請求（實線），伺服器回覆（虛線）。',
       },
+      confusables: [
+        { symbol: '->> 與 -->>', diff: '->> 是實線，通常表示呼叫；-->> 是虛線，通常表示回應。' },
+        { symbol: 'A --> B', targetId: 'graph-syntax-graph-arrows', diff: '流程圖的連線不分先後；時序圖由上往下就是時間順序。' },
+      ],
     },
     {
       id: 'graph-syntax-class',
@@ -168,6 +196,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'Circle 繼承 Shape；Room 是 House 的一部分；Player 屬於 Team 但可獨立存在。',
       },
+      confusables: [
+        { symbol: '*-- 與 o--', diff: '*-- 是組成，整體消失部分也消失；o-- 是聚合，部分可以獨立存在。' },
+        { symbol: '||--o{', targetId: 'graph-syntax-er', diff: '類別圖的 o 表示聚合；ER 圖的 o 表示「可以是零」。' },
+      ],
     },
     {
       id: 'graph-syntax-er',
@@ -188,6 +220,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '一位顧客可以有零到多張訂單；一張訂單至少包含一個品項。',
       },
+      confusables: [
+        { symbol: 'o{ 與 |{', diff: 'o{ 可以是零個，|{ 至少一個。看最靠近中間的字元：o 是零，| 是一。' },
+        { symbol: 'o--', targetId: 'graph-syntax-class', diff: '類別圖的 o-- 是聚合關係，和數量無關。' },
+      ],
     },
     {
       id: 'graph-syntax-state',
@@ -208,6 +244,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從起點進入待付款，付款後變成已付款，然後結束。',
       },
+      confusables: [
+        { symbol: '[*]（JSONPath）', targetId: 'xpath-jsonpath', diff: '狀態圖的 [*] 是起點或終點；JSONPath 的 [*] 是所有元素。' },
+        { symbol: 'A --> B', targetId: 'graph-syntax-graph-arrows', diff: '流程圖的箭頭是步驟順序；狀態圖的箭頭是「發生某事件就轉換」。' },
+      ],
     },
   ],
   patterns: [

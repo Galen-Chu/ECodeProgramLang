@@ -22,6 +22,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '傳統印刷紅黑各用專字，現代通行車馬炮同字——讀古譜時要認得俥傌砲。',
       },
+      confusables: [
+        { symbol: '帥與將', diff: '同一種棋子，紅方寫帥、黑方寫將；另有仕與士、相與象、兵與卒。' },
+        { symbol: 'FEN 的大小寫', targetId: 'xiangqi-fen', diff: '中文用不同的字分紅黑；FEN 用大寫表示紅方、小寫表示黑方。' },
+      ],
     },
     {
       id: 'xiangqi-files',
@@ -42,6 +46,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '鏡像座標系：紅二線就是黑 8 線。',
       },
+      confusables: [
+        { symbol: '紅一與黑 1', diff: '雙方各從自己的右手邊數起，所以紅方的一路就是黑方的 9 路。' },
+        { symbol: 'a～i（ICCS）', targetId: 'xiangqi-numeric', diff: 'ICCS 的直線固定用 a 到 i，不隨哪一方改變。' },
+        { symbol: 'D4（圍棋）', targetId: 'chess-notation-go-coord', diff: '圍棋座標雙方共用同一套；象棋中文棋譜的路數各算各的。' },
+      ],
     },
     {
       id: 'xiangqi-moves',
@@ -62,6 +71,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '同是「進」，直線子接步數、斜線子接目標線。',
       },
+      confusables: [
+        { symbol: '進三與進七', targetId: 'xiangqi-files', diff: '車、炮、兵、帥直走時，數字是走幾步；馬、相、仕斜走時，數字是走到第幾路。' },
+        { symbol: '平與進退', diff: '橫著走用「平」，後面的數字永遠是目標路數，不是步數。' },
+        { symbol: '+ / − / =', targetId: 'xiangqi-wxf', diff: 'WXF 用這三個符號表示進、退、平。' },
+      ],
     },
     {
       id: 'xiangqi-opening-read',
@@ -82,6 +96,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '雙方交替著法逐行記錄，黑方用阿拉伯數字端點。',
       },
+      confusables: [
+        { symbol: '炮二平五與 h2e2', targetId: 'xiangqi-numeric', diff: '同一步棋：中文從紅方角度說，ICCS 寫出起點與終點。' },
+        { symbol: '1. e4 e5', targetId: 'chess-notation-move', diff: '西洋棋譜只寫棋子與終點；象棋棋譜寫棋子、原本路數、方向與目標。' },
+      ],
     },
     {
       id: 'xiangqi-ambiguity',
@@ -102,6 +120,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '「前後」是相對座標——以對方方向為前。',
       },
+      confusables: [
+        { symbol: 'Nbd2', targetId: 'chess-notation-disambig', diff: '西洋棋補上起點的直線或橫線；象棋用「前」「後」取代路數。' },
+        { symbol: '前馬與馬三', targetId: 'xiangqi-files', diff: '兩馬在同一路時，路數分不出是哪一隻，才改用前、後。' },
+      ],
       crossLang: [
         { lang: '西洋棋 SAN', syntax: 'Nbd7 / R1e2', note: '西洋棋用檔名或秩名消歧（Nbd7＝b 檔的馬）；象棋用「前後」——文化不同的 scoping 語法。' },
       ],
@@ -125,6 +147,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '棋譜記「怎麼寫」，規則管「能不能走」——語法與語義分工。',
       },
+      confusables: [
+        { symbol: '馬與騎士（N）', targetId: 'chess-notation-move', diff: '走法都像「日」字，但象棋的馬會被擋住（蹩馬腿），騎士可以跳過其他棋子。' },
+        { symbol: '相與主教（B）', targetId: 'xiangqi-board', diff: '相每次剛好走田字對角，不能過河；主教可以斜走任意格。' },
+      ],
     },
     {
       id: 'xiangqi-numeric',
@@ -145,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '同一著法，中文敘事版與國際代數版互相翻譯。',
       },
+      confusables: [
+        { symbol: 'e2e4（UCI）', targetId: 'chess-notation-uci', diff: '寫法相同，都是起點加終點；但西洋棋的橫列是 1 到 8，ICCS 是 0 到 9。' },
+        { symbol: 'C2=5', targetId: 'xiangqi-wxf', diff: 'WXF 的 2 與 5 是該方的路數；ICCS 的 h2 是固定座標。' },
+      ],
     },
     {
       id: 'xiangqi-board',
@@ -165,6 +195,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '兵卒永遠不能後退，過河後多了左右移動。',
       },
+      confusables: [
+        { symbol: '8 × 8 的格子', targetId: 'chess-notation-move', diff: '西洋棋的棋子放在格子裡；象棋放在線的交叉點上，共 9 × 10 個點。' },
+        { symbol: '九宮與河界', targetId: 'xiangqi-special-moves', diff: '九宮限制將帥與仕士；河界限制相象不能過，兵卒過了才能橫走。' },
+      ],
     },
     {
       id: 'xiangqi-wxf',
@@ -185,6 +219,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '四個字對應四個字元：棋子、起線、方向、終點或步數。',
       },
+      confusables: [
+        { symbol: '+（將軍）', targetId: 'chess-notation-special', diff: 'WXF 的 + 是前進；西洋棋譜的 + 是將軍。' },
+        { symbol: '=（升變）', targetId: 'chess-notation-move', diff: 'WXF 的 = 是橫走；西洋棋的 e8=Q 是升變。' },
+        { symbol: 'h2e2', targetId: 'xiangqi-numeric', diff: 'WXF 看路數與方向，ICCS 看起點與終點座標。' },
+      ],
     },
     {
       id: 'xiangqi-fen',
@@ -205,6 +244,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '開局局面：黑方在上、紅方在下，輪紅方走。',
       },
+      confusables: [
+        { symbol: '西洋棋 FEN', targetId: 'chess-notation-fen', diff: '寫法相同：西洋棋 8 列、大寫是白方；象棋 10 列、大寫是紅方。' },
+        { symbol: '9 與棋子編號', targetId: 'xiangqi-files', diff: 'FEN 的數字是連續幾個空點，不是路數。' },
+      ],
     },
   ],
   patterns: [

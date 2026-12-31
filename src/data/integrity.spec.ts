@@ -43,6 +43,17 @@ describe('符號資料完整性', () => {
     }
   });
 
+  it('每條路線都有易混淆資料（模式 C 陷阱題的題源），且不會指向自己', () => {
+    const covered = new Set(ALL_SYMBOLS.filter((s) => s.confusables?.length).map((s) => s.lineId));
+    expect(LINES.filter((l) => !covered.has(l.id)).map((l) => l.id)).toEqual([]);
+    for (const s of ALL_SYMBOLS) {
+      for (const c of s.confusables ?? []) {
+        expect(c.targetId, s.id).not.toBe(s.id);
+        expect(c.symbol.trim() && c.diff.trim(), s.id).toBeTruthy();
+      }
+    }
+  });
+
   it('必填欄位（symbol／nameZh／spokenZh／explanation／example.expr）非空', () => {
     for (const s of ALL_SYMBOLS) {
       expect(s.symbol.trim(), `${s.id}.symbol`).not.toBe('');

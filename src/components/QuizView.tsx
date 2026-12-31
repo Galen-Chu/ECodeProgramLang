@@ -19,6 +19,7 @@ import {
   type UserProgress,
 } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
+import { FitWidth } from './FitWidth';
 import { SymbolDisplay } from './SymbolDisplay';
 
 type QuizMode =
@@ -658,11 +659,13 @@ export function QuizView({
                 type="button"
                 disabled={isAnswered}
                 onClick={() => handleSelectOption(optId)}
-                className={`flex min-h-20 flex-col items-start justify-center rounded-2xl border-2 p-4 text-left transition ${stateStyle}`}
+                className={`flex min-h-20 min-w-0 flex-col items-start justify-center rounded-2xl border-2 p-4 text-left transition ${stateStyle}`}
               >
                 {typeof opt === 'string' && q.mode === 'formula' ? (
                   <div className="flex w-full items-center justify-center text-lg text-slate-900">
-                    <SymbolDisplay value={opt} renderMode="katex" size="tile" />
+                    <FitWidth>
+                      <SymbolDisplay value={opt} renderMode="katex" size="tile" />
+                    </FitWidth>
                   </div>
                 ) : typeof opt === 'string' ? (
                   <code className="font-code w-full text-center text-sm font-bold whitespace-pre-wrap text-slate-900 code-plain [overflow-wrap:anywhere]">
@@ -679,13 +682,25 @@ export function QuizView({
                   </>
                 ) : (
                   <div className="flex w-full items-center justify-center py-1 text-slate-900">
-                    <SymbolDisplay
-                      value={opt.symbol}
-                      latex={opt.latex}
-                      svgKey={opt.svgKey}
-                      renderMode={opt.renderMode}
-                      size="tile"
-                    />
+                    {opt.renderMode === 'katex' ? (
+                      <FitWidth>
+                        <SymbolDisplay
+                          value={opt.symbol}
+                          latex={opt.latex}
+                          svgKey={opt.svgKey}
+                          renderMode={opt.renderMode}
+                          size="tile"
+                        />
+                      </FitWidth>
+                    ) : (
+                      <SymbolDisplay
+                        value={opt.symbol}
+                        latex={opt.latex}
+                        svgKey={opt.svgKey}
+                        renderMode={opt.renderMode}
+                        size="tile"
+                      />
+                    )}
                   </div>
                 )}
               </button>

@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '定義跨語言訊息結構：欄位 1 是字串 id，欄位 2 是可重複的字串清單 tags。',
       },
+      confusables: [
+        { symbol: '= 預設值', targetId: 'schema-contract-gql-input', diff: 'Protobuf 的 = 1 是欄位編號；GraphQL 參數的 = 10 才是預設值。' },
+        { symbol: '[Tag]', targetId: 'schema-contract-gql-bang', diff: 'Protobuf 用 repeated 表示多個；GraphQL 用方括號。' },
+      ],
     },
     {
       id: 'schema-contract-gql-bang',
@@ -44,6 +48,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '定義 Line 型別：code 必填、symbols 不可為 null、元素也不可為 null（但可以是空陣列 []），legacyNote 標記已棄用。',
       },
+      confusables: [
+        { symbol: 'x!', targetId: 'typescript-non-null', diff: 'GraphQL 的 ! 是保證不會是 null 的契約；TypeScript 的 x! 只是叫編譯器別檢查，執行時沒有保證。' },
+        { symbol: '[T!] 與 [T]!', diff: '[T!] 是元素不能為空，但清單可以；[T]! 剛好相反。' },
+        { symbol: '...', targetId: 'typescript-spread', diff: 'GraphQL 的 ... 展開片段；JavaScript 的 ... 展開陣列或物件。' },
+      ],
     },
     {
       id: 'schema-contract-proto-oneof',
@@ -65,6 +74,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '回應只能攜帶 ok 字串或 err 錯誤碼其一，並附帶字串字典 meta。',
       },
+      confusables: [
+        { symbol: 'union', targetId: 'schema-contract-gql-union', diff: 'oneof 是同一則訊息裡只能設定其中一個欄位；GraphQL 的 union 是回傳值屬於其中一種型別。' },
+        { symbol: 'optional', diff: 'oneof 是多選一；optional 是單一欄位可以不填。' },
+      ],
     },
     {
       id: 'schema-contract-proto-reserved',
@@ -86,6 +99,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告以 0 為預設未知態的列舉 Level，並在 Item 訊息裡封存編號 4 與 10 到 15，禁止重用。',
       },
+      confusables: [
+        { symbol: 'string name = 2;', targetId: 'schema-contract-proto-tag', diff: 'reserved 2 表示這個編號永遠不再使用，避免新欄位被舊資料誤讀。' },
+        { symbol: 'enum（GraphQL）', targetId: 'schema-contract-gql-input', diff: 'Protobuf 的 enum 要給編號，proto3 第一個必須是 0；GraphQL 的 enum 只有名稱。' },
+      ],
     },
     {
       id: 'schema-contract-gql-ops',
@@ -107,6 +124,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '呼叫 mutation 更新符號狀態，並精準只索取回傳的 id 與 mastered 兩欄位。',
       },
+      confusables: [
+        { symbol: 'rpc', targetId: 'schema-contract-proto-rpc', diff: 'GraphQL 由客戶端挑選欄位；gRPC 呼叫固定的方法，回傳固定的訊息。' },
+        { symbol: 'query 與 mutation', diff: 'query 用來讀取，mutation 用來修改；同一次請求裡的多個 mutation 會依序執行。' },
+      ],
     },
     {
       id: 'schema-contract-gql-union',
@@ -128,6 +149,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '全站搜尋同時回傳 Symbol 與 Pattern，並分別以 ... on 索取各自專屬欄位。',
       },
+      confusables: [
+        { symbol: 'A | B', targetId: 'typescript-union-inter', diff: 'TypeScript 的聯合可以包含任何型別；GraphQL 的 union 只能放物件型別。' },
+        { symbol: '...Frag', targetId: 'schema-contract-gql-bang', diff: '...Frag 展開事先取名的片段；... on A 是直接寫在原地、只在型別為 A 時生效。' },
+        { symbol: 'union 與 interface', diff: 'interface 的型別保證有共同欄位；union 沒有，所以一定要用 ... on 分開處理。' },
+      ],
     },
     {
       id: 'schema-contract-proto-header',
@@ -148,6 +174,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在 shop 套件中定義 Item 訊息，有名稱與數量兩個欄位。',
       },
+      confusables: [
+        { symbol: 'proto2 與 proto3', diff: '沒寫 syntax 會被當成 proto2；兩版對必填與預設值的規則不同。' },
+        { symbol: 'package 與 import', diff: 'package 是替自己的名稱加上前綴；import 是引入別的 .proto 檔。' },
+      ],
     },
     {
       id: 'schema-contract-proto-rpc',
@@ -168,6 +198,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'Get 一問一答；Watch 送出一次請求後，伺服器會持續傳回多筆。',
       },
+      confusables: [
+        { symbol: 'subscription', targetId: 'schema-contract-gql-ops', diff: '兩者都能持續收到資料：gRPC 用 stream，GraphQL 用 subscription。' },
+        { symbol: 'stream Req 與 stream Res', diff: '寫在參數前是客戶端連續傳送，寫在 returns 裡是伺服器連續回傳。' },
+      ],
     },
     {
       id: 'schema-contract-gql-input',
@@ -188,6 +222,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '查詢 symbols 必須給 filter；沒指定 level 與 limit 時，分別採用 L1 與 10。',
       },
+      confusables: [
+        { symbol: 'type', targetId: 'schema-contract-gql-bang', diff: 'type 描述回傳的資料；input 描述傳入的參數，兩者不能互換使用。' },
+        { symbol: '$1 / ?', targetId: 'sql-placeholder', diff: 'GraphQL 的變數寫成 $name 並宣告型別；SQL 的 $1 或 ? 只看位置。' },
+      ],
     },
     {
       id: 'schema-contract-gql-alias',
@@ -208,6 +246,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '一次查兩條路線，結果分別放在 first 與 second 底下。',
       },
+      confusables: [
+        { symbol: 'key: value', targetId: 'yaml-markdown-yaml-basic', diff: '別名在冒號左邊，真正的欄位在右邊；參數的冒號則是「參數名: 值」。' },
+        { symbol: 'const { a: b }', targetId: 'typescript-destructure', diff: '方向相反：GraphQL 的 新名: 原欄位；JavaScript 解構是 原欄位: 新名。' },
+      ],
     },
   ],
   patterns: [

@@ -265,16 +265,16 @@ export function SymbolModal({
                       className="flex flex-col justify-between gap-2 rounded-lg bg-white/90 px-3 py-2.5 text-sm ring-1 ring-amber-200/70 sm:flex-row sm:items-center"
                     >
                       <div className="flex items-start gap-2.5">
-                        <code className="font-code shrink-0 rounded bg-amber-100 px-2 py-0.5 text-sm font-bold text-amber-900">
+                        <code className="font-code max-w-[45%] shrink-0 rounded bg-amber-100 px-2 py-0.5 text-sm font-bold text-amber-900 [overflow-wrap:anywhere]">
                           {c.symbol}
                         </code>
-                        <span className="text-slate-700">{c.diff}</span>
+                        <span className="min-w-0 text-slate-700">{c.diff}</span>
                       </div>
                       {target && (
                         <button
                           type="button"
                           onClick={() => onJumpToSymbol(target)}
-                          className="shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900 transition hover:bg-amber-100"
+                          className="max-w-full shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900 transition [overflow-wrap:anywhere] hover:bg-amber-100 sm:max-w-[35%]"
                         >
                           查看 {target.symbol} →
                         </button>

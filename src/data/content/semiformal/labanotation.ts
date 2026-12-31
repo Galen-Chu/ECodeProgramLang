@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從底部雙起始線往上讀，中線左右對應左右腳交替踏步與手臂延伸。',
       },
+      confusables: [
+        { symbol: '五線譜', targetId: 'staff-notation-clefs', diff: '五線譜由左往右讀，拉邦舞譜由下往上讀；兩者的線意義也不同，一個是音高，一個是身體部位。' },
+        { symbol: '左右', diff: '舞譜的左邊就是舞者的左邊，不必像照鏡子一樣反過來。' },
+      ],
     },
     {
       id: 'labanotation-directions',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '只要看多邊形的尖角或開口方向，就能直覺判斷肢體在水平面的移動方位。',
       },
+      confusables: [
+        { symbol: '高度網底', targetId: 'labanotation-levels', diff: '形狀表示往哪個方向，填色表示高度，兩者要一起看。' },
+        { symbol: '旋轉記號', targetId: 'labanotation-turns', diff: '方向符號說明移動到哪裡；平行四邊形是原地轉身，說明面向改變。' },
+      ],
     },
     {
       id: 'labanotation-levels',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '將三種填色套進方向多邊形，一筆同時表達水平方向與垂直高度。',
       },
+      confusables: [
+        { symbol: '高（斜線）與低（全黑）', diff: '斜線是高、圓點是中、全黑是低。全黑看起來最醒目，但不是最高。' },
+        { symbol: '符號長度', targetId: 'labanotation-duration', diff: '填色管高低，長度管時間。拉長符號是動作變慢，不是變高。' },
+      ],
     },
     {
       id: 'labanotation-turns',
@@ -86,6 +98,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '透過平行四邊形斜向與長度，精確控制舞者旋轉方向、圈數與速度。',
       },
+      confusables: [
+        { symbol: '斜角方向', targetId: 'labanotation-backdiag', diff: '斜角符號由矩形削出斜邊；旋轉符號是整個歪斜的平行四邊形。' },
+        { symbol: '長度與指針', targetId: 'labanotation-duration', diff: '長度表示轉多久，裡面的指針表示轉多少角度。' },
+      ],
     },
     {
       id: 'labanotation-backdiag',
@@ -107,6 +123,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先看被切掉的是上方還是下方，再看是直角缺口還是斜邊。',
       },
+      confusables: [
+        { symbol: '向前與向後', targetId: 'labanotation-directions', diff: '缺角在上方是向前，在下方是向後；看缺口的位置，不看大小。' },
+        { symbol: '斜角與側向', diff: '側向是三角形；斜角仍接近矩形，只有一端是斜邊。' },
+      ],
     },
     {
       id: 'labanotation-duration',
@@ -128,6 +148,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '時間由下往上流動，直接用長度測量。',
       },
+      confusables: [
+        { symbol: '♩ / ♪', targetId: 'staff-notation-values', diff: '五線譜用音符形狀表示時值；拉邦舞譜用符號的長度。' },
+        { symbol: '簡譜的橫線', targetId: 'jianpu-duration', diff: '簡譜在音符右邊加橫線來延長；舞譜直接把符號畫長。' },
+      ],
       crossLang: [
         { lang: '五線譜', syntax: '♩ / 𝅗𝅥', note: '用不同形狀表示時值；拉邦舞譜則用長度。' },
       ],
@@ -152,6 +176,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '由下往上讀：先屈膝，再離地，最後屈膝落地。',
       },
+      confusables: [
+        { symbol: '休止符', targetId: 'staff-notation-rests', diff: '支撐欄空白是身體在空中，仍然有動作；休止符是沒有聲音。' },
+        { symbol: '其他欄位留白', targetId: 'labanotation-staff', diff: '只有支撐欄空白才是跳躍；手臂欄空白只表示手臂沒有新動作。' },
+      ],
     },
   ],
   patterns: [

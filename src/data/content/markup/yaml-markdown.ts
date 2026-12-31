@@ -23,6 +23,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '使用 | 保留精確換行，讓兩行指令依序獨立執行。',
       },
+      confusables: [
+        { symbol: '|（管線）', targetId: 'shell-pipe', diff: 'YAML 的 | 保留換行；Shell 的 | 是把輸出接給下一個指令。' },
+        { symbol: '>（引言）', targetId: 'yaml-markdown-markdown', diff: 'YAML 的 > 會把換行折成空白；Markdown 行首的 > 是引言。' },
+        { symbol: '| 與 |-', diff: '| 會保留最後一個換行，|- 會去掉它。' },
+      ],
     },
     {
       id: 'yaml-markdown-yaml-anchor',
@@ -44,6 +49,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '定義錨點 defaults，讓 serviceA 直接合併繼承 timeout: 30 並補上自己的 port。',
       },
+      confusables: [
+        { symbol: '&x / *p（C）', targetId: 'cpp-deref', diff: 'C 的 & 與 * 操作記憶體位址；YAML 的只是「取名字」與「引用同一份內容」。' },
+        { symbol: '*/5', targetId: 'yaml-markdown-cron', diff: 'Cron 的 * 是「每一個」；YAML 的 *name 是引用。所以 YAML 裡的 Cron 要加引號。' },
+      ],
     },
     {
       id: 'yaml-markdown-markdown',
@@ -65,6 +74,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '建立二級標題，包含一段帶超連結與行內程式碼標記的說明文字。',
       },
+      confusables: [
+        { symbol: '#（註解）', targetId: 'yaml-markdown-yaml-docs', diff: 'Markdown 的 # 是標題；YAML、Python、Shell 的 # 是註解。' },
+        { symbol: '**（次方）', targetId: 'python-pow', diff: 'Markdown 的 **字** 是粗體；Python 的 ** 是次方。' },
+        { symbol: '[文字](網址) 與 ![文字](網址)', diff: '多一個驚嘆號就變成圖片。' },
+      ],
     },
     {
       id: 'yaml-markdown-cron',
@@ -86,6 +100,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '週一至週五從 9:00 起每 15 分鐘觸發一次；小時欄 9-18 包含 18 點，所以最後一次是 18:45。',
       },
+      confusables: [
+        { symbol: '*（Regex）', targetId: 'prog-universal-regex-quant', diff: 'Cron 的 * 是每一個值；*/5 是每隔 5。Regex 的 * 是重複。' },
+        { symbol: '*/5 與 5', targetId: 'yaml-markdown-cron-or', diff: '分鐘欄寫 */5 是每 5 分鐘；寫 5 是每小時的第 5 分。' },
+      ],
     },
     {
       id: 'yaml-markdown-yaml-basic',
@@ -106,6 +124,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'line 底下有 name 與 tags；tags 是包含 html、css 的清單。',
       },
+      confusables: [
+        { symbol: '- [x]', targetId: 'yaml-markdown-md-list', diff: 'YAML 的 - 是清單項目；Markdown 的 - [x] 是待辦事項。' },
+        { symbol: 'key:value', diff: '冒號後面沒有空白時，YAML 會把整串當成文字。' },
+        { symbol: 'name=value', targetId: 'prog-universal-assign', diff: 'YAML 用冒號；Shell 用等號，而且兩側不能有空白。' },
+      ],
     },
     {
       id: 'yaml-markdown-yaml-types',
@@ -126,6 +149,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'PyYAML 讀到的是 1.1、文字 1.10、false 與空值（None）。',
       },
+      confusables: [
+        { symbol: '1.10 與 "1.10"', diff: '沒有引號是數字 1.1；有引號才是文字 1.10。版本號要加引號。' },
+        { symbol: 'null 與 ""', targetId: 'sql-null', diff: 'null 是沒有值，"" 是空字串；YAML 裡冒號後留空也是 null。' },
+      ],
     },
     {
       id: 'yaml-markdown-yaml-docs',
@@ -146,6 +173,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '同一個檔案裡有兩份文件，分別是 Service 與 Deployment。',
       },
+      confusables: [
+        { symbol: '---（Markdown）', targetId: 'yaml-markdown-markdown', diff: 'YAML 的 --- 分隔文件；Markdown 單獨一行 --- 是分隔線，緊接在文字下方則會把那行變成標題。' },
+        { symbol: '--- 與 ...', diff: '--- 開始新文件；... 表示文件結束，通常省略。' },
+      ],
     },
     {
       id: 'yaml-markdown-md-list',
@@ -166,6 +197,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '顯示為 1、2、3 的編號清單，「單元測試」是第 2 項底下的子項目。',
       },
+      confusables: [
+        { symbol: '- item（YAML）', targetId: 'yaml-markdown-yaml-basic', diff: '寫法相似，但 YAML 的清單是資料，縮排與空白錯了就無法解析。' },
+        { symbol: '*', targetId: 'yaml-markdown-markdown', diff: '* 後面有空白是清單，緊貼文字則是斜體。' },
+      ],
     },
     {
       id: 'yaml-markdown-md-table',
@@ -186,6 +221,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '兩欄表格：第一欄靠左、第二欄靠右。',
       },
+      confusables: [
+        { symbol: '|（YAML）', targetId: 'yaml-markdown-yaml-block', diff: '表格的 | 是分欄；YAML 的 | 是多行文字。' },
+        { symbol: ':-- 與 --:', diff: '冒號在哪一側就往哪一側對齊，兩側都有是置中。' },
+        { symbol: '---', targetId: 'yaml-markdown-yaml-docs', diff: '表格第二行的減號是必要的分隔；單獨一行的 --- 是分隔線。' },
+      ],
     },
     {
       id: 'yaml-markdown-cron-or',
@@ -206,6 +246,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行在每月 1 日「以及」每個週一的 9:00 執行；第二行每天 9 點到 17 點的整點與半點執行。',
       },
+      confusables: [
+        { symbol: '1,5 與 1-5', targetId: 'yaml-markdown-cron', diff: '逗號是列舉：1 和 5；減號是範圍：1 到 5。' },
+        { symbol: '0 9 1 * 1', diff: '不是「1 日且週一」，而是「每月 1 日，或每個週一」。' },
+      ],
     },
   ],
   patterns: [

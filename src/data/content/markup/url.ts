@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '透過 HTTPS 協定連線至 api.example.com 的 8443 埠，存取 /v1/symbols 資源。',
       },
+      confusables: [
+        { symbol: 'http://[::1]:8080', targetId: 'url-ipv6', diff: '主機與埠號之間用冒號；IPv6 位址本身有冒號，所以要用方括號包住。' },
+        { symbol: 'data:…', targetId: 'url-data', diff: '不是每個 URI 都有 //；data:、mailto:、tel: 冒號後直接接內容。' },
+      ],
     },
     {
       id: 'url-query-hash',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '帶入參數 q=logic 與 level=L2 請求 /search，載入後由瀏覽器跳到 #results 區塊。',
       },
+      confusables: [
+        { symbol: '#id（CSS）', targetId: 'css-id-class', diff: '網址的 #top 會捲動到 id 為 top 的元素；CSS 的 #top 是選取那個元素。' },
+        { symbol: '?.', targetId: 'typescript-opt-chain', diff: '網址的 ? 開始查詢字串；程式的 ?. 是可選串連。' },
+      ],
     },
     {
       id: 'url-percent',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '空白 ASCII 0x20 編碼為 %20；中文字「中」轉為三組 UTF-8 十六進位編碼。',
       },
+      confusables: [
+        { symbol: '+', targetId: 'url-plus', diff: '查詢字串裡空白可以寫成 + 或 %20；路徑裡只能寫 %20。' },
+        { symbol: '&lt;', targetId: 'html-xml-entity', diff: '網址用 %3C 表示 <；網頁內容用 &lt;。' },
+      ],
     },
     {
       id: 'url-glob-cidr',
@@ -86,6 +98,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 Glob 遞迴選取所有 tsx 原始檔；用 CIDR 宣告包含 65,536 個位址的內網段。',
       },
+      confusables: [
+        { symbol: '* 與 **', targetId: 'shell-glob', diff: '* 只比對一層，不跨過斜線；** 可以跨任意層資料夾。' },
+        { symbol: '.*', targetId: 'prog-universal-regex-quant', diff: 'Glob 的 * 是任意文字；Regex 的 * 是「前一個重複任意次」，任意文字要寫 .*。' },
+        { symbol: '/24 與路徑的 /', diff: 'CIDR 的 /24 是前 24 個位元固定，數字越大網段越小。' },
+      ],
     },
     {
       id: 'url-relative',
@@ -106,6 +123,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '同一頁面上三種相對寫法，分別解析到同層、上一層與網站根目錄。',
       },
+      confusables: [
+        { symbol: '/a 與 a', diff: '/a 從網站根目錄算起；a 或 ./a 從目前位置算起。' },
+        { symbol: '..（範圍）', targetId: 'rust-range', diff: '路徑的 .. 是上一層；Rust 的 1..5 是範圍。' },
+      ],
     },
     {
       id: 'url-plus',
@@ -126,6 +147,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '同一段文字，兩個函式對空白的寫法不同，但加號都會編成 %2B。',
       },
+      confusables: [
+        { symbol: '%2B', targetId: 'url-percent', diff: '查詢字串裡的 + 會被讀成空白；要傳送真正的加號必須寫 %2B。' },
+        { symbol: '+（量詞）', targetId: 'prog-universal-regex-quant', diff: 'Regex 的 + 是「至少一次」，在查詢字串裡則代表空白。' },
+      ],
     },
     {
       id: 'url-data',
@@ -146,6 +171,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '內容是 Base64 的 SGk=，解碼後得到文字 Hi。',
       },
+      confusables: [
+        { symbol: 'https://', targetId: 'url-scheme-auth', diff: 'data: 的內容就在網址裡，不會連線；https:// 要向伺服器下載。' },
+        { symbol: 'base64 與加密', diff: 'Base64 只是換一種寫法，任何人都能還原，不能用來保護資料。' },
+      ],
     },
     {
       id: 'url-ipv6',
@@ -166,6 +195,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '連到 IPv6 主機 2001:db8::1 的 8080 埠，讀取 /status。',
       },
+      confusables: [
+        { symbol: '::（C++）', targetId: 'cpp-scope', diff: 'IPv6 的 :: 表示省略一段連續的 0，一個位址只能用一次；C++ 的 :: 是範圍解析。' },
+        { symbol: '[ … ]:8080', targetId: 'url-scheme-auth', diff: '方括號外的冒號才是埠號。' },
+      ],
     },
     {
       id: 'url-gitignore',
@@ -186,6 +219,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '忽略所有 .log，但保留 keep.log；忽略任何層的 build 資料夾；只忽略根目錄的 todo.txt。',
       },
+      confusables: [
+        { symbol: '!', targetId: 'fol-neg', diff: '.gitignore 的 ! 是「不要忽略」；程式裡的 ! 是「不成立」。' },
+        { symbol: '{a,b}', targetId: 'shell-glob', diff: '.gitignore 不支援大括號展開；那是 Shell 與部分建置工具的功能。' },
+      ],
     },
   ],
   patterns: [
