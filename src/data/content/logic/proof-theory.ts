@@ -49,6 +49,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '在臨時假設 P 下能推出 Q，撤銷假設後即證明了 P → Q。',
       },
+      confusables: [
+        { symbol: '[¬P]…⊥ / P', targetId: 'proof-theory-raa', diff: '兩者都會撤銷假設：→I 撤銷 P，得到 P → Q；歸謬法撤銷 ¬P，得到 P。' },
+        { symbol: 'Γ ⇒ Δ', targetId: 'proof-theory-sequent', diff: 'Γ 列出結論仍然依賴的前提；加上方括號的假設已經用完，結論不再依賴它。' },
+      ],
     },
     {
       id: 'proof-theory-sequent',
@@ -224,6 +228,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '左邊把兩個結論合成一個；右邊兩條分別取出左半與右半。',
       },
+      confusables: [
+        { symbol: '∨E', targetId: 'proof-theory-or-elim', diff: '∧E 可以直接取出其中一邊；∨E 不知道成立的是哪一邊，要分兩種情況各證一次。' },
+        { symbol: '∧', targetId: 'fol-and', diff: '∧ 是公式裡的連接詞；∧I、∧E 是證明步驟的名稱。' },
+      ],
     },
     {
       id: 'proof-theory-or-elim',
@@ -293,6 +301,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'P(0) 是 0 = 0；若 P(n) 成立，兩邊加上 n+1 就得到 P(n+1)。',
       },
+      confusables: [
+        { symbol: '歸納推理', diff: '從許多實例推測通則，結論可能出錯；數學歸納法是演繹證明，前提成立時結論必然成立。' },
+        { symbol: 'ε₀', targetId: 'proof-theory-epsilon-zero', diff: '一般歸納法沿著自然數一步步走；到 ε₀ 的超限歸納走得更遠，可以證明算術的一致性。' },
+      ],
     },
     {
       id: 'proof-theory-structural',
@@ -314,6 +326,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '弱化多加一個前提 A；縮併把兩份 A 併成一份。',
       },
+      confusables: [
+        { symbol: '∧I / ∧E', targetId: 'proof-theory-and-rules', diff: '邏輯規則處理某個連接詞；結構規則不碰連接詞，只增減前提。' },
+        { symbol: '弱化 vs 縮併', diff: '弱化是多加一個用不到的前提；縮併是把兩個相同的前提合成一個，也就是同一個前提可以重複使用。' },
+      ],
     },
   ],
   patterns: [

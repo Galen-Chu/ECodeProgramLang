@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '高音譜表與低音譜表組合成鋼琴大譜表，正中央加線即為中央 C（C4）。',
       },
+      confusables: [
+        { symbol: '𝄡', diff: 'C 譜號，指出中央 C 在哪條線上，中提琴常用。' },
+        { symbol: '調號', targetId: 'staff-notation-keysig', diff: '譜號決定每條線是哪個音；調號寫在譜號右邊，決定哪些音要固定升降。' },
+      ],
     },
     {
       id: 'staff-notation-accidentals',
@@ -92,6 +96,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先反覆 A 段兩次，經過 B 段後依 D.S. 跳回記號 𝄋，最後跳進尾聲 𝄌 結束。',
       },
+      confusables: [
+        { symbol: '𝄂', diff: '終止線沒有那兩個點，表示樂曲到此結束；𝄇 有兩個點，要回頭再奏一次。' },
+        { symbol: '‖: :‖', targetId: 'jianpu-barlines', diff: '簡譜的反復記號，意思相同。' },
+      ],
     },
     {
       id: 'staff-notation-values',
@@ -112,6 +120,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '以四分音符為一拍時的長度；附點再加上原長度的一半。',
       },
+      confusables: [
+        { symbol: '𝄽 / 𝄾', targetId: 'staff-notation-rests', diff: '𝄽 與 ♩ 等長、𝄾 與 ♪ 等長；差別是音符要發聲，休止符要安靜。' },
+        { symbol: '♩ = 120', targetId: 'staff-notation-tempo', diff: '音符只說占幾拍，不說幾秒；實際長度要看速度記號。' },
+      ],
     },
     {
       id: 'staff-notation-time',

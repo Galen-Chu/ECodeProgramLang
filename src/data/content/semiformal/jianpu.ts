@@ -163,6 +163,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'A 反復一次、接 B、再回到 A，唱出來就是 AABA 曲式。',
       },
+      confusables: [
+        { symbol: '𝄆 𝄇', targetId: 'staff-notation-repeat', diff: '五線譜的反覆記號，意思相同。' },
+        { symbol: '5 –', targetId: 'jianpu-duration', diff: '直線分隔小節；數字右邊的短橫線是把這個音加長一拍。' },
+      ],
     },
     {
       id: 'jianpu-slur',
@@ -229,6 +233,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從 6 開始唱，就是 A 小調音階的前五個音。',
       },
+      confusables: [
+        { symbol: '1 = C', targetId: 'jianpu-key', diff: '1=C 只定出 1 的音高，C 大調與 A 小調都這樣寫；要看旋律停在 1 還是 6。' },
+        { symbol: '1 = A', diff: '這是把 1 定成 A 音，配上以 1 為主音就是 A 大調；A 小調要寫 1=C，以 6 為主音。' },
+      ],
     },
     {
       id: 'jianpu-modulation',

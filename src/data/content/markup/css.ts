@@ -118,6 +118,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '<p class="note"> 顯示 teal：p.note 的權重較高，即使後面還有一條 .note 也蓋不過。',
       },
+      confusables: [
+        { symbol: 'color="red"', diff: '用等號是 HTML 屬性的寫法；CSS 用冒號，並以分號結尾。' },
+        { symbol: '#id', targetId: 'css-id-class', diff: '選擇器的權重再高，也贏不過加了 !important 的宣告。' },
+      ],
     },
     {
       id: 'css-units',
@@ -233,6 +237,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '等同寫了三條規則：.card、.card.active、.card a。',
       },
+      confusables: [
+        { symbol: '&-item', diff: 'Sass 可以用 &-item 拼出新的類別名稱；瀏覽器原生的 & 不能拼接文字。' },
+        { symbol: '>', targetId: 'css-combinators', diff: '巢狀裡寫 > li 只選直接子代；只寫 li 會選到任意深度的後代。' },
+      ],
     },
   ],
   patterns: [

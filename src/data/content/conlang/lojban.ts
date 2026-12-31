@@ -184,6 +184,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '每個詞根都穿同款西裝（五字母模板），複合詞像樂高一樣以 rafsi 咬合。',
       },
+      confusables: [
+        { symbol: 'cu', targetId: 'lojban-cu', diff: 'cu 這類短詞是虛詞 cmavo，負責結構；gismu 固定五個字母，表示實際的意思。' },
+        { symbol: 'lujvo', diff: 'lujvo 是用 rafsi 拼成的複合詞，例如 loj＋bau 得到 lojbau（邏輯語言）；gismu 是詞根，不是拼出來的。' },
+      ],
     },
     {
       id: 'lojban-terminators',

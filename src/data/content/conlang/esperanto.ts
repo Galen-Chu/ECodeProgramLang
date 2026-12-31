@@ -210,6 +210,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '太陽之花、白日之中、鐵之道——複合詞直譯即懂，科幻感的「合成漢語」既視感。',
       },
+      confusables: [
+        { symbol: 'mal-', targetId: 'esperanto-mal', diff: 'mal- 是詞綴，加在詞根前面表示相反；複合詞由兩個以上的詞根組成。' },
+        { symbol: 'birdokanto / kantobirdo', diff: '最後一個詞根是核心：birdokanto 是「鳥的歌」，kantobirdo 是「會唱歌的鳥」。' },
+      ],
     },
     {
       id: 'esperanto-participles',

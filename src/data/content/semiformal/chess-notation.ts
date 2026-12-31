@@ -194,6 +194,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: '象棋 ICCS', syntax: 'h2e2', note: '同樣只記起點與終點。' },
       ],
+      confusables: [
+        { symbol: 'Nf3', targetId: 'chess-notation-move', diff: '標準代數記法寫棋子與終點；UCI 寫起點與終點，不寫棋子，所以是 g1f3。' },
+        { symbol: 'O-O', targetId: 'chess-notation-special', diff: '同一步短易位，給人看寫 O-O；UCI 寫國王的移動，白方是 e1g1。' },
+      ],
     },
     {
       id: 'chess-notation-variation',
@@ -214,6 +218,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '主線第 2 步走 Nf3（好棋），附評語；括號裡是改走 f4 的變化，之後從黑方第 2 步繼續主線。',
       },
+      confusables: [
+        { symbol: '! / ?', targetId: 'chess-notation-eval', diff: '$1 與 ! 是同一個評註：$1 是方便程式處理的數字代碼，! 是給人看的。' },
+        { symbol: '; 評語', diff: '分號開始的評語只到行尾；大括號裡的評語可以跨行。' },
+      ],
     },
     {
       id: 'chess-notation-advantage',

@@ -148,6 +148,10 @@ export const content: LineContent = {
       crossLang: [
         { lang: '程式語言', syntax: 'bitmask / 0xFF', note: '⣿ 的碼位就是位元全開——字元編號本身就是點位資料。' },
       ],
+      confusables: [
+        { symbol: '⠿', targetId: 'braille-cell', diff: '⠿ 是六點全滿，⣿ 是八點全滿，多了最下面一排的第 7、8 點。' },
+        { symbol: '空格', diff: 'U+2800 看起來是空白，其實是「沒有凸點的點字細胞」，不是一般空格 U+0020；程式去除空白時通常不會刪掉它。' },
+      ],
     },
     {
       id: 'braille-decades',
@@ -191,6 +195,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '小數點不會中斷數字模式；4b 的 b 前面要加 ⠰，否則會讀成 42。',
       },
+      confusables: [
+        { symbol: '⠲', targetId: 'braille-punctuation', diff: '點位相同：在數字之間是小數點，在句尾是句號。' },
+        { symbol: '⠁ ⠃ ⠉', targetId: 'braille-letters', diff: '數字 1、2、3 與字母 a、b、c 同形，要看前面有沒有數字號 ⠼。' },
+      ],
     },
     {
       id: 'braille-zhuyin',

@@ -13,7 +13,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["fol-turnstile","fol-double-turnstile","fol-denotation-brackets","fol-nand"],
   },
   'modal': {
-    L1: [],
+    L1: ["modal-world"],
     L2: ["modal-box","modal-diamond","modal-deontic-o","modal-deontic-p","modal-accessibility","modal-next"],
     L3: ["modal-strict-imp","modal-epistemic-k","modal-temporal-g","modal-temporal-f","modal-until-operator","modal-axioms"],
   },
@@ -108,7 +108,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["zig-pointers","zig-allocator"],
   },
   'rattle': {
-    L1: [],
+    L1: ["rattle-result"],
     L2: ["rattle-requires","rattle-ensures"],
     L3: ["rattle-hoare-quant","rattle-invariant"],
   },

@@ -448,6 +448,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '「張三跑」的語意值＝把「跑」這個性質套用在張三身上，得到真假值。',
       },
+      confusables: [
+        { symbol: '⌜φ⌝', targetId: 'proof-theory-godel', diff: '⟦φ⟧ 是 φ 的意義，例如真值或集合；⌜φ⌝ 是 φ 這串符號的編碼，是一個數。' },
+      ],
     },
     {
       id: 'fol-contrapositive',
@@ -518,6 +521,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '把約束變數 x 改名為 z，意思不變；y 是自由的，真假取決於 y 是誰。',
       },
+      confusables: [
+        { symbol: '∃x', targetId: 'fol-exists', diff: '∃x 和 ∀x 一樣會約束 x。「約束」看的是有沒有被量詞綁住，與是哪一種量詞無關。' },
+        { symbol: '∀y R(y, y)', diff: '把 ∀x R(x, y) 的 x 改名成 y，會連原本自由的 y 也綁住，意思就變了。改名要選沒用過的字母。' },
+      ],
     },
     {
       id: 'fol-quantifier-negation',
@@ -539,6 +546,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '「並非每個人都有所愛」等於「有某個人，誰都不愛」。',
       },
+      confusables: [
+        { symbol: '∀x ¬P(x)', diff: '¬∀x P(x) 是「不是每個都符合」，有一個例外就成立；∀x ¬P(x) 是「每個都不符合」。' },
+        { symbol: '◇', targetId: 'modal-diamond', diff: '模態邏輯有相同的翻轉規則：¬□P 等價於 ◇¬P，「不必然」就是「可能不」。' },
+      ],
     },
     {
       id: 'fol-nand',

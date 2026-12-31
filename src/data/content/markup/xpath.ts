@@ -143,6 +143,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行取出所有未掌握的 L1 項目名稱；第二行取前 5 個項目的名稱（索引 0 到 4）。切片要直接接在陣列後面。',
       },
+      confusables: [
+        { symbol: '[@id="a"]', targetId: 'xpath-attr-pred', diff: 'XPath 的 @ 代表屬性；JSONPath 的 @ 代表目前檢查的這一筆。' },
+        { symbol: 'a[0:3]', targetId: 'python-slice', diff: '與 Python 的切片規則相同：包含開頭、不含結尾，[0:3] 是前三個。' },
+      ],
     },
     {
       id: 'xpath-first',
@@ -232,6 +236,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '取出 build-info 裡最後一個步驟的名稱；取出第 0 與第 2 個步驟的名稱。',
       },
+      confusables: [
+        { symbol: '(//li)[1]', targetId: 'xpath-first', diff: 'XPath 從 1 算起，[1] 是第一個；JSONPath 從 0 算起，[1] 是第二個。' },
+        { symbol: '[last()]', diff: 'XPath 沒有負索引，最後一個要寫成 [last()]；JSONPath 寫成 [-1]。' },
+      ],
     },
   ],
   patterns: [
