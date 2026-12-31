@@ -33,7 +33,7 @@ export const content: LineContent = {
       renderMode: 'code',
       nameZh: '謂語分隔詞 cu',
       nameEn: 'Predicate Separator cu',
-      spokenZh: 'koo——前方論元到此為止，後面是述詞',
+      spokenZh: 'shoo——前方論元到此為止，後面是述詞',
       spokenEn: 'shoo',
       level: 'L1',
       category: '述詞結構',
@@ -117,7 +117,7 @@ export const content: LineContent = {
       spokenEn: 'fah, feh, fee, foh, foo',
       level: 'L2',
       category: '述詞結構',
-      summary: '不想照順序填論元？用 fa 系直接指定座標：fu mi fa klama？——位置隨你跳，語義不變。',
+      summary: '不想照順序填論元？用 fa 系直接指定座標：fe do fa mi klama（我去你那裡）——順序隨你調，語義不變。',
       explanation:
         'klama 的五個位若想先講目的地：fe le zarci fa mi klama。就像函數呼叫用具名參數（keyword arguments）——Lojban 在 1987 年就把 kwargs 做進了人類語言。',
       example: {
@@ -159,9 +159,9 @@ export const content: LineContent = {
       category: '構詞',
       summary: '約 1,350 個 gismu 詞根各佔五個字母（klama、viska、melbi），全部套 CVCCV 或 CCVCV 模板——音形即詞類身分證。',
       explanation:
-        '詞根可拆出 3–4 字母的 rafsi 縮合形（lojbo←loglan 系、jlajb.），複合詞用 rafsi 拼裝：loj·ban（邏輯·語言）。模板保證詞界切分唯一——聽寫永不歧義。',
+        '詞根可拆出 3–4 字母的 rafsi 縮合形（例如 logji 邏輯 → loj、bangu 語言 → ban），複合詞用 rafsi 拼裝：loj·ban（邏輯·語言）。模板保證詞界切分唯一——聽寫永不歧義。',
       example: {
-        expr: 'viska（看）| melbi（美）| loj+ban = Lojban（邏輯人之語）',
+        expr: 'viska（看）| melbi（美）| loj+ban = Lojban（邏輯語）',
         renderMode: 'code',
         readingZh: '每個詞根都穿同款西裝（五字母模板），複合詞像樂高一樣以 rafsi 咬合。',
       },

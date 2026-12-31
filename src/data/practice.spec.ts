@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SYMBOL_MAP } from './all';
 import { COMPARISON_CONCEPTS, COMPARISON_LANGUAGES } from './codeComparison';
 import { BLANK, CODE_EXERCISES } from './codeExercises';
+import { NOTATION_EXERCISES } from './notationExercises';
 import { MARKUP_EXERCISES } from './markupExercises';
 import katex from 'katex';
 import { FORMULA_EXERCISES } from './formulaExercises';
@@ -35,22 +36,25 @@ describe('程式實戰題', () => {
   });
 });
 
-describe('語法實戰題', () => {
-  it('標記語言的每條路線各四題、兩種題型都有，且同一符號只出一題', () => {
-    const ids = MARKUP_EXERCISES.map((e) => e.symbolId);
+describe.each([
+  { name: '語法實戰題', all: MARKUP_EXERCISES, platforms: ['markup'] },
+  { name: '判讀實戰題', all: NOTATION_EXERCISES, platforms: ['semiformal', 'conlang'] },
+])('$name', ({ all, platforms }) => {
+  it('每條路線至少四題、兩種題型都有，且同一符號只出一題', () => {
+    const ids = all.map((e) => e.symbolId);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(SYMBOL_MAP[id], id).toBeDefined();
-    const lines = LINES.filter((l) => l.platformId === 'markup').map((l) => l.id);
+    const lines = LINES.filter((l) => platforms.includes(l.platformId)).map((l) => l.id);
     expect(new Set(ids.map((id) => SYMBOL_MAP[id]!.lineId))).toEqual(new Set(lines));
     for (const id of lines) {
-      const own = MARKUP_EXERCISES.filter((e) => SYMBOL_MAP[e.symbolId]!.lineId === id);
+      const own = all.filter((e) => SYMBOL_MAP[e.symbolId]!.lineId === id);
       expect(own.length, id).toBeGreaterThanOrEqual(4);
       expect(new Set(own.map((e) => e.kind)).size, id).toBe(2);
     }
   });
 
   it('四個選項互不相同；每題都說明要看什麼，填空題恰有一個空格', () => {
-    for (const e of MARKUP_EXERCISES) {
+    for (const e of all) {
       expect(new Set([e.answer, ...e.wrong]).size, e.symbolId).toBe(4);
       expect(e.code.split(BLANK).length - 1, e.symbolId).toBe(e.kind === 'blank' ? 1 : 0);
       expect(e.ask ?? e.output, e.symbolId).toBeTruthy();
