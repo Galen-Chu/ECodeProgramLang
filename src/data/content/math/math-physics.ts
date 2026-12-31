@@ -25,6 +25,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '量子位元處於 |0⟩ 與 |1⟩ 的線性疊加態，量測機率總和為 1。',
       },
+      confusables: [
+        { symbol: '⟨u, v⟩', targetId: 'prob-stat-inner', diff: '數學內積用逗號，多半對左邊線性；狄拉克用直線，對右邊線性。' },
+        { symbol: 'P(A|B)', targetId: 'prob-stat-cond-prob', diff: '條件機率的直線讀作「已知」；⟨ψ|φ⟩ 的直線只是分隔左右。' },
+      ],
     },
     {
       id: 'math-physics-commutator',
@@ -48,6 +52,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '位置算符與動量算符不可交換，其對易子等於虛數單位 i 乘以約化普朗克常數 ħ。',
       },
+      confusables: [
+        { symbol: '[a, b]', targetId: 'set-theory-interval', diff: '中括號裡是兩個數時是閉區間，是兩個算符時是對易子。' },
+        { symbol: 'θ̂', targetId: 'prob-stat-estimator', diff: '統計的帽子表示估計值，量子力學的帽子表示算符。' },
+      ],
     },
     {
       id: 'math-physics-einstein',
@@ -70,6 +78,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '省略對 j 與 k 的雙重求和符號，一行寫出三維向量外積的第 i 分量（直角座標不分上下標，重複就求和）。',
       },
+      confusables: [
+        { symbol: 'δ(t)', targetId: 'math-physics-laplace-delta', diff: 'δᵢⱼ 帶兩個整數下標，值是 0 或 1；δ(t) 吃連續的時間。' },
+        { symbol: 'ε', targetId: 'analysis-epsilon', diff: 'εᵢⱼₖ 的值只有 1、−1、0；分析的 ε 是任意小的正數。' },
+      ],
     },
     {
       id: 'math-physics-fourier-conv',
@@ -93,6 +105,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '卷積定理：兩函數在時域做卷積的傅立葉變換，等於各自傅立葉變換在頻域直接相乘。',
       },
+      confusables: [
+        { symbol: 'f ∘ g', targetId: 'set-theory-compose', diff: '∘ 是先做 g 再做 f；* 是翻轉、滑動、相乘再積分。' },
+        { symbol: 'ℒ{f}', targetId: 'math-physics-laplace-delta', diff: '傅立葉用 iω 看頻率；拉普拉斯用一般的 s，還能處理成長與衰減。' },
+      ],
     },
     {
       id: 'math-physics-laplace-delta',
@@ -115,6 +131,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '狄拉克脈衝的篩選性質：與 δ(t - t₀) 積分會精準抽取出函數在 t₀ 瞬間的值。',
       },
+      confusables: [
+        { symbol: 'δS / δφ', targetId: 'math-physics-functional-derivative', diff: '分數上下都有 δ 時是泛函導數，不是脈衝。' },
+        { symbol: 'Δ', targetId: 'geometry-homeo-laplace', diff: '同樣叫拉普拉斯：Δ 是微分算子，ℒ 是積分變換。' },
+      ],
     },
     {
       id: 'math-physics-dagger',
@@ -137,6 +157,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '么正算符 U 乘上其厄米共軛 U† 等於單位矩陣 I，保證量子態長度與總機率守恆。',
       },
+      confusables: [
+        { symbol: 'Aᵀ', targetId: 'prob-stat-transpose', diff: '轉置只翻轉；† 還要把每個數取共軛。全是實數時兩者相同。' },
+        { symbol: 'A⁻¹', targetId: 'prob-stat-matinv', diff: '只有么正矩陣的 † 才等於反矩陣。' },
+      ],
     },
     {
       id: 'math-physics-functional-derivative',
@@ -158,6 +182,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '對平方梯度的作用量取變分，再令它等於 0，就得到拉普拉斯方程。',
       },
+      confusables: [
+        { symbol: '∂f/∂x', targetId: 'analysis-partial', diff: '∂ 對一個變數微分，δ 對整個函數微分。' },
+        { symbol: 'δ(t)', targetId: 'math-physics-laplace-delta', diff: '單獨的 δ(t) 是脈衝函數。' },
+      ],
     },
     {
       id: 'math-physics-dimension',
@@ -251,6 +279,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '角頻率是 2π 乘以頻率；微分只是乘上 iω。',
       },
+      confusables: [
+        { symbol: 'ω(n)', targetId: 'category-little-o', diff: '演算法的 ω(n) 是嚴格下界，不是角頻率。' },
+        { symbol: 'eˣ', targetId: 'analysis-log', diff: '指數是實數時會成長或衰減；是虛數時只會轉圈，大小保持 1。' },
+      ],
     },
     {
       id: 'math-physics-hamiltonian',

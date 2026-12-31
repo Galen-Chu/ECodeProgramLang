@@ -211,6 +211,54 @@ export const content: LineContent = {
         readingZh: '太陽之花、白日之中、鐵之道——複合詞直譯即懂，科幻感的「合成漢語」既視感。',
       },
     },
+    {
+      id: 'esperanto-participles',
+      lineId: 'esperanto',
+      symbol: '-ant / -int / -ont',
+      renderMode: 'code',
+      nameZh: '分詞：主動 -ant／-int／-ont，被動 -at／-it／-ot',
+      nameEn: 'Participles',
+      spokenZh: 'a 正在、i 已經、o 將要；有 n 是主動',
+      spokenEn: 'participle suffixes',
+      level: 'L3',
+      category: '分詞與進階語法',
+      summary: '母音沿用時態詞尾：a 進行、i 完成、o 將要；有 n 表示主動，沒有 n 表示被動。',
+      explanation:
+        '接上 -a 當形容詞、-o 當「做這件事的人」、-e 當副詞。連語言的名字也是分詞：esper·ant·o 是「懷抱希望的人」。estas 加分詞可以表示完成或進行，但平常用簡單的時態詞尾就夠了。',
+      example: {
+        expr: 'La letero estas skrib·it·a.',
+        renderMode: 'code',
+        readingZh: '信已經寫好了：-it 是被動、完成。',
+      },
+      confusables: [
+        { symbol: '-as / -is / -os', targetId: 'esperanto-tense-endings', diff: '時態詞尾直接當句子的動詞；分詞還要再接 -a、-o 或 -e。' },
+        { symbol: '-ist 與 -ul', targetId: 'esperanto-deriv-suffix', diff: 'instruanto 是正在教的人；以教書為職業的是 instruisto。' },
+      ],
+    },
+    {
+      id: 'esperanto-direction-n',
+      lineId: 'esperanto',
+      symbol: 'en la ĝardenon',
+      renderMode: 'code',
+      nameZh: '方向的 -n',
+      nameEn: 'Accusative of Direction',
+      spokenZh: '介詞後面加 n，表示往那裡去',
+      spokenEn: 'accusative of direction',
+      level: 'L3',
+      category: '分詞與進階語法',
+      summary: 'en、sur、sub 等介詞平常表示位置；後面的名詞加上 -n，就變成移動的目的地。',
+      explanation:
+        '本身已經表示方向的介詞（al「到」、ĝis「直到」、el「從……出來」）後面不加 -n。沒有介詞時，-n 也能表示時間或數量，例如 lundon 是「在星期一」。',
+      example: {
+        expr: 'La kato saltas sur la tablon.',
+        renderMode: 'code',
+        readingZh: '貓跳上桌子；若寫成 sur la tablo，就是貓在桌子上跳。',
+      },
+      confusables: [
+        { symbol: '-n（受格）', targetId: 'esperanto-j-n', diff: '同一個詞尾：動詞後面標出受詞，位置介詞後面標出目的地。' },
+        { symbol: '-e（副詞）', targetId: 'esperanto-word-classes', diff: 'hejme 是「在家」，加上 -n 的 hejmen 是「往家裡」。' },
+      ],
+    },
   ],
   patterns: [
     {

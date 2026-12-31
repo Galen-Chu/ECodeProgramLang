@@ -180,6 +180,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '3.7 向下取整是 3，-2.3 向下取整是 -3，3.1 向上取整是 4。',
       },
+      confusables: [
+        { symbol: '⌈x⌉', targetId: 'apl-floor-ceil', diff: '橫線在上面是向上取整：⌈2.3⌉ = 3，⌊2.3⌋ = 2。' },
+        { symbol: '[x]', targetId: 'set-theory-equivalence', diff: '舊書也用 [x] 表示取整；在代數裡則是等價類。' },
+      ],
       crossLang: [
         { lang: 'Python', syntax: 'math.floor(x) 或 a // b' },
         { lang: 'JavaScript', syntax: 'Math.floor(x)' },
@@ -257,6 +261,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '特徵值方程式 Av = λv；以及匿名函數 λx.(x+1) 套用在 5 上得到 6。',
       },
+      confusables: [
+        { symbol: 'Ĥψ = Eψ', targetId: 'math-physics-hamiltonian', diff: '同一件事的兩種寫法：E 就是特徵值 λ。' },
+        { symbol: '\\x -> x + 1', targetId: 'haskell-lambda', diff: 'λ 演算的 λ；Haskell 用長得像的反斜線代替。' },
+      ],
       crossLang: [
         { lang: 'Python', syntax: 'lambda x: x + 1' },
         { lang: 'Haskell', syntax: '\\x -> x + 1 (反斜線長得像 λ)' },
@@ -284,6 +292,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '自然數、整數與有理數都同樣是可數無窮 ℵ₀，且嚴格小於實數的無窮基數。',
       },
+      confusables: [
+        { symbol: '∞', targetId: 'analysis-infinity', diff: '∞ 表示沒有止境，不能比大小；ℵ₀ 是一個明確的集合大小，後面還有更大的 ℵ₁。' },
+        { symbol: 'ω', targetId: 'set-theory-ordinal', diff: 'ω 是排隊的順序，ℵ₀ 是人數；ω + 1 的順序不同，人數仍是 ℵ₀。' },
+      ],
     },
     {
       id: 'analysis-infinity',
@@ -330,6 +342,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '代入 0 會變成 0/0，但 x 靠近 0 時，比值靠近 1。',
       },
+      confusables: [
+        { symbol: 'sup', targetId: 'analysis-sup', diff: 'sup 是集合的最小上界；極限看的是趨勢。遞增且有上界的數列，兩者相等。' },
+        { symbol: 'f′(a)', targetId: 'analysis-derivative', diff: '導數是差商的極限；分母趨近 0，但從來不等於 0。' },
+      ],
     },
     {
       id: 'analysis-derivative',
@@ -400,6 +416,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '2 的 3 次方是 8；乘積的對數等於對數的和。',
       },
+      confusables: [
+        { symbol: 'n log n', targetId: 'category-big-o', diff: '大 O 裡不寫底數，因為換底只差一個常數倍。' },
+        { symbol: 'e^{iωt}', targetId: 'math-physics-phasor', diff: '指數是對數的反運算：ln(eˣ) = x。' },
+      ],
     },
     {
       id: 'analysis-taylor',
@@ -421,6 +441,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'e 的 x 次方，等於各項 xⁿ/n! 的總和，對所有實數 x 都成立。',
       },
+      confusables: [
+        { symbol: '∑', targetId: 'analysis-sum', diff: '∑ 只是加總；泰勒級數是用它把函數寫成無窮多項的和。' },
+        { symbol: 'f⁽ⁿ⁾ 與 fⁿ', targetId: 'analysis-derivative', diff: '有括號的 (n) 是第 n 階導數，沒有括號的是次方。' },
+      ],
     },
     {
       id: 'analysis-sup',
@@ -442,6 +466,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '開區間 0 到 1 的最小上界是 1，但沒有最大值。',
       },
+      confusables: [
+        { symbol: 'max', targetId: 'analysis-argmax', diff: 'max 一定屬於集合，sup 不一定；(0, 1) 有 sup 沒有 max。' },
+        { symbol: 'lim', targetId: 'analysis-limit', diff: 'sup 不看順序，只看集合裡有哪些數。' },
+      ],
     },
     {
       id: 'analysis-argmax',
@@ -463,6 +491,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '最大值是 5，發生在 x = 2。',
       },
+      confusables: [
+        { symbol: 'sup', targetId: 'analysis-sup', diff: 'sup 和 max 是高度，arg max 是位置。' },
+        { symbol: 'ker(φ)', targetId: 'algebra-ker-im', diff: '都是輸入值的集合：核收集送到單位元素的輸入，arg max 收集達到最大值的輸入。' },
+      ],
       crossLang: [
         { lang: 'NumPy', syntax: 'np.argmax(a)', note: '回傳最大值的索引' },
       ],

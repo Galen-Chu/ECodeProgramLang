@@ -49,6 +49,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '握手引理：無向圖中所有頂點的度數總和，恆等於總邊數的 2 倍。',
       },
+      confusables: [
+        { symbol: '(u, v)', targetId: 'category-digraph', diff: 'G = (V, E) 的括號列出兩個集合；(u, v) 的括號是一條有方向的邊。' },
+        { symbol: 'E[X]', targetId: 'prob-stat-expectation', diff: '圖論的 E 是邊的集合，機率的 E 是期望值。' },
+      ],
     },
     {
       id: 'category-functor-nat',
@@ -71,6 +75,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '函子定律：函子 F 必須保持態射合成與恆等態射不變。',
       },
+      confusables: [
+        { symbol: '⇒', targetId: 'fol-double-implies', diff: '邏輯的 ⇒ 是「推得」；範疇論的 ⇒ 連接兩個函子，是自然變換。' },
+        { symbol: 'η_{μν}', targetId: 'math-physics-minkowski', diff: '物理的 η 帶兩個下標，是時空的度規。' },
+      ],
       crossLang: [
         { lang: 'Haskell', syntax: 'fmap (g . f) == fmap g . fmap f' },
       ],
@@ -121,6 +129,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'f 屬於小 o(g)，若且唯若 n 趨近無窮時兩者比值的極限為零。',
       },
+      confusables: [
+        { symbol: 'O(n)', targetId: 'category-big-o', diff: '大 O 可以一樣快，小 o 一定要更慢：2n 是 O(n)，不是 o(n)。' },
+        { symbol: 'ω', targetId: 'math-physics-phasor', diff: 'ω(n) 是下界記法；物理的 ω 是角頻率。' },
+      ],
     },
     {
       id: 'category-morphism',
@@ -143,6 +155,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '任何從 A 到 B 的態射 f 與左右兩端恆等態射合成，都保持 f 本身不變。',
       },
+      confusables: [
+        { symbol: 'I', targetId: 'prob-stat-matinv', diff: '單位矩陣就是線性映射的恆等態射。' },
+        { symbol: 'f: A → B', targetId: 'haskell-type-sig', diff: 'f: A → B 是一支箭頭，Hom(A, B) 是所有這種箭頭的集合。' },
+      ],
     },
     {
       id: 'category-yoneda-embedding',
@@ -164,6 +180,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '每個物件送到「所有指向它的箭頭」構成的函子，不會遺失資訊。改用「從它出發的箭頭」Hom(A, −) 也可以，但方向會相反（反變）。',
       },
+      confusables: [
+        { symbol: 'Hom(A, B)', targetId: 'category-morphism', diff: 'Hom(A, B) 兩格都填滿，是一個集合；Hom(−, A) 留一個空格，是函子。' },
+        { symbol: '↦', targetId: 'set-theory-mapsto', diff: 'A ↦ Hom(−, A) 的箭頭說的是「A 送到哪裡」，不是函數的來源與目標。' },
+      ],
     },
     {
       id: 'category-digraph',
@@ -185,6 +205,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '入度總和、出度總和都等於邊的數量。',
       },
+      confusables: [
+        { symbol: '[a, b)', targetId: 'set-theory-interval', diff: '(u, v) 是一對頂點；區間的括號裡是兩個端點。' },
+        { symbol: 'A × B', targetId: 'set-theory-product', diff: '有向邊是 V × V 的元素，有先後；{u, v} 是集合，和 {v, u} 是同一條邊。' },
+      ],
     },
     {
       id: 'category-complete',
@@ -206,6 +230,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'n 個點任選兩個就是一條邊。',
       },
+      confusables: [
+        { symbol: 'Kₐ', targetId: 'modal-epistemic-k', diff: '邏輯的 Kₐ 是「a 知道」；圖論的 Kₙ 是 n 個點的完全圖。' },
+        { symbol: 'Aᵢⱼ', targetId: 'category-adjacency', diff: 'Kₘ,ₙ 的兩個下標是兩邊的點數，Aᵢⱼ 的下標是列與行。' },
+      ],
     },
     {
       id: 'category-adjacency',
@@ -227,6 +255,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'A 的 k 次方記錄了走 k 步的方法數。',
       },
+      confusables: [
+        { symbol: 'Tᵢⱼ', targetId: 'math-physics-einstein', diff: '張量的下標重複時要加總；鄰接矩陣的下標只是查表位置。' },
+        { symbol: '(u, v)', targetId: 'category-digraph', diff: 'Aᵢⱼ = 1 就表示有一條從 i 到 j 的邊。' },
+      ],
     },
     {
       id: 'category-recurrence',
@@ -248,6 +280,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '合併排序：切成兩半，再用線性時間合併。',
       },
+      confusables: [
+        { symbol: 'T(n) = O(n log n)', targetId: 'category-big-o', diff: '遞迴式是題目，大 O 是解出來的答案。' },
+        { symbol: '∑', targetId: 'analysis-sum', diff: '求和直接加完所有項；遞迴式用較小的 n 定義自己。' },
+      ],
     },
     {
       id: 'category-np',
@@ -269,6 +305,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '3SAT 可以轉換成找完全子圖的問題，所以後者至少一樣難。',
       },
+      confusables: [
+        { symbol: 'P(A)', targetId: 'prob-stat-cond-prob', diff: '機率的 P 後面接事件，複雜度的 P 是一類問題。' },
+        { symbol: '≤ₚ 與 O', targetId: 'category-big-o', diff: '≤ₚ 比較兩個問題誰難，大 O 比較函數成長快慢。' },
+      ],
     },
     {
       id: 'category-product',
@@ -314,6 +354,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '三層攤平的順序不影響結果；包了再攤平會還原。',
       },
+      confusables: [
+        { symbol: '>>=', targetId: 'haskell-bind', diff: 'bind 等於先用 fmap 套上函式，再用 μ 攤平一層。' },
+        { symbol: 'μ', targetId: 'prob-stat-sample-mean', diff: '統計的 μ 是母體平均。' },
+      ],
       crossLang: [
         { lang: 'Haskell', syntax: 'pure / join', note: '分別對應 η 與 μ；>>= 等於先 fmap 再 join' },
       ],

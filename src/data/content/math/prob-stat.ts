@@ -152,6 +152,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '矩陣乘積的轉置等於各矩陣轉置後「倒序」相乘。',
       },
+      confusables: [
+        { symbol: 'A†', targetId: 'math-physics-dagger', diff: '† 是轉置加上共軛；矩陣有複數時不能只用 ᵀ。' },
+        { symbol: 'A⁻¹', targetId: 'prob-stat-matinv', diff: '轉置一定存在；反矩陣要行列式不為 0。' },
+      ],
       crossLang: [
         { lang: 'NumPy / PyTorch', syntax: 'A.T' },
         { lang: 'MATLAB', syntax: "A.' (純轉置) 或 A' (共軛轉置)" },
@@ -179,6 +183,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '兩向量的內積等於對應分量乘積總和，也等於兩者長度乘上夾角餘弦。',
       },
+      confusables: [
+        { symbol: '⟨ψ|φ⟩', targetId: 'math-physics-braket', diff: '意思相同，中間改用直線，而且左邊要取共軛。' },
+        { symbol: '⟨g⟩', targetId: 'algebra-order', diff: '尖括號裡只有一個元素時，是它生成的子群。' },
+      ],
     },
     {
       id: 'prob-stat-tensor',
@@ -226,6 +234,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '解釋消除（explaining away）效應：本來獨立的兩個原因，一旦看到共同結果就變得相依。',
       },
+      confusables: [
+        { symbol: 'X ⊥⊥ Y', targetId: 'prob-stat-indep', diff: '沒有直線的是無條件獨立；加上 | Z 是已知 Z 之後才獨立，兩者互不保證。' },
+        { symbol: '⊥', targetId: 'geometry-geom', diff: '幾何的 ⊥ 是垂直。' },
+      ],
     },
     {
       id: 'prob-stat-variance',
@@ -271,6 +283,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '把 n 筆資料加起來，除以 n。',
       },
+      confusables: [
+        { symbol: 'E[X]', targetId: 'prob-stat-expectation', diff: 'μ 就是 E[X]；x̄ 是用手上的資料算出來的。' },
+        { symbol: 'Ā', targetId: 'geometry-topo-closure', diff: '集合上面的橫線是閉包，不是平均。' },
+      ],
     },
     {
       id: 'prob-stat-matinv',
@@ -292,6 +308,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '兩個矩陣相乘會得到單位矩陣。',
       },
+      confusables: [
+        { symbol: 'a⁻¹ mod n', targetId: 'algebra-modinv', diff: '都要乘回去得到單位元素；矩陣是 I，模運算是 1。' },
+        { symbol: 'Aᵀ', targetId: 'prob-stat-transpose', diff: '只有正交矩陣（例如旋轉）的轉置才等於反矩陣。' },
+      ],
     },
     {
       id: 'prob-stat-det',
