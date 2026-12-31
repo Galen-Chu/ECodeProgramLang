@@ -23,6 +23,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '西西里防禦開局：白先走 e4、黑應 c5，白跳騎士 f3，黑 c 兵吃 d4 後白騎士吃回。',
       },
+      confusables: [
+        { symbol: 'e2e4', targetId: 'chess-notation-uci', diff: 'UCI 一定寫起點和終點；標準棋譜只寫終點，所以同一步寫成 e4。' },
+      ],
     },
     {
       id: 'chess-notation-special',
@@ -44,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '摩菲 1858 年「歌劇院名局」：第 11 步象吃 b5 將軍，第 12 步長易位，第 17 步車到 d8 將殺！',
       },
+      confusables: [
+        { symbol: '0-0', diff: 'FIDE 規則用數字 0 寫易位；PGN 檔規定用大寫字母 O。' },
+        { symbol: '1-0', targetId: 'chess-notation-pgn-result', diff: '1-0 是對局結果（白勝），不是易位。' },
+      ],
     },
     {
       id: 'chess-notation-eval',
@@ -65,6 +72,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第 18 步白方走出棄車妙手 !!，黑方回吃是疑問手 ?，白方隨即強手 Qa4! 鎖定勝勢。',
       },
+      confusables: [
+        { symbol: '±', targetId: 'chess-notation-advantage', diff: '! 和 ? 評的是「這一步」；± 評的是「整個局面」。' },
+        { symbol: '$1', targetId: 'chess-notation-variation', diff: '$1 就是 !，是 PGN 檔案用的數字代碼。' },
+      ],
     },
     {
       id: 'chess-notation-disambig',
@@ -86,6 +97,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '明確指明是由 b 直行出發的騎士前往 d2，避免與另一隻可到 d2 的騎士混淆。',
       },
+      confusables: [
+        { symbol: 'b1d2', targetId: 'chess-notation-uci', diff: 'UCI 每一步都寫完整起點；標準棋譜只在兩子都能到時才補 b 或 1。' },
+      ],
     },
     {
       id: 'chess-notation-pgn-result',
@@ -107,6 +121,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '1997 年人機大戰第六局：標頭記錄對陣雙方與結果 1-0（執白的深藍獲勝）。',
       },
+      confusables: [
+        { symbol: '=', targetId: 'chess-notation-advantage', diff: '= 是「局勢均等」，棋還在下；1/2-1/2 是這盤已經和棋。' },
+      ],
     },
     {
       id: 'chess-notation-go-coord',
@@ -128,6 +145,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'SGF 宣告 19 路圍棋（GM[1]SZ[19]），依序記錄黑棋 pd、白棋 dd 等落子；兩個字母是「由左數、由上數」，且不跳過 i。',
       },
+      confusables: [
+        { symbol: ';B[dd]', diff: 'SGF 由左上角起算，用兩個小寫字母，而且不跳過 i；D4 由左下角起算，跳過 I。' },
+      ],
     },
     {
       id: 'chess-notation-fen',
@@ -148,6 +168,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '白方走完 1. e4 的局面：輪黑方走，雙方兩側都還能易位，過路兵的格子是 e3。',
       },
+      confusables: [
+        { symbol: '1. e4 e5', targetId: 'chess-notation-pgn-result', diff: 'PGN 記下每一步；FEN 只記一個局面，看不出之前怎麼走。' },
+      ],
     },
     {
       id: 'chess-notation-uci',

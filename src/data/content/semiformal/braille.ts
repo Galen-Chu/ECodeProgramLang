@@ -23,6 +23,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '六個點位像六位元的位元罩碼：哪幾點凸起，就決定是哪個字元。',
       },
+      confusables: [
+        { symbol: '⣿', targetId: 'braille-8dot-unicode', diff: '八點細胞，多了下方的第 7、8 點；一般盲文的 ⠿ 只有六點。' },
+      ],
     },
     {
       id: 'braille-letters',
@@ -68,6 +71,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '數字號之後 ⠃⠚⠃⠋ 依序讀作 2-0-2-6；大寫號讓 Paris 的 P 大寫。',
       },
+      confusables: [
+        { symbol: '⠰', targetId: 'braille-numeric', diff: '⠠（第 6 點）表示大寫；⠰（第 5、6 點）表示接下來是字母。只差一個點。' },
+      ],
     },
     {
       id: 'braille-punctuation',
@@ -89,6 +95,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '句尾問號 ⠦ 的 236 點樣，是下排標點家族的一員。',
       },
+      confusables: [
+        { symbol: '⠼⠉⠲⠁⠙', targetId: 'braille-numeric', diff: '同一個 ⠲，在數字中間是小數點，在句尾才是句號。' },
+        { symbol: '⠦', diff: '⠦ 接在詞尾是問號，放在詞首是左引號。' },
+      ],
     },
     {
       id: 'braille-contractions',
@@ -110,6 +120,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '高頻詞壓成單細胞——點字界的 Huffman 編碼。',
       },
+      confusables: [
+        { symbol: '⠿', targetId: 'braille-cell', diff: '介紹點位時用來表示「六點全凸」；在英文二級點字裡讀作 for。' },
+        { symbol: '⠁⠯⠄', targetId: 'braille-zhuyin', diff: '同樣的 ⠯，在英文二級點字是 and，在國語點字是韻母 ㄨㄥ。' },
+      ],
     },
     {
       id: 'braille-8dot-unicode',
@@ -154,6 +168,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '每一列都是前一個字母再加一個點。',
       },
+      confusables: [
+        { symbol: '⠺', diff: 'w 不在這套規則裡：它是 j（⠚）再加第 6 點。' },
+      ],
     },
     {
       id: 'braille-numeric',
@@ -194,6 +211,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '「中」有聲母、韻母、聲調三格；「文」沒有聲母，只要兩格。',
       },
+      confusables: [
+        { symbol: '⠁', targetId: 'braille-letters', diff: '同樣的 ⠁，在國語點字是聲母 ㄓ，在英文是字母 a。' },
+      ],
     },
   ],
   patterns: [

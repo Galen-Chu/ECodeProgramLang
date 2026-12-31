@@ -54,6 +54,12 @@ describe('符號資料完整性', () => {
     }
   });
 
+  it('每條路線至少三個符號有易混淆資料', () => {
+    const count = (id: string) =>
+      ALL_SYMBOLS.filter((s) => s.lineId === id && s.confusables?.length).length;
+    expect(LINES.filter((l) => count(l.id) < 3).map((l) => l.id)).toEqual([]);
+  });
+
   it('必填欄位（symbol／nameZh／spokenZh／explanation／example.expr）非空', () => {
     for (const s of ALL_SYMBOLS) {
       expect(s.symbol.trim(), `${s.id}.symbol`).not.toBe('');

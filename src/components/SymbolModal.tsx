@@ -14,6 +14,7 @@ import { LINE_MAP, linesOfSymbols, useBackgroundCurriculum } from '../data';
 import { LEVEL_META, type SymbolItem } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { speakSymbolReading } from '../utils/speech';
+import { NotationText } from './NotationText';
 import { SymbolDisplay } from './SymbolDisplay';
 
 interface SymbolModalProps {
@@ -174,7 +175,7 @@ export function SymbolModal({
               ) : (
                 <Copy className="h-3.5 w-3.5 text-slate-400" />
               )}
-              複製符號：<code className="font-code font-bold">{symbol.symbol}</code>
+              複製符號：<code className="font-code font-bold"><NotationText value={symbol.symbol} /></code>
             </button>
 
             {symbol.latex && (
@@ -211,9 +212,9 @@ export function SymbolModal({
           {/* Core Explanation */}
           <div>
             <h3 className="mb-1.5 text-sm font-bold text-slate-900">核心語意與用法</h3>
-            <p className="text-sm font-semibold text-slate-800">{symbol.summary}</p>
+            <p className="text-sm font-semibold text-slate-800"><NotationText value={symbol.summary} /></p>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              {symbol.explanation}
+              <NotationText value={symbol.explanation} />
             </p>
           </div>
 
@@ -266,9 +267,11 @@ export function SymbolModal({
                     >
                       <div className="flex items-start gap-2.5">
                         <code className="font-code max-w-[45%] shrink-0 rounded bg-amber-100 px-2 py-0.5 text-sm font-bold text-amber-900 [overflow-wrap:anywhere]">
-                          {c.symbol}
+                          <NotationText value={c.symbol} spoken />
                         </code>
-                        <span className="min-w-0 text-slate-700">{c.diff}</span>
+                        <span className="min-w-0 text-slate-700">
+                          <NotationText value={c.diff} />
+                        </span>
                       </div>
                       {target && (
                         <button
@@ -276,7 +279,7 @@ export function SymbolModal({
                           onClick={() => onJumpToSymbol(target)}
                           className="max-w-full shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900 transition [overflow-wrap:anywhere] hover:bg-amber-100 sm:max-w-[35%]"
                         >
-                          查看 {target.symbol} →
+                          查看 <NotationText value={target.symbol} /> →
                         </button>
                       )}
                     </div>

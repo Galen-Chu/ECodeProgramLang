@@ -23,6 +23,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在整份文件任意深度找到 article，再取出其直接子節點 h2 裡的純文字。',
       },
+      confusables: [
+        { symbol: 'A > B', targetId: 'css-combinators', diff: 'CSS 的 > 相當於 XPath 的 /；// 相當於 CSS 的空白。' },
+      ],
     },
     {
       id: 'xpath-attr-pred',
@@ -44,6 +47,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '找出語系屬性為 zh 且價格小於 500 的所有書本節點，並取出它們的 title。',
       },
+      confusables: [
+        { symbol: '@.k', targetId: 'xpath-jp-filter', diff: 'XPath 的 @ 是「屬性」；JSONPath 的 @ 是「目前這一筆」。' },
+      ],
     },
     {
       id: 'xpath-jsonpath',
@@ -65,6 +71,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '第一行篩選價格低於 300 的書名；第二行跨任意階層撈出所有名為 author 的欄位。',
       },
+      confusables: [
+        { symbol: 'jq 的 .a.b', diff: 'jq 的路徑以點開頭，不寫 $；兩者是不同的語法。' },
+      ],
     },
     {
       id: 'xpath-dot-wild',
@@ -86,6 +95,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '找到文字為「確認」的 span，爬回它的父節點並讀取 disabled 屬性。',
       },
+      confusables: [
+        { symbol: '$..key', targetId: 'xpath-jsonpath', diff: 'XPath 的 .. 是往上一層；JSONPath 的 .. 是往下搜尋每一層。' },
+      ],
     },
     {
       id: 'xpath-axes',
@@ -107,6 +119,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '找到「Email」標籤後，往同層後方抓取緊鄰的第一個 input 輸入框。',
       },
+      confusables: [
+        { symbol: '::before', targetId: 'css-pseudo', diff: 'CSS 的 :: 接偽元素；XPath 的 :: 前面是軸，後面是節點名稱。' },
+      ],
     },
     {
       id: 'xpath-jp-filter',
@@ -148,6 +163,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '兩個清單各有第一項，所以第一式取回兩筆；加上括號才只剩 A。',
       },
+      confusables: [
+        { symbol: '$.a[0]', targetId: 'xpath-jp-bracket', diff: 'JSONPath 從 0 開始算；XPath 從 1 開始，[0] 選不到任何節點。' },
+      ],
     },
     {
       id: 'xpath-functions',
@@ -168,6 +186,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '找文字為「登入」的按鈕；找網址以 https:// 開頭的連結；計算 li 的數量。',
       },
+      confusables: [
+        { symbol: 'text() = "登入"', diff: '逐一比對文字節點，前後多一個空白就不相等；normalize-space() 會先整理空白。' },
+      ],
     },
     {
       id: 'xpath-union',

@@ -22,6 +22,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '不論哪一種，水平都代表停車；45° 的意思則要看是兩位式還是三位式，不能混用。',
       },
+      confusables: [
+        { symbol: '上斜 45° 與下斜 45°', diff: '上斜三位式的 45° 是注意；臺鐵與日本下斜式的 45° 是平安。' },
+      ],
     },
     {
       id: 'railway-signalling-colors',
@@ -85,6 +88,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '一個編碼「多快」、一個編碼「走哪」——抽象層級的選擇。',
       },
+      confusables: [
+        { symbol: '🟡🟢', targetId: 'railway-signalling-aspects-jp', diff: '速度式的兩盞燈合起來是一個速度等級，不是告訴你往哪邊走。' },
+      ],
     },
     {
       id: 'railway-signalling-interlocking',
@@ -105,6 +111,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '排進路的同時鎖死所有敵對可能性——預防而非偵測。',
       },
+      confusables: [
+        { symbol: '軌道電路', targetId: 'railway-signalling-trackcircuit', diff: '聯鎖管的是進路能不能成立；有沒有車要靠軌道電路偵測。' },
+      ],
       crossLang: [
         { lang: '程式設計', syntax: 'make illegal states unrepresentable', note: '型別系統的設計哲學，鐵路聯鎖在機械時代就實作了。' },
       ],
@@ -148,6 +157,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '遠距號誌的顯示由主號誌決定，兩者連動。',
       },
+      confusables: [
+        { symbol: '停車臂木', targetId: 'railway-signalling-semaphore', diff: '停車臂木（紅色平頭）水平時必須停下；遠距號誌顯示注意時可以通過，但要準備停車。' },
+      ],
     },
     {
       id: 'railway-signalling-trackcircuit',
@@ -168,6 +180,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '任何故障都會落到最安全的狀態，這就是 fail-safe。',
       },
+      confusables: [
+        { symbol: '聯鎖', targetId: 'railway-signalling-interlocking', diff: '軌道電路偵測「區間有沒有車」；聯鎖防止「排出互相衝突的進路」。' },
+      ],
     },
     {
       id: 'railway-signalling-aspects-jp',
@@ -188,6 +203,9 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從停止到進行，允許速度逐級提高；數字只是一個例子。',
       },
+      confusables: [
+        { symbol: '🔴 🟡 🟢', targetId: 'railway-signalling-colors', diff: '三色系統只有一種黃燈；日本五燈式還分成單黃、雙黃與黃綠。' },
+      ],
     },
   ],
   patterns: [

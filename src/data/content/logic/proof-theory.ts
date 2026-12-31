@@ -24,6 +24,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '若前提 Γ 可證 P 且可證 P → Q，則由條件消去規則（→E）可推出 Q。',
       },
+      confusables: [
+        { symbol: '→', targetId: 'fol-implies', diff: '→ 是公式裡的連接詞；橫線是證明的一步，表示由上方得到下方。' },
+      ],
     },
     {
       id: 'proof-theory-discharge',
@@ -68,6 +71,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '序列 P, Q ⇒ R, S 的語意精確等價於「若 P 且 Q，則 R 或 S」。',
       },
+      confusables: [
+        { symbol: '⊢', targetId: 'fol-turnstile', diff: '⇒ 是相繼式本身的分隔符；⊢ 說的是「可以推導出來」。也有教材直接用 ⊢ 寫相繼式。' },
+      ],
     },
     {
       id: 'proof-theory-typing',
@@ -90,6 +96,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '若假設 x 具型別 A 可推出 e 具型別 B，則匿名函式 λx. e 具型別 A → B。',
       },
+      confusables: [
+        { symbol: 'Γ ⊢ φ', targetId: 'fol-turnstile', diff: '邏輯的 ⊢ 右邊是一個公式；型別判斷的右邊是「程式 : 型別」。' },
+      ],
       crossLang: [
         { lang: 'Haskell', syntax: 'e :: tau' },
         { lang: 'Rust / TS', syntax: 'e: Tau' },
@@ -117,6 +126,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '將引數 5 代換進 x，一步 β-歸約得到 5 + 1，結果為 6。',
       },
+      confusables: [
+        { symbol: '→', targetId: 'fol-implies', diff: '→ 是「如果…則」；→β 是計算一步，把引數代進函式。' },
+      ],
     },
     {
       id: 'proof-theory-godel',
@@ -139,6 +151,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '哥德爾對角線引理：系統 T 可證明「G 成立，若且唯若 G 的哥德爾編碼在 T 中不可證明」。',
       },
+      confusables: [
+        { symbol: '⌈x⌉', diff: '上取整的兩側是長直線；⌜φ⌝ 只有上方的小角。' },
+      ],
     },
     {
       id: 'proof-theory-forcing',
@@ -185,6 +200,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '從 ω 不斷疊加指數得到的極限。比 ε₀ 小的每個序數，PA 都能證明對應的超限歸納；到 ε₀ 就不行了。',
       },
+      confusables: [
+        { symbol: 'ε', targetId: 'analysis-epsilon', diff: '分析裡的 ε 是任意小的正數；ε₀ 是一個無限大的序數。' },
+      ],
     },
     {
       id: 'proof-theory-and-rules',
@@ -227,6 +245,9 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '由 P 或 Q，加上兩種情況都推出 R，得到 R。',
       },
+      confusables: [
+        { symbol: '∧E', targetId: 'proof-theory-and-rules', diff: '有 P ∧ Q 就能直接得到 P；有 P ∨ Q 不行，兩種情況都要證。' },
+      ],
     },
     {
       id: 'proof-theory-raa',
