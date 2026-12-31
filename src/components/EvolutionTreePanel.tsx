@@ -1,11 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Clock, GitBranch, History, Sparkles, X } from 'lucide-react';
-import {
-  HISTORICAL_ANCESTORS,
-  LINE_MAP,
-  LINES,
-  PROG_SYSTEMS,
-} from '../data';
+import { LINE_MAP, LINES, PROG_SYSTEMS } from '../data';
+import { HISTORICAL_ANCESTORS } from '../data/lineage';
 import type { HistoricalAncestor } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 

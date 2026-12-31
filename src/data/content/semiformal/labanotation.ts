@@ -1,0 +1,110 @@
+import type { LineContent } from '../../../types/learning';
+
+// NF08 拉邦舞譜（Labanotation）身體時空線
+export const content: LineContent = {
+  symbols: [
+    {
+      id: 'labanotation-staff',
+      lineId: 'labanotation',
+      symbol: 'Laban 垂直三線譜',
+      svgKey: 'laban-staff',
+      renderMode: 'code',
+      nameZh: '拉邦舞譜垂直時間軸與左右欄位',
+      nameEn: 'Labanotation Vertical Staff (Bottom-to-Top)',
+      spokenZh: '由下往上沿時間流動閱讀；正中線對映脊椎，左欄記左身、右欄記右身',
+      spokenEn: 'vertical Laban staff',
+      level: 'L1',
+      category: '拉邦舞譜空間與時間骨架',
+      summary: '與五線譜由左向右不同，拉邦舞譜「由下往上讀」——讓舞者低頭看譜時，紙面左右剛好直接對應身體左右！',
+      explanation:
+        '三條主縱線構成最內側兩格「重心支撐欄（左右腳步）」；往外依次是腿部姿態欄、軀幹欄、手臂欄，水平橫線則是小節線（Barlines）。',
+      example: {
+        expr: '下 → 上：時間推進  |  中線左＝左半身，中線右＝右半身  |  內欄＝重心腳步，外欄＝手臂',
+        renderMode: 'code',
+        readingZh: '從底部雙起始線往上讀，中線左右對應左右腳交替踏步與手臂延伸。',
+      },
+    },
+    {
+      id: 'labanotation-directions',
+      lineId: 'labanotation',
+      symbol: '方向幾何多邊形',
+      svgKey: 'laban-directions',
+      renderMode: 'code',
+      nameZh: '拉邦方向幾何符號（原地／前／後／左／右／斜角）',
+      nameEn: 'Laban Directional Geometric Shapes',
+      spokenZh: '以矩形為原地基準，形狀尖端指向哪裡，肢體就往空間哪個方向移動！',
+      spokenEn: 'direction symbols (place / forward / left / right)',
+      level: 'L1',
+      category: '拉邦舞譜空間與時間骨架',
+      summary: '完全無需文字註解的純幾何空間語言：矩形＝原地、切角矩形＝前後、左／右三角形＝側向、斜尖多邊形＝四斜角！',
+      explanation:
+        '9 個平面方向 × 3 種垂直高度 ＝ 精準覆蓋三維空間中全部 27 個基準方位，跨芭蕾、現代舞、民俗舞甚至機器人動作學皆可通用！',
+      example: {
+        expr: '矩形 = 原地 (Place)  |  頂平下斜 = 向前  |  左尖三角 = 向左  |  右尖三角 = 向右',
+        renderMode: 'code',
+        readingZh: '只要看多邊形的尖角或開口方向，就能直覺判斷肢體在水平面的移動方位。',
+      },
+    },
+    {
+      id: 'labanotation-levels',
+      lineId: 'labanotation',
+      symbol: '高／中／低三種高度網底',
+      svgKey: 'laban-levels',
+      renderMode: 'code',
+      nameZh: '垂直高度網底（高斜線／中圓點／低全黑）',
+      nameEn: 'Level Shading (High / Middle / Low)',
+      spokenZh: '斜線陰影表高位置（踮腳／舉高）；中空圓點表中等自然高度；實心全黑表低位置（蹲低／向下）',
+      spokenEn: 'high level / middle level / low level',
+      level: 'L1',
+      category: '拉邦舞譜高度與動態',
+      summary: '把三維空間的 Z 軸高度直接疊在方向多邊形的填色上：斜線＝高（陽光透下）、圓點＝中（平視）、全黑＝低（貼近大地）！',
+      explanation:
+        '符號的高度「長度」則同時編碼動作持續的拍數——一個符號同時攜帶「哪個部位（欄位）× 往哪裡（形狀）× 多高（網底）× 多久（長度）」四個維度的完整資訊！',
+      example: {
+        expr: '斜線填滿 = High (高)  |  中空點 = Middle (中)  |  全黑實心 = Low (低)',
+        renderMode: 'code',
+        readingZh: '將三種填色套進方向多邊形，一筆同時表達水平方向與垂直高度。',
+      },
+    },
+    {
+      id: 'labanotation-turns',
+      lineId: 'labanotation',
+      symbol: '旋轉平行四邊形與角度針',
+      svgKey: 'laban-turns',
+      renderMode: 'code',
+      nameZh: '旋轉平行四邊形與旋轉量指針（Turn & Pin）',
+      nameEn: 'Turn Signs (Clockwise / Counter-Clockwise) & Degree Pin',
+      spokenZh: '向右斜升表順時針右轉；向左斜升表逆時針左轉；內部指針標示轉 1/4、1/2 或整圈',
+      spokenEn: 'clockwise turn / counter-clockwise turn / degree pin',
+      level: 'L2',
+      category: '拉邦舞譜高度與動態',
+      summary: '平行四邊形傾斜方向直接告訴你左轉還是右轉，符號越長轉得越慢，搭配指針（Pin）精確標示旋轉角度。',
+      explanation:
+        '分析哲學家古德曼特別指出，正是這種「形狀、網底、長度、欄位彼此正交無重疊」的精妙設計，讓拉邦舞譜成為人類非語言藝術中最接近嚴格形式記譜的傑作。',
+      example: {
+        expr: '右上斜平行四邊形 = 右轉  |  左上斜 = 左轉  |  針頭指向右 = 轉 90° (1/4 圈)',
+        renderMode: 'code',
+        readingZh: '透過平行四邊形斜向與長度，精確控制舞者旋轉方向、圈數與速度。',
+      },
+    },
+  ],
+  patterns: [
+    {
+      id: 'pat-nf03-1',
+      lineId: 'labanotation',
+      level: 'L1',
+      category: '拉邦舞譜四維讀法',
+      title: '像讀程式碼一樣拆解單一拉邦舞譜方塊',
+      expr: '位置(右支撐欄) × 形狀(向右三角) × 網底(全黑低位) × 長度(2 拍)',
+      renderMode: 'code',
+      readingZh: '右腳花兩拍的時間，屈膝低重心向右側跨步並轉移身體重心！',
+      tokens: [
+        { part: '右支撐欄', role: '哪個身體部位', meaning: '中線右側最內欄＝右腳重心支撐' },
+        { part: '向右三角', role: '往哪個方向', meaning: '水平面向右移動' },
+        { part: '全黑網底', role: '垂直高度', meaning: 'Low level（屈膝壓低重心）' },
+        { part: '長度 2 拍', role: '持續時間', meaning: '沿垂直時間軸由下往上佔據兩拍高度' },
+      ],
+      tip: '四個維度完全正交（部位・方向・高度・時間），這正是拉邦舞譜被哲學家古德曼讚譽為嚴格記譜系統的原因！',
+    },
+  ],
+};

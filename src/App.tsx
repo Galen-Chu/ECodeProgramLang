@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { LINE_MAP } from './data';
+import { LineNotFound } from './components/LineNotFound';
 import { useProgress } from './hooks/useProgress';
 import type { SymbolItem } from './types/learning';
 import type { AtlasTab } from './components/LanguageAtlasView';
@@ -188,6 +189,10 @@ export default function App() {
           onCompleteQuiz={recordQuizOutcome}
           onEarnXp={addXp}
         />
+      )}
+
+      {view.type === 'line' && !LINE_MAP[view.lineId] && (
+        <LineNotFound onBackToHub={() => setView({ type: 'hub' })} />
       )}
 
       {view.type === 'progress' && (

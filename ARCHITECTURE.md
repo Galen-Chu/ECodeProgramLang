@@ -40,6 +40,10 @@ App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbo
  └── SymbolModal.tsx         — Copy Unicode/LaTeX, Web Speech TTS, clickable confusable jumps
 ```
 
+### Curriculum Loading
+
+The hub loads only `lines.ts` and the generated `symbolIndex.ts` (ids and levels, enough for progress bars). Course content lives in `src/data/content/<platformId>/<lineId>.ts` and is code-split per platform: a classroom loads its own platform, the quiz adds platforms referenced by `confusables`, and global search loads everything on first focus.
+
 ### Three-Engine Symbol Rendering (`src/components/SymbolDisplay.tsx`)
 1. **SVG Mode (`svgKey`)**: Custom crisp vector graphics (`LabanSvgGlyph.tsx`) for multi-dimensional notations like Labanotation.
 2. **KaTeX Mode (`renderMode: 'katex'`)**: Server-free synchronous rendering via `katex.renderToString(..., { throwOnError: false })` with bundled KaTeX math fonts.

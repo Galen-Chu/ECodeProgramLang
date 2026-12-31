@@ -158,6 +158,15 @@ describe('間隔重複排程', () => {
     expect(result.current.progress.review['sym-b']?.interval).toBe(64);
   });
 
+  it('未到期時重複練習或答對，排程不變；答錯仍歸零', () => {
+    const { result } = renderHook(() => useProgress());
+    for (let i = 0; i < 7; i++) act(() => result.current.recordPractice('sym-a'));
+    act(() => result.current.recordQuizOutcome(['sym-a'], [], false));
+    expect(result.current.progress.review['sym-a']).toEqual({ interval: 1, due: isoDaysAgo(-1) });
+    act(() => result.current.recordQuizOutcome([], ['sym-a'], false));
+    expect(result.current.progress.review['sym-a']).toEqual({ interval: 0, due: isoDaysAgo(0) });
+  });
+
   it('測驗答對排程、答錯歸零：間隔 0、今天到期', () => {
     const { result } = renderHook(() => useProgress());
     act(() => result.current.recordQuizOutcome(['ok'], ['bad'], false));

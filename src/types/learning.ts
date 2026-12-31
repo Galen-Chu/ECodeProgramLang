@@ -142,6 +142,12 @@ export interface ReadingPattern {
   tip: string;
 }
 
+/** 單一路線的課程內容（src/data/content/<月台>/<路線>.ts） */
+export interface LineContent {
+  symbols: SymbolItem[];
+  patterns: ReadingPattern[];
+}
+
 export interface ReviewState {
   /** ISO 日期（YYYY-MM-DD）：下次應複習日 */
   due: string;

@@ -10,7 +10,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { LINE_MAP, SYMBOL_MAP } from '../data';
+import { LINE_MAP, platformsOfSymbols, useBackgroundCurriculum } from '../data';
 import { LEVEL_META, type SymbolItem } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { speakSymbolReading } from '../utils/speech';
@@ -38,6 +38,9 @@ export function SymbolModal({
   onJumpToSymbol,
 }: SymbolModalProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { data: relatedCurriculum } = useBackgroundCurriculum(
+    platformsOfSymbols((symbol.confusables ?? []).map((c) => c.targetId))
+  );
   const line = LINE_MAP[symbol.lineId];
   const accent = ACCENT_STYLES[line?.accent ?? 'indigo'];
   const levelInfo = LEVEL_META[symbol.level];
@@ -253,7 +256,9 @@ export function SymbolModal({
               </div>
               <div className="space-y-2">
                 {symbol.confusables.map((c, idx) => {
-                  const target = c.targetId ? SYMBOL_MAP[c.targetId] : undefined;
+                  const target = c.targetId
+                    ? relatedCurriculum?.symbolMap[c.targetId]
+                    : undefined;
                   return (
                     <div
                       key={idx}

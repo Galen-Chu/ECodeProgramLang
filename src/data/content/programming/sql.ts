@@ -1,0 +1,142 @@
+import type { LineContent } from '../../../types/learning';
+
+// PR26 SQL 資料查詢線
+export const content: LineContent = {
+  symbols: [
+    {
+      id: 'sql-neq',
+      lineId: 'sql',
+      symbol: '<>',
+      altSymbols: ['!='],
+      unicode: 'U+003C U+003E',
+      renderMode: 'code',
+      nameZh: 'SQL 標準不等於',
+      nameEn: 'SQL Not Equal',
+      spokenZh: '不等於（小於或大於）',
+      spokenEn: 'not equal to',
+      level: 'L1',
+      category: 'SQL 比較與篩選',
+      summary: 'ANSI SQL 標準的「不等於」符號（注意：對 NULL 比較不會回傳 TRUE，必須用 IS NOT NULL）。',
+      explanation:
+        'SQL 採用三值邏輯（TRUE / FALSE / UNKNOWN）：任何值與 NULL 做 = 或 <> 比較結果都是 UNKNOWN，在 WHERE 中會被濾掉！判斷空值務必寫 IS NULL / IS NOT NULL。',
+      example: {
+        expr: "SELECT * FROM users WHERE status <> 'banned' AND deleted_at IS NULL;",
+        renderMode: 'code',
+        readingZh: '查詢狀態不等於 banned 且刪除時間為空值的所有使用者。',
+      },
+      confusables: [
+        { symbol: '!=', targetId: 'prog-universal-eq', diff: '多數資料庫也相容 !=，但 <> 是最標準跨資料庫的 ANSI SQL 寫法。' },
+        { symbol: '<> (Haskell)', diff: '在 Haskell 中 <> 是 Semigroup 的合併運算子（mappend），不是不等於！' },
+      ],
+    },
+    {
+      id: 'sql-like-wildcards',
+      lineId: 'sql',
+      symbol: '% / _',
+      unicode: 'U+0025 / U+005F',
+      renderMode: 'code',
+      nameZh: 'LIKE 模糊比對萬用字元',
+      nameEn: 'SQL LIKE Wildcards',
+      spokenZh: '任意長度字串（%）、單一任意字元（_）',
+      spokenEn: 'percent wildcard / underscore single-char',
+      level: 'L1',
+      category: 'SQL 比較與篩選',
+      summary: '搭配 LIKE 使用：% 匹配零個或多個任意字元，_ 精準匹配恰好一個字元。',
+      explanation:
+        '與 Regex 不同：SQL LIKE 的 % 相當於 Regex 的 .*，而 _ 相當於 Regex 的 .。注意開頭放 %（如 LIKE \'%abc\'）常會讓一般 B-Tree 索引失效。',
+      example: {
+        expr: "WHERE email LIKE '%@edu.tw' AND code LIKE 'A_01'",
+        renderMode: 'code',
+        readingZh: '篩選結尾為 @edu.tw 的信箱，且代碼為 A 開頭、中間任意一字元、結尾 01。',
+      },
+      confusables: [
+        { symbol: '% (算術)', targetId: 'prog-universal-mod', diff: '在數值運算中 % 是取餘數；放在 LIKE 字串裡則是萬用字元。' },
+      ],
+    },
+    {
+      id: 'sql-concat',
+      lineId: 'sql',
+      symbol: '||',
+      unicode: 'U+007C U+007C',
+      renderMode: 'code',
+      nameZh: 'SQL 字串串接（非邏輯或！）',
+      nameEn: 'SQL String Concatenation',
+      spokenZh: '串接兩個字串',
+      spokenEn: 'concatenate',
+      level: 'L2',
+      category: 'SQL 比較與篩選',
+      summary: '在標準 SQL（PostgreSQL、SQLite、Oracle）中，|| 是「把兩段文字接起來」，邏輯或請寫 OR！',
+      explanation:
+        '從 C/JS 轉寫 SQL 超級容易誤會的符號：SQL 的邏輯或是關鍵字 OR，雙豎線 || 則是字串拼接（MySQL 預設除外，常用 CONCAT()）。',
+      example: {
+        expr: "SELECT first_name || ' ' || last_name AS full_name FROM authors;",
+        renderMode: 'code',
+        readingZh: '將名、空白與姓串接起來，命名為 full_name 欄位。',
+      },
+      confusables: [
+        { symbol: '|| (JS/C/Rust)', targetId: 'prog-universal-or', diff: '在主流程式語言中 || 是邏輯 OR；在標準 SQL 中 || 是字串串接。' },
+      ],
+    },
+    {
+      id: 'sql-cast',
+      lineId: 'sql',
+      symbol: '::',
+      unicode: 'U+003A U+003A',
+      renderMode: 'code',
+      nameZh: 'PostgreSQL 快捷型別轉換',
+      nameEn: 'Type Cast Operator (PostgreSQL)',
+      spokenZh: '轉換成…型別（簡寫 CAST）',
+      spokenEn: 'cast to type',
+      level: 'L2',
+      category: '現代 SQL / PostgreSQL 擴充',
+      summary: '將左側值快速轉換成右側指定型別，等價於標準寫法 CAST(x AS type)。',
+      explanation:
+        '寫資料分析查詢時極為俐落，例如把字串轉日期 \'2026-12-20\'::date，或把整數轉浮點避免整數除法。',
+      example: {
+        expr: "SELECT '42'::int, created_at::date FROM orders;",
+        renderMode: 'code',
+        readingZh: '將字串 \'42\' 轉為整數，並把時間戳 created_at 截斷轉成日期型別。',
+      },
+    },
+    {
+      id: 'sql-json-arrow',
+      lineId: 'sql',
+      symbol: '-> / ->>',
+      unicode: 'U+002D U+003E',
+      renderMode: 'code',
+      nameZh: 'JSON 欄位擷取箭頭',
+      nameEn: 'JSON / JSONB Extraction Operators',
+      spokenZh: '取出 JSON 物件（->）；取出純文字（->>）',
+      spokenEn: 'extract JSON / extract JSON as text',
+      level: 'L3',
+      category: '現代 SQL / PostgreSQL 擴充',
+      summary: '查詢資料庫 JSON 欄位：單箭頭 -> 保持 JSON 型別（可繼續往下鑽），雙箭頭 ->> 轉成純文字供比較。',
+      explanation:
+        'PostgreSQL、MySQL、SQLite 都支援這組超實用符號！記住口訣：「中間層用 ->，最後要當文字比對用 ->>」。',
+      example: {
+        expr: "SELECT payload->'user'->>'name' AS user_name FROM events;",
+        renderMode: 'code',
+        readingZh: '先從 JSON 欄位 payload 取出 user 物件，再以純文字取出其中的 name。',
+      },
+    },
+  ],
+  patterns: [
+    {
+      id: 'pat-pr07-1',
+      lineId: 'sql',
+      level: 'L2',
+      category: '現代 PostgreSQL 查詢',
+      title: '組合 JSON 擷取、型別轉換與模糊比對',
+      expr: "SELECT meta->>'city' AS city, (meta->>'score')::int AS pts FROM logs WHERE tag LIKE 'prod_%' AND err IS NULL;",
+      renderMode: 'code',
+      readingZh: '從 logs 表的 JSON 欄位取出城市文字與轉成整數的分數，僅保留 tag 以 prod_ 開頭且沒有錯誤的紀錄。',
+      tokens: [
+        { part: "meta->>'city'", renderMode: 'code', role: 'JSON 取文字', meaning: '雙箭頭直接取出純文字而非帶引號的 JSON 字串' },
+        { part: '::int', renderMode: 'code', role: '型別轉換', meaning: '把取出的文字強制轉為整數以利排序加總' },
+        { part: "LIKE 'prod_%'", renderMode: 'code', role: '模糊篩選', meaning: '匹配以 prod_ 開頭後接任意長度的標籤' },
+        { part: 'IS NULL', renderMode: 'code', role: '空值判斷', meaning: 'SQL 中不可寫 err = NULL，必須用 IS NULL' },
+      ],
+      tip: '在 SQL 遇到 ->> 後接 ::type，代表先抽純文字再轉數值或日期。',
+    },
+  ],
+};

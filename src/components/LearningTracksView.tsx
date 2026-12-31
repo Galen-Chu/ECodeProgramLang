@@ -12,7 +12,7 @@ import {
   LEARNING_TRACKS,
   LINE_MAP,
   getLineDepthBadge,
-  getSymbolsByLine,
+  getLineSymbolRefs,
 } from '../data';
 import type { UserProgress } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
@@ -83,7 +83,7 @@ export function LearningTracksView({
             let nextLineId = stations[0]?.id;
 
             const stationStats = stations.map((line) => {
-              const syms = getSymbolsByLine(line.id);
+              const syms = getLineSymbolRefs(line.id);
               const done = syms.filter((s) => isSymbolDone(s.id)).length;
               totalSyms += syms.length;
               doneSyms += done;

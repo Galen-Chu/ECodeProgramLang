@@ -8,7 +8,13 @@ import {
   Trophy,
   Upload,
 } from 'lucide-react';
-import { ALL_SYMBOLS, LINES, SYMBOL_MAP, getSymbolsByLine } from '../data';
+import {
+  LINES,
+  TOTAL_SYMBOLS,
+  getLineSymbolRefs,
+  platformsOfSymbols,
+  useBackgroundCurriculum,
+} from '../data';
 import { getLevelInfo } from '../hooks/useProgress';
 import type { SymbolItem, UserProgress } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
@@ -38,8 +44,11 @@ export function ProgressView({
     ...progress.memorizedIds,
   ]).size;
 
+  const { data: mistakeCurriculum } = useBackgroundCurriculum(
+    platformsOfSymbols(progress.mistakeIds)
+  );
   const mistakeSymbols = progress.mistakeIds
-    .map((id) => SYMBOL_MAP[id])
+    .map((id) => mistakeCurriculum?.symbolMap[id])
     .filter((s): s is SymbolItem => Boolean(s));
 
   const handleExport = () => {
@@ -219,7 +228,7 @@ export function ProgressView({
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-2xl bg-white/10 px-4 py-3">
                 <div className="text-xl font-extrabold text-emerald-300">
-                  {totalMastered}/{ALL_SYMBOLS.length}
+                  {totalMastered}/{TOTAL_SYMBOLS}
                 </div>
                 <div className="text-[11px] text-slate-300">已掌握符號</div>
               </div>
@@ -308,7 +317,7 @@ export function ProgressView({
           <div className="grid gap-3 sm:grid-cols-2">
             {LINES.map((line) => {
               const accent = ACCENT_STYLES[line.accent];
-              const syms = getSymbolsByLine(line.id);
+              const syms = getLineSymbolRefs(line.id);
               const done = syms.filter(
                 (s) =>
                   progress.masteredIds.includes(s.id) ||

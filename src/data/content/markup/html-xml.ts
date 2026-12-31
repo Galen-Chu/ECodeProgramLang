@@ -1,0 +1,110 @@
+import type { LineContent } from '../../../types/learning';
+
+// MK04 HTML / XML 標記結構線
+export const content: LineContent = {
+  symbols: [
+    {
+      id: 'html-xml-tags',
+      lineId: 'html-xml',
+      symbol: '<tag> ... </tag>',
+      altSymbols: ['<br />'],
+      unicode: 'U+003C U+003E',
+      renderMode: 'code',
+      nameZh: '成對元素標籤與自閉合標籤',
+      nameEn: 'Opening / Closing & Self-Closing Tags',
+      spokenZh: '開始標籤、斜線結束標籤；無子內容的自閉合標籤',
+      spokenEn: 'element tags / self-closing tag',
+      level: 'L1',
+      category: '樹狀標記骨架',
+      summary: '用尖括號包出樹狀 DOM 節點階層：每個開標籤必須由對應的 </tag> 依後進先出順序閉合。',
+      explanation:
+        'HTML 與 XML 的核心不是執行演算法，而是用巢狀標籤定義一棵「文件物件樹（DOM）」。XML 與 JSX 要求無內容的空元素必須加上尾斜線（如 <img />）。',
+      example: {
+        expr: '<article data-id="42">\n  <h1>SymboLine</h1>\n  <hr />\n</article>',
+        renderMode: 'code',
+        readingZh: '定義帶有 data-id 屬性的 article 根節點，內含標題 h1 與自閉合分隔線 hr。',
+      },
+    },
+    {
+      id: 'html-xml-entity',
+      lineId: 'html-xml',
+      symbol: '&lt; / &amp; / &nbsp;',
+      unicode: 'U+0026 U+003B',
+      renderMode: 'code',
+      nameZh: '字元實體跳脫（Character Entities）',
+      nameEn: 'HTML / XML Character Entities',
+      spokenZh: '以 & 開頭、; 結尾的安全跳脫字元（避免被誤判成標籤）',
+      spokenEn: 'character entity reference',
+      level: 'L1',
+      category: '樹狀標記骨架',
+      summary: '要在網頁正文中顯示 <、>、& 本身時，必須改寫成 &lt;、&gt;、&amp;，否則解析器會當成標籤並引發 XSS 風險。',
+      explanation:
+        '也支援直接以十進位（&#8704;）或十六進位（&#x2200;）寫出任意 Unicode 數學符號（如 ∀）！',
+      example: {
+        expr: '<p>邏輯條件：a &lt; b &amp;&amp; b &gt; 0</p>',
+        renderMode: 'code',
+        readingZh: '安全在段落文字中顯示「a < b && b > 0」，不讓 < 被當作新標籤開頭。',
+      },
+    },
+    {
+      id: 'html-xml-comment-cdata',
+      lineId: 'html-xml',
+      symbol: '<!-- ... --> / <![CDATA[...]]>',
+      unicode: 'U+003C U+0021',
+      renderMode: 'code',
+      nameZh: '標記註解與原始文字區（CDATA）',
+      nameEn: 'Markup Comment & CDATA Section',
+      spokenZh: '給人看的註解（不渲染）；XML 原字不解析區塊（CDATA）',
+      spokenEn: 'comment / character data section',
+      level: 'L2',
+      category: 'XML 進階規格',
+      summary: '<!-- --> 註解不會顯示在畫面上；XML 的 <![CDATA[ ... ]]> 則告訴解析器內部所有 < 與 & 都當純文字處理。',
+      explanation:
+        '在 XML 中嵌入程式碼或數學不等式時，一個個跳脫 &lt; 太累人，用 <![CDATA[ a < b && c > d ]]> 整段包起來最乾淨！',
+      example: {
+        expr: '<!-- 頁首區塊 -->\n<script><![CDATA[ if (a < b) ok(); ]]></script>',
+        renderMode: 'code',
+        readingZh: '標記註解不會渲染；CDATA 讓內部的小於符號 < 不被 XML 誤判為標籤。',
+      },
+    },
+    {
+      id: 'html-xml-xmlns',
+      lineId: 'html-xml',
+      symbol: 'xmlns:prefix',
+      unicode: 'U+003A',
+      renderMode: 'code',
+      nameZh: 'XML 命名空間（Namespace）',
+      nameEn: 'XML Namespace Prefix',
+      spokenZh: '為標籤冠上前綴命名空間，避免不同標準同名標籤衝突',
+      spokenEn: 'XML namespace',
+      level: 'L3',
+      category: 'XML 進階規格',
+      summary: '當同一份文件混用 SVG、MathML 或 Android 介面 XML 時，用冒號前綴區分同名標籤（如 svg:title vs html:title）。',
+      explanation:
+        '例如 Android 排版檔常見 xmlns:android="..." 搭配 android:layout_width，冒號左側就是命名空間前綴。',
+      example: {
+        expr: '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="...">\n  <use xlink:href="#icon" />\n</svg>',
+        renderMode: 'code',
+        readingZh: '宣告 SVG 預設命名空間與 xlink 前綴，安全引用外部屬性 xlink:href。',
+      },
+    },
+  ],
+  patterns: [
+    {
+      id: 'pat-mk01-1',
+      lineId: 'html-xml',
+      level: 'L1',
+      category: 'HTML / XML 樹狀文件',
+      title: '讀懂標籤屬性與實體跳脫',
+      expr: '<a href="/docs?a=1&amp;b=2" target="_blank">查看 &lt;Formula&gt;</a>',
+      renderMode: 'code',
+      readingZh: '建立開新分頁的超連結，網址參數用 &amp; 跳脫，連結文字中用 &lt;/&gt; 安全顯示尖括號。',
+      tokens: [
+        { part: '<a ...>...</a>', role: '成對元素', meaning: '超連結節點及其顯示文字' },
+        { part: '&amp;', role: '實體跳脫', meaning: '在屬性值內安全表示 & 符號' },
+        { part: '&lt;Formula&gt;', role: '實體跳脫', meaning: '讓畫面印出字面 <Formula> 而不被當成標籤' },
+      ],
+      tip: '只要把 HTML 想像成一棵嚴格開合的樹，任何巢狀排版都清清楚楚。',
+    },
+  ],
+};
