@@ -290,7 +290,7 @@ export function RegexTesterLab() {
               {result.error}
             </div>
           ) : (
-            <div className="font-code min-h-32 whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-900 p-3.5 text-sm leading-relaxed text-slate-100">
+            <div className="font-code min-h-32 whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-panel p-3.5 text-sm leading-relaxed text-slate-100">
               {segments.map((seg, i) =>
                 seg.matched ? (
                   <mark

@@ -208,11 +208,11 @@ function CodePrompt({
   return (
     <div className="my-5 space-y-3">
       <p className="text-sm font-bold text-slate-900">{question}</p>
-      <pre tabIndex={0} className={`overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-left leading-relaxed text-slate-100 ${notation ? NOTATION_TEXT : CODE_TEXT}`}>
+      <pre tabIndex={0} className={`overflow-x-auto rounded-xl bg-panel px-4 py-3 text-left leading-relaxed text-slate-100 ${notation ? NOTATION_TEXT : CODE_TEXT}`}>
         <code>
           <NotationText value={before} spoken />
           {isBlank && (
-            <span className="rounded-md bg-amber-300 px-1.5 py-1.5 font-bold text-slate-900">
+            <span className="rounded-md bg-amber-300 px-1.5 py-1.5 font-bold text-slate-950">
               {revealed ? <NotationText value={exercise.answer} spoken /> : '\u2003?\u2003'}
             </span>
           )}

@@ -8,7 +8,7 @@ export function UpdateNotice() {
   return (
     <div role="status" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center p-4">
       {ready && !dismissed && (
-        <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg">
+        <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-panel px-4 py-3 text-sm text-white shadow-lg">
           <span className="font-bold">新版內容已下載</span>
           <button
             type="button"

@@ -199,10 +199,10 @@ export function ProgressView({
 
       <main className="mx-auto max-w-5xl space-y-6 px-4 pt-6 sm:px-6">
         {/* Level & XP Summary */}
-        <section className="rounded-3xl bg-slate-900 p-6 text-white shadow-md">
+        <section className="rounded-3xl bg-panel p-6 text-white shadow-md">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-amber-300">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-glow/10 px-3 py-1 text-xs font-bold text-amber-300">
                 <Award className="h-3.5 w-3.5" />
                 Lv.{levelInfo.level} {levelInfo.title}
               </div>
@@ -211,7 +211,7 @@ export function ProgressView({
                 <span className="text-base font-semibold text-slate-400">XP</span>
               </div>
               <div className="mt-2 w-64 max-w-full">
-                <div className="h-2 overflow-hidden rounded-full bg-white/15">
+                <div className="h-2 overflow-hidden rounded-full bg-glow/15">
                   <div
                     className="h-full rounded-full bg-amber-400 transition-all"
                     style={{
@@ -226,19 +226,19 @@ export function ProgressView({
             </div>
 
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-2xl bg-white/10 px-4 py-3">
+              <div className="rounded-2xl bg-glow/10 px-4 py-3">
                 <div className="text-xl font-extrabold text-emerald-300">
                   {totalMastered}/{TOTAL_SYMBOLS}
                 </div>
                 <div className="text-[11px] text-slate-300">已掌握符號</div>
               </div>
-              <div className="rounded-2xl bg-white/10 px-4 py-3">
+              <div className="rounded-2xl bg-glow/10 px-4 py-3">
                 <div className="text-xl font-extrabold text-sky-300">
                   {progress.quizzesCompleted}
                 </div>
                 <div className="text-[11px] text-slate-300">完成測驗</div>
               </div>
-              <div className="rounded-2xl bg-white/10 px-4 py-3">
+              <div className="rounded-2xl bg-glow/10 px-4 py-3">
                 <div className="inline-flex items-center justify-center gap-1 text-xl font-extrabold text-amber-300">
                   <Flame className="h-4 w-4" />
                   {progress.streakDays}

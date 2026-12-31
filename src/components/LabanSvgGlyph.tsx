@@ -24,7 +24,7 @@ export function LabanSvgGlyph({
     return (
       <svg
         viewBox="0 0 120 72"
-        className={`${heightClass} ${className}`}
+        className={`laban-paper ${heightClass} ${className}`}
         role="img"
         aria-label="拉邦舞譜垂直三線譜"
       >
@@ -53,7 +53,7 @@ export function LabanSvgGlyph({
     return (
       <svg
         viewBox="0 0 156 56"
-        className={`${heightClass} ${className}`}
+        className={`laban-paper ${heightClass} ${className}`}
         role="img"
         aria-label="拉邦舞譜方向幾何符號：原地、前進、向左、向右"
       >
@@ -95,7 +95,7 @@ export function LabanSvgGlyph({
     return (
       <svg
         viewBox="0 0 132 56"
-        className={`${heightClass} ${className}`}
+        className={`laban-paper ${heightClass} ${className}`}
         role="img"
         aria-label="拉邦舞譜三種高度網底：高斜線、中圓點、低全黑"
       >
@@ -125,7 +125,7 @@ export function LabanSvgGlyph({
     return (
       <svg
         viewBox="0 0 156 56"
-        className={`${heightClass} ${className}`}
+        className={`laban-paper ${heightClass} ${className}`}
         role="img"
         aria-label="拉邦舞譜符號：向前、向後、右前斜角、右後斜角"
       >
@@ -154,7 +154,7 @@ export function LabanSvgGlyph({
     return (
       <svg
         viewBox="0 0 120 72"
-        className={`${heightClass} ${className}`}
+        className={`laban-paper ${heightClass} ${className}`}
         role="img"
         aria-label={
           isJump
@@ -196,7 +196,7 @@ export function LabanSvgGlyph({
   return (
     <svg
       viewBox="0 0 144 56"
-      className={`${heightClass} ${className}`}
+      className={`laban-paper ${heightClass} ${className}`}
       role="img"
       aria-label="拉邦舞譜順時針與逆時針旋轉平行四邊形與時值長度"
     >

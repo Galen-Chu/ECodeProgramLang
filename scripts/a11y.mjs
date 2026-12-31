@@ -1,6 +1,8 @@
 /**
- * 可及性檢查：對建置後的 dist/ 逐頁跑 axe（WCAG 2.1 A／AA），有任何違規即失敗。
- * 用法：npm run build && npm run test:a11y（加 -- --all 檢查全部路線）
+ * 可及性檢查：對建置後的 dist/ 逐頁跑 axe（WCAG 2.1 A／AA），淺色與深色模式都檢查，有任何違規即失敗。
+ * 用法：npm run build && npm run test:a11y
+ *   -- --all 檢查全部路線；-- --theme=dark（或 light）只檢查一種外觀
+ *   -- --part=1/3 只檢查第 1 份（共 3 份），可分開同時執行；以 A11Y_PORT 指定不同的埠
  * 瀏覽器用系統的 Chrome；路徑不同時以 CHROME_PATH 指定。
  */
 import { createRequire } from 'node:module';
@@ -10,6 +12,9 @@ import { preview, runnerImport } from 'vite';
 const require = createRequire(import.meta.url);
 const axePath = require.resolve('axe-core/axe.min.js');
 const all = process.argv.includes('--all');
+const onlyTheme = process.argv.find((a) => a.startsWith('--theme='))?.slice(8);
+const themes = ['light', 'dark'].filter((t) => !onlyTheme || t === onlyTheme);
+if (!themes.length) throw new Error(`不認識的外觀：${onlyTheme}`);
 
 const { LINES } = (await runnerImport('/src/data/lines.ts')).module;
 const onePerAccent = new Map(LINES.map((l) => [l.accent, l.id])).values();
@@ -60,6 +65,10 @@ jobs.push({
   steps: [tab('測驗與錯題'), tab('模式 D'), answerFirstOption],
 });
 
+const [part, parts] = (process.argv.find((a) => a.startsWith('--part='))?.slice(7) ?? '1/1').split('/').map(Number);
+if (!(part >= 1 && part <= parts)) throw new Error('--part 的格式是 1/3');
+const ownJobs = jobs.filter((_, i) => i % parts === part - 1);
+
 const port = Number(process.env.A11Y_PORT ?? 4198);
 const server = await preview({ preview: { port, strictPort: true }, logLevel: 'error' });
 const browser = await chromium.launch(
@@ -69,12 +78,18 @@ const failures = [];
 let checked = 0;
 const phone = { width: 390, height: 844 };
 const desktop = { width: 1280, height: 900 };
-const queues = new Map([phone, desktop].map((v) => [v, [...jobs]]));
-const total = jobs.length * queues.size;
+const screens = themes.flatMap((theme) =>
+  [phone, desktop].map((viewport) => ({ theme, viewport, queue: [...ownJobs] })),
+);
+const total = ownJobs.length * screens.length;
 
-async function worker(viewport) {
-  const queue = queues.get(viewport);
-  const context = await browser.newContext({ viewport, reducedMotion: 'reduce', serviceWorkers: 'block' });
+async function worker({ theme, viewport, queue }) {
+  const context = await browser.newContext({
+    viewport,
+    colorScheme: theme,
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block',
+  });
   // 字型來自外部網站，與可及性無關；擋掉以免網路狀況影響結果
   await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
   // 測驗會隨機出題；固定亂數，讓每次檢查的畫面（答對或答錯）都相同
@@ -106,22 +121,25 @@ async function worker(viewport) {
           }),
         );
       });
-      if (violations.length) failures.push({ name: job.name, width: viewport.width, violations });
+      if (violations.length) failures.push({ name: job.name, width: viewport.width, theme, violations });
       checked++;
     } catch (error) {
-      failures.push({ name: job.name, width: viewport.width, violations: [`無法檢查：${error.message.split('\n')[0]}`] });
+      failures.push({ name: job.name, width: viewport.width, theme, violations: [`無法檢查：${error.message.split('\n')[0]}`] });
     }
     await page.close();
   }
   await context.close();
 }
 
-await Promise.all([phone, desktop].flatMap((v) => [worker(v), worker(v), worker(v)]));
+for (const theme of themes) {
+  const now = screens.filter((s) => s.theme === theme);
+  await Promise.all(now.flatMap((s) => [worker(s), worker(s), worker(s)]));
+}
 await browser.close();
 await server.close();
 
 for (const f of failures) {
-  console.error(`✗ ${f.name}（${f.width}px）`);
+  console.error(`✗ ${f.name}（${f.width}px，${f.theme === 'dark' ? '深色' : '淺色'}）`);
   for (const v of [...new Set(f.violations)].slice(0, 5)) console.error(`    ${v}`);
 }
 console.log(`可及性：${checked}/${total} 個畫面已檢查，${failures.length} 個有問題`);

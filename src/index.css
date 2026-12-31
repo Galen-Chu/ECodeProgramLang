@@ -1,11 +1,10 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
+@import "./theme.css";
 
 @layer base {
   body {
     font-family: 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
   }
 
   code,
@@ -42,6 +41,13 @@
 .animate-marquee:hover,
 :focus > .animate-marquee {
   animation-play-state: paused;
+}
+
+/* 舞譜以塗黑、斜線與留白表示高低，深色模式仍要用白底黑線 */
+[data-theme='dark'] .laban-paper {
+  border-radius: 0.375rem;
+  background-color: #fff;
+  color: #0f172a;
 }
 
 /* Make KaTeX inherit crisp sizing inside cards */

@@ -167,8 +167,8 @@ export function LanguageAtlasView({
         {tab === 'spectrum' && (
           <div className="space-y-6">
             {/* Intro Banner */}
-            <section className="rounded-3xl bg-slate-900 p-6 text-white shadow-md sm:p-7">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-indigo-200">
+            <section className="rounded-3xl bg-panel p-6 text-white shadow-md sm:p-7">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-glow/10 px-3 py-1 text-xs font-bold text-indigo-200">
                 <Compass className="h-3.5 w-3.5" />
                 SymboLine 知識定位與未來擴充藍圖
               </div>

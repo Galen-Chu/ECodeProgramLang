@@ -71,7 +71,7 @@ export function SymbolDisplay({
     return (
       <pre
         tabIndex={0}
-        className={`font-code overflow-x-auto rounded-lg bg-slate-900 px-4 py-3 text-sm leading-relaxed text-slate-100 ${className}`}
+        className={`font-code overflow-x-auto rounded-lg bg-panel px-4 py-3 text-sm leading-relaxed text-slate-100 ${className}`}
       >
         <code>
           <NotationText value={value} />
