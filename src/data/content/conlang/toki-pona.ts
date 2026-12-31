@@ -22,6 +22,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '人很好；我吃（我後省略 li）；他吃（ona 後要 li）。',
       },
+      confusables: [
+        { symbol: 'e', targetId: 'toki-pona-e', diff: 'li 後面是謂語（做什麼、是什麼），e 後面是受詞（對誰做）。' },
+        { symbol: 'mi 與 sina', diff: '主詞只有 mi（我）或 sina（你）時不加 li；mi mute 等較長的主詞就要加。' },
+        { symbol: 'cu', targetId: 'lojban-cu', diff: '邏輯語的 cu 也放在謂語前面，但常常可以省略。' },
+      ],
     },
     {
       id: 'toki-pona-e',
@@ -42,6 +47,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'moku 在 e 前是動詞「吃」，kili 在 e 後是受詞「水果」。',
       },
+      confusables: [
+        { symbol: 'li', targetId: 'toki-pona-li', diff: '少了 e，後面的詞會變成修飾語：moku kili 是「水果餐」，moku e kili 是「吃水果」。' },
+        { symbol: '-n（世界語）', targetId: 'esperanto-j-n', diff: '世界語在受詞字尾加 -n；道本語在受詞前面放 e。' },
+      ],
     },
     {
       id: 'toki-pona-ala',
@@ -62,6 +71,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '能不能來？——A ala A 句型，肯定回答重複動詞、否定回答單說 ala。',
       },
+      confusables: [
+        { symbol: 'mal-', targetId: 'esperanto-mal', diff: 'ala 是「不」：pona ala 是不好；世界語的 mal- 是「相反」：malbona 直接就是壞。' },
+        { symbol: 'ala 與 ike', diff: 'pona ala 只是「不好」，ike 才是「壞」。' },
+        { symbol: 'X ala X 與 seme', targetId: 'toki-pona-seme', diff: '前者問是或不是，seme 問「什麼」。' },
+      ],
     },
     {
       id: 'toki-pona-seme',
@@ -82,6 +96,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '疑問詞站哪裡就問哪裡，句法零搬移。',
       },
+      confusables: [
+        { symbol: 'X ala X', targetId: 'toki-pona-ala', diff: '能用「是／不是」回答的用 X ala X；問內容的用 seme。' },
+        { symbol: 'kiu / kio', targetId: 'esperanto-correlatives', diff: '世界語的疑問詞通常移到句首；道本語的 seme 留在答案該出現的位置。' },
+      ],
     },
     {
       id: 'toki-pona-la',
@@ -102,6 +120,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'la 前是前提，la 後是主句——條件、時間、話題三合一。',
       },
+      confusables: [
+        { symbol: 'li', targetId: 'toki-pona-li', diff: 'la 前面是情境或條件，不是主詞；主詞和 li 在 la 後面。' },
+        { symbol: '→', targetId: 'fol-implies', diff: '「A la B」可以表示「若 A 則 B」，也可以只是「在 A 的時候 B」。' },
+      ],
     },
     {
       id: 'toki-pona-taso',
@@ -122,6 +144,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '站句首當轉折詞，黏在名詞後當限定詞——位置即語法。',
       },
+      confusables: [
+        { symbol: '句首與句尾', diff: '放在句首是「但是」，放在詞的後面是「只有」。' },
+        { symbol: 'ala', targetId: 'toki-pona-ala', diff: 'mi taso 是「只有我」；mi ala 是「不是我」。' },
+      ],
     },
     {
       id: 'toki-pona-prepositions',
@@ -142,6 +168,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'kepeken 帶出工具、lon 帶出地點——五個小詞織出時空網。',
       },
+      confusables: [
+        { symbol: 'tawa 與 kama', diff: 'tawa 是往某處去；kama 是過來或變成。' },
+        { symbol: '介詞與 e', targetId: 'toki-pona-e', diff: '介詞的對象直接接在後面，不加 e：mi tawa tomo，不說 mi tawa e tomo（那是「移動房子」）。' },
+        { symbol: 'tan 與 tawa', diff: 'tan 是「從、因為」，tawa 是「往、為了」，方向相反。' },
+      ],
     },
     {
       id: 'toki-pona-kin-en',
@@ -162,6 +193,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'en 只在主詞區出現；kin 游走句中表「也／的確」。',
       },
+      confusables: [
+        { symbol: 'en 與「和」', targetId: 'toki-pona-e', diff: 'en 只連接主詞；多個受詞要重複 e，多個謂語要重複 li。' },
+        { symbol: '∧', targetId: 'fol-and', diff: 'en 連接的是名詞，不能用來連接兩個句子；邏輯的 ∧ 連接的是句子。' },
+        { symbol: 'kin 與 en', diff: 'kin 是「也」，放在被強調的詞後面；en 放在兩個主詞中間。' },
+      ],
     },
     {
       id: 'toki-pona-pi',
@@ -182,6 +218,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '沒有 pi 時由左往右結合：（tomo telo）nasa；pi 讓後面的 telo nasa（酒）先成為一組。',
       },
+      confusables: [
+        { symbol: '不用 pi', diff: 'tomo telo nasa 是「奇怪的浴室」；tomo pi telo nasa 是「放酒的屋子」（telo nasa 是酒）。pi 把後面的詞先組成一組。' },
+        { symbol: 'e', targetId: 'toki-pona-e', diff: 'pi 後面接的是修飾語，e 後面接的是受詞。' },
+        { symbol: '「的」', diff: 'pi 後面至少要有兩個詞；只有一個修飾詞時直接放在後面，不加 pi。' },
+      ],
     },
     {
       id: 'toki-pona-nanpa',
@@ -202,6 +243,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'nanpa 之後的基數詞瞬間變「第幾」——語序即語法。',
       },
+      confusables: [
+        { symbol: 'tu 與 nanpa tu', diff: 'jan tu 是「兩個人」，jan nanpa tu 是「第二個人」。' },
+        { symbol: 'pi', targetId: 'toki-pona-pi', diff: 'nanpa 後面接數字表示順序；pi 後面接一組修飾語。' },
+      ],
     },
   ],
   patterns: [

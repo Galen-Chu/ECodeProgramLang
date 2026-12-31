@@ -24,6 +24,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'SaP 讀作「所有 S 都是 P」；SeP「所有 S 都不是 P」；SiP「有些 S 是 P」；SoP「有些 S 不是 P」。',
       },
+      confusables: [
+        { symbol: '∀ / ∃', targetId: 'fol-forall', diff: 'SaP 只能套用在「所有 S 是 P」這種句型；∀ 與 ∃ 可以套在任何公式上，也能一層包一層。' },
+        { symbol: 'E 與 O', diff: 'E 是「沒有 S 是 P」，O 是「有些 S 不是 P」。反駁「所有」只需要 O，不需要 E。' },
+      ],
     },
     {
       id: 'syllogism-spm',
@@ -46,6 +50,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '所有 M 都是 P，所有 S 都是 M，因此所有 S 都是 P（第一格 AAA 式）。',
       },
+      confusables: [
+        { symbol: '四個格', targetId: 'syllogism-figures', diff: 'M、S、P 是三個詞項的角色；格則是 M 在兩個前提中的位置排列。' },
+        { symbol: '小詞與大詞', diff: '小詞 S 是結論的主詞，大詞 P 是結論的謂詞。名稱看的是結論裡的位置，不是範圍大小。' },
+      ],
     },
     {
       id: 'syllogism-square',
@@ -68,6 +76,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '用現代一階邏輯驗證對當方陣：否定 A 命題，精確等價於 O 命題！',
       },
+      confusables: [
+        { symbol: 'SaP ⇒ SiP（差等）', targetId: 'syllogism-subaltern', diff: '矛盾是一真一假；差等是由全稱推出特稱，方向由上往下。' },
+        { symbol: 'A 與 E（反對）', diff: 'A 與 E 不能同真，但可以同假，所以是反對關係，不是矛盾。' },
+      ],
     },
     {
       id: 'syllogism-because',
@@ -90,6 +102,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '因為所有 M 皆為 P 且個體 s 屬於 M，所以 s 必為 P。',
       },
+      confusables: [
+        { symbol: '⊢', targetId: 'fol-turnstile', diff: '∴ 只是標出「所以」，寫給人看；⊢ 表示可以依推論規則一步步推導出來。' },
+        { symbol: '∵ 與 ∴', diff: '∵ 兩點在上，是「因為」；∴ 一點在上，是「所以」。' },
+      ],
     },
     {
       id: 'syllogism-valid-sound',
@@ -112,6 +128,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '一個論證是健全的，若且唯若它的推論形式有效且所有前提皆為真。',
       },
+      confusables: [
+        { symbol: '⊨', targetId: 'fol-double-turnstile', diff: '有效是指前提真時結論不可能假，也就是「前提 ⊨ 結論」；健全還多要求前提確實為真。' },
+        { symbol: '真 vs 有效', diff: '真假是句子的性質，有效是論證的性質，不能說一個句子「有效」。' },
+      ],
     },
     {
       id: 'syllogism-conversion',
@@ -134,6 +154,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: 'A 命題直接對調主詞與謂詞無效，稱為「非法換位謬誤」。',
       },
+      confusables: [
+        { symbol: '換質（SaP ⇔ SeP′）', targetId: 'syllogism-obversion', diff: '換位是主詞、謂詞對調；換質是肯定與否定互換，並在謂詞加「非」。' },
+        { symbol: '¬Q → ¬P（逆否）', targetId: 'fol-contrapositive', diff: 'A 不能直接換位；要對調又保持等價，必須兩邊都加否定，這相當於逆否。' },
+      ],
     },
     {
       id: 'syllogism-distribution',
@@ -155,6 +179,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '＋表示周延、－表示不周延：全稱命題的主詞周延，否定命題的謂詞周延。',
       },
+      confusables: [
+        { symbol: '∀', targetId: 'fol-forall', diff: '周延看的是「有沒有談到這個詞項的全部成員」；A 命題有「所有」，但只有主詞周延，謂詞不周延。' },
+        { symbol: 'E 與 I', targetId: 'syllogism-conversion', diff: 'E 的兩個詞項都周延，I 的兩個都不周延，所以這兩種可以直接換位。' },
+      ],
     },
     {
       id: 'syllogism-subaltern',
@@ -176,6 +204,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '補上「S 至少有一個成員」這個前提後，推論才有效。',
       },
+      confusables: [
+        { symbol: '矛盾關係', targetId: 'syllogism-square', diff: '差等由 A 推出 I；A 與 O 則是矛盾，一個真另一個就假。' },
+        { symbol: '∀x (S → P) ⊭ ∃x (S ∧ P)', targetId: 'fol-exists', diff: '現代邏輯不預設 S 有成員，所以推不出「有些」。' },
+      ],
     },
     {
       id: 'syllogism-obversion',
@@ -197,6 +229,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '一撇表示補詞：所有 S 是 P，等於沒有 S 是非 P，也等於所有非 P 都是非 S。',
       },
+      confusables: [
+        { symbol: '換位（SeP ⇔ PeS）', targetId: 'syllogism-conversion', diff: '換位只對調位置；換質不對調，只改肯定與否定。' },
+        { symbol: 'Aᶜ（補集）', targetId: 'set-theory-complement', diff: '謂詞的 P′ 是「非 P」，相當於 P 的補集。' },
+      ],
     },
     {
       id: 'syllogism-figures',
@@ -218,6 +254,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '沒有 M 是 P，所有 S 都是 M，所以沒有 S 是 P。',
       },
+      confusables: [
+        { symbol: 'M / S / P', targetId: 'syllogism-spm', diff: '第一格的中詞在大前提當主詞、小前提當謂詞；第四格正好相反。' },
+        { symbol: '式（AAA、EAE…）', targetId: 'syllogism-aeio', diff: '式說明三個命題的類型，格說明中詞的位置，兩個都要寫才完整。' },
+      ],
     },
   ],
   patterns: [

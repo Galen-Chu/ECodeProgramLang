@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在行內數學模式 $...$ 中，用 \\forall、\\in、\\mathbb 與 \\frac 排出專業公式。',
       },
+      confusables: [
+        { symbol: '$x', targetId: 'shell-cmd-sub', diff: 'TeX 的 $…$ 成對出現，標出數學式的範圍；Shell 的 $ 是取變數的值。' },
+        { symbol: '\\[ … \\]', targetId: 'tex-limits', diff: '$…$ 是行內公式；\\[ … \\] 是獨立成行、置中的公式。' },
+      ],
     },
     {
       id: 'tex-sub-sup',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '對求和符號加上下限 i=1 到 n，並同時為 a 標註下標 i 與上標平方。',
       },
+      confusables: [
+        { symbol: '^（XOR）', targetId: 'prog-universal-bit-xor', diff: 'TeX 的 ^ 是上標；多數 C 系列語言的 ^ 是位元互斥或。' },
+        { symbol: '{ } 與 ( )', diff: 'x^{10} 的大括號只負責分組，不會印出來；x^(10) 只會把左括號抬上去。' },
+      ],
     },
     {
       id: 'tex-align-env',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '用 pmatrix 環境、& 分欄與 \\\\ 換列，精準排出一座 2×2 單位矩陣。',
       },
+      confusables: [
+        { symbol: '&（HTML）', targetId: 'html-xml-entity', diff: 'TeX 的 & 是對齊或分欄的位置；HTML 的 & 是字元實體的開頭。' },
+        { symbol: '\\\\ 與 \\n', targetId: 'tex-cmd-math', diff: 'TeX 換行用兩個反斜線；程式字串用 \\n。TeX 的單一反斜線是指令開頭。' },
+      ],
     },
     {
       id: 'tex-leftright',
@@ -86,6 +98,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '左側畫出自適應大括號，右側用 \\right. 隱形閉合，排出經典分段絕對值函數。',
       },
+      confusables: [
+        { symbol: '( … )', targetId: 'tex-cmd-math', diff: '一般括號大小固定；加上 \\left 與 \\right 才會隨內容變高。' },
+        { symbol: '\\left. 與 \\left(', diff: '點號代表這一側不顯示括號，但仍要寫，因為 \\left 和 \\right 必須成對。' },
+      ],
     },
     {
       id: 'tex-mathfonts',
@@ -107,6 +123,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '分別以粗體排向量 v、黑板粗體排實數空間 ℝⁿ、花體排冪集 𝒫(A) 與正體文字。',
       },
+      confusables: [
+        { symbol: 'ℝ', targetId: 'set-theory-reals', diff: '\\mathbb{R} 印出來就是實數集 ℝ；\\mathbf{R} 是粗體，常用於矩陣或向量。' },
+        { symbol: '𝒫', targetId: 'set-theory-powerset', diff: '\\mathcal{P} 是花體，常表示冪集合；\\mathbb{P} 常表示機率或質數集。' },
+      ],
     },
     {
       id: 'tex-comment-pkg',
@@ -128,6 +148,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '載入 AMS 數學擴充套件，安全跳脫 \\% 並用 ~ 鎖定 Table 1 不換行。',
       },
+      confusables: [
+        { symbol: '%（取餘數）', targetId: 'prog-universal-mod', diff: 'TeX 的 % 是註解，後面整行都會消失；要印出百分號得寫 \\%。' },
+        { symbol: '~（分佈）', targetId: 'prob-stat-dist', diff: '原始碼的 ~ 是不換行空白；要印出波浪號「服從分佈」得寫 \\sim。' },
+      ],
     },
     {
       id: 'tex-spacing',
@@ -148,6 +172,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '在 dx 前加小間距；兩段式子之間用 \\quad 隔開。',
       },
+      confusables: [
+        { symbol: '\\\\', targetId: 'tex-align-env', diff: '\\, 是小間距；\\\\ 是換行。只差一個字元，效果完全不同。' },
+        { symbol: '\\! 與 !', diff: '\\! 是負間距，把前後拉近；! 才是階乘或驚嘆號。' },
+      ],
     },
     {
       id: 'tex-newcommand',
@@ -168,6 +196,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '定義 \\norm 之後，\\norm{x} 會排成兩側帶雙直線的範數。',
       },
+      confusables: [
+        { symbol: '#define', targetId: 'cpp-define', diff: '兩者都是文字替換：#define 用參數名稱，\\newcommand 用 #1、#2 代表參數。' },
+        { symbol: '\\renewcommand', diff: '\\newcommand 遇到已存在的名稱會報錯；要覆蓋舊的定義才用 \\renewcommand。' },
+      ],
     },
     {
       id: 'tex-ref',
@@ -188,6 +220,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '公式命名為 eq:energy，內文用 \\eqref 引用，會顯示帶括號的編號。',
       },
+      confusables: [
+        { symbol: '\\ref 與 \\eqref', diff: '\\ref 只給編號 3；\\eqref 會加上括號，印成 (3)。' },
+        { symbol: '[text](url)', targetId: 'yaml-markdown-markdown', diff: 'Markdown 直接寫出目標；TeX 先取名字，由編譯程式填入編號，所以常要編譯兩次。' },
+      ],
     },
     {
       id: 'tex-limits',
@@ -208,6 +244,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '左邊是行內樣式，右邊是獨立公式樣式，內容相同但上下限的位置不同。',
       },
+      confusables: [
+        { symbol: '_{ } / ^{ }', targetId: 'tex-sub-sup', diff: '上下標決定內容；\\limits 決定它放在正上下方還是右側。' },
+        { symbol: 'lim', targetId: 'analysis-limit', diff: '\\lim 是印出極限符號；\\limits 是調整上下標位置，不會印出任何東西。' },
+      ],
     },
   ],
   patterns: [

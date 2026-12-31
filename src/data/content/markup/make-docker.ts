@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '宣告 app 依賴 main.o 與 utils.o，若任一依賴較新則執行下方 Tab 縮排的連結指令。',
       },
+      confusables: [
+        { symbol: 'target: a | dir', targetId: 'make-docker-order-only', diff: '一般依賴比較新就會重建；| 右邊的只要求先存在，不比時間。' },
+        { symbol: 'key: value', targetId: 'yaml-markdown-yaml-basic', diff: 'YAML 的冒號是鍵值對；Make 的冒號左邊是產物，右邊是它依賴的檔案。' },
+      ],
     },
     {
       id: 'make-docker-auto-vars',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '對任意 .c 檔：編譯第一個依賴 $<（來源 .c），輸出成目標 $@（對應 .o）。',
       },
+      confusables: [
+        { symbol: '"$@"（Shell）', targetId: 'shell-args', diff: 'Make 的 $@ 是目標檔名；Shell 的 "$@" 是全部參數。在 Makefile 裡要用 Shell 的變數得寫 $$。' },
+        { symbol: '$< 與 $^', diff: '$< 只有第一個依賴，$^ 是全部依賴；編譯用 $<，連結用 $^。' },
+      ],
     },
     {
       id: 'make-docker-docker',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '基於輕量 Node 映像宣告 build 階段，先複製原始碼，再用反斜線續行在單一層完成安裝與打包。',
       },
+      confusables: [
+        { symbol: '&& 與 ;', targetId: 'shell-chain', diff: '&& 前一個失敗就停止；; 不管成敗都繼續，可能把失敗的結果留在映像裡。' },
+        { symbol: 'FROM … AS 與 import … as', targetId: 'make-docker-docker-args', diff: 'AS 是替建置階段取名，讓後面的 COPY --from= 引用。' },
+      ],
     },
     {
       id: 'make-docker-make-assign',
@@ -86,6 +98,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '若外部未指定則 ENV 預設為 dev；NOW 立刻執行一次 date 固定值；CFLAGS 附加 -O2。',
       },
+      confusables: [
+        { symbol: ':=（Go）', targetId: 'go-short-decl', diff: 'Make 的 := 是立即展開，= 是用到時才展開；Go 的 := 是宣告新變數。' },
+        { symbol: '${VAR:-default}', targetId: 'shell-param-default', diff: '?= 在變數尚未定義時才設定；Shell 的 :- 只是暫時代入預設值，不會改變變數。' },
+      ],
     },
     {
       id: 'make-docker-make-prefix',
@@ -107,6 +123,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '靜音印出清理訊息，並在 rm 前加 -，即使 app.o 不存在、rm 回報失敗，make 也會繼續。',
       },
+      confusables: [
+        { symbol: '$@', targetId: 'make-docker-auto-vars', diff: '行首的 @ 是不顯示指令；$@ 是目標檔名。' },
+        { symbol: '- 與 || true', targetId: 'shell-chain', diff: '兩者都能忽略失敗：- 是 Make 的語法，|| true 是 Shell 的寫法。' },
+      ],
     },
     {
       id: 'make-docker-docker-args',
@@ -128,6 +148,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '設定建置參數與執行期環境變數，並從 build 階段只將 dist 靜態檔搬進 Nginx 容器。',
       },
+      confusables: [
+        { symbol: 'ARG 與 ENV', diff: 'ARG 只在建置時可用；ENV 會留在容器裡，執行時也讀得到。' },
+        { symbol: '--from= 與 COPY', targetId: 'make-docker-workdir', diff: 'COPY 預設從建置目錄複製；加上 --from= 則從另一個階段或映像複製。' },
+      ],
     },
     {
       id: 'make-docker-workdir',
@@ -148,6 +172,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '只要 package.json 沒變，重新建置時就會跳過 npm ci。要從主機連入，執行時仍需加上 -p 3000:3000。',
       },
+      confusables: [
+        { symbol: 'RUN cd dir', targetId: 'make-docker-docker', diff: '每個 RUN 都是新的 Shell，cd 不會延續到下一個指令；WORKDIR 才會。' },
+        { symbol: 'EXPOSE 與 -p', diff: 'EXPOSE 只是說明；要讓外部連得到，得在 docker run 加上 -p。' },
+        { symbol: 'COPY 與 ADD', diff: 'ADD 還會解開本機壓縮檔並支援網址；一般情況用 COPY 比較清楚。' },
+      ],
     },
     {
       id: 'make-docker-entrypoint',
@@ -168,6 +197,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '直接執行會 ping localhost；docker run img example.com 則改成 ping example.com。',
       },
+      confusables: [
+        { symbol: 'RUN', targetId: 'make-docker-docker', diff: 'RUN 在建置映像時執行；ENTRYPOINT 與 CMD 在容器啟動時執行。' },
+        { symbol: 'CMD ["a"] 與 CMD a', diff: '方括號直接執行程式；不加方括號會先經過 /bin/sh -c，程式可能收不到停止訊號。' },
+      ],
     },
     {
       id: 'make-docker-functions',
@@ -188,6 +221,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '輸出 main.o util.o 2：副檔名全部換成 .o，並算出有 2 個檔案。',
       },
+      confusables: [
+        { symbol: '$(cmd)', targetId: 'shell-cmd-sub', diff: 'Make 的 $(…) 是取變數或呼叫函式；Shell 的 $(cmd) 是執行指令並取得輸出。Makefile 裡要寫 $(shell cmd)。' },
+        { symbol: '% 與 *', targetId: 'shell-glob', diff: '% 用在樣式規則與 patsubst，能把比對到的部分帶到結果；* 是檔名萬用字元。' },
+      ],
     },
     {
       id: 'make-docker-order-only',
@@ -208,6 +245,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '先確保 build 資料夾存在；之後只有 src.txt 變動時才會重新複製。',
       },
+      confusables: [
+        { symbol: '|（管線）', targetId: 'shell-pipe', diff: 'Make 依賴列裡的 | 是分隔線；指令列裡的 | 才是 Shell 管線。' },
+        { symbol: 'target: a dir', targetId: 'make-docker-target', diff: '少了 |，資料夾一有變動，目標就會跟著重建。' },
+      ],
     },
   ],
   patterns: [

@@ -23,6 +23,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '數字定義為 0 到 9 其一；自然數定義為單一數字，或一個數字後接另一個自然數（遞迴定義）。',
       },
+      confusables: [
+        { symbol: ':=', targetId: 'set-theory-define', diff: '::= 是定義文法規則；:= 是程式裡的賦值或數學的定義。' },
+        { symbol: '<T>', targetId: 'prog-universal-generics', diff: 'BNF 的 <名稱> 是一條規則；程式裡的 <T> 是型別參數。' },
+      ],
     },
     {
       id: 'bnf-ebnf-quant',
@@ -44,6 +48,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '有號整數定義為：可選的正負號，後接至少一個數字，再接零或多個數字。',
       },
+      confusables: [
+        { symbol: '* / + / ?', targetId: 'bnf-ebnf-regex', diff: '{ … } 等於 *，[ … ] 等於 ?。W3C 寫法把量詞放在後面，EBNF 則用括號包住。' },
+        { symbol: '[a-z]', diff: 'Regex 的方括號是「這些字元選一個」；EBNF 的方括號是「整段可有可無」。' },
+      ],
     },
     {
       id: 'bnf-terminal',
@@ -65,6 +73,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '字母為 a 到 z 或 A 到 Z 區間字元；布林終端僅允許字面 true 或 false。',
       },
+      confusables: [
+        { symbol: '<rule>', targetId: 'bnf-bnf-def', diff: '加引號的是真的要打出來的字；尖括號或不加引號的名稱是另一條規則。' },
+        { symbol: '\'a\'..\'z\' 與 [a-z]', diff: '意思相同：前者是文法的寫法，後者是 Regex 與 W3C 的寫法。' },
+      ],
     },
     {
       id: 'bnf-group-except',
@@ -86,6 +98,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '字串內容字元定義為任意字元，但排除雙引號與換行符。',
       },
+      confusables: [
+        { symbol: '[ … ]', targetId: 'bnf-ebnf-quant', diff: '( … ) 只是分組，內容一定要出現；[ … ] 內容可以省略。' },
+        { symbol: '!e', targetId: 'bnf-peg', diff: '兩者都能排除：- 從一個集合扣掉另一個；PEG 的 !e 是先往前看，確認後面不是 e。' },
+      ],
     },
     {
       id: 'bnf-ebnf-regex',
@@ -107,6 +123,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '識別字由一個英文字母或底線開頭，後接零或多個英數底線字元。',
       },
+      confusables: [
+        { symbol: '{ … }', targetId: 'bnf-ebnf-quant', diff: 'x* 與 { x } 都是任意次；但 Regex 的 {2,3} 是次數範圍，不是重複內容。' },
+        { symbol: '1*DIGIT', targetId: 'bnf-abnf', diff: 'ABNF 的星號寫在前面：1*DIGIT 是至少一個，等於 [0-9]+。' },
+      ],
     },
     {
       id: 'bnf-abnf',
@@ -128,6 +148,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: 'RFC 3986 原文定義：百分號編碼為 % 後接兩位十六進位；埠號為零或多個數字。',
       },
+      confusables: [
+        { symbol: 'DIGIT*', targetId: 'bnf-ebnf-regex', diff: 'ABNF 的次數寫在元素前面，Regex 與 W3C 的量詞寫在後面。' },
+        { symbol: '%20', targetId: 'url-percent', diff: 'ABNF 的 %x20 是文法裡指定一個位元組；網址裡的 %20 是編碼後的空白本身。' },
+      ],
     },
     {
       id: 'bnf-precedence',
@@ -148,6 +172,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '1+2*3 會被分成 1 與 2*3；寫成 (1+2)*3 才會先加。',
       },
+      confusables: [
+        { symbol: '左遞迴／右遞迴', targetId: 'bnf-recursion', diff: '層次決定「先算誰」（優先順序）；遞迴方向決定「同級時從哪邊算」（結合方向）。' },
+        { symbol: '( … ) 分組', targetId: 'bnf-group-except', diff: '文法裡的括號是分組；factor 規則裡加引號的 "(" 才是輸入中真的括號。' },
+      ],
     },
     {
       id: 'bnf-recursion',
@@ -168,6 +196,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '減法必須左結合，所以規則把 <e> 放在減號左邊。',
       },
+      confusables: [
+        { symbol: 'expr / term / factor', targetId: 'bnf-precedence', diff: '遞迴方向管結合方向，層次管優先順序。' },
+        { symbol: '{ … }', targetId: 'bnf-ebnf-quant', diff: 'EBNF 的重複只說「可以有很多個」，沒有說明結合方向。' },
+      ],
     },
     {
       id: 'bnf-peg',
@@ -188,6 +220,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '名稱是一串小寫字母，但不能剛好是關鍵字；iffy 可以，因為 if 後面還有字母。',
       },
+      confusables: [
+        { symbol: '|', targetId: 'bnf-bnf-def', diff: 'BNF 的 | 不分先後，可能有歧義；PEG 的 / 由左到右，第一個成功就採用。' },
+        { symbol: '(?=…) / (?!…)', targetId: 'prog-universal-regex-lookahead', diff: '&e 與 !e 相當於 Regex 的前瞻：只檢查，不吃掉文字。' },
+      ],
       crossLang: [
         { lang: 'Regex', syntax: '(?=…) / (?!…)', note: '同樣是「只看不吃」的預看。' },
       ],

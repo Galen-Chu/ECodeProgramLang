@@ -24,6 +24,11 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '哈伯法製氨：氮氣與氫氣在鐵催化與加熱下，與氨氣達成可逆動態平衡。',
       },
+      confusables: [
+        { symbol: '→（條件）', targetId: 'fol-implies', diff: '化學的箭頭表示變成；邏輯的箭頭表示「若…則…」。' },
+        { symbol: '↔（共振）', targetId: 'fol-iff', diff: '⇌ 是兩個反應同時進行；↔ 是同一個分子的不同畫法，分子並沒有來回變換。' },
+        { symbol: '⇌ 與「濃度相等」', targetId: 'chemistry-keq', diff: '平衡是正逆速率相等，兩邊濃度通常不同。' },
+      ],
     },
     {
       id: 'chemistry-bonds',
@@ -46,6 +51,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '乙炔中兩碳原子以參鍵相連；二氧化碳中碳與兩側氧各形成雙鍵。',
       },
+      confusables: [
+        { symbol: '≡（恆等）', targetId: 'set-theory-congruent', diff: '化學的 ≡ 是參鍵，數學的 ≡ 是恆等或同餘。' },
+        { symbol: 'C#N', targetId: 'chemistry-smiles', diff: 'SMILES 用 # 表示參鍵、= 表示雙鍵，單鍵通常省略。' },
+      ],
     },
     {
       id: 'chemistry-nuclide',
@@ -68,6 +77,11 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '碳-14 發生 β 衰變轉成氮-14 與一個電子，左上質量數與左下電荷各自守恆！',
       },
+      confusables: [
+        { symbol: '2H₂O', targetId: 'chemistry-coef', diff: '左上角是質量數；左邊同高的大數字是係數，表示有幾個分子。' },
+        { symbol: 'ᴬ 與 _Z', diff: '質量數是質子加中子，寫在左上；原子序只算質子，寫在左下。' },
+        { symbol: 'Na⁺ 與 Na₂', diff: '右上是電荷，右下是原子個數。' },
+      ],
     },
     {
       id: 'chemistry-gas-ppt',
@@ -90,6 +104,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '硝酸銀與氯化鈉水溶液混合，生成白色氯化銀沉澱 ↓。',
       },
+      confusables: [
+        { symbol: '→', targetId: 'chemistry-equil', diff: '→ 在反應式中間，表示生成；↑ ↓ 寫在生成物後面，表示氣體或沉澱。' },
+        { symbol: '(aq) 與 (l)', diff: '(aq) 是溶在水裡，(l) 是純液體：食鹽水是 NaCl(aq)，水是 H₂O(l)。' },
+      ],
     },
     {
       id: 'chemistry-alchemy',
@@ -111,6 +129,10 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '從象形天體與三角圖像，演進為精簡可印刷的國際化學元素字母符號。',
       },
+      confusables: [
+        { symbol: '△（加熱）', targetId: 'chemistry-equil', diff: '煉金術的 🜂 是火；現代反應式把 △ 寫在箭頭上表示加熱。' },
+        { symbol: '🜂 與 🜁', diff: '都是正三角形，多一條橫線的是風（空氣）；倒三角形是水，倒三角形加橫線是土。' },
+      ],
     },
     {
       id: 'chemistry-periodic',
@@ -133,6 +155,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '碳原子的電子組態直接映射到週期表第 2 橫列、第 14 縱行，屬於 p 區非金屬元素。',
       },
+      confusables: [
+        { symbol: 's·p·d·f 與 K·L·M', diff: 's、p、d、f 是軌域形狀；K、L、M 是第幾層電子殼。' },
+        { symbol: '族與週期', targetId: 'chemistry-nuclide', diff: '直行是族，化學性質相似；橫列是週期，表示電子層數。' },
+      ],
     },
     {
       id: 'chemistry-coef',
@@ -154,6 +180,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '左右各有 4 個氫、2 個氧，反應式平衡。',
       },
+      confusables: [
+        { symbol: 'CuSO₄·5H₂O', targetId: 'chemistry-hydrate', diff: '2H₂O 是兩個水分子；·5H₂O 是固定結合在晶體裡的水。' },
+        { symbol: 'O₂ 與 2O', diff: 'O₂ 是兩個原子組成一個分子；2O 是兩個分開的原子。' },
+      ],
     },
     {
       id: 'chemistry-hydrate',
@@ -175,6 +205,10 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '加熱後，晶體裡的五個水分子變成水蒸氣離開。',
       },
+      confusables: [
+        { symbol: 'u · v', targetId: 'geometry-cross', diff: '化學的中點是「結合著」，不是乘法或點積。' },
+        { symbol: '5H₂O', targetId: 'chemistry-coef', diff: '單獨的 5H₂O 是五個水分子；接在中點後面時，屬於同一個晶體化學式。' },
+      ],
     },
     {
       id: 'chemistry-redox',
@@ -196,6 +230,11 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '鋅失去兩個電子，銅離子得到兩個電子；相加後電子互相抵銷。',
       },
+      confusables: [
+        { symbol: '2e⁻ 在左或右', diff: '電子在箭頭右邊是失去，屬於氧化；在左邊是得到，屬於還原。' },
+        { symbol: 'e（自然常數）', targetId: 'analysis-log', diff: 'e⁻ 是電子；數學的 e 約為 2.718。' },
+        { symbol: 'Zn²⁺ 與 +2', targetId: 'chemistry-nuclide', diff: '離子電荷寫 2+，數字在前；氧化數寫 +2，正號在前。' },
+      ],
     },
     {
       id: 'chemistry-keq',
@@ -217,6 +256,11 @@ export const content: LineContent = {
         renderMode: 'katex',
         readingZh: '哈伯法的平衡常數：氨的係數 2、氫的係數 3 分別成為次方。',
       },
+      confusables: [
+        { symbol: 'Q', diff: '算式相同：K 用平衡時的濃度，Q 用當下的濃度；兩者比較就知道反應往哪邊走。' },
+        { symbol: '[a, b]', targetId: 'set-theory-interval', diff: '化學的 [A] 是 A 的莫耳濃度，不是區間或陣列。' },
+        { symbol: '⇌', targetId: 'chemistry-equil', diff: '⇌ 表示可逆；K 才說明平衡偏向哪一邊。' },
+      ],
     },
     {
       id: 'chemistry-smiles',
@@ -237,6 +281,11 @@ export const content: LineContent = {
         renderMode: 'code',
         readingZh: '三種常見分子：乙醇有兩個碳一個氧；乙酸的雙鍵氧寫在括號支鏈裡；苯用兩個 1 接成環。',
       },
+      confusables: [
+        { symbol: 'CO 與 Co', diff: 'SMILES 的 CO 是甲醇（碳接氧）；一氧化碳要寫成 [C-]#[O+]，鈷要寫成 [Co]。' },
+        { symbol: '=（程式）', targetId: 'prog-universal-assign', diff: 'SMILES 的 = 是雙鍵，不是等於或賦值。' },
+        { symbol: 'C1 的 1', targetId: 'chemistry-coef', diff: 'SMILES 的數字是環的接點編號；化學式的下標是原子個數。' },
+      ],
     },
   ],
   patterns: [
