@@ -237,10 +237,17 @@ describe('間隔重複排程', () => {
     };
     const { result } = renderHook(() => useProgress());
     act(() => result.current.importProgress(seedProgress({ review: seeded })));
-    act(() => result.current.recordPractice('sym-a'));
-    act(() => result.current.recordPractice('sym-b'));
+    act(() => result.current.recordQuizOutcome(['sym-a', 'sym-b'], [], false));
     expect(result.current.progress.review['sym-a']?.interval).toBe(4);
     expect(result.current.progress.review['sym-b']?.interval).toBe(64);
+  });
+
+  it('到期後只按朗讀練習，不算複習過', () => {
+    const due: ReviewState = { interval: 2, due: isoDaysAgo(3) };
+    const { result } = renderHook(() => useProgress());
+    act(() => result.current.importProgress(seedProgress({ review: { 'sym-a': due } })));
+    act(() => result.current.recordPractice('sym-a'));
+    expect(result.current.progress.review['sym-a']).toEqual(due);
   });
 
   it('未到期時重複練習或答對，排程不變；答錯仍歸零', () => {
@@ -260,15 +267,13 @@ describe('間隔重複排程', () => {
     expect(result.current.progress.review['bad']?.due).toBe(isoDaysAgo(0));
   });
 
-  it('getDueReviewIds 只取今天（含逾期）到期者', () => {
+  it('getDueReviewIds 只取今天（含逾期）到期者，最早到期的在前', () => {
     const seeded: Record<string, ReviewState> = {
       overdue: { interval: 1, due: isoDaysAgo(2) },
       today: { interval: 1, due: isoDaysAgo(0) },
       future: { interval: 8, due: isoDaysAgo(-8) },
     };
     const due = getDueReviewIds(seedProgress({ review: seeded }));
-    expect(due).toContain('overdue');
-    expect(due).toContain('today');
-    expect(due).not.toContain('future');
+    expect(due).toEqual(['overdue', 'today']);
   });
 });

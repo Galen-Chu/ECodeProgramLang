@@ -38,6 +38,9 @@ jobs:
       - name: 離線與更新檢查
         run: npm run test:offline
 
+      - name: Navigation and keyboard flow (Back button, quiz resume, review)
+        run: npm run test:flow
+
   deploy-pages:
     name: 部署 GitHub Pages
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

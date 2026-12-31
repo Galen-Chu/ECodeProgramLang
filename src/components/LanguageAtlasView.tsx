@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import type { AtlasTab } from '../utils/routes';
 import {
   ArrowRight,
   Columns2,
@@ -15,10 +15,9 @@ import { ACCENT_STYLES } from '../utils/accent';
 import { CodeComparisonPanel } from './CodeComparisonPanel';
 import { EvolutionTreePanel } from './EvolutionTreePanel';
 
-export type AtlasTab = 'spectrum' | 'lineage' | 'domain-formal' | 'compare';
-
 interface LanguageAtlasViewProps {
-  initialTab?: AtlasTab;
+  tab: AtlasTab;
+  onTabChange: (tab: AtlasTab) => void;
   onBackToHub: () => void;
   onSelectLine: (lineId: string) => void;
 }
@@ -103,11 +102,11 @@ const TIMELINE_STAGES = [
 ];
 
 export function LanguageAtlasView({
-  initialTab = 'spectrum',
+  tab,
+  onTabChange: setTab,
   onBackToHub,
   onSelectLine,
 }: LanguageAtlasViewProps) {
-  const [tab, setTab] = useState<AtlasTab>(initialTab);
   const markupLines = LINES.filter((l) => l.platformId === 'markup');
 
   return (

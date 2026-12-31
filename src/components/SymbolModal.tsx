@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRightLeft,
@@ -61,9 +61,31 @@ export function SymbolModal({
     onPractice(symbol.id);
   };
 
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // 開啟時把焦點移進視窗，關閉後還給原本的按鈕
+  useEffect(() => {
+    const opener = document.activeElement;
+    panelRef.current?.focus();
+    return () => {
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab' || !panelRef.current) return;
+      // Tab 只在視窗內循環
+      const items = panelRef.current.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), a[href], [tabindex="0"]',
+      );
+      const edge = e.shiftKey ? items[0] : items[items.length - 1];
+      const inside = panelRef.current.contains(document.activeElement);
+      const atStart = e.shiftKey && document.activeElement === panelRef.current;
+      if (inside && !atStart && document.activeElement !== edge) return;
+      e.preventDefault();
+      (e.shiftKey ? items[items.length - 1] : items[0])?.focus();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -78,7 +100,9 @@ export function SymbolModal({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200"
+        ref={panelRef}
+        tabIndex={-1}
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl outline-none ring-1 ring-slate-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}

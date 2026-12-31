@@ -12,6 +12,7 @@ export {
   ALL_LINE_IDS,
   TOTAL_SYMBOLS,
   getLineSymbolRefs,
+  knownSymbolIds,
   linesOfSymbols,
   useBackgroundCurriculum,
   useCurriculum,

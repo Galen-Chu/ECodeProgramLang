@@ -1,4 +1,5 @@
-import { Suspense, useState } from 'react';
+import type { LabTabId } from '../utils/routes';
+import { Suspense } from 'react';
 import {
   Code2,
   FlaskConical,
@@ -12,24 +13,19 @@ import { RegexTesterLab } from './labs/RegexTesterLab';
 import { TruthTableLab } from './labs/TruthTableLab';
 import { TypingLab } from './labs/TypingLab';
 
-export type LabTabId =
-  | 'truth-table'
-  | 'regex'
-  | 'confusable-duel'
-  | 'typing';
-
 interface LabsHubViewProps {
-  initialTab?: LabTabId;
+  tab: LabTabId;
+  onTabChange: (tab: LabTabId) => void;
   onBackToHub: () => void;
   onEarnXp?: (xp: number) => void;
 }
 
 export function LabsHubView({
-  initialTab = 'truth-table',
+  tab,
+  onTabChange: setTab,
   onBackToHub,
   onEarnXp,
 }: LabsHubViewProps) {
-  const [tab, setTab] = useState<LabTabId>(initialTab);
 
   const tabs: { id: LabTabId; label: string; desc: string; icon: typeof Table2 }[] = [
     {

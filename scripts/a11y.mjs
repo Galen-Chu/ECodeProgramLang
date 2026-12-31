@@ -65,6 +65,23 @@ jobs.push({
   steps: [tab('測驗與錯題'), tab('模式 D'), answerFirstOption],
 });
 
+// 有到期符號時的首頁與今日複習
+const seedReview = async (page) => {
+  await page.evaluate(() => {
+    const review = Object.fromEntries(
+      ['fol-forall', 'python-slice', 'morse-sos'].map((id) => [id, { interval: 2, due: '2026-01-01' }]),
+    );
+    localStorage.setItem('symboline_progress_v1', JSON.stringify({ review }));
+  });
+  await page.reload();
+  await page.getByRole('button', { name: /^開始複習/ }).waitFor();
+};
+jobs.push(
+  { hash: '#/', name: '首頁（有到期符號）', steps: [seedReview] },
+  { hash: '#/review', name: '今日複習', steps: [seedReview] },
+  { hash: '#/review', name: '今日複習（作答後）', steps: [seedReview, tab('^開始複習'), answerFirstOption] },
+);
+
 const [part, parts] = (process.argv.find((a) => a.startsWith('--part='))?.slice(7) ?? '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('--part 的格式是 1/3');
 const ownJobs = jobs.filter((_, i) => i % parts === part - 1);

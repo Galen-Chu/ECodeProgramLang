@@ -1,12 +1,18 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import { LINE_MAP } from './data';
+import { LINE_MAP, linesOfSymbols, useBackgroundCurriculum } from './data';
 import { LineNotFound } from './components/LineNotFound';
 import { useProgress } from './hooks/useProgress';
 import type { SymbolItem } from './types/learning';
-import type { AtlasTab } from './components/LanguageAtlasView';
-import type { LabTabId } from './components/LabsHubView';
 import { StationHub } from './components/StationHub';
 import { SymbolModal } from './components/SymbolModal';
+import {
+  ATLAS_TABS,
+  CLASSROOM_TABS,
+  LAB_TABS,
+  parseHash,
+  routeToHash,
+  type AppView,
+} from './utils/routes';
 
 // 大型視圖走 React.lazy 分塊，降低首屏 JS 體積（KaTeX 另由 manualChunks 獨立成塊）
 const LearningTracksView = lazy(() =>
@@ -33,54 +39,28 @@ const ProgressView = lazy(() =>
   })),
 );
 
-type AppView =
-  | { type: 'hub' }
-  | { type: 'line'; lineId: string }
-  | { type: 'progress' }
-  | { type: 'labs'; tab: LabTabId }
-  | { type: 'atlas'; tab: AtlasTab }
-  | { type: 'tracks' };
+const ReviewView = lazy(() =>
+  import('./components/ReviewView').then((m) => ({ default: m.ReviewView })),
+);
 
-const ATLAS_TABS: AtlasTab[] = ['spectrum', 'lineage', 'domain-formal', 'compare'];
-const LAB_TABS: LabTabId[] = [
-  'truth-table',
-  'regex',
-  'confusable-duel',
-  'typing',
-];
+const SITE = 'SymboLine 符號車站';
 
-// 以 location.hash 承載視圖狀態：可分享深連結、支援瀏覽器上一頁／下一頁
-function parseHash(): AppView {
-  const parts = window.location.hash
-    .replace(/^#\/?/, '')
-    .split('/')
-    .filter(Boolean);
-  if (parts[0] === 'tracks') return { type: 'tracks' };
-  if (parts[0] === 'progress') return { type: 'progress' };
-  if (parts[0] === 'atlas') {
-    const tab = parts[1] as AtlasTab;
-    return { type: 'atlas', tab: ATLAS_TABS.includes(tab) ? tab : 'spectrum' };
-  }
-  if (parts[0] === 'labs') {
-    const tab = parts[1] as LabTabId;
-    return { type: 'labs', tab: LAB_TABS.includes(tab) ? tab : 'truth-table' };
-  }
-  if (parts[0] === 'line' && parts[1]) return { type: 'line', lineId: parts[1] };
-  return { type: 'hub' };
-}
-
-function viewToHash(view: AppView): string {
+function pageName(view: AppView): string {
   switch (view.type) {
-    case 'tracks':
-      return '#/tracks';
-    case 'progress':
-      return '#/progress';
+    case 'line': {
+      const line = LINE_MAP[view.lineId];
+      return [line?.name ?? '找不到路線', line && CLASSROOM_TABS[view.tab]].filter(Boolean).join('・');
+    }
     case 'atlas':
-      return `#/atlas/${view.tab}`;
+      return ATLAS_TABS[view.tab];
     case 'labs':
-      return `#/labs/${view.tab}`;
-    case 'line':
-      return `#/line/${view.lineId}`;
+      return LAB_TABS[view.tab];
+    case 'tracks':
+      return '學習路徑';
+    case 'progress':
+      return '我的進度';
+    case 'review':
+      return '今日複習';
     default:
       return '';
   }
@@ -101,24 +81,44 @@ function ViewFallback() {
 }
 
 export default function App() {
-  const [view, setViewState] = useState<AppView>(parseHash);
-  const [activeSymbol, setActiveSymbol] = useState<SymbolItem | null>(null);
+  const [{ view, symbolId }, setRoute] = useState(() => parseHash(window.location.hash));
+  const { data: symbolCurriculum } = useBackgroundCurriculum(symbolId ? linesOfSymbols([symbolId]) : []);
+  const activeSymbol = (symbolId && symbolCurriculum?.symbolMap[symbolId]) || null;
+
+  const syncRoute = useCallback(() => setRoute(parseHash(window.location.hash)), []);
 
   useEffect(() => {
-    const onHashChange = () => setViewState(parseHash());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, [syncRoute]);
+
+  const title = activeSymbol?.nameZh ?? pageName(view);
+  useEffect(() => {
+    document.title = title ? `${title}｜${SITE}` : `${SITE} — 哲學邏輯・數學・程式語言學習站`;
+  }, [title]);
 
   const setView = useCallback((next: AppView) => {
-    const hash = viewToHash(next);
-    if (window.location.hash === hash) {
-      setViewState(next);
-    } else {
-      window.location.hash = hash; // 觸發 hashchange → setViewState
-    }
+    window.location.hash = routeToHash({ view: next, symbolId: null }); // 觸發 hashchange
     window.scrollTo(0, 0);
   }, []);
+
+  // 詳情視窗佔一筆瀏覽紀錄，按返回鍵就關閉；在視窗內跳到別的符號則取代同一筆
+  const openSymbol = (sym: SymbolItem) => {
+    const hash = routeToHash({ view, symbolId: sym.id });
+    if (symbolId) window.history.replaceState(window.history.state, '', hash);
+    else window.history.pushState({ symbolModal: true }, '', hash);
+    syncRoute();
+  };
+  const closeSymbol = useCallback(() => {
+    if (window.history.state?.symbolModal) {
+      window.history.back();
+      return;
+    }
+    // 直接以連結開啟，沒有上一筆可退
+    const { view: current } = parseHash(window.location.hash);
+    window.history.replaceState(null, '', routeToHash({ view: current, symbolId: null }) || '#/');
+    syncRoute();
+  }, [syncRoute]);
 
   const {
     progress,
@@ -132,7 +132,7 @@ export default function App() {
   } = useProgress();
 
   const handleOpenLine = (lineId: string) => {
-    setView({ type: 'line', lineId });
+    setView({ type: 'line', lineId, tab: 'home' });
   };
 
   return (
@@ -141,11 +141,12 @@ export default function App() {
         <StationHub
           progress={progress}
           onSelectLine={handleOpenLine}
+          onOpenReview={() => setView({ type: 'review' })}
           onOpenProgress={() => setView({ type: 'progress' })}
           onOpenLabs={(tab) => setView({ type: 'labs', tab })}
           onOpenAtlas={(tab) => setView({ type: 'atlas', tab })}
           onOpenTracks={() => setView({ type: 'tracks' })}
-          onSelectGlobalSymbol={(sym) => setActiveSymbol(sym)}
+          onSelectGlobalSymbol={openSymbol}
         />
       )}
 
@@ -159,8 +160,8 @@ export default function App() {
 
       {view.type === 'atlas' && (
         <LanguageAtlasView
-          key={view.tab}
-          initialTab={view.tab}
+          tab={view.tab}
+          onTabChange={(tab) => setView({ type: 'atlas', tab })}
           onBackToHub={() => setView({ type: 'hub' })}
           onSelectLine={handleOpenLine}
         />
@@ -168,8 +169,8 @@ export default function App() {
 
       {view.type === 'labs' && (
         <LabsHubView
-          key={view.tab}
-          initialTab={view.tab}
+          tab={view.tab}
+          onTabChange={(tab) => setView({ type: 'labs', tab })}
           onBackToHub={() => setView({ type: 'hub' })}
           onEarnXp={addXp}
         />
@@ -179,10 +180,12 @@ export default function App() {
         <LineClassroom
           key={view.lineId}
           line={LINE_MAP[view.lineId]}
+          tab={view.tab}
+          onTabChange={(tab) => setView({ type: 'line', lineId: view.lineId, tab })}
           progress={progress}
           onBackToHub={() => setView({ type: 'hub' })}
           onSwitchLine={handleOpenLine}
-          onSelectSymbol={(sym) => setActiveSymbol(sym)}
+          onSelectSymbol={openSymbol}
           onPractice={recordPractice}
           onToggleMemorized={toggleMemorized}
           onToggleReadPattern={toggleReadPattern}
@@ -195,12 +198,20 @@ export default function App() {
         <LineNotFound onBackToHub={() => setView({ type: 'hub' })} />
       )}
 
+      {view.type === 'review' && (
+        <ReviewView
+          progress={progress}
+          onBackToHub={() => setView({ type: 'hub' })}
+          onCompleteQuiz={recordQuizOutcome}
+        />
+      )}
+
       {view.type === 'progress' && (
         <ProgressView
           progress={progress}
           onBackToHub={() => setView({ type: 'hub' })}
           onSelectLine={handleOpenLine}
-          onSelectSymbol={(sym) => setActiveSymbol(sym)}
+          onSelectSymbol={openSymbol}
           onReset={resetProgress}
           onImport={importProgress}
         />
@@ -208,14 +219,15 @@ export default function App() {
 
       {activeSymbol && (
         <SymbolModal
+          key={activeSymbol.id}
           symbol={activeSymbol}
           practiceCount={progress.practiceCounts[activeSymbol.id] ?? 0}
           isMastered={progress.masteredIds.includes(activeSymbol.id)}
           isMemorized={progress.memorizedIds.includes(activeSymbol.id)}
-          onClose={() => setActiveSymbol(null)}
+          onClose={closeSymbol}
           onPractice={recordPractice}
           onToggleMemorized={toggleMemorized}
-          onJumpToSymbol={(target) => setActiveSymbol(target)}
+          onJumpToSymbol={openSymbol}
         />
       )}
     </Suspense>
