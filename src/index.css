@@ -64,3 +64,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* 語法題與對照表：關閉連字，讓 -> 與 => 照鍵盤輸入的樣子顯示 */
+.code-plain,
+.code-plain code {
+  font-variant-ligatures: none;
+  font-feature-settings: 'calt' 0, 'liga' 0;
+}

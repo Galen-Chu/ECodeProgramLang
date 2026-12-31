@@ -26,7 +26,7 @@ Every platform is ordered chronologically so learners absorb **why** a symbol wa
 ```text
 App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbol modal)
  ├── StationHub.tsx          — Platform/line directory, global symbol search, broadcast ticker
- ├── LearningTracksView.tsx  — 6 cross-platform curated tracks (data: src/data/learningTracks.ts)
+ ├── LearningTracksView.tsx  — 11 curated tracks (data: src/data/learningTracks.ts)
  ├── LanguageAtlasView.tsx   — Spectrum guide, 1936–1987 EvolutionTreePanel, Platform 4 inventory
  ├── LabsHubView.tsx         — TruthTableLab, RegexTesterLab, ConfusableDuelLab, TypingLab
  ├── ProgressView.tsx        — XP, level titles, streaks, badges, Mistake Monster pool
@@ -35,7 +35,7 @@ App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbo
  │    ├── SymbolTable        — Categorized grid with 3-dot practice meters & audio buttons
  │    ├── FlashcardsView     — Bidirectional flip cards with deterministic shuffle
  │    ├── ReadingGuideView   — Token-by-token breakdown of full multi-symbol expressions
- │    ├── QuizView           — Mode A/B, Mode C (Confusable Traps), Mistake Monster drill
+ │    ├── QuizView           — Mode A/B, Mode C (Confusable Traps), Mode D (code practice), Mistake Monster drill
  │    └── Contextual Lab     — TruthTable (Logic), Regex (Prog/Markup), ConfusableDuel (Math/Semi)
  └── SymbolModal.tsx         — Copy Unicode/LaTeX, Web Speech TTS, clickable confusable jumps
 ```

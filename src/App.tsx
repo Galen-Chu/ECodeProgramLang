@@ -41,7 +41,7 @@ type AppView =
   | { type: 'atlas'; tab: AtlasTab }
   | { type: 'tracks' };
 
-const ATLAS_TABS: AtlasTab[] = ['spectrum', 'lineage', 'domain-formal'];
+const ATLAS_TABS: AtlasTab[] = ['spectrum', 'lineage', 'domain-formal', 'compare'];
 const LAB_TABS: LabTabId[] = [
   'truth-table',
   'regex',

@@ -41,9 +41,9 @@ export const content: LineContent = {
       category: 'VHDL 硬體賦值與結構',
       summary: '源自 Ada 的具名對應箭頭 => 用來接線與預設填零（others => \'0\'）；7 downto 0 明確標註最高有效位在左。',
       explanation:
-        '實務上清空任意寬度匯流排都寫 bus <= (others => \'0\')，不必硬寫死 8 個零或 32 個零，既安全又易維護！',
+        '實務上清空任意寬度匯流排都寫 data_bus <= (others => \'0\')，不必硬寫死 8 個零或 32 個零，既安全又易維護！',
       example: {
-        expr: "signal bus : std_logic_vector(7 downto 0) := (others => '0');",
+        expr: "signal data_bus : std_logic_vector(7 downto 0) := (others => '0');",
         renderMode: 'code',
         readingZh: '宣告由第 7 位到第 0 位的 8 位元訊號向量，所有位元初始化為 0。',
       },
@@ -60,7 +60,7 @@ export const content: LineContent = {
       spokenEn: 'attribute tick / rising edge of clock',
       level: 'L1',
       category: 'VHDL 硬體賦值與結構',
-      summary: '單引號 \'（Tick）是 VHDL 查詢型別與訊號中繼屬性的萬用符號（如 bus\'high、bus\'range、clk\'event）。',
+      summary: '單引號 \'（Tick）是 VHDL 查詢型別與訊號中繼屬性的萬用符號（如 data\'high、data\'range、clk\'event）。',
       explanation:
         '早期寫法為 `if clk\'event and clk = \'1\' then`，現代 IEEE 1164 建議使用更精準過濾未知態的 `rising_edge(clk)`。',
       example: {
