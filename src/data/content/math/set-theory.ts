@@ -770,5 +770,23 @@ export const content: LineContent = {
       wrong: ['16', '12', '7'],
       why: '先做右邊的 g：3² = 9，再做 f：9 + 1 = 10。',
     },
+    {
+      symbolId: 'set-theory-ordinal',
+      kind: 'value',
+      ask: '以序數計算，結果是多少？',
+      expr: '1 + \\omega',
+      answer: '\\omega',
+      wrong: ['\\omega + 1', '\\omega + 2', '\\omega \\cdot 2'],
+      why: '在最前面插入一個，後面仍是無限長的隊伍，順序的樣子不變。加在最後面的 ω + 1 才會變大。',
+    },
+    {
+      symbolId: 'set-theory-choice',
+      kind: 'value',
+      ask: '從每個集合各選一個元素，有幾種選法？',
+      expr: '|A_1| = 2,\\;\\; |A_2| = 3:\\quad |A_1 \\times A_2|',
+      answer: '6',
+      wrong: ['5', '8', '9'],
+      why: '第一個集合有 2 種選法，第二個有 3 種，共 2 × 3 種。集合都非空而且只有兩個，不需要選擇公理。',
+    },
   ],
 };
