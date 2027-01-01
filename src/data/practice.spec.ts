@@ -43,15 +43,12 @@ describe.each([
   { name: '語法實戰題', all: MARKUP_EXERCISES, platforms: ['markup'] },
   { name: '判讀實戰題', all: NOTATION_EXERCISES, platforms: ['semiformal', 'conlang'] },
 ])('$name', ({ all, platforms }) => {
-  it('每條路線至少四題、兩種題型都有，且同一符號只出一題', () => {
-    const ids = all.map((e) => e.symbolId);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(SYMBOL_MAP[id], id).toBeDefined();
+  it('每個符號恰好一題，且每條路線兩種題型都有', () => {
     const lines = LINES.filter((l) => platforms.includes(l.platformId)).map((l) => l.id);
-    expect(new Set(ids.map((id) => SYMBOL_MAP[id]!.lineId))).toEqual(new Set(lines));
+    const expected = Object.values(SYMBOL_MAP).flatMap((s) => (s && lines.includes(s.lineId) ? [s.id] : []));
+    expect(all.map((e) => e.symbolId).sort()).toEqual(expected.sort());
     for (const id of lines) {
       const own = all.filter((e) => SYMBOL_MAP[e.symbolId]!.lineId === id);
-      expect(own.length, id).toBeGreaterThanOrEqual(4);
       expect(new Set(own.map((e) => e.kind)).size, id).toBe(2);
     }
   });
