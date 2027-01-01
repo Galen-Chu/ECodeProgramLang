@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (and other AI coding assistants) when
 
 ## Project Overview
 
-SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 800 graded symbols (L1 299 / L2 341 / L3 160), and 207 reading patterns across:
+SymboLine is a Traditional Chinese (`zh-Hant`) interactive learning web application for **formal, semi-formal, and constructed symbolic systems** inspired by `jh-learn.web.app`. It covers 6 platforms, 65 lines, 812 graded symbols (L1 299 / L2 348 / L3 165), and 207 reading patterns across:
 1. **1番線 Philosophical Logic** (`syllogism`, `fol`, `modal`, `proof-theory`, `fuzzy-linear`)
 2. **2番線 Mathematical Notation** (`set-theory`, `analysis`, `prob-stat`, `algebra`, `geometry`, `category`, `math-physics`)
 3. **3番線 Programming Languages** (30 lines: `prog-universal` core + 29 language lines across 7 evolutionary systems, e.g. `python`, `rust`, `lean`, `apl`; display codes `PR00`–`PR29` follow array order)
@@ -40,8 +40,8 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px, light a
   - `progSystems.ts` — `PROG_SYSTEMS` (7 evolutionary systems, used on the hub).
   - `lineage.ts` — 12 `HISTORICAL_ANCESTORS` (1936–1987), and `LINE_HISTORY` for all 65 lines.
   - `learningTracks.ts` — `LEARNING_TRACKS` (17 curated tracks; every line belongs to at least one, and prerequisites come first within a track — both tested), `LINE_PREREQUISITES`, `getLineDepthBadge`.
-  - `codeComparison.ts` — Cross-language comparison table (12 concepts × 11 languages) shown at `#/atlas/compare`. Execute every snippet before adding or editing one.
-  - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Also holds the line's quiz mode D questions, so they load with the line: `codeExercises` (370 programming, 99 markup, 132 notation/conlang) or `formulaExercises` (199 logic/math, KaTeX) — exactly one per symbol, both kinds on every `codeExercises` line (tested), so add an exercise whenever you add a symbol. A round draws at most `PRACTICE_ROUND` (10), symbols never answered first (`pickRound`). Before adding or editing one, verify the answer and every wrong option (execute the code, use a real parser or browser, or compute it; otherwise check against the line's own content). Each platform's `index.ts` lists its lines (used by `all.ts` only).
+  - `codeComparison.ts` — Cross-language comparison table (15 concepts × 11 languages) shown at `#/atlas/compare`. Execute every snippet before adding or editing one.
+  - `content/<platformId>/<lineId>.ts` — One file per line: graded (`L1`/`L2`/`L3`) `symbols` and multi-symbol `patterns` ("句型拆解"). Also holds the line's quiz mode D questions, so they load with the line: `codeExercises` (370 programming, 105 markup, 138 notation/conlang) or `formulaExercises` (199 logic/math, KaTeX) — exactly one per symbol, both kinds on every `codeExercises` line (tested), so add an exercise whenever you add a symbol. A round draws at most `PRACTICE_ROUND` (10), symbols never answered first (`pickRound`). Before adding or editing one, verify the answer and every wrong option (execute the code, use a real parser or browser, or compute it; otherwise check against the line's own content). Each platform's `index.ts` lists its lines (used by `all.ts` only).
   - `curriculum.ts` — Loads content per line on demand via `import.meta.glob` (`useCurriculum` suspends; `useBackgroundCurriculum` does not).
   - `symbolIndex.ts` — **Generated** id/level index so the hub can show progress without loading content. Run `npm run gen:index` after adding, removing, or re-levelling symbols.
   - `index.ts` — Light entry point for components. `all.ts` loads everything synchronously: tests and `scripts/` only, never components.
