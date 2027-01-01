@@ -321,6 +321,23 @@ export const content: LineContent = {
       ],
       tip: 'array_filter 會保留原本的鍵，需要從 0 重新編號時再加上 array_values。',
     },
+    {
+      id: 'php-pattern-spaceship-sort',
+      lineId: 'php',
+      level: 'L2',
+      category: '陣列處理',
+      title: '先比年齡，再比名字',
+      expr: 'usort($users, fn($a, $b) =>\n    [$b["age"], $a["name"]] <=> [$a["age"], $b["name"]]);',
+      renderMode: 'code',
+      readingZh: '依年齡由大到小排序；年齡相同時，名字由小到大。',
+      tokens: [
+        { part: 'usort($users, …)', renderMode: 'code', role: '自訂排序', meaning: '直接改變原本的陣列' },
+        { part: '[…] <=> […]', renderMode: 'code', role: '逐項比較陣列', meaning: '第一項相同才比第二項' },
+        { part: '$b["age"] … $a["age"]', renderMode: 'code', role: '由大到小', meaning: 'b 寫在左邊就是反過來' },
+        { part: '$a["name"] … $b["name"]', renderMode: 'code', role: '由小到大', meaning: 'a 寫在左邊是一般順序' },
+      ],
+      tip: 'usort 會丟掉原本的鍵；要保留鍵就改用 uasort。',
+    },
   ],
   codeExercises: [
     {

@@ -294,6 +294,22 @@ export const content: LineContent = {
       ],
       tip: '寫成 await load(1); await load(2); 會一個接一個執行，花的時間是兩者相加。',
     },
+    {
+      id: 'dart-pattern-switch-expression',
+      lineId: 'dart',
+      level: 'L2',
+      category: '模式比對',
+      title: '用 switch 運算式分級',
+      expr: 'String grade(int n) => switch (n) {\n  >= 90 => "A",\n  >= 60 => "B",\n  _ => "C",\n};',
+      renderMode: 'code',
+      readingZh: '90 以上是 A，60 以上是 B，其餘是 C。',
+      tokens: [
+        { part: '=> switch (n) { … }', renderMode: 'code', role: 'switch 運算式', meaning: '整個 switch 就是回傳值' },
+        { part: '>= 90 => "A"', renderMode: 'code', role: '關係模式', meaning: '直接拿 n 和 90 比較' },
+        { part: '_ => "C"', renderMode: 'code', role: '其他情況', meaning: '沒寫的話，編譯器會說沒有涵蓋所有的值' },
+      ],
+      tip: '由上往下比對，第一個符合的就採用，所以 >= 90 一定要寫在 >= 60 前面。',
+    },
   ],
   codeExercises: [
     {

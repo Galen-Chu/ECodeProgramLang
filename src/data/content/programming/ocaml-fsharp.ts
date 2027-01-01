@@ -323,6 +323,23 @@ export const content: LineContent = {
       ],
       tip: '串列很長時會用掉大量堆疊；實務上用 List.fold_left (+) 0 xs。',
     },
+    {
+      id: 'ocaml-fsharp-pattern-when-guard',
+      lineId: 'ocaml-fsharp',
+      level: 'L2',
+      category: '遞迴與模式比對',
+      title: '查表後依條件分流（OCaml）',
+      expr: 'match List.assoc_opt "tea" menu with\n| Some p when p < 50 -> "buy"\n| Some _ -> "too expensive"\n| None -> "not sold"',
+      renderMode: 'code',
+      readingZh: '在菜單裡找 tea：低於 50 就買，找到但太貴就不買，找不到就說沒賣。',
+      tokens: [
+        { part: 'List.assoc_opt "tea" menu', renderMode: 'code', role: '查詢', meaning: '找到得到 Some，找不到得到 None' },
+        { part: 'Some p when p < 50', renderMode: 'code', role: '比對加條件', meaning: '取出價格，再檢查是否低於 50' },
+        { part: 'Some _', renderMode: 'code', role: '其餘找到的情況', meaning: '不需要價格，用底線略過' },
+        { part: 'None', renderMode: 'code', role: '找不到', meaning: '編譯器會檢查有沒有漏掉' },
+      ],
+      tip: '編譯器不會分析 when 的條件，所以一定要留一個沒有 when 的 Some，否則會警告沒有涵蓋所有情況。',
+    },
   ],
   codeExercises: [
     {

@@ -304,6 +304,22 @@ export const content: LineContent = {
       ],
       tip: '讀法：先蓋住 <$> 與 <*>，就是一般的函式呼叫 (,) 3 x。',
     },
+    {
+      id: 'haskell-pattern-lazy-fibs',
+      lineId: 'haskell',
+      level: 'L3',
+      category: '惰性求值',
+      title: '用自己定義自己：無限的費氏數列',
+      expr: 'fibs = 0 : 1 : zipWith (+) fibs (tail fibs)',
+      renderMode: 'code',
+      readingZh: '前兩項是 0 和 1，後面每一項都是數列本身和「去掉第一項的自己」相加。',
+      tokens: [
+        { part: '0 : 1 :', renderMode: 'code', role: '最前面兩項', meaning: '有了起點，後面才算得出來' },
+        { part: 'tail fibs', renderMode: 'code', role: '去掉第一項', meaning: '從 1 開始的同一個數列' },
+        { part: 'zipWith (+)', renderMode: 'code', role: '逐項相加', meaning: '第 n 項加第 n+1 項' },
+      ],
+      tip: '數列沒有盡頭，但 Haskell 只計算用到的部分：take 8 fibs 得到 [0,1,1,2,3,5,8,13]。',
+    },
   ],
   codeExercises: [
     {

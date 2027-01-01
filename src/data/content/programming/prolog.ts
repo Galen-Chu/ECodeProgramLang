@@ -293,6 +293,22 @@ export const content: LineContent = {
       ],
       tip: '內建的 length/2 還能反過來產生指定長度的串列。',
     },
+    {
+      id: 'prolog-pattern-dcg',
+      lineId: 'prolog',
+      level: 'L3',
+      category: '文法剖析',
+      title: '用 --> 直接寫文法',
+      expr: 'greeting --> [hello], name.\nname --> [world].\nname --> [prolog].',
+      renderMode: 'code',
+      readingZh: '問候語是 hello 後面接一個名字；名字可以是 world 或 prolog。',
+      tokens: [
+        { part: '-->', renderMode: 'code', role: '文法規則', meaning: '左邊由右邊組成' },
+        { part: '[hello]', renderMode: 'code', role: '實際的字', meaning: '清單裡的下一個字必須是 hello' },
+        { part: 'name', renderMode: 'code', role: '另一條規則', meaning: '兩種寫法都可以' },
+      ],
+      tip: '用 phrase(greeting, [hello, world]) 檢查句子，結果為真；改問 phrase(greeting, [hello, X])，就會列出 world 和 prolog。',
+    },
   ],
   codeExercises: [
     {

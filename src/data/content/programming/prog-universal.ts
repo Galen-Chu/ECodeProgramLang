@@ -444,6 +444,22 @@ export const content: LineContent = {
       ],
       tip: 'reduce 的初始值 0 不要省略：陣列是空的時候，沒有初始值會直接出錯。',
     },
+    {
+      id: 'prog-universal-pattern-guard-loop',
+      lineId: 'prog-universal',
+      level: 'L1',
+      category: '跨語言慣用式',
+      title: '先確認沒超出範圍，再取元素',
+      expr: 'while (i < xs.length && xs[i] !== 0) {\n  i++;\n}',
+      renderMode: 'code',
+      readingZh: '還沒到結尾，而且這一項不是 0，就繼續往後找。',
+      tokens: [
+        { part: 'i < xs.length', renderMode: 'code', role: '先檢查範圍', meaning: '不成立就不會看右邊' },
+        { part: '&&', renderMode: 'code', role: '而且（短路）', meaning: '左邊為假時，右邊完全不執行' },
+        { part: 'xs[i] !== 0', renderMode: 'code', role: '再取元素', meaning: '走到這裡時，索引一定有效' },
+      ],
+      tip: '兩個條件不能對調：在 Java、C#、Python 等語言裡，先取元素會超出範圍而出錯。迴圈結束後，i 等於長度就表示沒有找到。',
+    },
   ],
   codeExercises: [
     {

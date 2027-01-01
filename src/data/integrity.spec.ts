@@ -13,7 +13,7 @@ import { PROG_SYSTEMS } from './progSystems';
 const DOC_TOTAL_SYMBOLS = 824;
 const DOC_LEVEL_COUNTS = { L1: 299, L2: 348, L3: 177 };
 const DOC_TOTAL_LINES = 65;
-const DOC_TOTAL_PATTERNS = 238;
+const DOC_TOTAL_PATTERNS = 260;
 
 describe('符號資料完整性', () => {
   it(`符號 id 唯一且總數＝${DOC_TOTAL_SYMBOLS}，SYMBOL_MAP 同步`, () => {
@@ -96,9 +96,9 @@ describe('路線與歷史檔案完整性', () => {
 });
 
 describe('句型拆解完整性', () => {
-  it('每條路線至少三個句型', () => {
+  it('每條路線至少四個句型', () => {
     const count = (id: string) => READING_PATTERNS.filter((p) => p.lineId === id).length;
-    expect(LINES.filter((l) => count(l.id) < 3).map((l) => l.id)).toEqual([]);
+    expect(LINES.filter((l) => count(l.id) < 4).map((l) => l.id)).toEqual([]);
   });
 
   it(`句型共 ${DOC_TOTAL_PATTERNS} 個且 id 唯一、lineId 皆有效`, () => {
@@ -201,7 +201,7 @@ describe('文件數字同步', () => {
     expect(readme).toContain('65 條路線・824 個核心符號');
     expect(readFileSync('index.html', 'utf8')).toContain('65 條路線・824 個核心符號');
     expect(claude).toContain(
-      '824 graded symbols (L1 299 / L2 348 / L3 177), and 238 reading patterns',
+      '824 graded symbols (L1 299 / L2 348 / L3 177), and 260 reading patterns',
     );
   });
 });

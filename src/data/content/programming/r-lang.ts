@@ -394,6 +394,22 @@ export const content: LineContent = {
       ],
       tip: '不要在迴圈裡一直 rbind 到同一張表，資料多時會非常慢；先收集再一次合併。',
     },
+    {
+      id: 'r-lang-pattern-ifelse-table',
+      lineId: 'r-lang',
+      level: 'L1',
+      category: '資料整理',
+      title: '加一欄分級，再做交叉表',
+      expr: 'df$grade <- ifelse(df$score >= 60, "pass", "fail")\ntable(df$class, df$grade)',
+      renderMode: 'code',
+      readingZh: '60 分以上標成 pass，其餘標成 fail，再統計每一班各有幾人。',
+      tokens: [
+        { part: 'df$grade <- …', renderMode: 'code', role: '新增欄位', meaning: '欄位不存在就會建立' },
+        { part: 'ifelse(條件, 是, 否)', renderMode: 'code', role: '逐項判斷', meaning: '每一列各自得到結果' },
+        { part: 'table(df$class, df$grade)', renderMode: 'code', role: '交叉計數', meaning: '列是班級，欄是等級' },
+      ],
+      tip: 'if 只看一個條件，不能直接用在整欄資料；整欄要用 ifelse()。分數是 NA 時，結果也是 NA，table() 預設不計算。',
+    },
   ],
   codeExercises: [
     {

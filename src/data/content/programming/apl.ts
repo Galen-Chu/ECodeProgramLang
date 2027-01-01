@@ -370,6 +370,24 @@ export const content: LineContent = {
       ],
       tip: '從右往左讀，每一步都是整個陣列一起算，沒有迴圈。',
     },
+    {
+      id: 'apl-pattern-mean',
+      lineId: 'apl',
+      level: 'L1',
+      category: '陣列式解讀',
+      title: '匿名函式：一行算平均',
+      expr: '{(+/⍵)÷≢⍵} 3 5 10',
+      renderMode: 'code',
+      readingZh: '把右邊的資料全部加起來，再除以個數，得到 6。',
+      tokens: [
+        { part: '{ … }', renderMode: 'code', role: '匿名函式', meaning: '大括號裡就是函式內容' },
+        { part: '⍵', renderMode: 'code', role: '右引數', meaning: '這裡是 3 5 10' },
+        { part: '+/⍵', renderMode: 'code', role: '全部相加', meaning: '得到 18' },
+        { part: '≢⍵', renderMode: 'code', role: '個數', meaning: '得到 3' },
+        { part: '÷', renderMode: 'code', role: '除以', meaning: '18 ÷ 3' },
+      ],
+      tip: '括號不能省略：APL 由右往左算，+/⍵÷≢⍵ 會先把每個數除以 3 再相加。這裡結果剛好相同，換成其他運算就不一定了。',
+    },
   ],
   codeExercises: [
     {

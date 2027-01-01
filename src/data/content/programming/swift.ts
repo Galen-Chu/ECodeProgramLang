@@ -316,6 +316,23 @@ export const content: LineContent = {
       ],
       tip: 'User 要宣告成 struct User: Codable；可能不存在的欄位用 Optional。',
     },
+    {
+      id: 'swift-pattern-guard',
+      lineId: 'swift',
+      level: 'L1',
+      category: '提早返回',
+      title: '用 guard 先排除不合格的輸入',
+      expr: 'func parseAge(_ text: String) -> Int? {\n    guard let age = Int(text), age >= 0 else { return nil }\n    return age\n}',
+      renderMode: 'code',
+      readingZh: '文字能轉成整數而且不是負數才繼續，否則回傳 nil。',
+      tokens: [
+        { part: 'guard let age = Int(text)', renderMode: 'code', role: '解包', meaning: '轉換失敗就走 else' },
+        { part: ', age >= 0', renderMode: 'code', role: '再加一個條件', meaning: '全部成立才算通過' },
+        { part: 'else { return nil }', renderMode: 'code', role: '不通過時離開', meaning: '一定要離開目前的範圍' },
+        { part: 'return age', renderMode: 'code', role: '繼續使用', meaning: 'guard 之後 age 仍然有效' },
+      ],
+      tip: 'if let 取得的變數只在大括號裡有效；guard let 的變數在後面都能用，主要流程就不必一直往內縮。',
+    },
   ],
   codeExercises: [
     {

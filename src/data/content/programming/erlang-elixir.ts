@@ -299,6 +299,22 @@ export const content: LineContent = {
       ],
       tip: '日常程式用 Task.async 與 Task.await 就好，它們多處理了當掉與逾時的情況。',
     },
+    {
+      id: 'erlang-elixir-pattern-with',
+      lineId: 'erlang-elixir',
+      level: 'L2',
+      category: '錯誤處理',
+      title: '一連串可能失敗的步驟：with',
+      expr: 'with {:ok, a} <- Map.fetch(m, :a),\n     {:ok, b} <- Map.fetch(m, :b) do\n  a + b\nelse\n  :error -> 0\nend',
+      renderMode: 'code',
+      readingZh: '依序取出 a 和 b，都成功才相加；任何一步失敗就得到 0。',
+      tokens: [
+        { part: '{:ok, a} <- …', renderMode: 'code', role: '比對並取值', meaning: '符合 {:ok, _} 才繼續往下' },
+        { part: 'a + b', renderMode: 'code', role: '全部成功', meaning: '兩個值都能使用' },
+        { part: ':error -> 0', renderMode: 'code', role: '有一步不符合', meaning: '拿到那一步的結果來比對' },
+      ],
+      tip: '省略 else 時，不符合的那個值會直接成為整個 with 的結果。這樣就不必一層一層包 case。',
+    },
   ],
   codeExercises: [
     {

@@ -347,6 +347,23 @@ export const content: LineContent = {
       ],
       tip: '要做到不再變化為止，用 FixedPoint；依串列逐一累積，用 FoldList。',
     },
+    {
+      id: 'wolfram-pattern-cases-condition',
+      lineId: 'wolfram',
+      level: 'L3',
+      category: '模式比對',
+      title: '找出符合條件的資料並轉換',
+      expr: 'Cases[{{"tea", 30}, {"coffee", 90}}, {name_, p_ /; p > 50} :> name]',
+      renderMode: 'code',
+      readingZh: '在清單裡找出價格大於 50 的項目，只留下名稱，得到 {"coffee"}。',
+      tokens: [
+        { part: 'Cases[資料, 模式]', renderMode: 'code', role: '挑出符合的項目', meaning: '不符合的直接略過' },
+        { part: '{name_, p_ …}', renderMode: 'code', role: '模式', meaning: '兩個元素，各取一個名字' },
+        { part: '/; p > 50', renderMode: 'code', role: '附加條件', meaning: '讀作「在……的情況下」' },
+        { part: ':> name', renderMode: 'code', role: '轉換結果', meaning: '找到後才計算右邊' },
+      ],
+      tip: '-> 在定義時就先計算右邊，:> 等到比對成功才計算。右邊用到模式裡的名稱時，用 :> 比較安全。',
+    },
   ],
   codeExercises: [
     {
