@@ -224,6 +224,31 @@ export const content: LineContent = {
       ],
     },
     {
+      id: 'chess-notation-chess960',
+      lineId: 'chess-notation',
+      symbol: 'Chess960 / HAha',
+      renderMode: 'code',
+      nameZh: 'Chess960（隨機開局）',
+      nameEn: 'Chess960 / Fischer Random',
+      spokenZh: '底線棋子隨機排列的西洋棋',
+      spokenEn: 'chess nine sixty',
+      level: 'L3',
+      category: '西洋棋代數記譜（SAN / PGN）',
+      summary: '底線的八個棋子隨機排列，共有 960 種開局；FEN 改用欄位字母標示哪個車可以易位。',
+      explanation:
+        '排列有兩個限制：兩個主教在不同顏色的格子，國王在兩個車中間。易位後的位置和一般西洋棋相同：O-O 之後國王在 g 線、車在 f 線；O-O-O 之後國王在 c 線、車在 d 線。由前世界棋王費雪（Bobby Fischer）於 1996 年公布，也叫費雪任意制。',
+      example: {
+        expr: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w HAha - 0 1',
+        renderMode: 'code',
+        readingZh: '標準開局也是 960 種之一：HA 表示白方 h 線與 a 線的車都可以易位，ha 是黑方。',
+      },
+      confusables: [
+        { symbol: 'KQkq', targetId: 'chess-notation-fen', diff: 'KQkq 只說王翼或后翼；HAha 直接寫出車在哪一條線，車不在角落時也不會弄錯。' },
+        { symbol: 'O-O', targetId: 'chess-notation-special', diff: 'Chess960 也寫 O-O，但國王可能移動很多格，也可能完全不動。' },
+        { symbol: 'h8', diff: 'h8 是一個格子；HAha 裡的 h 只表示 h 線上的車，不含橫列。' },
+      ],
+    },
+    {
       id: 'chess-notation-advantage',
       lineId: 'chess-notation',
       symbol: '⩲ / ± / +− / =',
@@ -401,6 +426,16 @@ export const content: LineContent = {
       answer: '黑方勝勢',
       wrong: ['白方勝勢', '均勢', '黑方稍優'],
       why: '減號在前是黑方勝勢，+− 才是白方勝勢；黑方稍優是 ⩱。',
+    },
+    {
+      symbolId: 'chess-notation-chess960',
+      lang: 'Chess960',
+      kind: 'output',
+      code: '白王在 b1，右邊的車在 c1，d1 到 g1 都是空的',
+      ask: 'O-O 之後，白王在哪一格？',
+      answer: 'g1',
+      wrong: ['c1', 'd1', 'f1'],
+      why: '不論從哪裡出發，O-O 之後國王都在 g1，車在 f1。',
     },
   ],
 };

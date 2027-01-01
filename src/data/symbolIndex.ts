@@ -219,7 +219,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   },
   'make-docker': {
     L1: ["make-docker-target","make-docker-docker","make-docker-workdir"],
-    L2: ["make-docker-auto-vars","make-docker-make-assign","make-docker-make-prefix","make-docker-docker-args","make-docker-entrypoint","make-docker-functions"],
+    L2: ["make-docker-auto-vars","make-docker-make-assign","make-docker-make-prefix","make-docker-docker-args","make-docker-entrypoint","make-docker-functions","make-docker-user-health","make-docker-compose"],
     L3: ["make-docker-order-only"],
   },
   'tex': {
@@ -240,12 +240,12 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'url': {
     L1: ["url-scheme-auth","url-query-hash","url-relative"],
     L2: ["url-percent","url-glob-cidr","url-plus","url-data","url-gitignore"],
-    L3: ["url-ipv6"],
+    L3: ["url-ipv6","url-punycode","url-text-fragment"],
   },
   'css': {
     L1: ["css-id-class","css-decl","css-units"],
-    L2: ["css-combinators","css-pseudo","css-media","css-calc"],
-    L3: ["css-var-attr","css-has","css-nesting"],
+    L2: ["css-combinators","css-pseudo","css-media","css-calc","css-layout"],
+    L3: ["css-var-attr","css-has","css-nesting","css-container"],
   },
   'xpath': {
     L1: ["xpath-slash","xpath-dot-wild"],
@@ -264,13 +264,13 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   },
   'staff-notation': {
     L1: ["staff-notation-clefs","staff-notation-accidentals","staff-notation-values","staff-notation-time","staff-notation-rests","staff-notation-dynamics","staff-notation-tempo"],
-    L2: ["staff-notation-chords","staff-notation-repeat","staff-notation-keysig","staff-notation-artic"],
+    L2: ["staff-notation-chords","staff-notation-repeat","staff-notation-keysig","staff-notation-artic","staff-notation-ornaments","staff-notation-fermata"],
     L3: ["staff-notation-figured-bass","staff-notation-roman"],
   },
   'chemistry': {
     L1: ["chemistry-equil","chemistry-bonds","chemistry-gas-ppt","chemistry-periodic","chemistry-coef","chemistry-hydrate"],
-    L2: ["chemistry-nuclide","chemistry-alchemy","chemistry-redox","chemistry-keq"],
-    L3: ["chemistry-smiles"],
+    L2: ["chemistry-nuclide","chemistry-alchemy","chemistry-redox","chemistry-keq","chemistry-skeletal","chemistry-functional-groups"],
+    L3: ["chemistry-smiles","chemistry-chirality"],
   },
   'braille': {
     L1: ["braille-cell","braille-letters","braille-decades"],
@@ -290,7 +290,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'chess-notation': {
     L1: ["chess-notation-move","chess-notation-special","chess-notation-pgn-result"],
     L2: ["chess-notation-eval","chess-notation-disambig","chess-notation-go-coord","chess-notation-fen","chess-notation-uci","chess-notation-advantage"],
-    L3: ["chess-notation-variation"],
+    L3: ["chess-notation-variation","chess-notation-chess960"],
   },
   'ipa': {
     L1: ["ipa-brackets","ipa-stress-len","ipa-plosives","ipa-vowels"],
