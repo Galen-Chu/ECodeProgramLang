@@ -146,6 +146,7 @@ export function LanguageAtlasView({
                 <button
                   key={t.id}
                   type="button"
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => setTab(t.id)}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                     active

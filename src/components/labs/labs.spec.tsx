@@ -114,9 +114,21 @@ describe('易混淆對決', () => {
   const options = () => [...document.querySelectorAll<HTMLButtonElement>('.grid > button')];
   const next = () => button(/下一組對決|查看總結/);
 
-  it('答錯不計分並標出正解，答完回報經驗值，再戰會歸零', () => {
+  async function open(lineId?: string) {
     const onEarnXp = vi.fn();
-    render(<ConfusableDuelLab onEarnXp={onEarnXp} />);
+    await act(async () => {
+      render(
+        <Suspense fallback="載入中">
+          <ConfusableDuelLab lineId={lineId} onEarnXp={onEarnXp} />
+        </Suspense>,
+      );
+    });
+    await screen.findByText(/第 1 \/ \d+ 題/, {}, { timeout: 10_000 });
+    return onEarnXp;
+  }
+
+  it.each([undefined, 'rattle', 'fol'])('答錯不計分並標出正解，答完回報經驗值，再戰會歸零（%s）', async (lineId) => {
+    const onEarnXp = await open(lineId);
     const total = Number(screen.getByText(/第 1 \/ \d+ 題/).textContent!.match(/\/ (\d+)/)![1]);
     let score = 0;
     for (let i = 0; i < total; i++) {
@@ -125,6 +137,7 @@ describe('易混淆對決', () => {
       const right = screen.queryByText(/精準識破/) !== null;
       if (right) score++;
       expect(options().every((b) => b.disabled)).toBe(true);
+      expect(document.activeElement).toBe(next());
       const green = options().filter((b) => b.className.includes('border-emerald-500'));
       expect(green).toHaveLength(1);
       expect(green[0] === options()[0]).toBe(right);
@@ -133,7 +146,7 @@ describe('易混淆對決', () => {
       fireEvent.click(next());
     }
     expect(onEarnXp.mock.calls).toEqual([[score * 15]]);
-    fireEvent.click(button(/再戰一次/));
+    fireEvent.click(button(/換一輪題目再戰/));
     expect(screen.getByText(/第 1 \/ \d+ 題・已識破 0 題/)).toBeTruthy();
   });
 });

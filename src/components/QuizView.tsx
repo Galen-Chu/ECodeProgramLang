@@ -129,6 +129,7 @@ export function QuizView({
                 <button
                   key={lvl}
                   type="button"
+                  aria-pressed={selectedLevel === lvl}
                   onClick={() => setSelectedLevel(lvl)}
                   className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                     selectedLevel === lvl

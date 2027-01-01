@@ -45,6 +45,11 @@ for (const id of lineIds) {
     name: `${hash} 符號詳情`,
     steps: [tab('符號總表'), (page) => page.locator('button.truncate').first().click()],
   });
+  jobs.push({
+    hash: `${hash}/lab`,
+    name: `${hash} 對決（作答後）`,
+    steps: [tab('易混淆對決'), (page) => page.locator('button.min-h-24').first().click()],
+  });
   for (const mode of ['模式 A', '模式 B']) {
     jobs.push({
       hash,

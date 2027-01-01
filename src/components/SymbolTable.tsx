@@ -94,6 +94,7 @@ export function SymbolTable({
                 <button
                   key={lvl}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedLevel(lvl)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     active
@@ -122,6 +123,7 @@ export function SymbolTable({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                aria-label="搜尋本線符號"
                 placeholder="搜尋符號、讀法、LaTeX..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm text-slate-800 outline-none transition focus:border-slate-400 focus:bg-white"
               />
