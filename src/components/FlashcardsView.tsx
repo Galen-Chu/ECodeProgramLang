@@ -68,6 +68,13 @@ export function FlashcardsView({
     setFlipped(false);
   };
 
+  // 翻到背面才算一次練習
+  const handleFlip = () => {
+    if (!card) return;
+    setFlipped(!flipped);
+    if (!flipped) onPractice(card.id);
+  };
+
   const handleNext = () => {
     if (deck.length === 0) return;
     setFlipped(false);
@@ -146,23 +153,9 @@ export function FlashcardsView({
         </div>
       </div>
 
-      {/* Flashcard Surface */}
+      {/* 整張卡片可點是給滑鼠與觸控的捷徑；鍵盤與螢幕報讀用卡片底部的翻面按鈕 */}
       <div
-        onClick={() => {
-          setFlipped((f) => !f);
-          if (!flipped) onPractice(card.id);
-        }}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          // 卡片裡的朗讀按鈕自己處理按鍵
-          if (e.target !== e.currentTarget) return;
-          if (e.key === ' ' || e.key === 'Enter') {
-            e.preventDefault();
-            setFlipped((f) => !f);
-            if (!flipped) onPractice(card.id);
-          }
-        }}
+        onClick={handleFlip}
         className={`relative flex min-h-80 cursor-pointer flex-col justify-between rounded-3xl border-2 bg-white p-6 shadow-md transition hover:shadow-lg sm:p-8 ${
           flipped ? `${accent.softBorder} bg-gradient-to-b from-white to-slate-50` : 'border-slate-200'
         }`}
@@ -181,101 +174,110 @@ export function FlashcardsView({
           </span>
         </div>
 
-        {!flipped ? (
-          <div className="my-8 flex flex-col items-center justify-center text-center">
-            {promptMode === 'symbol' ? (
-              <>
-                <div className="mb-4 text-slate-900">
-                  <SymbolDisplay
-                    value={card.symbol}
-                    latex={card.latex}
-                    svgKey={card.svgKey}
-                    renderMode={card.renderMode}
-                    size="hero"
-                  />
-                </div>
-                <p className="text-xs font-medium text-slate-500">
-                  想一想它的名稱、口語讀法與意義，點擊卡片翻面
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="mb-2 text-2xl font-extrabold text-slate-900">
-                  {card.nameZh}
-                </div>
-                <div className="mb-3 text-sm font-medium text-slate-500">
-                  {card.nameEn}
-                </div>
-                <p className="max-w-md text-sm text-slate-700">{card.summary}</p>
-                <p className="mt-5 text-xs font-medium text-slate-500">
-                  在心中畫出對應的符號，點擊卡片揭曉
-                </p>
-              </>
-            )}
-          </div>
-        ) : (
-          <div className="my-4 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-14 min-w-14 items-center justify-center rounded-xl bg-slate-100 px-3 text-slate-900">
-                  <SymbolDisplay
-                    value={card.symbol}
-                    latex={card.latex}
-                    svgKey={card.svgKey}
-                    renderMode={card.renderMode}
-                    size="tile"
-                  />
-                </div>
-                <div>
-                  <div className="text-lg font-extrabold text-slate-900">
+        <div aria-live="polite">
+          {!flipped ? (
+            <div className="my-8 flex flex-col items-center justify-center text-center">
+              {promptMode === 'symbol' ? (
+                <>
+                  <div className="mb-4 text-slate-900">
+                    <SymbolDisplay
+                      value={card.symbol}
+                      latex={card.latex}
+                      svgKey={card.svgKey}
+                      renderMode={card.renderMode}
+                      size="hero"
+                    />
+                  </div>
+                  <p className="text-xs font-medium text-slate-500">
+                    想一想它的名稱、口語讀法與意義，點擊卡片翻面
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="mb-2 text-2xl font-extrabold text-slate-900">
                     {card.nameZh}
                   </div>
-                  <div className="text-xs font-medium text-slate-500">
-                    讀法：{card.spokenZh} ({card.spokenEn})
+                  <div className="mb-3 text-sm font-medium text-slate-500">
+                    {card.nameEn}
+                  </div>
+                  <p className="max-w-md text-sm text-slate-700">{card.summary}</p>
+                  <p className="mt-5 text-xs font-medium text-slate-500">
+                    在心中畫出對應的符號，點擊卡片揭曉
+                  </p>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="my-4 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-14 min-w-14 items-center justify-center rounded-xl bg-slate-100 px-3 text-slate-900">
+                    <SymbolDisplay
+                      value={card.symbol}
+                      latex={card.latex}
+                      svgKey={card.svgKey}
+                      renderMode={card.renderMode}
+                      size="tile"
+                    />
+                  </div>
+                  <div>
+                    <div className="text-lg font-extrabold text-slate-900">
+                      {card.nameZh}
+                    </div>
+                    <div className="text-xs font-medium text-slate-500">
+                      讀法：{card.spokenZh} ({card.spokenEn})
+                    </div>
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    speakSymbolReading(card.spokenZh, card.spokenEn);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold ${accent.solidBg}`}
+                >
+                  <Volume2 className="h-3.5 w-3.5" />
+                  朗讀
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  speakSymbolReading(card.spokenZh, card.spokenEn);
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold ${accent.solidBg}`}
+              <p className="text-sm leading-relaxed text-slate-700">{card.summary}</p>
+
+              <div
+                className={
+                  card.example.renderMode === 'katex'
+                    ? 'rounded-xl border border-slate-200 bg-white px-4 py-3 text-center'
+                    : ''
+                }
               >
-                <Volume2 className="h-3.5 w-3.5" />
-                朗讀
-              </button>
+                <SymbolDisplay
+                  value={card.example.expr}
+                  latex={card.example.renderMode === 'katex' ? card.example.expr : undefined}
+                  renderMode={card.example.renderMode}
+                  size="block"
+                />
+              </div>
+              <p className="text-xs font-medium text-slate-600">
+                💬 {card.example.readingZh}
+              </p>
             </div>
+          )}
+        </div>
 
-            <p className="text-sm leading-relaxed text-slate-700">{card.summary}</p>
-
-            <div
-              className={
-                card.example.renderMode === 'katex'
-                  ? 'rounded-xl border border-slate-200 bg-white px-4 py-3 text-center'
-                  : ''
-              }
-            >
-              <SymbolDisplay
-                value={card.example.expr}
-                latex={card.example.renderMode === 'katex' ? card.example.expr : undefined}
-                renderMode={card.example.renderMode}
-                size="block"
-              />
-            </div>
-            <p className="text-xs font-medium text-slate-600">
-              💬 {card.example.readingZh}
-            </p>
-          </div>
-        )}
-
-        <div className="flex items-center justify-between text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1">
+        <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleFlip();
+            }}
+            className="-m-2 inline-flex shrink-0 items-center gap-1 rounded-lg p-2 font-semibold transition hover:text-slate-900"
+          >
             <RotateCw className="h-3.5 w-3.5" />
-            點擊翻轉卡片
-          </span>
+            {flipped ? '翻回正面' : '翻到背面'}
+          </button>
           {card.latex && (
             <code className="font-code text-slate-500">LaTeX: {card.latex}</code>
           )}

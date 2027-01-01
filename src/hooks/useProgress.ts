@@ -108,6 +108,11 @@ function resetReviewState(): ReviewState {
   return { interval: 0, due: getTodayStr() };
 }
 
+/** 測驗答對過，或自己標記已記住 */
+export function isLearned(progress: UserProgress, symbolId: string): boolean {
+  return progress.masteredIds.includes(symbolId) || progress.memorizedIds.includes(symbolId);
+}
+
 /** 取得今天（含逾期）到期應複習的符號 id，最早到期的在前 */
 export function getDueReviewIds(progress: UserProgress): string[] {
   const today = getTodayStr();
