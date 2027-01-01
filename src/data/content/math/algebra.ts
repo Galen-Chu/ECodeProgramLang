@@ -383,6 +383,22 @@ export const content: LineContent = {
       ],
       tip: '同態一定把單位元送到單位元，所以 ln 1 = 0。它的反函數 exp 也是同態，因此這兩個群同構。',
     },
+    {
+      id: 'algebra-pattern-crt',
+      lineId: 'algebra',
+      level: 'L3',
+      category: '群論與環論',
+      title: '中國剩餘定理：用餘數認出一個數',
+      expr: '\\mathbb{Z}/15\\mathbb{Z} \\;\\cong\\; \\mathbb{Z}/3\\mathbb{Z} \\times \\mathbb{Z}/5\\mathbb{Z}, \\qquad 8 \\mapsto (2, 3)',
+      renderMode: 'katex',
+      readingZh: '0 到 14 的每個數，都可以由「除以 3 的餘數」和「除以 5 的餘數」唯一決定。',
+      tokens: [
+        { part: '\\mathbb{Z}/15\\mathbb{Z}', renderMode: 'katex', role: '模 15 的數', meaning: '一共 15 個' },
+        { part: '\\mathbb{Z}/3\\mathbb{Z} \\times \\mathbb{Z}/5\\mathbb{Z}', renderMode: 'katex', role: '一對餘數', meaning: '3 × 5，也是 15 組' },
+        { part: '8 \\mapsto (2, 3)', renderMode: 'katex', role: '例子', meaning: '8 除以 3 餘 2，除以 5 餘 3' },
+      ],
+      tip: '3 和 5 必須互質。ℤ/4 和 ℤ/2 × ℤ/2 就不同構：前者有階數 4 的元素，後者沒有。',
+    },
   ],
   formulaExercises: [
     {

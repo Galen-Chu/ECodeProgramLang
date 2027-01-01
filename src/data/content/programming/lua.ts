@@ -245,6 +245,31 @@ export const content: LineContent = {
         { symbol: 'yield (Python)', targetId: 'python-yield', diff: 'Python 只能在產生器函式本身 yield；Lua 可以在更深層呼叫的函式裡 yield。' },
       ],
     },
+    {
+      id: 'lua-metamethods',
+      lineId: 'lua',
+      symbol: '__add / __tostring',
+      renderMode: 'code',
+      nameZh: '運算子的元方法',
+      nameEn: 'Metamethods',
+      spokenZh: '定義相加的意思；定義轉成文字的方式',
+      spokenEn: 'double underscore add / tostring',
+      level: 'L3',
+      category: 'Lua Table 與元表機制',
+      summary: '在元表裡定義這些名稱，就能讓 table 支援 +、比較與 print。',
+      explanation:
+        'a + b 遇到 table 時，Lua 先找 a 的元表有沒有 __add，沒有再找 b 的。其他常用的有 __eq（==）、__lt（<）、__call（像函式一樣呼叫）、__len（#）。__eq 只有在兩邊都是 table 且不是同一個時才會呼叫。',
+      example: {
+        expr: 'local V = {}\nV.__add = function(a, b)\n  return setmetatable({x = a.x + b.x}, V)\nend\nlocal p = setmetatable({x = 1}, V)\nprint((p + p).x)  -- 2',
+        renderMode: 'code',
+        readingZh: '定義兩個 V 相加時，把 x 相加並回傳新的 V。',
+      },
+      confusables: [
+        { symbol: '__index', targetId: 'lua-table-meta', diff: '__index 在找不到欄位時使用；__add 在做加法時使用。' },
+        { symbol: '__init__', diff: 'Python 的 __init__ 這類特殊方法寫在類別裡，前後都有底線；Lua 寫在元表裡，只有前面有。' },
+        { symbol: '..', targetId: 'lua-concat', diff: '兩個 table 用 .. 串接會出錯，除非在元表定義 __concat。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -380,6 +405,14 @@ export const content: LineContent = {
       answer: '4',
       wrong: ['1', '2', '8'],
       why: '每次呼叫都從上次暫停的地方繼續，依序得到 1、2、4。',
+    },
+    {
+      symbolId: 'lua-metamethods',
+      kind: 'output',
+      code: 'local mt = {}\nmt.__add = function(a, b)\n  return a.v * b.v\nend\nlocal a = setmetatable({v = 2}, mt)\nlocal b = setmetatable({v = 5}, mt)\nprint(a + b)',
+      answer: '10',
+      wrong: ['7', '25', 'nil'],
+      why: '+ 做什麼由 __add 決定；這裡寫成相乘，所以是 10。',
     },
   ],
 };

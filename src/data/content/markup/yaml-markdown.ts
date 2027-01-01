@@ -303,6 +303,22 @@ export const content: LineContent = {
       ],
       tip: '表格是 GitHub 等平台的擴充語法，不在最初的 Markdown 裡。儲存格內要寫直線時，用 \\| 跳脫。',
     },
+    {
+      id: 'yaml-markdown-pattern-merge-override',
+      lineId: 'yaml-markdown',
+      level: 'L3',
+      category: 'YAML 設定檔語法',
+      title: '共用設定並覆寫其中一項',
+      expr: 'base: &base\n  retries: 3\n  timeout: 10\njob:\n  <<: *base\n  timeout: 30',
+      renderMode: 'code',
+      readingZh: 'job 沿用 base 的設定，只把 timeout 改成 30。',
+      tokens: [
+        { part: '&base', renderMode: 'code', role: '取名', meaning: '替這一組設定取名字' },
+        { part: '<<: *base', renderMode: 'code', role: '合併', meaning: '把 base 的每一項放進來' },
+        { part: 'timeout: 30', renderMode: 'code', role: '覆寫', meaning: '自己寫的優先，不論寫在前面或後面' },
+      ],
+      tip: '結果是 retries: 3、timeout: 30。只合併第一層；裡面還有巢狀設定時，會整組換掉。<< 來自 YAML 1.1，不是每個工具都支援。',
+    },
   ],
   codeExercises: [
     {

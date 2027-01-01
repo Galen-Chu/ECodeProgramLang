@@ -347,6 +347,23 @@ export const content: LineContent = {
       ],
       tip: '上標超過一個字元就要加大括號：x^10 只會把 1 放上去，要寫成 x^{10}。',
     },
+    {
+      id: 'tex-pattern-norm-macro',
+      lineId: 'tex',
+      level: 'L3',
+      category: '進階排版機制',
+      title: '自訂帶參數的指令',
+      expr: '\\newcommand{\\norm}[1]{\\left\\lVert #1 \\right\\rVert}\n\\[ \\norm{\\frac{x}{2}} \\]',
+      renderMode: 'code',
+      readingZh: '定義 \\norm，把參數放進會自動伸縮的雙直線裡。',
+      tokens: [
+        { part: '\\newcommand{\\norm}', renderMode: 'code', role: '新指令的名稱', meaning: '名稱已存在時會報錯' },
+        { part: '[1]', renderMode: 'code', role: '參數個數', meaning: '一個參數' },
+        { part: '#1', renderMode: 'code', role: '參數的位置', meaning: '使用時由大括號裡的內容取代' },
+        { part: '\\left\\lVert … \\right\\rVert', renderMode: 'code', role: '伸縮的雙直線', meaning: '高度配合內容' },
+      ],
+      tip: '全文的寫法都從這裡控制，日後要換符號只改一行。要改掉已存在的指令，用 \\renewcommand。',
+    },
   ],
   codeExercises: [
     {

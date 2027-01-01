@@ -239,6 +239,31 @@ export const content: LineContent = {
         { symbol: 'ñ', diff: '西班牙文字母 ñ 念硬顎鼻音 [ɲ]；IPA 的波浪號表示鼻化，通常加在元音上。' },
       ],
     },
+    {
+      id: 'ipa-nonpulmonic',
+      lineId: 'ipa',
+      symbol: 'ǃ / kʼ / ɓ',
+      renderMode: 'code',
+      nameZh: '非肺部氣流音',
+      nameEn: 'Non-Pulmonic Consonants',
+      spokenZh: '搭嘴音；擠喉音；內爆音',
+      spokenEn: 'click / ejective / implosive',
+      level: 'L3',
+      category: 'IPA 常見音素符號',
+      summary: '不靠肺部呼氣發出的子音：吸吮彈開、喉部上推、喉部下拉。',
+      explanation:
+        '搭嘴音 ǃ ǀ ǁ 出現在南非的科薩語、祖魯語等語言；中文表示惋惜的「嘖」就是類似的音。擠喉音加上 ʼ，例如 kʼ，喬治亞語與許多高加索語言有。內爆音 ɓ ɗ 的符號上方有彎鉤，越南語和信德語有。',
+      example: {
+        expr: 'ǃ  搭嘴音\nkʼ 擠喉音\nɓ  內爆音',
+        renderMode: 'code',
+        readingZh: '三種發音方式：舌頭製造吸力、喉部上推擠出、喉部下降吸入。',
+      },
+      confusables: [
+        { symbol: '!', diff: '! 是鍵盤上的驚嘆號；搭嘴音 ǃ 是另一個字元，只是外形相同。' },
+        { symbol: 'ʰ', targetId: 'ipa-brackets', diff: 'ʰ 是送氣，氣流來自肺部；ʼ 是擠喉，聲門閉著，靠喉部上推。' },
+        { symbol: 'b', targetId: 'ipa-plosives', diff: 'b 是一般的濁塞音，氣流往外；ɓ 有彎鉤，氣流往內。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -292,6 +317,22 @@ export const content: LineContent = {
         { part: 'ŋk 與 ŋ', role: '結尾', meaning: 'sink 最後有 k；sing 只有 ŋ，字母 g 不發音' },
       ],
       tip: '這種只差一個音的詞叫「最小對比」，可以證明那兩個音在這個語言裡是不同的音位。',
+    },
+    {
+      id: 'ipa-pattern-allophone',
+      lineId: 'ipa',
+      level: 'L2',
+      category: 'IPA 標音層級與附加符號',
+      title: '同一個音位，實際發音不同',
+      expr: 'top /tɑp/ [tʰɑp]　|　stop /stɑp/ [stɑp]',
+      renderMode: 'code',
+      readingZh: '兩個字的音位都是 /t/；開頭的 t 送氣，接在 s 後面的不送氣。',
+      tokens: [
+        { part: '/t/', renderMode: 'code', role: '音位', meaning: '斜線裡只寫能分辨意思的音' },
+        { part: '[tʰ]', renderMode: 'code', role: '實際發音', meaning: '送氣的 t' },
+        { part: '[t]', renderMode: 'code', role: '實際發音', meaning: '不送氣的 t' },
+      ],
+      tip: '英語裡送不送氣不會改變意思，所以音位標音不寫；華語的 ㄊ 和 ㄉ 正好靠送氣分辨，就必須寫出來。',
     },
   ],
   codeExercises: [
@@ -394,6 +435,16 @@ export const content: LineContent = {
       answer: '氣流也從鼻腔出來',
       wrong: ['聲帶不振動', '自己成為一個音節', '舌尖碰到牙齒'],
       why: '波浪號是鼻化。清化是下方的小圈，自成音節是下方的短直線。',
+    },
+    {
+      symbolId: 'ipa-nonpulmonic',
+      lang: 'IPA',
+      kind: 'output',
+      code: 'kʼ',
+      ask: '這個子音是哪一種？',
+      answer: '擠喉音',
+      wrong: ['搭嘴音', '內爆音', '送氣音'],
+      why: '右上角的 ʼ 表示擠喉；送氣是 ʰ。搭嘴音用 ǃ 這類符號，內爆音的字母有彎鉤。',
     },
   ],
 };

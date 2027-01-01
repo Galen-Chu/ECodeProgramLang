@@ -301,6 +301,24 @@ export const content: LineContent = {
       ],
       tip: '冒號後面是訊息文字。流程圖的實線是 -->，在循序圖裡 -->> 卻是虛線，兩種圖的箭頭不能混用。',
     },
+    {
+      id: 'graph-syntax-pattern-svg-square',
+      lineId: 'graph-syntax',
+      level: 'L2',
+      category: '向量圖形微語言（SVG）',
+      title: '用相對指令畫正方形',
+      expr: '<path d="M 2 2 h 6 v 6 h -6 Z" />',
+      renderMode: 'code',
+      readingZh: '移到 (2, 2)，往右 6、往下 6、往左 6，再接回起點。',
+      tokens: [
+        { part: 'M 2 2', renderMode: 'code', role: '起點', meaning: '大寫是絕對座標' },
+        { part: 'h 6', renderMode: 'code', role: '水平移動', meaning: '小寫是相對位移，走到 x = 8' },
+        { part: 'v 6', renderMode: 'code', role: '垂直移動', meaning: 'SVG 的 y 軸向下，所以往下走' },
+        { part: 'h -6', renderMode: 'code', role: '往回走', meaning: '負數是往左' },
+        { part: 'Z', renderMode: 'code', role: '封閉', meaning: '畫一條線回到起點' },
+      ],
+      tip: '改成大寫 H 6 就是「走到 x = 6」，正方形會變窄。想移動整個圖形時，用小寫只要改 M 後面的起點。',
+    },
   ],
   codeExercises: [
     {

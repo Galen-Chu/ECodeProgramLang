@@ -341,6 +341,22 @@ export const content: LineContent = {
       ],
       tip: '數拍時先看底線：加一條底線就是半拍。每小節加起來要等於拍號的上面那個數字。',
     },
+    {
+      id: 'jianpu-pattern-modulation',
+      lineId: 'jianpu',
+      level: 'L3',
+      category: '簡譜進階',
+      title: '轉調時換一個「1」',
+      expr: '1=C　4/4　| 1 3 5 – |\n轉1=G（前5=後1）　| 1 3 5 – |',
+      renderMode: 'code',
+      readingZh: '先唱 C 調的 do mi sol，再以剛才的 sol 當新的 do，唱 G 調的 do mi sol。',
+      tokens: [
+        { part: '1=C', renderMode: 'code', role: '原調', meaning: '1 是 C，5 是 G' },
+        { part: '前5=後1', renderMode: 'code', role: '銜接的音', meaning: '同一個高度，換一個唱名' },
+        { part: '1=G', renderMode: 'code', role: '新調', meaning: '1 是 G、3 是 B、5 是 D' },
+      ],
+      tip: '兩小節寫的數字一樣，實際的音不同：第一小節是 C E G，第二小節是 G B D。',
+    },
   ],
   codeExercises: [
     {

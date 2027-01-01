@@ -574,6 +574,22 @@ export const content: LineContent = {
       ],
       tip: '最常見的錯誤是忘了乘內層的導數。看到「函數裡面還有函數」，就要想到連鎖律。',
     },
+    {
+      id: 'analysis-pattern-uniform',
+      lineId: 'analysis',
+      level: 'L3',
+      category: '級數與微積分',
+      title: '均勻連續：同一個 δ 適用於所有的點',
+      expr: '\\forall \\varepsilon > 0,\\; \\exists \\delta > 0,\\; \\forall x\\,\\forall y,\\; (|x - y| < \\delta \\implies |f(x) - f(y)| < \\varepsilon)',
+      renderMode: 'katex',
+      readingZh: '給定誤差 ε，可以先選好一個 δ，對任何位置的 x、y 都有效。',
+      tokens: [
+        { part: '\\exists \\delta > 0', renderMode: 'katex', role: '先選 δ', meaning: '只能依照 ε 決定' },
+        { part: '\\forall x\\,\\forall y', renderMode: 'katex', role: '後選位置', meaning: '寫在 δ 後面，所以 δ 不能隨 x 改變' },
+        { part: '|f(x) - f(y)| < \\varepsilon', renderMode: 'katex', role: '結果', meaning: '兩點夠近，函數值就夠近' },
+      ],
+      tip: '一般的連續是每個 x 各有自己的 δ，∀x 寫在 ∃δ 前面。x² 在整條實數線上連續，但不是均勻連續，因為越往外越陡。',
+    },
   ],
   formulaExercises: [
     {

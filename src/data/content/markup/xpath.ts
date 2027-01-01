@@ -294,6 +294,22 @@ export const content: LineContent = {
       ],
       tip: '結果是一份清單：有幾筆訂單符合，就有幾個名稱。都不符合時是空清單，不是錯誤。',
     },
+    {
+      id: 'xpath-pattern-last-cell',
+      lineId: 'xpath',
+      level: 'L3',
+      category: 'XPath 樹狀導航',
+      title: '取出資料列的最後一格',
+      expr: '//tr[count(td) > 2 and not(ancestor::thead)]/td[last()]',
+      renderMode: 'code',
+      readingZh: '找出不在表頭、而且超過兩格的列，取每列的最後一格。',
+      tokens: [
+        { part: 'count(td) > 2', renderMode: 'code', role: '數格子', meaning: '略過合計或空白的短列' },
+        { part: 'not(ancestor::thead)', renderMode: 'code', role: '排除表頭', meaning: '往上找不到 thead' },
+        { part: 'td[last()]', renderMode: 'code', role: '最後一格', meaning: '每一列各取一格' },
+      ],
+      tip: 'last() 依照目前的位置計算，所以欄數改變也不必修改。倒數第二格寫成 td[last() - 1]。',
+    },
   ],
   codeExercises: [
     {

@@ -805,6 +805,22 @@ export const content: LineContent = {
       ],
       tip: '集合等式的標準證法：任取一個 x，翻成邏輯，化簡後再翻回集合。',
     },
+    {
+      id: 'set-theory-pattern-cantor',
+      lineId: 'set-theory',
+      level: 'L3',
+      category: '無窮的大小與順序',
+      title: '康托爾對角線論證',
+      expr: 'D = \\{n \\in \\mathbb{N} \\mid n \\notin f(n)\\} \\;\\implies\\; \\forall n,\\; D \\neq f(n)',
+      renderMode: 'katex',
+      readingZh: '不論 f 怎麼把自然數對應到子集，都造得出一個漏掉的子集 D。',
+      tokens: [
+        { part: 'f(n)', renderMode: 'katex', role: '第 n 個子集', meaning: 'f 是從 ℕ 到 𝒫(ℕ) 的任意函數' },
+        { part: 'n \\notin f(n)', renderMode: 'katex', role: '故意相反', meaning: 'n 在不在 D，和 n 在不在 f(n) 正好相反' },
+        { part: 'D \\neq f(n)', renderMode: 'katex', role: '一定不同', meaning: '兩者至少在 n 這個元素上不同' },
+      ],
+      tip: '所以 𝒫(ℕ) 比 ℕ 大，自然數的子集無法一個一個編號。實數不可數也是同一種論證。',
+    },
   ],
   formulaExercises: [
     {

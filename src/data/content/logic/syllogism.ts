@@ -359,6 +359,23 @@ export const content: LineContent = {
       ],
       tip: '中詞 M 在兩個前提都是述語，這叫第二格。它在否定命題 PeM 中周延，所以論證有效。',
     },
+    {
+      id: 'syllogism-pattern-darapti',
+      lineId: 'syllogism',
+      level: 'L3',
+      category: '與現代邏輯接軌',
+      title: '為什麼現代邏輯不接受 Darapti',
+      expr: '\\forall x\\,(Mx \\to Px),\\; \\forall x\\,(Mx \\to Sx) \\;\\nvDash\\; \\exists x\\,(Sx \\land Px)',
+      renderMode: 'katex',
+      readingZh: '所有 M 都是 P，所有 M 都是 S，仍不能推出「有些 S 是 P」。',
+      tokens: [
+        { part: '\\forall x\\,(Mx \\to Px)', renderMode: 'katex', role: '大前提', meaning: '沒有任何 M 時也為真' },
+        { part: '\\forall x\\,(Mx \\to Sx)', renderMode: 'katex', role: '小前提', meaning: '同樣不保證有 M 存在' },
+        { part: '\\nvDash', renderMode: 'katex', role: '不蘊涵', meaning: '找得到前提真、結論假的情況' },
+        { part: '\\exists x\\,(Sx \\land Px)', renderMode: 'katex', role: '結論', meaning: '斷言真的有這樣的東西' },
+      ],
+      tip: '反例：令 M 是「獨角獸」，兩個前提都成立，卻沒有任何東西可以證明結論。亞里斯多德預設每個詞都有東西存在，所以傳統上承認這個論式。',
+    },
   ],
   formulaExercises: [
     {

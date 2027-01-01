@@ -415,6 +415,23 @@ export const content: LineContent = {
       ],
       tip: '複拍子的一拍通常是附點音符。看到 6/8 先分成兩組三個，不要數成六拍。',
     },
+    {
+      id: 'staff-notation-pattern-secondary-dominant',
+      lineId: 'staff-notation',
+      level: 'L3',
+      category: '爵士和聲進行閱讀',
+      title: '調外的 A7 從哪裡來',
+      expr: 'C 大調　| C | A7 | Dm7 | G7 | C |',
+      renderMode: 'code',
+      readingZh: 'A7 帶有 C 大調沒有的升 C，把音樂推向 Dm7；再由 G7 回到 C。',
+      tokens: [
+        { part: 'A7', renderMode: 'code', role: '副屬和弦', meaning: 'Dm 的屬七和弦，記成 V7/ii' },
+        { part: 'Dm7', renderMode: 'code', role: 'ii 級', meaning: 'A7 解決到這裡' },
+        { part: 'G7', renderMode: 'code', role: 'V 級', meaning: 'C 大調自己的屬七和弦' },
+        { part: 'C', renderMode: 'code', role: 'I 級', meaning: '回到主和弦' },
+      ],
+      tip: '由根音看：A → D → G → C，每一步都往上四度（或往下五度）。看到調外的屬七和弦，先找它上方四度的和弦。',
+    },
   ],
   codeExercises: [
     {

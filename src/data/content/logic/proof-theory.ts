@@ -382,6 +382,22 @@ export const content: LineContent = {
       ],
       tip: '這個方向連直覺主義也接受。反過來由 ¬¬P 得到 P，才需要古典邏輯的歸謬法。',
     },
+    {
+      id: 'proof-theory-pattern-cut',
+      lineId: 'proof-theory',
+      level: 'L3',
+      category: '自然演繹與序列演算',
+      title: '切割規則：先證引理再使用',
+      expr: "\\dfrac{\\Gamma \\Rightarrow \\Delta, A \\qquad A, \\Gamma' \\Rightarrow \\Delta'}{\\Gamma, \\Gamma' \\Rightarrow \\Delta, \\Delta'}\\;\\text{Cut}",
+      renderMode: 'katex',
+      readingZh: '左邊證出 A，右邊使用 A；合起來之後 A 就不再出現。',
+      tokens: [
+        { part: '\\Gamma \\Rightarrow \\Delta, A', renderMode: 'katex', role: '證明引理', meaning: '由 Γ 得到 A（或 Δ 之一）' },
+        { part: "A, \\Gamma' \\Rightarrow \\Delta'", renderMode: 'katex', role: '使用引理', meaning: '把 A 當成前提' },
+        { part: "\\Gamma, \\Gamma' \\Rightarrow \\Delta, \\Delta'", renderMode: 'katex', role: '結論', meaning: '中間的 A 被切掉了' },
+      ],
+      tip: '根岑證明了切割消去定理：用到 Cut 的證明都能改寫成不用 Cut 的，只是可能變得非常長。',
+    },
   ],
   formulaExercises: [
     {

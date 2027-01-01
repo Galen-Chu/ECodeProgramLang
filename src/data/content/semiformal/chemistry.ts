@@ -412,6 +412,22 @@ export const content: LineContent = {
       ],
       tip: '先配 C 和 H，最後配 O₂，通常最快。配平只能改係數，不能改下標：改了下標就是另一種物質。',
     },
+    {
+      id: 'chemistry-pattern-redox',
+      lineId: 'chemistry',
+      level: 'L2',
+      category: '完整化學平衡方程式',
+      title: '找出誰失去電子',
+      expr: '\\mathrm{Zn(s) + Cu^{2+}(aq) \\;\\to\\; Zn^{2+}(aq) + Cu(s)}',
+      renderMode: 'katex',
+      readingZh: '鋅失去兩個電子變成鋅離子，銅離子得到兩個電子變成金屬銅。',
+      tokens: [
+        { part: '\\mathrm{Zn \\to Zn^{2+}}', renderMode: 'katex', role: '氧化', meaning: '失去 2 個電子；鋅是還原劑' },
+        { part: '\\mathrm{Cu^{2+} \\to Cu}', renderMode: 'katex', role: '還原', meaning: '得到 2 個電子；銅離子是氧化劑' },
+        { part: '\\mathrm{(aq)}', renderMode: 'katex', role: '溶在水中', meaning: '離子在水溶液裡' },
+      ],
+      tip: '檢查兩件事：原子數相同，總電荷也相同（左右都是 +2）。這就是鋅銅電池的反應。',
+    },
   ],
   codeExercises: [
     {

@@ -300,6 +300,31 @@ export const content: LineContent = {
         { symbol: 'target: a dir', targetId: 'make-docker-target', diff: '少了 |，資料夾一有變動，目標就會跟著重建。' },
       ],
     },
+    {
+      id: 'make-docker-recipe-shell',
+      lineId: 'make-docker',
+      symbol: '$$ / .ONESHELL',
+      renderMode: 'code',
+      nameZh: '每行指令與 Shell',
+      nameEn: 'Recipe Lines & Shell',
+      spokenZh: '兩個錢號傳一個錢號給 Shell；整段放進同一個 Shell',
+      spokenEn: 'double dollar / one shell',
+      level: 'L3',
+      category: 'Makefile 依賴圖語法',
+      summary: '規則裡的每一行各開一個新的 Shell；要用 Shell 變數時寫 $$，Make 會換成一個 $。',
+      explanation:
+        '前一行設定的變數、切換的資料夾，到下一行都會消失。要接續就用 && 或分號寫在同一行，行尾加反斜線可以換行；或宣告 .ONESHELL: 讓整段在同一個 Shell 執行。只寫一個 $ 時，Make 會先當成自己的變數展開，$HOME 會變成 $(H) 再接 OME。',
+      example: {
+        expr: 'list:\n	cd src && ls\n	for f in *.c; do echo $$f; done',
+        renderMode: 'code',
+        readingZh: '第一行切到 src 再列出檔案；第二行已經回到原本的資料夾，用 $$f 取得 Shell 的迴圈變數。',
+      },
+      confusables: [
+        { symbol: '$(CC)', targetId: 'make-docker-make-assign', diff: '$(CC) 由 Make 展開；$$f 留給 Shell 展開。' },
+        { symbol: '$$var', targetId: 'php-dollar', diff: 'PHP 的 $$var 是「用變數的值當變數名稱」；Makefile 的 $$ 只是跳脫出一個錢號。' },
+        { symbol: '$@', targetId: 'make-docker-auto-vars', diff: '$@ 是 Make 的自動變數，代表目標；要用 Shell 的同名變數得寫成 $$@。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -351,6 +376,22 @@ export const content: LineContent = {
         { part: '$(CC) -o $@ $^', role: '配方', meaning: '$@ 是目標 app，$^ 是全部的相依檔' },
       ],
       tip: '沒有宣告 .PHONY 時，如果資料夾裡剛好有個叫 clean 的檔案，make clean 就什麼都不做。',
+    },
+    {
+      id: 'make-docker-pattern-layer-cache',
+      lineId: 'make-docker',
+      level: 'L2',
+      category: 'Dockerfile 容器宣告',
+      title: '先複製套件清單，善用快取',
+      expr: 'COPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .',
+      renderMode: 'code',
+      readingZh: '先複製套件清單並安裝，最後才複製其餘程式碼。',
+      tokens: [
+        { part: 'COPY package.json …', renderMode: 'code', role: '很少改變的檔案', meaning: '內容沒變就沿用快取' },
+        { part: 'RUN npm ci', renderMode: 'code', role: '最慢的步驟', meaning: '前一步沒變，就不會重新安裝' },
+        { part: 'COPY . .', renderMode: 'code', role: '經常改變的程式碼', meaning: '只有從這裡開始重做' },
+      ],
+      tip: '某一層改變後，後面的每一層都要重做。如果第一行就寫 COPY . .，改一個字也會重新安裝所有套件。',
     },
   ],
   codeExercises: [
@@ -473,6 +514,16 @@ export const content: LineContent = {
       answer: 'localhost:8080',
       wrong: ['localhost:80', 'web:8080', 'localhost:443'],
       why: '左邊的 8080 是主機的埠號，右邊的 80 是容器裡的。服務名稱 web 只能在容器之間使用。',
+    },
+    {
+      symbolId: 'make-docker-recipe-shell',
+      lang: 'Makefile',
+      kind: 'output',
+      code: 'all:\n	@x=5\n	@echo "x=$$x"',
+      ask: '執行 make 會印出什麼？',
+      answer: 'x=',
+      wrong: ['x=5', 'x=$x', 'x=$$x'],
+      why: '兩行在不同的 Shell 執行，第二行看不到 x。寫成同一行 x=5; echo "x=$$x" 才會印出 x=5。',
     },
   ],
 };

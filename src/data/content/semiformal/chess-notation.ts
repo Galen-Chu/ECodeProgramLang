@@ -325,6 +325,23 @@ export const content: LineContent = {
       ],
       tip: '每一橫行的數字加字母數一定是 8，可以用來檢查有沒有抄錯。',
     },
+    {
+      id: 'chess-notation-pattern-variation',
+      lineId: 'chess-notation',
+      level: 'L3',
+      category: '西洋棋代數記譜（SAN / PGN）',
+      title: '讀懂棋譜裡的變化與註解',
+      expr: '1. e4 e5 2. Nf3 Nc6 (2... d6 3. d4) 3. Bb5 {西班牙開局} a6 *',
+      renderMode: 'code',
+      readingZh: '實戰走 2... Nc6；括號裡是另一種走法 2... d6 3. d4，讀完再回到實戰的第 3 回合。',
+      tokens: [
+        { part: '(2... d6 3. d4)', renderMode: 'code', role: '變化', meaning: '取代括號前面那一步' },
+        { part: '2...', renderMode: 'code', role: '黑方的第 2 步', meaning: '三個點表示省略了白方的棋步' },
+        { part: '{西班牙開局}', renderMode: 'code', role: '註解', meaning: '大括號裡是文字說明' },
+        { part: '*', renderMode: 'code', role: '結果', meaning: '未完成或未知' },
+      ],
+      tip: '變化是從括號前那一步「之前」的局面開始。括號裡還可以再放括號，代表變化中的變化。',
+    },
   ],
   codeExercises: [
     {

@@ -276,6 +276,22 @@ export const content: LineContent = {
       ],
       tip: '同一句裡的 ⠉ 出現兩次，一次是 3，一次是 c，差別只在前面有沒有 ⠼。空格會結束數字模式。',
     },
+    {
+      id: 'braille-pattern-letter-sign',
+      lineId: 'braille',
+      level: 'L3',
+      category: '點字進階',
+      title: '數字後面接字母：要加字母號',
+      expr: '⠼⠁⠰⠃　⠼⠁⠃',
+      renderMode: 'code',
+      readingZh: '前面是「1b」，後面是「12」；只差一個 ⠰。',
+      tokens: [
+        { part: '⠼⠁', renderMode: 'code', role: '數字 1', meaning: '數字號之後，⠁ 讀成 1' },
+        { part: '⠰', renderMode: 'code', role: '字母號', meaning: '結束數字模式，後面讀成字母' },
+        { part: '⠃', renderMode: 'code', role: '字母 b', meaning: '沒有前面的 ⠰ 就會讀成 2' },
+      ],
+      tip: '只有 a 到 j 會和數字混淆，因為數字借用了這十個字母的點位；k 以後的字母不會被誤讀。',
+    },
   ],
   codeExercises: [
     {

@@ -642,6 +642,22 @@ export const content: LineContent = {
       ],
       tip: '豎線兩邊不能互換：P(+ | D) 是 99%，P(D | +) 只有 17%。疾病越罕見，差距越大。',
     },
+    {
+      id: 'prob-stat-pattern-clt',
+      lineId: 'prob-stat',
+      level: 'L3',
+      category: '機率與統計',
+      title: '中央極限定理',
+      expr: '\\dfrac{\\bar{X}_n - \\mu}{\\sigma / \\sqrt{n}} \\;\\xrightarrow{\\;d\\;}\\; \\mathcal{N}(0, 1)',
+      renderMode: 'katex',
+      readingZh: '樣本平均標準化之後，樣本越多，分佈越接近標準常態。',
+      tokens: [
+        { part: '\\bar{X}_n - \\mu', renderMode: 'katex', role: '誤差', meaning: '樣本平均和母體平均的差' },
+        { part: '\\sigma / \\sqrt{n}', renderMode: 'katex', role: '標準誤', meaning: '樣本平均的分散程度' },
+        { part: '\\xrightarrow{\\;d\\;}', renderMode: 'katex', role: '依分佈收斂', meaning: '是分佈的形狀接近，不是每次的數值接近' },
+      ],
+      tip: '原本的資料不必是常態，只要各次獨立、分佈相同，而且變異數有限。信賴區間用 1.96 就是靠這個定理。',
+    },
   ],
   formulaExercises: [
     {

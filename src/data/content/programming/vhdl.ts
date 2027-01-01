@@ -269,6 +269,31 @@ export const content: LineContent = {
         { symbol: 'for (genvar …)', targetId: 'verilog-generate', diff: 'Verilog 的對應寫法；兩者的標籤都會成為階層名稱。' },
       ],
     },
+    {
+      id: 'vhdl-testbench',
+      lineId: 'vhdl',
+      symbol: 'after / wait for / assert',
+      renderMode: 'code',
+      nameZh: '測試平台與時間',
+      nameEn: 'Testbench Timing',
+      spokenZh: '過一段時間後改變；等待；檢查並回報',
+      spokenEn: 'after / wait for / assert',
+      level: 'L3',
+      category: 'VHDL 硬體賦值與結構',
+      summary: '模擬時用來產生訊號、等待時間與檢查結果，不能合成成電路。',
+      explanation:
+        'clk <= not clk after 5 ns; 每 5 ns 翻轉一次，兩次翻轉才是一個週期。assert 條件 report 訊息 severity error; 在條件不成立時才回報。測試平台的 entity 沒有任何埠，最後寫一個單獨的 wait; 讓 process 停住，否則會從頭再跑一次。',
+      example: {
+        expr: 'clk <= not clk after 5 ns;\n\nprocess begin\n  a <= \'1\';\n  wait for 10 ns;\n  assert y = \'1\' report "y 應為 1" severity error;\n  wait;\nend process;',
+        renderMode: 'code',
+        readingZh: '產生時脈；把 a 設為 1，等 10 ns 後檢查 y 是否為 1，然後停住。',
+      },
+      confusables: [
+        { symbol: '#5', diff: 'Verilog 用 #5 延遲 5 個時間單位；VHDL 要寫出單位，例如 after 5 ns。' },
+        { symbol: 'rising_edge(clk)', targetId: 'vhdl-rising', diff: 'rising_edge(clk) 描述真正的暫存器，可以合成；wait for 10 ns 只能用在模擬。' },
+        { symbol: '<=', targetId: 'vhdl-sig-var', diff: '單純的 <= 在極短的延遲後生效；加上 after 5 ns 就在 5 ns 之後生效。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -428,6 +453,15 @@ export const content: LineContent = {
       answer: 'zero',
       wrong: ['and', 'or', '沒有輸出'],
       why: '前面都不符合時，由 others 接住。',
+    },
+    {
+      symbolId: 'vhdl-testbench',
+      kind: 'output',
+      code: "signal clk : std_logic := '0';\n...\nclk <= not clk after 5 ns;",
+      ask: 'clk 的週期是多久？',
+      answer: '10 ns',
+      wrong: ['5 ns', '20 ns', '2.5 ns'],
+      why: '每 5 ns 翻轉一次，由 0 變 1 再變回 0 要翻轉兩次，共 10 ns。',
     },
   ],
 };

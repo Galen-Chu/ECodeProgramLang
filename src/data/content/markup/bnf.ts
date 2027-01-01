@@ -278,6 +278,22 @@ export const content: LineContent = {
       ],
       tip: '越靠近最內層的運算，優先順序越高。1+2*3 會先把 2*3 收成一個 term，再和 1 相加。',
     },
+    {
+      id: 'bnf-pattern-dangling-else',
+      lineId: 'bnf',
+      level: 'L3',
+      category: 'BNF 巴科斯-諾爾範式',
+      title: 'else 到底屬於哪個 if',
+      expr: 'stmt ::= "if" expr "then" stmt [ "else" stmt ]\n       | other',
+      renderMode: 'code',
+      readingZh: 'if 敘述的 else 可以省略；巢狀時，同一段程式會有兩種解讀。',
+      tokens: [
+        { part: '"then" stmt', renderMode: 'code', role: '內層敘述', meaning: '這裡可以再放一個 if' },
+        { part: '[ "else" stmt ]', renderMode: 'code', role: '可省略的 else', meaning: '內層和外層都可以接收它' },
+        { part: '| other', renderMode: 'code', role: '其他敘述', meaning: '不是 if 的敘述' },
+      ],
+      tip: 'if a then if b then x else y 的 else 可以配 a 或 b，所以這個文法有歧義。多數語言規定配最近的 if；Go 與 Rust 強制寫大括號，直接避開問題。',
+    },
   ],
   codeExercises: [
     {

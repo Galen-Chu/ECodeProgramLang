@@ -344,6 +344,23 @@ export const content: LineContent = {
       ],
       tip: '媒體查詢不會增加權重。兩個 :root 權重相同，深色那組能蓋過去，是因為它寫在後面。',
     },
+    {
+      id: 'css-pattern-has-invalid',
+      lineId: 'css',
+      level: 'L3',
+      category: '現代 CSS 語法',
+      title: '輸入錯誤時，改變前面的標籤',
+      expr: 'label:has(+ input:invalid) {\n  color: red;\n}',
+      renderMode: 'code',
+      readingZh: 'label 後面緊接著的 input 內容不合格時，把這個 label 變成紅色。',
+      tokens: [
+        { part: 'label', renderMode: 'code', role: '真正上色的元素', meaning: '選到的是 label，不是 input' },
+        { part: ':has(…)', renderMode: 'code', role: '條件', meaning: '裡面的選擇器找得到東西才成立' },
+        { part: '+ input', renderMode: 'code', role: '緊接的兄弟', meaning: '從 label 出發，往後找下一個元素' },
+        { part: ':invalid', renderMode: 'code', role: '驗證狀態', meaning: '例如 required 卻沒有填' },
+      ],
+      tip: '以前 CSS 只能往後選，改變不了前面的元素；有了 :has() 就不必寫 JavaScript。',
+    },
   ],
   codeExercises: [
     {

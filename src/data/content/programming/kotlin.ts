@@ -274,6 +274,31 @@ export const content: LineContent = {
         { symbol: 'template (C++)', targetId: 'cpp-template', diff: 'C++ 樣板本來就會替每個型別產生程式碼，不需要這個關鍵字。' },
       ],
     },
+    {
+      id: 'kotlin-variance',
+      lineId: 'kotlin',
+      symbol: 'out T / in T',
+      renderMode: 'code',
+      nameZh: '泛型的協變與逆變',
+      nameEn: 'Variance',
+      spokenZh: '只產出 T；只接收 T',
+      spokenEn: 'out T / in T',
+      level: 'L3',
+      category: 'Kotlin 現代簡潔語法',
+      summary: 'out 表示只會產出 T，in 表示只會接收 T；這決定了子型別能不能代替父型別。',
+      explanation:
+        'List 宣告成 List<out E>，所以 List<String> 可以當成 List<Any> 使用。MutableList 可讀可寫，沒有標 out，就不能這樣代替，否則會把數字放進字串清單。Comparable<in T> 則相反：能比較 Any 的，就能比較 String。',
+      example: {
+        expr: 'interface Source<out T> { fun next(): T }\ninterface Sink<in T> { fun put(x: T) }',
+        renderMode: 'code',
+        readingZh: 'Source 只在回傳位置用 T；Sink 只在參數位置用 T。',
+      },
+      confusables: [
+        { symbol: '? extends T', targetId: 'java-csharp-wildcard', diff: 'Java 在使用的地方寫 ? extends T；Kotlin 的 out T 可以直接寫在宣告處，一次就好。' },
+        { symbol: 'x in xs', diff: 'x in xs 檢查是否包含；<in T> 寫在泛型參數裡，是逆變。' },
+        { symbol: 'reified', targetId: 'kotlin-reified', diff: 'reified 讓函式在執行時知道 T 是什麼型別；out 與 in 只影響編譯時的型別檢查。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -420,6 +445,15 @@ export const content: LineContent = {
       output: '2',
       wrong: ['out', 'in', 'vararg'],
       why: '執行時要知道 T 是什麼才能用 is 檢查，所以要加 reified。',
+    },
+    {
+      symbolId: 'kotlin-variance',
+      kind: 'blank',
+      code: 'interface Box<▢ T> { fun get(): T }\n\nclass Text(val s: String) : Box<String> {\n    override fun get() = s\n}\n\nfun main() {\n    val b: Box<Any> = Text("hi")\n    println(b.get())\n}',
+      answer: 'out',
+      output: 'hi',
+      wrong: ['in', 'reified', 'vararg'],
+      why: 'T 只出現在回傳位置，標成 out 後，Box<String> 才能當成 Box<Any>。',
     },
   ],
 };
