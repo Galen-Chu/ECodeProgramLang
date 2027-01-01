@@ -14,13 +14,12 @@ import { LINE_MAP, LINES } from './lines';
 import { BLANK } from '../types/learning';
 
 describe('程式實戰題', () => {
-  it('每題對應到程式語言路線的符號，且同一符號只出一題', () => {
+  it('程式語言路線的每個符號恰好一題', () => {
     const ids = CODE_EXERCISES.map((e) => e.symbolId);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) {
-      expect(SYMBOL_MAP[id], id).toBeDefined();
-      expect(LINE_MAP[SYMBOL_MAP[id]!.lineId].platformId, id).toBe('programming');
-    }
+    const expected = Object.values(SYMBOL_MAP)
+      .filter((s) => LINE_MAP[s!.lineId].platformId === 'programming')
+      .map((s) => s!.id);
+    expect([...ids].sort()).toEqual([...expected].sort());
   });
 
   it('四個選項互不相同；填空題恰有一個空格，並說明目標或填對後的輸出', () => {
@@ -31,7 +30,7 @@ describe('程式實戰題', () => {
     }
   });
 
-  it('每條程式語言路線至少兩題，兩種題型都有', () => {
+  it('每條程式語言路線兩種題型都有', () => {
     const lines = LINES.filter((l) => l.platformId === 'programming').map((l) => l.id);
     for (const id of lines) {
       const kinds = CODE_EXERCISES.filter((e) => SYMBOL_MAP[e.symbolId]?.lineId === id).map((e) => e.kind);
