@@ -115,7 +115,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'ruby': {
     L1: ["ruby-block","ruby-symbol","ruby-pred-bang","ruby-interp","ruby-ivar"],
     L2: ["ruby-spaceship","ruby-amp-proc","ruby-safe-nav","ruby-splat"],
-    L3: ["ruby-case-in","ruby-define-method"],
+    L3: ["ruby-case-in","ruby-define-method","ruby-prepend","ruby-refine"],
   },
   'java-csharp': {
     L1: ["java-csharp-annotation","java-csharp-var","java-csharp-lambda","java-csharp-foreach","java-csharp-null-ops"],
@@ -125,7 +125,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'kotlin': {
     L1: ["kotlin-elvis","kotlin-it-range","kotlin-val-var","kotlin-template"],
     L2: ["kotlin-bang-as","kotlin-scope-let","kotlin-member-ref","kotlin-destruct-when","kotlin-data-class","kotlin-extension"],
-    L3: ["kotlin-reified","kotlin-variance"],
+    L3: ["kotlin-reified","kotlin-variance","kotlin-delegate","kotlin-receiver"],
   },
   'dart': {
     L1: ["dart-cascade","dart-spread-null","dart-private-underscore","dart-null-assign","dart-interp","dart-optional"],
@@ -135,7 +135,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'swift': {
     L1: ["swift-optional","swift-range","swift-let-var","swift-interp","swift-if-let"],
     L2: ["swift-shorthand","swift-inout","swift-label","swift-enum"],
-    L3: ["swift-async","swift-some-any"],
+    L3: ["swift-async","swift-some-any","swift-weak","swift-wrapper"],
   },
   'lisp': {
     L1: ["lisp-sexpr","lisp-quote","lisp-define","lisp-let","lisp-cons","lisp-if"],
@@ -175,7 +175,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'php': {
     L1: ["php-dollar","php-dot-concat","php-obj-arrow","php-array-arrow","php-strict-eq"],
     L2: ["php-paamayim","php-null-spaceship","php-match","php-promotion"],
-    L3: ["php-reference","php-generator"],
+    L3: ["php-reference","php-generator","php-attribute","php-trait"],
   },
   'typescript': {
     L1: ["typescript-strict-eq","typescript-arrow","typescript-opt-chain","typescript-spread","typescript-template","typescript-destructure","typescript-optional"],
@@ -195,12 +195,12 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'sql': {
     L1: ["sql-neq","sql-like-wildcards","sql-star","sql-in-between","sql-null","sql-join"],
     L2: ["sql-concat","sql-cast","sql-group-by","sql-case","sql-placeholder","sql-cte","sql-union"],
-    L3: ["sql-json-arrow","sql-window"],
+    L3: ["sql-json-arrow","sql-window","sql-recursive","sql-upsert"],
   },
   'shell': {
     L1: ["shell-pipe","shell-redirect","shell-chain","shell-shebang","shell-quotes","shell-glob"],
     L2: ["shell-stderr-merge","shell-cmd-sub","shell-bg","shell-status","shell-args","shell-test","shell-param-default","shell-heredoc","shell-arith"],
-    L3: ["shell-process-sub","shell-trap"],
+    L3: ["shell-process-sub","shell-trap","shell-strict","shell-array"],
   },
   'apl': {
     L1: ["apl-iota","apl-rho","apl-reduce","apl-floor-ceil","apl-assign","apl-compress"],
@@ -225,7 +225,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'tex': {
     L1: ["tex-cmd-math","tex-sub-sup","tex-leftright","tex-spacing"],
     L2: ["tex-align-env","tex-mathfonts","tex-comment-pkg","tex-newcommand","tex-ref","tex-limits"],
-    L3: ["tex-atom-class","tex-expansion"],
+    L3: ["tex-atom-class","tex-expansion","tex-xparse","tex-group"],
   },
   'html-xml': {
     L1: ["html-xml-tags","html-xml-entity","html-xml-doctype","html-xml-attr","html-xml-id-class"],
