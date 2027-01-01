@@ -428,6 +428,22 @@ export const content: LineContent = {
       ],
       tip: '檢查兩件事：原子數相同，總電荷也相同（左右都是 +2）。這就是鋅銅電池的反應。',
     },
+    {
+      id: 'chemistry-pattern-aspirin',
+      lineId: 'chemistry',
+      level: 'L3',
+      category: '分子結構與核種',
+      title: '從 SMILES 讀出阿斯匹靈',
+      expr: 'CC(=O)Oc1ccccc1C(=O)O',
+      renderMode: 'code',
+      readingZh: '苯環上相鄰的兩個碳，一個接乙醯氧基，一個接羧基，就是乙醯柳酸（阿斯匹靈）。',
+      tokens: [
+        { part: 'CC(=O)O', renderMode: 'code', role: '乙醯氧基', meaning: '最後的 O 接到苯環，形成酯' },
+        { part: 'c1ccccc1', renderMode: 'code', role: '苯環', meaning: '小寫是芳香碳，兩個 1 相連成環' },
+        { part: 'C(=O)O', renderMode: 'code', role: '羧基', meaning: '讓分子帶有酸性' },
+      ],
+      tip: 'SMILES 不寫氫原子，要依鍵數補上；補完後分子式是 C₉H₈O₄。c1 和關環的 c1 本來就相鄰，所以兩個基團在鄰位。',
+    },
   ],
   codeExercises: [
     {

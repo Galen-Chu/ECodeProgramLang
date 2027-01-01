@@ -444,7 +444,7 @@ export const LINES: LineConfig[] = [
     progSystemId: 'systems',
     name: 'Rattle 形式驗證合約線',
     enName: 'Rattle & Verified Systems (2026)',
-    tagline: '前置合約 requires、後置合約 ensures、量化斷言 forall/exists 與編譯期數學證明',
+    tagline: '前置合約 requires、後置合約 ensures、「對所有」的規格與編譯期數學證明',
     badgeGlyph: '⊢{}',
     accent: 'indigo',
     mascot: {

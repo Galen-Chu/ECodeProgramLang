@@ -345,6 +345,23 @@ export const content: LineContent = {
       ],
       tip: '短音 1 單位、長音 3 單位，所以三行的總長分別是 5、7、11 個單位。',
     },
+    {
+      id: 'morse-pattern-timing',
+      lineId: 'morse',
+      level: 'L3',
+      category: '電碼結構',
+      title: '由每分鐘字數算出節奏',
+      expr: '20 WPM → 1 單位 = 1200 ÷ 20 = 60 ms\n·  60 ms　　—  180 ms\n字母間 180 ms　單字間 420 ms',
+      renderMode: 'code',
+      readingZh: '每分鐘 20 個標準字時，一個單位是 60 毫秒，其他長度都是它的倍數。',
+      tokens: [
+        { part: '1200 ÷ 20', renderMode: 'code', role: '換算公式', meaning: '標準字 PARIS 有 50 單位，60000 ÷ 50 = 1200' },
+        { part: '— 180 ms', renderMode: 'code', role: '長音', meaning: '3 單位' },
+        { part: '字母間 180 ms', renderMode: 'code', role: '字母的間隔', meaning: '和長音一樣長，但沒有聲音' },
+        { part: '單字間 420 ms', renderMode: 'code', role: '單字的間隔', meaning: '7 單位' },
+      ],
+      tip: '初學時常用 Farnsworth 方式：字母本身照正常速度發，只把字母與單字的間隔拉長，這樣一開始就能記住正確的節奏。',
+    },
   ],
   codeExercises: [
     {

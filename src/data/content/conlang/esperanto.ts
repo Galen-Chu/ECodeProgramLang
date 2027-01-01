@@ -333,6 +333,23 @@ export const content: LineContent = {
       ],
       tip: '換成 -iĝ 就不需要受詞：La ĝardeno beliĝas 是「花園變美了」。',
     },
+    {
+      id: 'esperanto-pattern-participle-clause',
+      lineId: 'esperanto',
+      level: 'L3',
+      category: '分詞與進階語法',
+      title: '用一個分詞代替「看到之後」',
+      expr: 'Vidinte la birdon, la kato saltis sur la tablon.',
+      renderMode: 'code',
+      readingZh: '看到那隻鳥之後，貓跳上了桌子。',
+      tokens: [
+        { part: 'Vidinte', renderMode: 'code', role: '副詞分詞', meaning: 'vid-int-e：已經看到之後' },
+        { part: 'la birdon', renderMode: 'code', role: '看的對象', meaning: '-n 表示被看到的是鳥' },
+        { part: 'saltis', renderMode: 'code', role: '過去式動詞', meaning: '-is 表示已經發生' },
+        { part: 'sur la tablon', renderMode: 'code', role: '移動的目的地', meaning: '介詞後面加 -n，是跳上去' },
+      ],
+      tip: '分詞的主詞必須和主句相同，所以是貓看到鳥。換成 vidante 就是「一邊看著」，兩件事同時發生。',
+    },
   ],
   codeExercises: [
     {

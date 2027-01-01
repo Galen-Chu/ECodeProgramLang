@@ -340,6 +340,22 @@ export const content: LineContent = {
       ],
       tip: '編譯器不會分析 when 的條件，所以一定要留一個沒有 when 的 Some，否則會警告沒有涵蓋所有情況。',
     },
+    {
+      id: 'ocaml-fsharp-pattern-functor',
+      lineId: 'ocaml-fsharp',
+      level: 'L3',
+      category: '模組與函子',
+      title: '用函子做出整數集合（OCaml）',
+      expr: 'module IntSet = Set.Make(Int)\n\nlet uniq xs =\n  IntSet.elements (IntSet.of_list xs)',
+      renderMode: 'code',
+      readingZh: '由 Int 模組產生整數集合的模組；把串列放進集合再取出，就會去掉重複並排好順序。',
+      tokens: [
+        { part: 'Set.Make(Int)', renderMode: 'code', role: '函子套用', meaning: '傳入一個模組，得到另一個模組' },
+        { part: 'IntSet.of_list xs', renderMode: 'code', role: '串列變集合', meaning: '重複的元素只留一個' },
+        { part: 'IntSet.elements', renderMode: 'code', role: '集合變串列', meaning: '由小到大排列' },
+      ],
+      tip: '傳入的模組必須提供型別 t 和 compare 函式。自己的型別只要寫好這兩項，就能得到完整的集合功能。',
+    },
   ],
   codeExercises: [
     {
