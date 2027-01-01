@@ -84,18 +84,18 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   },
   'cpp': {
     L1: ["cpp-deref","cpp-addr","cpp-member-arrow","cpp-include","cpp-printf","cpp-range-for"],
-    L2: ["cpp-scope","cpp-stream","cpp-define","cpp-lambda","cpp-template","cpp-destructor"],
-    L3: ["cpp-rvalue","cpp-unique-ptr","cpp-spaceship"],
+    L2: ["cpp-scope","cpp-stream","cpp-define","cpp-lambda","cpp-template","cpp-destructor","cpp-structured-binding"],
+    L3: ["cpp-rvalue","cpp-unique-ptr","cpp-spaceship","cpp-coroutine"],
   },
   'go': {
-    L1: ["go-short-decl","go-blank","go-receiver","go-slice","go-map","go-defer"],
-    L2: ["go-chan-arrow","go-variadic","go-fmt-verbs","go-interface","go-type-assert"],
+    L1: ["go-short-decl","go-blank","go-receiver","go-slice","go-map","go-defer","go-goroutine"],
+    L2: ["go-chan-arrow","go-variadic","go-fmt-verbs","go-interface","go-type-assert","go-iota"],
     L3: ["go-struct-tag","go-generics","go-select"],
   },
   'rust': {
     L1: ["rust-borrow","rust-range","rust-macro","rust-let-mut","rust-option","rust-match"],
-    L2: ["rust-try","rust-closure","rust-derive","rust-if-let","rust-trait-bound"],
-    L3: ["rust-lifetime","rust-turbofish","rust-box-dyn"],
+    L2: ["rust-try","rust-closure","rust-derive","rust-if-let","rust-trait-bound","rust-module"],
+    L3: ["rust-lifetime","rust-turbofish","rust-box-dyn","rust-async","rust-unsafe"],
   },
   'lean': {
     L1: ["lean-inductive","lean-eval-check","lean-fun"],
@@ -119,8 +119,8 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   },
   'java-csharp': {
     L1: ["java-csharp-annotation","java-csharp-var","java-csharp-lambda","java-csharp-foreach","java-csharp-null-ops"],
-    L2: ["java-csharp-method-ref","java-csharp-csharp-expr","java-csharp-record","java-csharp-text-block","java-csharp-type-pattern","java-csharp-switch-expr","java-csharp-using"],
-    L3: ["java-csharp-wildcard","java-csharp-range"],
+    L2: ["java-csharp-method-ref","java-csharp-csharp-expr","java-csharp-record","java-csharp-text-block","java-csharp-type-pattern","java-csharp-switch-expr","java-csharp-using","java-csharp-async"],
+    L3: ["java-csharp-wildcard","java-csharp-range","java-csharp-yield","java-csharp-constraint"],
   },
   'kotlin': {
     L1: ["kotlin-elvis","kotlin-it-range","kotlin-val-var","kotlin-template"],
@@ -159,8 +159,8 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   },
   'python': {
     L1: ["python-floor-div","python-pow","python-slice","python-fstring","python-is","python-in"],
-    L2: ["python-unpack","python-decorator","python-comprehension","python-type-hint","python-with","python-lambda"],
-    L3: ["python-walrus","python-match","python-yield"],
+    L2: ["python-unpack","python-decorator","python-comprehension","python-type-hint","python-with","python-lambda","python-except","python-dict-comp","python-dataclass"],
+    L3: ["python-walrus","python-match","python-yield","python-async","python-scope"],
   },
   'lua': {
     L1: ["lua-neq","lua-concat","lua-len","lua-comment-vararg","lua-local","lua-ipairs"],
@@ -168,8 +168,8 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["lua-coroutine"],
   },
   'r-lang': {
-    L1: ["r-lang-left-assign","r-lang-formula","r-lang-c","r-lang-na"],
-    L2: ["r-lang-pipe-dollar","r-lang-matmul-in","r-lang-index","r-lang-lambda","r-lang-vector-logic"],
+    L1: ["r-lang-left-assign","r-lang-formula","r-lang-c","r-lang-na","r-lang-library","r-lang-for"],
+    L2: ["r-lang-pipe-dollar","r-lang-matmul-in","r-lang-index","r-lang-lambda","r-lang-vector-logic","r-lang-ggplot"],
     L3: ["r-lang-s3"],
   },
   'php': {
@@ -180,7 +180,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'typescript': {
     L1: ["typescript-strict-eq","typescript-arrow","typescript-opt-chain","typescript-spread","typescript-template","typescript-destructure","typescript-optional"],
     L2: ["typescript-nullish","typescript-union-inter","typescript-async","typescript-as-const"],
-    L3: ["typescript-non-null","typescript-type-guard","typescript-keyof","typescript-conditional"],
+    L3: ["typescript-non-null","typescript-type-guard","typescript-keyof","typescript-conditional","typescript-satisfies"],
   },
   'julia': {
     L1: ["julia-broadcast","julia-math-unicode","julia-pipe-comp","julia-range-comp","julia-index","julia-bang"],
@@ -194,13 +194,13 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   },
   'sql': {
     L1: ["sql-neq","sql-like-wildcards","sql-star","sql-in-between","sql-null","sql-join"],
-    L2: ["sql-concat","sql-cast","sql-group-by","sql-case","sql-placeholder","sql-cte"],
+    L2: ["sql-concat","sql-cast","sql-group-by","sql-case","sql-placeholder","sql-cte","sql-union"],
     L3: ["sql-json-arrow","sql-window"],
   },
   'shell': {
     L1: ["shell-pipe","shell-redirect","shell-chain","shell-shebang","shell-quotes","shell-glob"],
-    L2: ["shell-stderr-merge","shell-cmd-sub","shell-bg","shell-status","shell-args","shell-test","shell-param-default","shell-heredoc"],
-    L3: ["shell-process-sub"],
+    L2: ["shell-stderr-merge","shell-cmd-sub","shell-bg","shell-status","shell-args","shell-test","shell-param-default","shell-heredoc","shell-arith"],
+    L3: ["shell-process-sub","shell-trap"],
   },
   'apl': {
     L1: ["apl-iota","apl-rho","apl-reduce","apl-floor-ceil","apl-assign","apl-compress"],

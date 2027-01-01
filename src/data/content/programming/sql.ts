@@ -293,6 +293,31 @@ export const content: LineContent = {
       ],
     },
     {
+      id: 'sql-union',
+      lineId: 'sql',
+      symbol: 'UNION / UNION ALL',
+      renderMode: 'code',
+      nameZh: '合併查詢結果',
+      nameEn: 'Union',
+      spokenZh: '合併並去除重複；全部保留',
+      spokenEn: 'union / union all',
+      level: 'L2',
+      category: 'SQL 查詢結構',
+      summary: '把兩個查詢的結果上下接在一起；UNION 去除重複，UNION ALL 全部保留。',
+      explanation:
+        '兩邊的欄位數必須相同，型別也要相容，欄位名稱以第一個查詢為準。UNION 要比對重複，資料多時比較慢；確定不會重複，或需要保留重複時，用 UNION ALL。ORDER BY 寫在最後，對合併後的結果排序。',
+      example: {
+        expr: 'SELECT city FROM customers\nUNION\nSELECT city FROM suppliers\nORDER BY city;',
+        renderMode: 'code',
+        readingZh: '列出客戶與供應商所在的城市，每個城市只出現一次。',
+      },
+      confusables: [
+        { symbol: 'JOIN', targetId: 'sql-join', diff: 'JOIN 把欄位左右接在一起；UNION 把資料列上下接在一起。' },
+        { symbol: '∪', targetId: 'set-theory-cup', diff: '集合的 ∪ 和 UNION 一樣不留重複；UNION ALL 則會保留。' },
+        { symbol: 'UNION 與 UNION ALL', diff: 'UNION 會去除重複，UNION ALL 直接接上，速度也比較快。' },
+      ],
+    },
+    {
       id: 'sql-json-arrow',
       lineId: 'sql',
       symbol: '-> / ->>',
@@ -551,6 +576,14 @@ export const content: LineContent = {
       answer: '1、3、6',
       wrong: ['6、6、6', '1、2、3', '只有一列 6'],
       why: '每一列都保留；有 ORDER BY 時，預設從第一列累加到目前這一列。',
+    },
+    {
+      symbolId: 'sql-union',
+      kind: 'output',
+      code: 'SELECT COUNT(*) FROM (\n  SELECT 1 AS n\n  UNION\n  SELECT 1\n  UNION\n  SELECT 2\n) AS t;',
+      answer: '2',
+      wrong: ['3', '1', '4'],
+      why: 'UNION 去除重複，只留下 1 和 2；改用 UNION ALL 才會是 3。',
     },
   ],
 };
