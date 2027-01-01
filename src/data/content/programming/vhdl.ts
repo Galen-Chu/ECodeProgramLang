@@ -345,6 +345,22 @@ export const content: LineContent = {
       ],
       tip: '如果把 rst 的判斷移到 rising_edge 外面，並加進敏感列表，就是非同步重置。',
     },
+    {
+      id: 'vhdl-pattern-with-select',
+      lineId: 'vhdl',
+      level: 'L2',
+      category: '組合邏輯',
+      title: '用 with … select 寫多工器',
+      expr: 'with sel select\n  y <= a when "00",\n       b when "01",\n       c when others;',
+      renderMode: 'code',
+      readingZh: 'sel 是 00 時輸出 a，01 時輸出 b，其他情況輸出 c。',
+      tokens: [
+        { part: 'with sel select', renderMode: 'code', role: '選擇的依據', meaning: '只看一個訊號' },
+        { part: 'a when "00"', renderMode: 'code', role: '值在前、條件在後', meaning: '用逗號分隔每一種情況' },
+        { part: 'when others', renderMode: 'code', role: '其他情況', meaning: '最後一項，用分號結束' },
+      ],
+      tip: 'std_logic 除了 0 和 1 還有 X、Z 等值，所以就算四種組合都寫了，仍然需要 others。when … else 則是依序判斷，有先後之分。',
+    },
   ],
   codeExercises: [
     {

@@ -174,6 +174,23 @@ export const content: LineContent = {
       ],
       tip: '責任分得很清楚：requires 由呼叫的人證明，ensures 由函式本身證明。此處為簡化的示意語法。',
     },
+    {
+      id: 'rattle-pattern-loop-sum',
+      lineId: 'rattle',
+      level: 'L2',
+      category: '迴圈驗證',
+      title: '用不變量證明迴圈算對了',
+      expr: 'fn sum_to(n: u64) -> u64\n  requires n <= 1000\n  ensures |r| r == n * (n + 1) / 2\n{\n  let mut i = 0; let mut s = 0;\n  while i < n\n    invariant i <= n && s == i * (i + 1) / 2\n  { i += 1; s += i; }\n  s\n}',
+      renderMode: 'code',
+      readingZh: '把 1 加到 n，並證明結果一定等於 n(n+1)/2。',
+      tokens: [
+        { part: 'requires n <= 1000', renderMode: 'code', role: '前置條件', meaning: '範圍有限，不會溢位' },
+        { part: 'ensures |r| …', renderMode: 'code', role: '後置條件', meaning: '要證明的公式' },
+        { part: 'invariant …', renderMode: 'code', role: '不變量', meaning: '每一圈前後都成立：s 是 1 加到 i 的和' },
+        { part: '{ i += 1; s += i; }', renderMode: 'code', role: '迴圈內容', meaning: '先加 i 再加進 s，不變量仍然成立' },
+      ],
+      tip: '迴圈結束時 i < n 不成立，又知道 i <= n，所以 i 等於 n；代入不變量，正好就是後置條件。',
+    },
   ],
   codeExercises: [
     {

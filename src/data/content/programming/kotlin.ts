@@ -350,6 +350,22 @@ export const content: LineContent = {
       ],
       tip: '刻意不寫 else：之後新增第三種結果時，編譯器會指出所有要修改的地方。',
     },
+    {
+      id: 'kotlin-pattern-apply-also',
+      lineId: 'kotlin',
+      level: 'L2',
+      category: '作用域函式',
+      title: '建立物件時一併設定',
+      expr: 'val cfg = Config()\n    .apply { port = 8080 }\n    .also { println(it.port) }',
+      renderMode: 'code',
+      readingZh: '建立設定物件，把埠號設成 8080，印出來確認，最後存進 cfg。',
+      tokens: [
+        { part: 'Config()', renderMode: 'code', role: '建立物件', meaning: '先用預設值' },
+        { part: '.apply { port = 8080 }', renderMode: 'code', role: '設定屬性', meaning: '區塊裡的 this 就是這個物件' },
+        { part: '.also { println(it.port) }', renderMode: 'code', role: '順便做一件事', meaning: '區塊裡用 it 稱呼物件' },
+      ],
+      tip: 'apply 和 also 都回傳原本的物件，所以可以一直接下去；let 和 run 回傳的是區塊的結果。',
+    },
   ],
   codeExercises: [
     {

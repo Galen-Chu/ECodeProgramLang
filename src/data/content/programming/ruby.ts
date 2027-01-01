@@ -322,6 +322,23 @@ export const content: LineContent = {
       ],
       tip: 'Rails 路由、RSpec 測試、Rakefile 都是這種寫法：補上括號就看得懂了。',
     },
+    {
+      id: 'ruby-pattern-data-define',
+      lineId: 'ruby',
+      level: 'L2',
+      category: '值物件',
+      title: '不可變的資料類別：Data.define',
+      expr: 'Money = Data.define(:amount, :currency) do\n  def +(other) = with(amount: amount + other.amount)\nend',
+      renderMode: 'code',
+      readingZh: '定義有金額和幣別的資料，並規定相加時產生一份新的資料。',
+      tokens: [
+        { part: 'Data.define(:amount, :currency)', renderMode: 'code', role: '定義欄位', meaning: '建立後不能修改' },
+        { part: 'do … end', renderMode: 'code', role: '額外的方法', meaning: '寫在區塊裡' },
+        { part: 'def +(other) = …', renderMode: 'code', role: '定義 +', meaning: '一行方法用等號' },
+        { part: 'with(amount: …)', renderMode: 'code', role: '複製並改一個欄位', meaning: '幣別維持不變' },
+      ],
+      tip: 'Struct 的欄位可以修改，Data 不行（Ruby 3.2 起）。這裡沒有檢查幣別，實際使用時應該先確認相同。',
+    },
   ],
   codeExercises: [
     {

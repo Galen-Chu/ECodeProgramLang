@@ -322,6 +322,23 @@ export const content: LineContent = {
       ],
       tip: '先找往回跳的指令，就能找到迴圈；再看迴圈裡的 cmp，就知道什麼時候結束。',
     },
+    {
+      id: 'assembly-pattern-cmov',
+      lineId: 'assembly',
+      level: 'L2',
+      category: '無分支寫法',
+      title: '不用跳躍就選出較大值',
+      expr: 'max:\n    mov eax, edi\n    cmp edi, esi\n    cmovl eax, esi\n    ret',
+      renderMode: 'code',
+      readingZh: '先假設第一個數較大；比較之後，如果它小於第二個數，就改放第二個數。',
+      tokens: [
+        { part: 'mov eax, edi', renderMode: 'code', role: '先放第一個參數', meaning: '回傳值放在 eax' },
+        { part: 'cmp edi, esi', renderMode: 'code', role: '比較', meaning: '只設定旗標，不改變兩個數' },
+        { part: 'cmovl eax, esi', renderMode: 'code', role: '條件搬移', meaning: 'l 是 less：小於時才搬' },
+        { part: 'ret', renderMode: 'code', role: '返回', meaning: '帶著 eax 回到呼叫端' },
+      ],
+      tip: '跳躍猜錯時 CPU 要重來，cmov 沒有這個問題，所以結果難以預測時常用它。cmovl 用於有號數，無號數要用 cmovb。',
+    },
   ],
   codeExercises: [
     {

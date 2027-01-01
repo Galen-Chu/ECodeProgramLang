@@ -295,6 +295,23 @@ export const content: LineContent = {
       ],
       tip: '看到連續兩個左括號，就表示第一項本身要先計算，結果是一個函式。',
     },
+    {
+      id: 'lisp-pattern-swap-macro',
+      lineId: 'lisp',
+      level: 'L3',
+      category: '巨集',
+      title: '用巨集交換兩個變數',
+      expr: '(define-syntax swap!\n  (syntax-rules ()\n    ((_ a b)\n     (let ((t a)) (set! a b) (set! b t)))))',
+      renderMode: 'code',
+      readingZh: '寫 (swap! x y) 時，展開成先暫存 x、再互相設定的程式碼。',
+      tokens: [
+        { part: 'define-syntax swap!', renderMode: 'code', role: '定義新語法', meaning: '不是函式，在執行之前展開' },
+        { part: '(_ a b)', renderMode: 'code', role: '使用時的樣子', meaning: 'a、b 代表寫進來的程式碼' },
+        { part: '(let ((t a)) …)', renderMode: 'code', role: '展開結果', meaning: 't 只在裡面有效' },
+        { part: 'set!', renderMode: 'code', role: '改變變數', meaning: '改到的是呼叫端的變數' },
+      ],
+      tip: '函式做不到這件事，因為函式只收到值。就算呼叫端剛好也有變數叫 t，Scheme 也會自動區分，不會混在一起。',
+    },
   ],
   codeExercises: [
     {

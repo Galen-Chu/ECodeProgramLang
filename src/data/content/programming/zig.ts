@@ -346,6 +346,22 @@ export const content: LineContent = {
       ],
       tip: '沒有寫 else：之後加入新的形狀時，編譯器會要求你補上。',
     },
+    {
+      id: 'zig-pattern-alloc-defer',
+      lineId: 'zig',
+      level: 'L2',
+      category: '記憶體管理',
+      title: '借記憶體，馬上登記歸還',
+      expr: 'const buf = try allocator.alloc(u8, 16);\ndefer allocator.free(buf);',
+      renderMode: 'code',
+      readingZh: '要一塊 16 位元組的記憶體，失敗就把錯誤往上傳；離開這個區塊時自動釋放。',
+      tokens: [
+        { part: 'allocator.alloc(u8, 16)', renderMode: 'code', role: '配置記憶體', meaning: '配置器由外面傳入，看得出誰會用記憶體' },
+        { part: 'try', renderMode: 'code', role: '失敗就返回', meaning: '記憶體不足也是一種錯誤' },
+        { part: 'defer …', renderMode: 'code', role: '離開時執行', meaning: '不論從哪裡離開都會做' },
+      ],
+      tip: '兩行要緊接著寫，中間沒有機會漏掉。如果要把 buf 回傳出去，就改用 errdefer，只在出錯時才釋放。',
+    },
   ],
   codeExercises: [
     {

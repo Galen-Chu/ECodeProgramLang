@@ -321,6 +321,22 @@ export const content: LineContent = {
       ],
       tip: '之後用 function Hero:heal(n) 定義的方法，所有物件都能使用。',
     },
+    {
+      id: 'lua-pattern-vararg-sum',
+      lineId: 'lua',
+      level: 'L2',
+      category: '可變參數',
+      title: '接收任意多個參數',
+      expr: 'local function sum(...)\n  local s = 0\n  for _, v in ipairs({...}) do s = s + v end\n  return s\nend',
+      renderMode: 'code',
+      readingZh: '把收到的所有參數放進一個 table，逐一加總。',
+      tokens: [
+        { part: 'sum(...)', renderMode: 'code', role: '任意多個參數', meaning: '三個點代表全部' },
+        { part: '{...}', renderMode: 'code', role: '收集成 table', meaning: '第一個參數在索引 1' },
+        { part: 'for _, v in ipairs(…)', renderMode: 'code', role: '依序走訪', meaning: '_ 表示用不到索引' },
+      ],
+      tip: 'ipairs 遇到 nil 就停，所以 sum(1, nil, 3) 只會得到 1。參數可能有 nil 時，用 select("#", ...) 取得個數。',
+    },
   ],
   codeExercises: [
     {

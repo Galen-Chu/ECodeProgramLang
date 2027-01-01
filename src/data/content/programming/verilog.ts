@@ -323,6 +323,23 @@ export const content: LineContent = {
       ],
       tip: '另一段寫 always_ff @(posedge clk) state <= next;，把記憶與判斷分開。',
     },
+    {
+      id: 'verilog-pattern-shift-register',
+      lineId: 'verilog',
+      level: 'L2',
+      category: '時序硬體電路',
+      title: '移位暫存器：用大括號接起來',
+      expr: 'always_ff @(posedge clk) q <= {q[2:0], d};',
+      renderMode: 'code',
+      readingZh: '每個時脈，四個位元往左移一格，新的 d 從最右邊進來。',
+      tokens: [
+        { part: '@(posedge clk)', renderMode: 'code', role: '時脈上升時', meaning: '其他時間維持不變' },
+        { part: '{ …, … }', renderMode: 'code', role: '串接', meaning: '左邊是高位元' },
+        { part: 'q[2:0]', renderMode: 'code', role: '保留低三位', meaning: '原本的 q[3] 被丟掉' },
+        { part: 'd', renderMode: 'code', role: '新的位元', meaning: '放在最低位' },
+      ],
+      tip: "q 是 4'b0000 時，依序送入 1、0、1、1，四個時脈後就是 4'b1011。反過來寫成 {d, q[3:1]}，就是往右移。",
+    },
   ],
   codeExercises: [
     {

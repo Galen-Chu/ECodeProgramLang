@@ -324,6 +324,22 @@ export const content: LineContent = {
       ],
       tip: 'Curry–Howard 的活體展示：命題是型別、證明是程式。rfl 是最便宜的證明（機器直接展開比對）；撐不住時才升級到 induction、rw 等重武器。',
     },
+    {
+      id: 'lean-pattern-exists',
+      lineId: 'lean',
+      level: 'L2',
+      category: 'Lean 4 互動定理證明',
+      title: '證明「存在」：把例子交出來',
+      expr: 'example : ∃ n : Nat, n * n = 16 := ⟨4, rfl⟩',
+      renderMode: 'code',
+      readingZh: '存在一個自然數，平方等於 16：就是 4，算一下就成立。',
+      tokens: [
+        { part: '∃ n : Nat, …', renderMode: 'code', role: '要證明的命題', meaning: '至少有一個 n 符合' },
+        { part: '⟨4, …⟩', renderMode: 'code', role: '證據', meaning: '角括號裡先放找到的數' },
+        { part: 'rfl', renderMode: 'code', role: '成立的理由', meaning: '4 * 4 算出來就是 16' },
+      ],
+      tip: '角括號是把「值」和「它符合條件的證明」包成一組。把 4 改成 5，rfl 就通不過。',
+    },
   ],
   codeExercises: [
     {

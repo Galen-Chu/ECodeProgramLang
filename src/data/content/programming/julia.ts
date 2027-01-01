@@ -346,6 +346,23 @@ export const content: LineContent = {
       ],
       tip: '不要寫 inv(A) * b：比較慢，誤差也比較大。',
     },
+    {
+      id: 'julia-pattern-open-do',
+      lineId: 'julia',
+      level: 'L2',
+      category: '檔案處理',
+      title: '逐行讀檔並計數',
+      expr: 'open("log.txt") do io\n    count(line -> occursin("ERROR", line), eachline(io))\nend',
+      renderMode: 'code',
+      readingZh: '打開記錄檔，計算有幾行包含 ERROR，結束時自動關閉檔案。',
+      tokens: [
+        { part: 'open(…) do io', renderMode: 'code', role: '開檔並交給區塊', meaning: 'io 是打開的檔案' },
+        { part: 'eachline(io)', renderMode: 'code', role: '逐行讀取', meaning: '不會一次載入整個檔案' },
+        { part: 'line -> occursin(…)', renderMode: 'code', role: '判斷條件', meaning: '這一行有沒有 ERROR' },
+        { part: 'count(…)', renderMode: 'code', role: '計算個數', meaning: '條件為真的有幾個' },
+      ],
+      tip: 'do 區塊就算中途出錯也會關檔。occursin 先寫要找的文字，再寫被搜尋的文字。',
+    },
   ],
   codeExercises: [
     {
