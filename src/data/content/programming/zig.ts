@@ -294,6 +294,54 @@ export const content: LineContent = {
         { symbol: 'unique_ptr (C++)', targetId: 'cpp-unique-ptr', diff: 'C++ 會自動釋放；Zig 要自己寫 defer gpa.free(out)。' },
       ],
     },
+    {
+      id: 'zig-anytype',
+      lineId: 'zig',
+      symbol: 'anytype',
+      renderMode: 'code',
+      nameZh: '由呼叫決定的型別',
+      nameEn: 'Inferred Parameter Type',
+      spokenZh: '任意型別',
+      spokenEn: 'any type',
+      level: 'L3',
+      category: 'Zig 編譯期與記憶體控制',
+      summary: '參數接受任何型別，編譯器依每次呼叫的實際型別各產生一份函式。',
+      explanation:
+        '回傳型別可以用 @TypeOf(x) 跟著參數變。檢查發生在編譯時：函式裡用了 x.len，傳進來的型別沒有 len 就編譯失敗，錯誤會指向函式內部那一行。看函式開頭不知道它需要什麼，所以能寫明型別時，用 comptime T: type 比較清楚。std.debug.print 的第二個參數就是 anytype。',
+      example: {
+        expr: 'fn max(a: anytype, b: @TypeOf(a)) @TypeOf(a) {\n    return if (a > b) a else b;\n}\n\nconst n = max(@as(u8, 3), 7);      // u8\nconst x = max(@as(f32, 1.5), 0.5); // f32',
+        renderMode: 'code',
+        readingZh: '同一個 max 可以用在 u8，也可以用在 f32。',
+      },
+      confusables: [
+        { symbol: 'comptime / @import', targetId: 'zig-comptime', diff: 'comptime / @import 一類的寫法要明確傳入型別，例如 comptime T: type；anytype 從傳入的值推得型別。' },
+        { symbol: 'anyopaque', diff: 'anyopaque 是執行時不知道型別的指標目標，類似 C 的 void；anytype 在編譯時就完全確定。' },
+      ],
+    },
+    {
+      id: 'zig-packed',
+      lineId: 'zig',
+      symbol: 'packed struct(u8)',
+      renderMode: 'code',
+      nameZh: '逐位元排列的結構',
+      nameEn: 'Packed Structs',
+      spokenZh: '緊密排列的結構',
+      spokenEn: 'packed struct',
+      level: 'L3',
+      category: 'Zig 編譯期與記憶體控制',
+      summary: '欄位依位元緊密排列，整個結構就是一個整數，適合硬體暫存器與旗標。',
+      explanation:
+        '第一個欄位放在最低位元，bool 只占 1 個位元。括號裡寫明底層的整數型別，欄位加起來的位元數不符合就編譯失敗，所以常補上沒有用到的欄位。用 @bitCast 可以在結構與整數之間直接轉換，不必手寫位移與遮罩。普通的 struct 不保證欄位順序，要配合 C 的排列時用 extern struct。',
+      example: {
+        expr: 'const Flags = packed struct(u8) {\n    read: bool,\n    write: bool,\n    unused: u6 = 0,\n};\n\nconst f: Flags = @bitCast(@as(u8, 3)); // read 與 write 都是 true',
+        renderMode: 'code',
+        readingZh: '3 的二進位是 11，最低的兩個位元都是 1，所以兩個旗標都打開。',
+      },
+      confusables: [
+        { symbol: '.{ ... } / .tag', targetId: 'zig-dot-lit', diff: '.{ ... } / .tag 是建立值的寫法；packed struct 是宣告資料在記憶體裡怎麼排。' },
+        { symbol: 'extern struct', diff: 'extern struct 照 C 的規則排列，欄位之間可能留空位；packed struct 一個位元都不浪費。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -466,6 +514,23 @@ export const content: LineContent = {
       output: '3',
       wrong: ['free()', 'free(u8, 3)', 'destroy(buf)'],
       why: 'alloc 配對 free，並傳入要釋放的切片；destroy 配對的是只建立一個物件的 create。',
+    },
+    {
+      symbolId: 'zig-anytype',
+      kind: 'blank',
+      code: 'const std = @import("std");\n\nfn twice(x: ▢) @TypeOf(x) {\n    return x + x;\n}\n\npub fn main() void {\n    std.debug.print("{d} {d}", .{ twice(@as(u8, 4)), twice(@as(f32, 1.5)) });\n}',
+      answer: 'anytype',
+      output: '8 3',
+      wrong: ['type', 'any', 'comptime'],
+      why: 'anytype 讓整數與浮點數都能傳入。type 表示參數本身是一個型別；另外兩個不能這樣寫，都會編譯失敗。',
+    },
+    {
+      symbolId: 'zig-packed',
+      kind: 'output',
+      code: 'const std = @import("std");\n\nconst Flags = packed struct(u8) {\n    read: bool,\n    write: bool,\n    unused: u6 = 0,\n};\n\npub fn main() void {\n    const f = Flags{ .read = false, .write = true };\n    std.debug.print("{d}", .{@as(u8, @bitCast(f))});\n}',
+      answer: '2',
+      wrong: ['1', '64', '128'],
+      why: '第一個欄位 read 是最低位元，代表 1；write 是下一個位元，代表 2。',
     },
   ],
 };

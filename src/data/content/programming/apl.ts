@@ -317,6 +317,54 @@ export const content: LineContent = {
         { symbol: 'f . g', targetId: 'haskell-compose', diff: 'Haskell 的點是前一個的輸出接給下一個；APL 的三連式是左右各算一次，再由中間合併。' },
       ],
     },
+    {
+      id: 'apl-power',
+      lineId: 'apl',
+      symbol: '⍣',
+      renderMode: 'code',
+      nameZh: '重複執行',
+      nameEn: 'Power Operator',
+      spokenZh: '執行幾次',
+      spokenEn: 'power operator',
+      level: 'L3',
+      category: '陣列運算子',
+      summary: '把左邊的函式重複執行指定次數；寫成 ⍣≡ 則一直執行到結果不再改變。',
+      explanation:
+        'f⍣3⊢x 等於 f f f x。中間的 ⊢ 用來隔開次數與資料，少了它，3 和後面的數字會黏成同一個陣列。⍣≡ 很適合逐步逼近的算法，也就是數學的不動點；⍣0 表示不執行，所以右邊放條件就成了「成立才執行」。在 Dyalog APL，次數寫成負數表示執行反函式。',
+      example: {
+        expr: '{⍵×2}⍣3⊢1     ⍝ 8\n{⌊⍵÷2}⍣≡100   ⍝ 0',
+        renderMode: 'code',
+        readingZh: '第一行把 1 加倍三次；第二行一直除以 2 並捨去小數，直到不再改變。',
+      },
+      confusables: [
+        { symbol: '*', diff: '* 是數字的次方，2*3 得 8；⍣ 是把函式執行好幾次。' },
+        { symbol: '¨', targetId: 'apl-each', diff: '¨ 對每個元素各執行一次；⍣ 對同一份資料反覆執行。' },
+      ],
+    },
+    {
+      id: 'apl-domino',
+      lineId: 'apl',
+      symbol: '⌹',
+      renderMode: 'code',
+      nameZh: '反矩陣與解方程組',
+      nameEn: 'Matrix Inverse / Divide',
+      spokenZh: '矩陣除',
+      spokenEn: 'domino, matrix divide',
+      level: 'L3',
+      category: '陣列動詞',
+      summary: '⌹A 求反矩陣，b⌹A 解聯立方程式 Ax = b。',
+      explanation:
+        '外形是方框裡有一個除號，就是「矩陣的除法」。雙參數時，方程式比未知數多也可以，會得到誤差平方和最小的解，所以一個符號就能做線性迴歸。矩陣沒有反矩陣時會出現 DOMAIN ERROR。結果是浮點數，可能出現極小的誤差。',
+      example: {
+        expr: 'A ← 2 2⍴2 0 0 4\n6 8⌹A   ⍝ 3 2\n⌹A      ⍝ 反矩陣',
+        renderMode: 'code',
+        readingZh: '解 2x = 6 與 4y = 8，得到 x = 3、y = 2。',
+      },
+      confusables: [
+        { symbol: '÷', diff: '÷ 對每個元素分別相除；⌹ 把整個矩陣當成一個對象來除。' },
+        { symbol: '⌽ 、 ⍉', targetId: 'apl-rotate', diff: '⌽ 、 ⍉ 只搬動元素的位置，不做計算；⌹ 會求出反矩陣或方程式的解。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -487,6 +535,22 @@ export const content: LineContent = {
       answer: '5',
       wrong: ['15', '3', '2 4 9'],
       why: '總和 15 除以個數 3，就是平均。',
+    },
+    {
+      symbolId: 'apl-power',
+      kind: 'output',
+      code: '{⍵+3}⍣4⊢1',
+      answer: '13',
+      wrong: ['4', '7', '1 4 7 10 13'],
+      why: '從 1 開始加 3，共加四次：4、7、10、13。只會留下最後的結果。',
+    },
+    {
+      symbolId: 'apl-domino',
+      kind: 'output',
+      code: '10 9⌹2 2⍴5 0 0 3',
+      answer: '2 3',
+      wrong: ['50 27', '5 3', '0.2 0.333'],
+      why: '矩陣代表 5x = 10 與 3y = 9，所以 x = 2、y = 3。',
     },
   ],
 };
