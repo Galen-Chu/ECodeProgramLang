@@ -65,6 +65,22 @@ try {
       await dialog.waitFor({ state: 'detached' });
       await hashIs(page, '#/line/python/symbols');
     }),
+    check('詳情視窗的其他語言寫法：連到對照表的同一個主題，返回鍵回到視窗', async (page) => {
+      await page.goto(`${site}#/line/rust/symbols?symbol=rust-closure`);
+      const dialog = page.getByRole('dialog');
+      await dialog.getByRole('button', { name: 'Haskell' }).click();
+      const code = await dialog.locator('pre').last().innerText();
+      await dialog.getByText('在跨語言對照表並排比較').click();
+      await hashIs(page, '#/atlas/compare/lambda');
+      await dialog.waitFor({ state: 'detached' });
+      await button(page, '全部顯示').click();
+      assert.ok((await page.locator('article pre').allInnerTexts()).includes(code));
+      await button(page, '依欄位排序').click();
+      await hashIs(page, '#/atlas/compare/sort');
+      await page.goBack();
+      await dialog.waitFor();
+      await hashIs(page, '#/line/rust/symbols?symbol=rust-closure');
+    }),
     check('測驗中按返回回到上一個分頁，前進接續同一題', async (page) => {
       await page.goto(`${site}#/line/python`);
       await button(page, /測驗與錯題/).click();

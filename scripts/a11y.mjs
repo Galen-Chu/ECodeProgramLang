@@ -64,6 +64,11 @@ for (const id of lineIds) {
   }
 }
 jobs.push({
+  hash: '#/line/rust/symbols?symbol=rust-closure',
+  name: '符號詳情（其他語言的寫法）',
+  steps: [(page) => page.getByRole('dialog').getByRole('button', { name: 'Haskell' }).click()],
+});
+jobs.push({
   hash: '#/line/python',
   name: '#/line/python 模式 D（作答後）',
   steps: [tab('測驗與錯題'), tab('模式 D'), answerFirstOption],
