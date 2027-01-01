@@ -371,6 +371,31 @@ export const content: LineContent = {
         { symbol: '? :', targetId: 'prog-universal-ternary', diff: '三元運算子在執行時選「值」；條件型別在編譯期選「型別」。' },
       ],
     },
+    {
+      id: 'typescript-satisfies',
+      lineId: 'typescript',
+      symbol: 'x satisfies T',
+      renderMode: 'code',
+      nameZh: '滿足型別檢查',
+      nameEn: 'Satisfies Operator',
+      spokenZh: 'x 必須符合型別 T',
+      spokenEn: 'x satisfies T',
+      level: 'L3',
+      category: 'TypeScript 型別系統',
+      summary: '檢查值符合某個型別，但保留推斷出來的精確型別。',
+      explanation:
+        '寫成 const c: Record<string, string | number> = … 之後，每個屬性都變成 string | number。改用 satisfies，同樣會檢查寫錯的值，但 c.port 仍然是 number，可以直接呼叫 toFixed()。這是 TypeScript 4.9 加入的語法，編譯後會消失。',
+      example: {
+        expr: 'const config = {\n  host: "localhost",\n  port: 8080,\n} satisfies Record<string, string | number>;\n\nconfig.port.toFixed(0);',
+        renderMode: 'code',
+        readingZh: '檢查設定的每個值是字串或數字，同時記得 port 是數字。',
+      },
+      confusables: [
+        { symbol: 'as', targetId: 'typescript-as-const', diff: 'as 叫編譯器相信你，寫錯也可能放行；satisfies 會真的檢查。' },
+        { symbol: 'x: T', targetId: 'typescript-optional', diff: 'x: T 把變數的型別定成 T，較精確的資訊會消失；satisfies 只檢查，不改變推斷結果。' },
+        { symbol: 'implements', diff: 'implements 用在類別宣告，要求類別具備介面的成員；satisfies 用在任何運算式。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -572,6 +597,15 @@ export const content: LineContent = {
       output: '5',
       wrong: ['typeof', 'keyof', 'extends'],
       why: 'infer E 請編譯器推出陣列裡的元素型別，並取名為 E。',
+    },
+    {
+      symbolId: 'typescript-satisfies',
+      kind: 'blank',
+      code: 'const c = { port: 80 } ▢ Record<string, string | number>;\nconst n: number = c.port;',
+      ask: '哪一個能檢查型別，又讓 c.port 仍然是 number？',
+      answer: 'satisfies',
+      wrong: ['as', 'extends', 'implements'],
+      why: '用 as 會把 c.port 變成 string | number，第二行就無法通過；另外兩個不能寫在這裡。',
     },
   ],
 };

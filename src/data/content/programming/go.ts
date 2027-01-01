@@ -157,6 +157,31 @@ export const content: LineContent = {
       ],
     },
     {
+      id: 'go-goroutine',
+      lineId: 'go',
+      symbol: 'go f()',
+      renderMode: 'code',
+      nameZh: '啟動 goroutine',
+      nameEn: 'Start a Goroutine',
+      spokenZh: '在背景執行 f',
+      spokenEn: 'go f',
+      level: 'L1',
+      category: 'Go 並發核心',
+      summary: '在函式呼叫前面加上 go，就會同時執行，不等它完成。',
+      explanation:
+        'goroutine 很輕量，可以同時開上千個。main 結束時，還沒做完的 goroutine 會直接消失，所以通常用通道或 sync.WaitGroup 等待。參數在 go 那一行就先算好。',
+      example: {
+        expr: 'var wg sync.WaitGroup\nwg.Add(1)\ngo func() {\n    defer wg.Done()\n    work()\n}()\nwg.Wait()',
+        renderMode: 'code',
+        readingZh: '在背景執行 work，並等它完成。',
+      },
+      confusables: [
+        { symbol: 'defer', targetId: 'go-defer', diff: 'defer f() 等目前的函式結束時才執行；go f() 立刻開始，和目前的函式同時進行。' },
+        { symbol: 'cmd &', targetId: 'shell-bg', diff: 'Shell 的 cmd & 在背景開一個行程；go 開的是同一個程式裡的輕量工作。' },
+        { symbol: 'async', targetId: 'typescript-async', diff: 'JavaScript 的 async 函式會回傳 Promise；go f() 沒有回傳值，結果要透過通道傳回。' },
+      ],
+    },
+    {
       id: 'go-chan-arrow',
       lineId: 'go',
       symbol: '<-',
@@ -271,6 +296,31 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'as T (TS)', targetId: 'typescript-as-const', diff: 'TS 的 as 不做執行時檢查；Go 的斷言會真的檢查。' },
+      ],
+    },
+    {
+      id: 'go-iota',
+      lineId: 'go',
+      symbol: 'iota',
+      renderMode: 'code',
+      nameZh: '常數計數器',
+      nameEn: 'Constant Counter',
+      spokenZh: '從 0 開始遞增的常數',
+      spokenEn: 'iota',
+      level: 'L2',
+      category: 'Go 宣告與慣用符號',
+      summary: '在 const 區塊裡從 0 開始，每往下一行加 1，用來代替列舉。',
+      explanation:
+        '同一區塊裡省略右邊時，會重複上一行的運算式，所以只要寫一次 iota。每個新的 const 區塊都從 0 重新開始。1 << iota 可以做出 1、2、4、8 的旗標；用 _ = iota 可以跳過 0。',
+      example: {
+        expr: 'type Level int\n\nconst (\n    Low Level = iota // 0\n    Mid              // 1\n    High             // 2\n)',
+        renderMode: 'code',
+        readingZh: 'Low、Mid、High 依序是 0、1、2。',
+      },
+      confusables: [
+        { symbol: 'enum', targetId: 'swift-enum', diff: 'Rust 與 Swift 的 enum 是獨立的型別，編譯器會檢查是否處理所有情況；iota 只產生整數常數。' },
+        { symbol: '⍳', targetId: 'apl-iota', diff: '名稱都來自希臘字母 iota：APL 的 ⍳ 一次產生整串編號，Go 的 iota 在每一行只代表一個數。' },
+        { symbol: 'i++', diff: 'i++ 在執行時修改變數；iota 在編譯時決定常數的值。' },
       ],
     },
     {
@@ -536,6 +586,23 @@ export const content: LineContent = {
       answer: '空',
       wrong: ['0', '<nil>', 'deadlock!'],
       why: '沒有人送資料，通道還沒就緒，所以立刻執行 default。沒有 default 才會一直等下去。',
+    },
+    {
+      symbolId: 'go-goroutine',
+      kind: 'blank',
+      code: 'ch := make(chan int)\n▢ func() { ch <- 5 }()\nfmt.Println(<-ch)',
+      answer: 'go',
+      output: '5',
+      wrong: ['defer', 'async', 'func'],
+      why: '沒有緩衝的通道要有人同時接收；用 defer 會先停在接收那一行，造成死結。',
+    },
+    {
+      symbolId: 'go-iota',
+      kind: 'output',
+      code: 'const (\n    A = 1 << iota\n    B\n    C\n)\nfmt.Println(A, B, C)',
+      answer: '1 2 4',
+      wrong: ['0 1 2', '1 2 3', '1 1 1'],
+      why: '每一行重複 1 << iota，iota 依序是 0、1、2，所以是 1、2、4。',
     },
   ],
 };
