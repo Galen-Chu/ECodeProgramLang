@@ -25,7 +25,7 @@ Every platform is ordered chronologically so learners absorb **why** a symbol wa
 
 ```text
 App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbol modal)
- ├── StationHub.tsx          — Platform/line directory, global symbol search, broadcast ticker
+ ├── StationHub.tsx          — Platform/line directory, global search (lines, symbols, patterns), sticky platform menu, broadcast ticker
  ├── LearningTracksView.tsx  — 17 curated tracks (data: src/data/learningTracks.ts)
  ├── LanguageAtlasView.tsx   — Spectrum guide, 1936–1987 EvolutionTreePanel, Platform 4 inventory
  ├── LabsHubView.tsx         — TruthTableLab, RegexTesterLab, ConfusableDuelLab, TypingLab

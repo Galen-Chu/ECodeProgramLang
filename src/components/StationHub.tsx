@@ -2,18 +2,19 @@ import { ArrowRight, Landmark } from 'lucide-react';
 import { PLATFORMS } from '../data';
 import { getLevelInfo } from '../hooks/useProgress';
 import { LEVEL_META, type SymbolItem, type UserProgress } from '../types/learning';
-import type { AtlasTab, LabTabId } from '../utils/routes';
+import type { AtlasTab, ClassroomTab, LabTabId } from '../utils/routes';
 import { BroadcastTicker } from './hub/BroadcastTicker';
 import { DueReview } from './hub/DueReview';
 import { HubHeader } from './hub/HubHeader';
 import { HubHero } from './hub/HubHero';
 import { LabStrip } from './hub/LabStrip';
+import { PlatformNav } from './hub/PlatformNav';
 import { PlatformSection } from './hub/PlatformSection';
 import { TrackStrip } from './hub/TrackStrip';
 
 interface StationHubProps {
   progress: UserProgress;
-  onSelectLine: (lineId: string) => void;
+  onSelectLine: (lineId: string, tab?: ClassroomTab) => void;
   onOpenProgress: () => void;
   onOpenReview: () => void;
   onOpenLabs: (tab: LabTabId) => void;
@@ -49,7 +50,12 @@ export function StationHub({
           onOpenReview={onOpenReview}
           onSelectSymbol={onSelectGlobalSymbol}
         />
-        <HubHero progress={progress} onSelectSymbol={onSelectGlobalSymbol} />
+        <HubHero
+          progress={progress}
+          onSelectSymbol={onSelectGlobalSymbol}
+          onSelectLine={onSelectLine}
+        />
+        <PlatformNav />
         <TrackStrip progress={progress} onOpenTracks={onOpenTracks} />
         <LabStrip onOpenLabs={onOpenLabs} />
 

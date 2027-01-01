@@ -2,22 +2,27 @@ import { Award, Sparkles } from 'lucide-react';
 import { LINES, PLATFORMS, TOTAL_SYMBOLS } from '../../data';
 import { getLevelInfo } from '../../hooks/useProgress';
 import type { SymbolItem, UserProgress } from '../../types/learning';
+import type { ClassroomTab } from '../../utils/routes';
 import { GlobalSearch } from './GlobalSearch';
 
 interface HubHeroProps {
   progress: UserProgress;
   onSelectSymbol: (sym: SymbolItem) => void;
+  onSelectLine: (lineId: string, tab?: ClassroomTab) => void;
 }
 
 /** 站名說明、全站搜尋與學習概況 */
-export function HubHero({ progress, onSelectSymbol }: HubHeroProps) {
+export function HubHero({ progress, onSelectSymbol, onSelectLine }: HubHeroProps) {
   const levelInfo = getLevelInfo(progress.xp);
   const totalMastered = new Set([...progress.masteredIds, ...progress.memorizedIds]).size;
 
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-panel px-6 py-8 text-white shadow-lg sm:px-8">
-      <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" />
+    <section className="relative rounded-3xl bg-panel px-6 py-8 text-white shadow-lg sm:px-8">
+      {/* 只裁切光暈；搜尋結果要能超出橫幅 */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+        <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+        <div className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" />
+      </div>
 
       <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl space-y-3">
@@ -32,25 +37,25 @@ export function HubHero({ progress, onSelectSymbol }: HubHeroProps) {
             點擊任一月台路線進入教室，練習符號總表、翻閱字卡、拆解複雜公式句型，並透過測驗與錯題怪獸強化記憶。
           </p>
 
-          <GlobalSearch onSelectSymbol={onSelectSymbol} />
+          <GlobalSearch onSelectSymbol={onSelectSymbol} onSelectLine={onSelectLine} />
         </div>
 
         {/* Quick Progress Card */}
         <div className="grid shrink-0 grid-cols-3 gap-3 rounded-2xl bg-glow/10 p-4 ring-1 ring-glow/15 lg:w-72 lg:grid-cols-1">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
             <span className="text-xs text-slate-300">目前稱號</span>
             <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-300">
               <Award className="h-3.5 w-3.5" />
               Lv.{levelInfo.level} {levelInfo.title}
             </span>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
             <span className="text-xs text-slate-300">已掌握符號</span>
             <span className="text-sm font-extrabold text-emerald-300">
               {totalMastered} / {TOTAL_SYMBOLS}
             </span>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
             <span className="text-xs text-slate-300">錯題怪獸</span>
             <span className="text-sm font-extrabold text-rose-300">
               👾 {progress.mistakeIds.length} 題

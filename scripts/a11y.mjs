@@ -86,6 +86,17 @@ jobs.push(
   { hash: '#/review', name: '今日複習', steps: [seedReview] },
   { hash: '#/review', name: '今日複習（作答後）', steps: [seedReview, tab('^開始複習'), answerFirstOption] },
 );
+jobs.push(
+  {
+    hash: '#/',
+    name: '首頁（搜尋結果）',
+    steps: [
+      (page) => page.getByRole('textbox', { name: /全站搜尋/ }).fill('句'),
+      (page) => page.getByRole('region', { name: '句型搜尋結果' }).waitFor(),
+    ],
+  },
+  { hash: '#/', name: '首頁（跳到 3 番線）', steps: [tab('^3 程式')] },
+);
 
 const [part, parts] = (process.argv.find((a) => a.startsWith('--part='))?.slice(7) ?? '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('--part 的格式是 1/3');
