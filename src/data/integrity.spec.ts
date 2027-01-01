@@ -209,4 +209,16 @@ describe('文件數字同步', () => {
       '844 graded symbols (L1 304 / L2 359 / L3 181), and 272 reading patterns',
     );
   });
+
+  it('分享預覽圖存在，尺寸與 index.html 標示的相同', () => {
+    const html = readFileSync('index.html', 'utf8');
+    const meta = (name: string) => html.match(new RegExp(`property="${name}" content="([^"]+)"`))?.[1];
+    expect(meta('og:image')).toBe(`${meta('og:url')}og.png`);
+    // PNG 檔頭第 16、20 位元組起是寬與高
+    const png = readFileSync('public/og.png');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([
+      Number(meta('og:image:width')),
+      Number(meta('og:image:height')),
+    ]);
+  });
 });

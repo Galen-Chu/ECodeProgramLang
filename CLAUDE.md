@@ -25,6 +25,7 @@ npm run lint     # ESLint (required before finishing edits)
 npm test         # Vitest unit + data-integrity tests (required before finishing edits)
 npm run build    # Strict tsc -b && vite build (required before finishing edits)
 npm run preview  # Preview dist/ bundle
+npm run gen:og   # Redraw public/og.png, the link-preview image (needs network for fonts; CHROME_PATH as below)
 npm run test:offline  # Offline use and update prompt against dist/ (run after build; CHROME_PATH as below)
 npm run test:flow  # Back button, quiz resume, keyboard, review, hub search and platform menu against dist/ (run after build)
 npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px, light and dark (run after build; `-- --all` for every line, `-- --theme=dark --part=1/3` with distinct `A11Y_PORT`s to split; CHROME_PATH if Chrome is not installed system-wide)

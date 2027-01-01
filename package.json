@@ -10,12 +10,13 @@
     "lint": "eslint .",
     "test": "vitest run",
     "gen:index": "node scripts/gen-symbol-index.mjs",
+    "gen:og": "node scripts/og-image.mjs",
     "test:a11y": "node scripts/a11y.mjs",
     "test:flow": "node scripts/flow.mjs",
     "test:offline": "node scripts/offline.mjs"
   },
   "dependencies": {
-    "katex": "^0.19.6",
+    "katex": "^0.19.8",
     "lucide-react": "^1.98.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
