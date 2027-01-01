@@ -7,6 +7,7 @@ const views: AppView[] = [
   { type: 'progress' },
   { type: 'review' },
   { type: 'atlas', tab: 'compare' },
+  { type: 'atlas', tab: 'compare', topic: 'lambda' },
   { type: 'labs', tab: 'typing' },
   { type: 'line', lineId: 'chess-notation', tab: 'home' },
   { type: 'line', lineId: 'python', tab: 'quiz' },

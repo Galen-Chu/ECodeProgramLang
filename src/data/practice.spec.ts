@@ -8,6 +8,7 @@ import {
   SYMBOL_MAP,
 } from './all';
 import { COMPARISON_CONCEPTS, COMPARISON_LANGUAGES } from './codeComparison';
+import { SYMBOL_TOPIC, TOPIC_SYMBOL_IDS } from './comparisonTopics';
 import katex from 'katex';
 import { LEARNING_TRACKS, LINE_PREREQUISITES } from './learningTracks';
 import { LINE_MAP, LINES } from './lines';
@@ -102,12 +103,27 @@ describe('演算實戰題', () => {
 });
 
 describe('跨語言對照表', () => {
+  it('README 寫的語言數與程式碼段數與實際相符', () => {
+    const n = COMPARISON_LANGUAGES.length;
+    const count = `${COMPARISON_CONCEPTS.length} 個主題，並排比較 ${n} 種程式語言的慣用寫法（${n * COMPARISON_CONCEPTS.length} 段程式碼`;
+    expect(readFileSync('README.md', 'utf8')).toContain(count);
+  });
+
   it('每個主題都涵蓋所有語言，且語言對應到實際路線', () => {
     const ids = COMPARISON_LANGUAGES.map((l) => l.id).sort();
     for (const l of COMPARISON_LANGUAGES) expect(LINE_MAP[l.lineId], l.id).toBeDefined();
     for (const c of COMPARISON_CONCEPTS) {
       expect(Object.keys(c.code).sort(), c.id).toEqual(ids);
       for (const code of Object.values(c.code)) expect(code.trim(), c.id).not.toBe('');
+    }
+  });
+
+  it('符號對應的主題都存在，而且每個符號只列一次', () => {
+    expect(new Set(TOPIC_SYMBOL_IDS).size).toBe(TOPIC_SYMBOL_IDS.length);
+    const topics = new Set(COMPARISON_CONCEPTS.map((c) => c.id));
+    for (const [id, topic] of Object.entries(SYMBOL_TOPIC)) {
+      expect(SYMBOL_MAP[id], id).toBeDefined();
+      expect(topics.has(topic), topic).toBe(true);
     }
   });
 });

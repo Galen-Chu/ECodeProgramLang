@@ -165,6 +165,13 @@ export default function App() {
         <LanguageAtlasView
           tab={view.tab}
           onTabChange={(tab) => setView({ type: 'atlas', tab })}
+          topic={view.topic}
+          onTopicChange={(topic) => {
+            // 網址跟著主題走，但不為每次切換留一筆瀏覽紀錄
+            const next = routeToHash({ view: { ...view, topic }, symbolId: null });
+            window.history.replaceState(window.history.state, '', next);
+            syncRoute();
+          }}
           onBackToHub={() => setView({ type: 'hub' })}
           onSelectLine={handleOpenLine}
         />

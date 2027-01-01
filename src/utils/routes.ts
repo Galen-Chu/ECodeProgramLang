@@ -29,7 +29,12 @@ export type AppView =
   | { type: 'progress' }
   | { type: 'review' }
   | { type: 'labs'; tab: LabTabId }
-  | { type: 'atlas'; tab: AtlasTab }
+  | {
+      type: 'atlas';
+      tab: AtlasTab;
+      /** 對照表選中的主題 */
+      topic?: string;
+    }
   | { type: 'tracks' };
 
 export interface AppRoute {
@@ -46,7 +51,10 @@ function pickTab<T extends string>(tabs: Record<T, string>, value: string | unde
 
 function parseView([page, id, tab]: string[]): AppView {
   if (page === 'tracks' || page === 'progress' || page === 'review') return { type: page };
-  if (page === 'atlas') return { type: 'atlas', tab: pickTab(ATLAS_TABS, id) };
+  if (page === 'atlas') {
+    const atlasTab = pickTab(ATLAS_TABS, id);
+    return { type: 'atlas', tab: atlasTab, ...(atlasTab === 'compare' && tab && { topic: tab }) };
+  }
   if (page === 'labs') return { type: 'labs', tab: pickTab(LAB_TABS, id) };
   if (page === 'line' && id) return { type: 'line', lineId: id, tab: pickTab(CLASSROOM_TABS, tab) };
   return { type: 'hub' };
@@ -66,8 +74,9 @@ function viewToHash(view: AppView): string {
     case 'hub':
       return '';
     case 'atlas':
+      return `#/atlas/${view.tab}${view.topic ? `/${view.topic}` : ''}`;
     case 'labs':
-      return `#/${view.type}/${view.tab}`;
+      return `#/labs/${view.tab}`;
     case 'line':
       return `#/line/${view.lineId}${view.tab === 'home' ? '' : `/${view.tab}`}`;
     default:

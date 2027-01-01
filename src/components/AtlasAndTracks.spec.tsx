@@ -6,6 +6,7 @@ import { COMPARISON_CONCEPTS, COMPARISON_LANGUAGES } from '../data/codeCompariso
 import { HISTORICAL_ANCESTORS } from '../data/lineage';
 import type { UserProgress } from '../types/learning';
 import { CodeComparisonPanel } from './CodeComparisonPanel';
+import { OtherLanguages } from './OtherLanguages';
 import { EvolutionTreePanel } from './EvolutionTreePanel';
 import { LanguageAtlasView } from './LanguageAtlasView';
 import { LearningTracksView } from './LearningTracksView';
@@ -14,7 +15,7 @@ afterEach(cleanup);
 
 describe('演化總覽館', () => {
   const setup = (tab: 'spectrum' | 'lineage' | 'domain-formal' | 'compare') => {
-    const props = { onTabChange: vi.fn(), onBackToHub: vi.fn(), onSelectLine: vi.fn() };
+    const props = { onTopicChange: vi.fn(), onTabChange: vi.fn(), onBackToHub: vi.fn(), onSelectLine: vi.fn() };
     render(<LanguageAtlasView tab={tab} {...props} />);
     return props;
   };
@@ -80,9 +81,16 @@ describe('跨語言對照表', () => {
   const cards = () => screen.queryAllByRole('article');
 
   it('切換主題時換成該主題的說明與程式碼', () => {
-    render(<CodeComparisonPanel onSelectLine={vi.fn()} />);
+    const onTopicChange = vi.fn();
+    const panel = (topic?: string) => (
+      <CodeComparisonPanel topic={topic} onTopicChange={onTopicChange} onSelectLine={vi.fn()} />
+    );
+    const { rerender } = render(panel('不存在的主題'));
+    expect(document.body.textContent).toContain(COMPARISON_CONCEPTS[0].note);
     for (const concept of COMPARISON_CONCEPTS) {
       fireEvent.click(screen.getByRole('button', { name: concept.title }));
+      expect(onTopicChange).toHaveBeenLastCalledWith(concept.id);
+      rerender(panel(concept.id));
       expect(document.body.textContent).toContain(concept.note);
       expect(cards()[0].querySelector('code')!.textContent).toBe(concept.code.python);
     }
@@ -90,7 +98,7 @@ describe('跨語言對照表', () => {
 
   it('可增減語言、全部顯示與恢復預設；全部取消時提示', () => {
     const onSelectLine = vi.fn();
-    render(<CodeComparisonPanel onSelectLine={onSelectLine} />);
+    render(<CodeComparisonPanel onTopicChange={vi.fn()} onSelectLine={onSelectLine} />);
     const initial = cards().length;
     fireEvent.click(screen.getByText('全部顯示'));
     expect(cards()).toHaveLength(COMPARISON_LANGUAGES.length);
@@ -106,6 +114,17 @@ describe('跨語言對照表', () => {
     fireEvent.click(screen.getByText('全部顯示'));
     fireEvent.click(screen.getByText('恢復預設'));
     expect(cards()).toHaveLength(initial);
+  });
+
+  it('符號視窗列出其他語言的寫法，不含自己的語言，並連到同一個主題', () => {
+    render(<OtherLanguages topic="lambda" lineId="python" />);
+    const concept = COMPARISON_CONCEPTS.find((c) => c.id === 'lambda')!;
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.map((b) => b.textContent)).not.toContain('Python');
+    expect(buttons).toHaveLength(COMPARISON_LANGUAGES.length - 1);
+    fireEvent.click(screen.getByRole('button', { name: 'Haskell' }));
+    expect(document.querySelector('code')!.textContent).toBe(concept.code.haskell);
+    expect(screen.getByRole('link').getAttribute('href')).toBe('#/atlas/compare/lambda');
   });
 });
 

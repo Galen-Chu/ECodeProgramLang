@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRightLeft,
@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { LINE_MAP, linesOfSymbols, useBackgroundCurriculum } from '../data';
+import { SYMBOL_TOPIC } from '../data/comparisonTopics';
 import { LEVEL_META, type SymbolItem } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { stackFormulas } from '../utils/latex';
@@ -18,6 +19,11 @@ import { speakSymbolReading } from '../utils/speech';
 import { FitWidth } from './FitWidth';
 import { NotationText } from './NotationText';
 import { SymbolDisplay } from './SymbolDisplay';
+
+// 對照表的程式碼只有部分符號用得到，需要時才載入
+const OtherLanguages = lazy(() =>
+  import('./OtherLanguages').then((m) => ({ default: m.OtherLanguages })),
+);
 
 interface SymbolModalProps {
   symbol: SymbolItem;
@@ -338,6 +344,12 @@ export function SymbolModal({
                 ))}
               </div>
             </div>
+          )}
+
+          {SYMBOL_TOPIC[symbol.id] && (
+            <Suspense fallback={null}>
+              <OtherLanguages topic={SYMBOL_TOPIC[symbol.id]} lineId={symbol.lineId} />
+            </Suspense>
           )}
         </div>
 

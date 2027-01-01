@@ -6,10 +6,16 @@ import { ACCENT_STYLES } from '../utils/accent';
 
 const DEFAULT_LANGUAGES = ['python', 'typescript', 'java', 'rust'];
 
-export function CodeComparisonPanel({ onSelectLine }: { onSelectLine: (lineId: string) => void }) {
-  const [conceptId, setConceptId] = useState(COMPARISON_CONCEPTS[0].id);
+interface CodeComparisonPanelProps {
+  /** 沒有指定或不認識時用第一個主題 */
+  topic?: string;
+  onTopicChange: (topic: string) => void;
+  onSelectLine: (lineId: string) => void;
+}
+
+export function CodeComparisonPanel({ topic, onTopicChange, onSelectLine }: CodeComparisonPanelProps) {
   const [shown, setShown] = useState<string[]>(DEFAULT_LANGUAGES);
-  const concept = COMPARISON_CONCEPTS.find((c) => c.id === conceptId) ?? COMPARISON_CONCEPTS[0];
+  const concept = COMPARISON_CONCEPTS.find((c) => c.id === topic) ?? COMPARISON_CONCEPTS[0];
   const languages = COMPARISON_LANGUAGES.filter((l) => shown.includes(l.id));
   const allShown = shown.length === COMPARISON_LANGUAGES.length;
 
@@ -33,7 +39,7 @@ export function CodeComparisonPanel({ onSelectLine }: { onSelectLine: (lineId: s
                 key={c.id}
                 type="button"
                 aria-pressed={c.id === concept.id}
-                onClick={() => setConceptId(c.id)}
+                onClick={() => onTopicChange(c.id)}
                 className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
                   c.id === concept.id
                     ? 'bg-indigo-600 text-white'

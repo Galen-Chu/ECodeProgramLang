@@ -18,6 +18,8 @@ import { EvolutionTreePanel } from './EvolutionTreePanel';
 interface LanguageAtlasViewProps {
   tab: AtlasTab;
   onTabChange: (tab: AtlasTab) => void;
+  topic?: string;
+  onTopicChange: (topic: string) => void;
   onBackToHub: () => void;
   onSelectLine: (lineId: string) => void;
 }
@@ -104,6 +106,8 @@ const TIMELINE_STAGES = [
 export function LanguageAtlasView({
   tab,
   onTabChange: setTab,
+  topic,
+  onTopicChange,
   onBackToHub,
   onSelectLine,
 }: LanguageAtlasViewProps) {
@@ -360,7 +364,9 @@ export function LanguageAtlasView({
           </div>
         )}
 
-        {tab === 'compare' && <CodeComparisonPanel onSelectLine={onSelectLine} />}
+        {tab === 'compare' && (
+          <CodeComparisonPanel topic={topic} onTopicChange={onTopicChange} onSelectLine={onSelectLine} />
+        )}
       </main>
     </div>
   );
