@@ -460,6 +460,23 @@ export const content: LineContent = {
       ],
       tip: '兩個條件不能對調：在 Java、C#、Python 等語言裡，先取元素會超出範圍而出錯。迴圈結束後，i 等於長度就表示沒有找到。',
     },
+    {
+      id: 'prog-universal-pattern-thousands',
+      lineId: 'prog-universal',
+      level: 'L3',
+      category: '正規表達式',
+      title: '用 Regex 加上千分號',
+      expr: '"1234567".replace(\n  /\\B(?=(\\d{3})+(?!\\d))/g, ",")',
+      renderMode: 'code',
+      readingZh: '在後面的數字個數剛好是 3 的倍數的位置，插入逗號，得到 1,234,567。',
+      tokens: [
+        { part: '\\B', renderMode: 'code', role: '不在單字邊界', meaning: '避免在最前面插入逗號' },
+        { part: '(?=(\\d{3})+', renderMode: 'code', role: '往前看', meaning: '後面是一組或多組三位數字' },
+        { part: '(?!\\d)', renderMode: 'code', role: '否定前瞻', meaning: '三位一組之後不能再有數字' },
+        { part: '/g', renderMode: 'code', role: '全部取代', meaning: '每個符合的位置都處理' },
+      ],
+      tip: '整條規則只比對位置，不吃掉任何字元，所以取代等於插入。有小數時會把小數部分也加上逗號，實務上用 Intl.NumberFormat。',
+    },
   ],
   codeExercises: [
     {

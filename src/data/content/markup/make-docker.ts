@@ -393,6 +393,23 @@ export const content: LineContent = {
       ],
       tip: '某一層改變後，後面的每一層都要重做。如果第一行就寫 COPY . .，改一個字也會重新安裝所有套件。',
     },
+    {
+      id: 'make-docker-pattern-order-only',
+      lineId: 'make-docker',
+      level: 'L3',
+      category: 'Makefile 依賴圖語法',
+      title: '輸出資料夾只建立一次',
+      expr: 'build/%.o: src/%.c | build\n	$(CC) -c $< -o $@\n\nbuild:\n	mkdir -p $@',
+      renderMode: 'code',
+      readingZh: '編譯前先確認 build 資料夾存在；資料夾的修改時間變了，也不必重新編譯。',
+      tokens: [
+        { part: 'src/%.c', renderMode: 'code', role: '一般依賴', meaning: '比目標新就要重新編譯' },
+        { part: '| build', renderMode: 'code', role: '僅順序依賴', meaning: '只要求先存在，不比較時間' },
+        { part: '$<', renderMode: 'code', role: '第一個依賴', meaning: '這裡是 .c 檔' },
+        { part: 'mkdir -p $@', renderMode: 'code', role: '建立資料夾', meaning: '$@ 是 build' },
+      ],
+      tip: '每次在 build 裡新增檔案，資料夾的修改時間就會更新。少了 | ，就會造成其他檔案不斷重新編譯。',
+    },
   ],
   codeExercises: [
     {

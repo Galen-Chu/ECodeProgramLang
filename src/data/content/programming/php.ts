@@ -338,6 +338,23 @@ export const content: LineContent = {
       ],
       tip: 'usort 會丟掉原本的鍵；要保留鍵就改用 uasort。',
     },
+    {
+      id: 'php-pattern-take',
+      lineId: 'php',
+      level: 'L3',
+      category: '產生器',
+      title: '從無限的資料裡只取前幾個',
+      expr: 'function take(iterable $xs, int $n) {\n    foreach ($xs as $x) {\n        if ($n-- <= 0) return;\n        yield $x;\n    }\n}',
+      renderMode: 'code',
+      readingZh: '逐一送出 $xs 的元素，送滿 $n 個就結束。',
+      tokens: [
+        { part: 'iterable $xs', renderMode: 'code', role: '可走訪的參數', meaning: '陣列和產生器都能傳進來' },
+        { part: '$n-- <= 0', renderMode: 'code', role: '先比較再減 1', meaning: '還剩幾個要送' },
+        { part: 'return', renderMode: 'code', role: '結束產生器', meaning: '不再向來源要資料' },
+        { part: 'yield $x', renderMode: 'code', role: '送出一個值', meaning: '呼叫端要了才繼續' },
+      ],
+      tip: '來源可以是永遠不會結束的產生器。這種寫法會多向來源要一個元素才停；來源是付費 API 時，應改成送出後就檢查。',
+    },
   ],
   codeExercises: [
     {

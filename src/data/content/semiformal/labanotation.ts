@@ -324,6 +324,23 @@ export const content: LineContent = {
       ],
       tip: '同一個高度就是同一個時間，橫著看各欄就知道誰和誰同時動。支撐欄空白是離地，手臂欄空白只是沒有動作。',
     },
+    {
+      id: 'labanotation-pattern-space-hold',
+      lineId: 'labanotation',
+      level: 'L3',
+      category: '拉邦舞譜高度與動態',
+      title: '身體轉了，手臂的方向沒變',
+      expr: '開始：右臂向前・中位\n支撐欄：右轉 90°（1 拍）\n右臂欄：◇（1 拍）',
+      renderMode: 'code',
+      readingZh: '右臂先指向前方；身體右轉 90° 時，手臂仍指向原來的方向，結束時就在身體的左側。',
+      tokens: [
+        { part: '向前・中位', renderMode: 'code', role: '起始姿勢', meaning: '手臂平舉，指向正前方' },
+        { part: '右轉 90°', renderMode: 'code', role: '轉動身體', meaning: '原本的前方變成左邊' },
+        { part: '◇', renderMode: 'code', role: '空間保持', meaning: '不跟著身體轉' },
+        { part: '1 拍', renderMode: 'code', role: '時間長度', meaning: '兩欄同時開始、同時結束' },
+      ],
+      tip: '把 ◇ 換成 ○，手臂就會跟著身體轉，結束時仍在身體前方。只差一個記號，結束的姿勢完全不同。',
+    },
   ],
   codeExercises: [
     {

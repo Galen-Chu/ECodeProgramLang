@@ -334,6 +334,23 @@ export const content: LineContent = {
       ],
       tip: '英語裡送不送氣不會改變意思，所以音位標音不寫；華語的 ㄊ 和 ㄉ 正好靠送氣分辨，就必須寫出來。',
     },
+    {
+      id: 'ipa-pattern-kitten',
+      lineId: 'ipa',
+      level: 'L3',
+      category: 'IPA 標音層級與附加符號',
+      title: '字典標音與實際發音差多少',
+      expr: 'kitten /ˈkɪtən/ → [ˈkʰɪʔn̩]',
+      renderMode: 'code',
+      readingZh: '字典寫成有 t 和 ə 的兩個音節；許多英語使用者實際上用喉塞音代替 t，並讓 n 自己成為音節。',
+      tokens: [
+        { part: '/ … /', renderMode: 'code', role: '音位標音', meaning: '只寫能分辨意思的差別' },
+        { part: 'kʰ', renderMode: 'code', role: '送氣', meaning: '重音開頭的 k 會送氣' },
+        { part: 'ʔ', renderMode: 'code', role: '喉塞音', meaning: '代替原本的 t' },
+        { part: 'n̩', renderMode: 'code', role: '音節性鼻音', meaning: '沒有母音，n 自己成為一個音節' },
+      ],
+      tip: '方括號裡寫得愈細，愈接近某一個人的某一次發音；學單字看斜線，練口音才看方括號。不是所有口音都這樣念。',
+    },
   ],
   codeExercises: [
     {

@@ -318,6 +318,22 @@ export const content: LineContent = {
       ],
       tip: '拿掉 pi，jan toki pona 會由左往右讀成「（說話的人）好的」，意思是「好的說話者」。',
     },
+    {
+      id: 'toki-pona-pattern-e-ni',
+      lineId: 'toki-pona',
+      level: 'L3',
+      category: '句法',
+      title: '用 e ni: 引出一整句話',
+      expr: 'jan li toki e ni: ona li wile moku.',
+      renderMode: 'code',
+      readingZh: '那個人說：他想吃東西。',
+      tokens: [
+        { part: 'jan li toki', renderMode: 'code', role: '主句', meaning: 'li 後面是動作「說」' },
+        { part: 'e ni:', renderMode: 'code', role: '受詞「這個」', meaning: '先占住受詞的位置，冒號後面才說明內容' },
+        { part: 'ona li wile moku', renderMode: 'code', role: '被引出的句子', meaning: '本身是完整的句子，有自己的 li' },
+      ],
+      tip: '道本語沒有相當於英語 that 的連接詞，也沒有子句。複雜的想法都拆成兩個短句，再用 ni 串起來。',
+    },
   ],
   codeExercises: [
     {

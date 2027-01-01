@@ -345,6 +345,23 @@ export const content: LineContent = {
       ],
       tip: '內層網址沒有編碼時，裡面的 & 會被當成外層的分隔，後半段就不見了。JavaScript 用 encodeURIComponent 或 URLSearchParams 處理。',
     },
+    {
+      id: 'url-pattern-resolve',
+      lineId: 'url',
+      level: 'L3',
+      category: '相對網址',
+      title: '從相對網址算出完整網址',
+      expr: '目前頁面：https://x.example/docs/guide/\n連結：../img/a.png?v=2\n結果：https://x.example/docs/img/a.png?v=2',
+      renderMode: 'code',
+      readingZh: '從目前的資料夾 guide 往上一層到 docs，再進入 img 找 a.png。',
+      tokens: [
+        { part: '/docs/guide/', renderMode: 'code', role: '基準路徑', meaning: '結尾有斜線，所以 guide 是資料夾' },
+        { part: '../', renderMode: 'code', role: '往上一層', meaning: '離開 guide，回到 docs' },
+        { part: 'img/a.png', renderMode: 'code', role: '接在後面', meaning: '從 docs 往下找' },
+        { part: '?v=2', renderMode: 'code', role: '查詢字串', meaning: '用連結自己的，不沿用頁面的' },
+      ],
+      tip: '頁面網址少了最後的斜線，guide 就被當成檔案，同一個連結會變成 https://x.example/img/a.png?v=2。這是圖片忽然找不到的常見原因。',
+    },
   ],
   codeExercises: [
     {

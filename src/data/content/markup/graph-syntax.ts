@@ -319,6 +319,24 @@ export const content: LineContent = {
       ],
       tip: '改成大寫 H 6 就是「走到 x = 6」，正方形會變窄。想移動整個圖形時，用小寫只要改 M 後面的起點。',
     },
+    {
+      id: 'graph-syntax-pattern-arc',
+      lineId: 'graph-syntax',
+      level: 'L3',
+      category: '向量圖形微語言（SVG）',
+      title: '用圓弧指令畫四分之一圓',
+      expr: '<path d="M 10 2 A 8 8 0 0 1 18 10 L 10 10 Z" />',
+      renderMode: 'code',
+      readingZh: '從圓的正上方沿著半徑 8 的圓弧，順時針走到正右方，再連到圓心並封閉。',
+      tokens: [
+        { part: 'M 10 2', renderMode: 'code', role: '起點', meaning: '圓心 (10, 10) 的正上方' },
+        { part: 'A 8 8', renderMode: 'code', role: '圓弧的兩個半徑', meaning: '相同就是正圓' },
+        { part: '0 0 1', renderMode: 'code', role: '旋轉、大弧、方向', meaning: '不旋轉、走短的那段、順時針' },
+        { part: '18 10', renderMode: 'code', role: '圓弧終點', meaning: '圓心的正右方' },
+        { part: 'L 10 10 Z', renderMode: 'code', role: '連到圓心並封閉', meaning: '形成扇形' },
+      ],
+      tip: '最後一個旗標改成 0 就變成逆時針，弧線往內凹。圓餅圖的每一塊都是這個寫法；超過半圓時，大弧旗標要改成 1。',
+    },
   ],
   codeExercises: [
     {
