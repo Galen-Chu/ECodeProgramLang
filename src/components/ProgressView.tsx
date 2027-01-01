@@ -15,7 +15,7 @@ import {
   linesOfSymbols,
   useBackgroundCurriculum,
 } from '../data';
-import { getLevelInfo, getTodayStr } from '../hooks/useProgress';
+import { getLevelInfo, getTodayStr, parseBackup } from '../hooks/useProgress';
 import type { SymbolItem, UserProgress } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
 import { SymbolDisplay } from './SymbolDisplay';
@@ -64,39 +64,19 @@ export function ProgressView({
   };
 
   const handleImportFile = async (file: File) => {
-    let parsed: Partial<UserProgress>;
-    try {
-      parsed = JSON.parse(await file.text()) as Partial<UserProgress>;
-    } catch {
-      window.alert('匯入失敗：檔案不是有效的 JSON。');
-      return;
-    }
-    if (
-      typeof parsed !== 'object' ||
-      parsed === null ||
-      typeof parsed.xp !== 'number' ||
-      typeof parsed.practiceCounts !== 'object' ||
-      parsed.practiceCounts === null
-    ) {
-      window.alert('檔案格式不符：不是 SymboLine 的進度備份。');
+    const backup = parseBackup(await file.text());
+    if ('error' in backup) {
+      window.alert(
+        backup.error === 'json'
+          ? '匯入失敗：檔案不是有效的 JSON。'
+          : '檔案格式不符：不是 SymboLine 的進度備份。',
+      );
       return;
     }
     if (!window.confirm('匯入會覆蓋目前所有本機學習紀錄，確定嗎？')) {
       return;
     }
-    onImport({
-      practiceCounts: parsed.practiceCounts ?? {},
-      masteredIds: parsed.masteredIds ?? [],
-      memorizedIds: parsed.memorizedIds ?? [],
-      readPatternIds: parsed.readPatternIds ?? [],
-      mistakeIds: parsed.mistakeIds ?? [],
-      xp: parsed.xp ?? 0,
-      quizzesCompleted: parsed.quizzesCompleted ?? 0,
-      perfectQuizzes: parsed.perfectQuizzes ?? 0,
-      streakDays: parsed.streakDays ?? 1,
-      lastActiveDate: parsed.lastActiveDate ?? getTodayStr(),
-      review: parsed.review ?? {},
-    });
+    onImport(backup.data);
   };
 
   const badges = [

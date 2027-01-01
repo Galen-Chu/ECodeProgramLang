@@ -25,6 +25,65 @@ const DEFAULT_PROGRESS: UserProgress = {
   review: {},
 };
 
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+const isDate = (v: unknown): v is string =>
+  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+
+/** 補齊缺少的欄位，並丟掉型別不對的內容；壞掉的紀錄不能讓頁面打不開。不是物件時回 null */
+export function normalizeProgress(raw: unknown): UserProgress | null {
+  if (!isRecord(raw)) return null;
+  const count = (key: keyof UserProgress, fallback = 0) => {
+    const v = raw[key];
+    return isCount(v) ? v : fallback;
+  };
+  const ids = (key: keyof UserProgress) => {
+    const v = raw[key];
+    return Array.isArray(v) ? [...new Set(v.filter((id) => typeof id === 'string'))] : [];
+  };
+  const entries = (key: keyof UserProgress) => {
+    const v = raw[key];
+    return isRecord(v) ? Object.entries(v) : [];
+  };
+  return {
+    practiceCounts: Object.fromEntries(
+      entries('practiceCounts').filter((e): e is [string, number] => isCount(e[1])),
+    ),
+    masteredIds: ids('masteredIds'),
+    memorizedIds: ids('memorizedIds'),
+    readPatternIds: ids('readPatternIds'),
+    mistakeIds: ids('mistakeIds'),
+    xp: count('xp'),
+    quizzesCompleted: count('quizzesCompleted'),
+    perfectQuizzes: count('perfectQuizzes'),
+    streakDays: count('streakDays', 1),
+    lastActiveDate: isDate(raw.lastActiveDate) ? raw.lastActiveDate : getTodayStr(),
+    review: Object.fromEntries(
+      entries('review').flatMap(([id, state]) =>
+        isRecord(state) && isDate(state.due) && isCount(state.interval)
+          ? [[id, { due: state.due, interval: state.interval }]]
+          : [],
+      ),
+    ),
+  };
+}
+
+/** 讀取備份檔；不是 JSON 或不是本站的備份時回傳原因 */
+export function parseBackup(text: string): { data: UserProgress } | { error: 'json' | 'format' } {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { error: 'json' };
+  }
+  const data = normalizeProgress(raw);
+  if (!data || !isRecord(raw) || !isCount(raw.xp) || !isRecord(raw.practiceCounts)) {
+    return { error: 'format' };
+  }
+  return { data };
+}
+
 function addDays(iso: string, days: number): string {
   const d = new Date(`${iso}T00:00:00`);
   d.setDate(d.getDate() + days);
@@ -75,9 +134,7 @@ function readStored(): UserProgress | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<UserProgress> | null;
-    if (typeof parsed !== 'object' || parsed === null) return null;
-    return { ...DEFAULT_PROGRESS, lastActiveDate: getTodayStr(), ...parsed };
+    return normalizeProgress(JSON.parse(raw));
   } catch {
     return null;
   }
@@ -264,7 +321,7 @@ export function useProgress() {
   }, [update]);
 
   const importProgress = useCallback((data: UserProgress) => {
-    update(() => ({ ...DEFAULT_PROGRESS, ...data }));
+    update(() => data);
   }, [update]);
 
   return {

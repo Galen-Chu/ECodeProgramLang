@@ -1,5 +1,5 @@
 import type { Curriculum } from '../data';
-import type { CodeExercise, FormulaExercise, PlatformId, SymbolItem } from '../types/learning';
+import type { CodeExercise, FormulaExercise, PlatformId, SymbolItem, UserProgress } from '../types/learning';
 
 export type QuizMode =
   | 'symbol-to-meaning'
@@ -41,6 +41,24 @@ export function shuffleArray<T>(items: T[]): T[] {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+/** 抽一輪題目：沒答過的符號優先，其次是答錯還沒改正的，最後才是答對過的；同一級隨機 */
+export function pickRound<T>(
+  items: T[],
+  idOf: (item: T) => string,
+  { masteredIds, mistakeIds }: Pick<UserProgress, 'masteredIds' | 'mistakeIds'>,
+  max: number,
+): T[] {
+  const mastered = new Set(masteredIds);
+  const mistakes = new Set(mistakeIds);
+  const rank = (item: T) => {
+    const id = idOf(item);
+    return mistakes.has(id) ? 1 : mastered.has(id) ? 2 : 0;
+  };
+  return shuffleArray(items)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, max);
 }
 
 export function buildQuestions(
@@ -113,11 +131,11 @@ const NOTATION_COPY: Partial<Record<PlatformId, typeof CODE_COPY>> = {
   },
 };
 
-/** 實戰題一輪最多幾題；題目較多的路線每輪隨機抽 */
+/** 實戰題一輪最多幾題；題目較多的路線每輪抽一部分 */
 export const PRACTICE_ROUND = 10;
 
 export const practiceCountLabel = (total: number) =>
-  total > PRACTICE_ROUND ? `隨機 ${PRACTICE_ROUND} 題，共 ${total} 題` : `${total} 題`;
+  total > PRACTICE_ROUND ? `每輪 ${PRACTICE_ROUND} 題，共 ${total} 題` : `${total} 題`;
 
 export function buildCodeQuestions(
   exercises: CodeExercise[],

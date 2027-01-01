@@ -15,6 +15,7 @@ import {
   buildCodeQuestions,
   buildFormulaQuestions,
   buildQuestions,
+  pickRound,
   practiceCopy,
   practiceCountLabel,
   type QuizMode,
@@ -66,13 +67,14 @@ export function QuizView({
   const { codeExercises, formulaExercises } = useCurriculum([line.id]);
 
   const startQuiz = (mode: Exclude<QuizMode, 'review'>) => {
+    const byId = new Map(symbols.map((s) => [s.id, s]));
     if (mode === 'code-practice') {
-      quiz.start(mode, buildCodeQuestions(codeExercises, new Map(symbols.map((s) => [s.id, s]))).slice(0, PRACTICE_ROUND));
+      quiz.start(mode, buildCodeQuestions(pickRound(codeExercises, (e) => e.symbolId, progress, PRACTICE_ROUND), byId));
       return;
     }
 
     if (mode === 'formula-practice') {
-      quiz.start(mode, buildFormulaQuestions(formulaExercises, new Map(symbols.map((s) => [s.id, s]))).slice(0, PRACTICE_ROUND));
+      quiz.start(mode, buildFormulaQuestions(pickRound(formulaExercises, (e) => e.symbolId, progress, PRACTICE_ROUND), byId));
       return;
     }
 
@@ -93,7 +95,12 @@ export function QuizView({
       mode === 'confusable-trap'
         ? trapCurriculum.symbols
         : symbols;
-    const qs = buildQuestions(pool, distractorSource, mode, trapCurriculum.symbolMap, 8);
+    const qs = buildQuestions(
+      pickRound(pool, (s) => s.id, progress, 8),
+      distractorSource,
+      mode,
+      trapCurriculum.symbolMap,
+    );
     quiz.start(mode, qs);
   };
 
