@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LEARNING_TRACKS, LINES, getLineSymbolRefs } from '../data';
+import { LEARNING_TRACKS, LINES, PLATFORMS, getLineSymbolRefs } from '../data';
 import { getTodayStr, normalizeProgress } from '../hooks/useProgress';
 import type { UserProgress } from '../types/learning';
 import { StationHub } from './StationHub';
@@ -27,6 +27,10 @@ const setup = (overrides: Partial<UserProgress> = {}) => {
   return props;
 };
 const lineButton = (name: string) => screen.getByRole('heading', { name, level: 3 }).closest('button')!;
+
+const searchBox = () => screen.getByRole<HTMLInputElement>('textbox', { name: '全站搜尋路線、符號與句型' });
+const results = (group: string) => screen.queryByRole('region', { name: `${group}搜尋結果` });
+const status = () => screen.getByRole('status').textContent;
 
 describe('車站首頁', () => {
   it('每條路線恰好列出一次，點了開啟該線', () => {
@@ -62,20 +66,54 @@ describe('車站首頁', () => {
     expect(onSelectGlobalSymbol.mock.calls[0][0].id).toBe(due[0]);
   });
 
-  it('全站搜尋最多列 8 筆，選取後開啟詳情並清空', async () => {
-    const { onSelectGlobalSymbol } = setup();
-    const input = screen.getByPlaceholderText<HTMLInputElement>(/全站即時查符號/);
-    const results = () => input.parentElement!.querySelectorAll('button');
-    fireEvent.change(input, { target: { value: '量詞' } });
-    expect(screen.getByRole('status').textContent).toContain('載入課程資料中');
-    await vi.waitFor(() => expect(results().length).toBeGreaterThan(0), 10_000);
-    fireEvent.change(input, { target: { value: 'e' } });
-    expect(results()).toHaveLength(8);
-    fireEvent.click(results()[0]);
+  it('路線不必等課程載入就能搜到，點了開啟該線', () => {
+    const { onSelectLine } = setup();
+    fireEvent.change(searchBox(), { target: { value: 'Rust' } });
+    fireEvent.click(within(results('路線')!).getByRole('button', { name: /Rust/ }));
+    expect(onSelectLine).toHaveBeenCalledWith('rust');
+  });
+
+  it('全站搜尋分組列出符號與句型，可以再顯示更多；選取符號後開啟詳情並清空', async () => {
+    const { onSelectGlobalSymbol, onSelectLine } = setup();
+    fireEvent.change(searchBox(), { target: { value: '量詞' } });
+    expect(status()).toContain('載入課程資料中');
+    await vi.waitFor(() => expect(results('符號')).not.toBeNull(), 10_000);
+
+    fireEvent.change(searchBox(), { target: { value: 'e' } });
+    const rows = () => within(results('符號')!).getAllByRole('button').length;
+    expect(rows()).toBe(9);
+    fireEvent.click(within(results('符號')!).getByRole('button', { name: '再顯示 20 筆符號' }));
+    expect(rows()).toBe(29);
+
+    fireEvent.change(searchBox(), { target: { value: '貝肯' } });
+    expect(status()).toContain('找不到');
+    fireEvent.change(searchBox(), { target: { value: '康托爾' } });
+    fireEvent.click(within(results('句型')!).getAllByRole('button')[0]);
+    expect(onSelectLine).toHaveBeenCalledWith('set-theory', 'patterns');
+
+    fireEvent.change(searchBox(), { target: { value: '量詞' } });
+    fireEvent.click(within(results('符號')!).getAllByRole('button')[0]);
     expect(onSelectGlobalSymbol).toHaveBeenCalledOnce();
-    expect(input.value).toBe('');
-    expect(results()).toHaveLength(0);
+    expect(searchBox().value).toBe('');
+    expect(results('符號')).toBeNull();
   }, 15_000);
+
+  it('按 Esc 清空搜尋', () => {
+    setup();
+    fireEvent.change(searchBox(), { target: { value: 'Rust' } });
+    fireEvent.keyDown(searchBox(), { key: 'Escape' });
+    expect(searchBox().value).toBe('');
+    expect(results('路線')).toBeNull();
+  });
+
+  it('月台選單列出每個月台，點了把焦點移到該月台', () => {
+    setup();
+    const nav = within(screen.getByRole('navigation', { name: '月台快速跳轉' }));
+    for (const [i, p] of PLATFORMS.entries()) {
+      fireEvent.click(nav.getByRole('button', { name: new RegExp(`^${i + 1}`) }));
+      expect(document.activeElement).toBe(screen.getByRole('region', { name: p.name }));
+    }
+  });
 
   it('已經開始的學習路徑排在前面', () => {
     const track = LEARNING_TRACKS.at(-1)!;

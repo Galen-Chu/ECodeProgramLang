@@ -4,7 +4,6 @@ import { LineNotFound } from './components/LineNotFound';
 import { useProgress } from './hooks/useProgress';
 import type { SymbolItem } from './types/learning';
 import { StationHub } from './components/StationHub';
-import { SymbolModal } from './components/SymbolModal';
 import {
   ATLAS_TABS,
   CLASSROOM_TABS,
@@ -16,6 +15,9 @@ import {
 } from './utils/routes';
 
 // 大型視圖走 React.lazy 分塊，降低首屏 JS 體積（KaTeX 另由 manualChunks 獨立成塊）
+const SymbolModal = lazy(() =>
+  import('./components/SymbolModal').then((m) => ({ default: m.SymbolModal })),
+);
 const LearningTracksView = lazy(() =>
   import('./components/LearningTracksView').then((m) => ({
     default: m.LearningTracksView,
@@ -218,19 +220,22 @@ export default function App() {
         />
       )}
 
-      {activeSymbol && (
-        <SymbolModal
-          key={activeSymbol.id}
-          symbol={activeSymbol}
-          practiceCount={progress.practiceCounts[activeSymbol.id] ?? 0}
-          isMastered={progress.masteredIds.includes(activeSymbol.id)}
-          isMemorized={progress.memorizedIds.includes(activeSymbol.id)}
-          onClose={closeSymbol}
-          onPractice={recordPractice}
-          onToggleMemorized={toggleMemorized}
-          onJumpToSymbol={openSymbol}
-        />
-      )}
+      {/* 視窗的程式載入時，不要把底下的畫面換成載入提示 */}
+      <Suspense fallback={null}>
+        {activeSymbol && (
+          <SymbolModal
+            key={activeSymbol.id}
+            symbol={activeSymbol}
+            practiceCount={progress.practiceCounts[activeSymbol.id] ?? 0}
+            isMastered={progress.masteredIds.includes(activeSymbol.id)}
+            isMemorized={progress.memorizedIds.includes(activeSymbol.id)}
+            onClose={closeSymbol}
+            onPractice={recordPractice}
+            onToggleMemorized={toggleMemorized}
+            onJumpToSymbol={openSymbol}
+          />
+        )}
+      </Suspense>
     </Suspense>
   );
 }

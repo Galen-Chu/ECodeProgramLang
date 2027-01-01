@@ -1,9 +1,11 @@
-import { useMemo } from 'react';
+import { Suspense, lazy, useMemo } from 'react';
 import { ArrowRight, Repeat } from 'lucide-react';
 import { knownSymbolIds, linesOfSymbols, useBackgroundCurriculum } from '../../data';
 import { getDueReviewIds } from '../../hooks/useProgress';
 import type { SymbolItem, UserProgress } from '../../types/learning';
-import { SymbolDisplay } from '../SymbolDisplay';
+
+// KaTeX 隨這個元件載入，首頁不必先下載
+const SymbolDisplay = lazy(() => import('../SymbolDisplay').then((m) => ({ default: m.SymbolDisplay })));
 
 interface DueReviewProps {
   progress: UserProgress;
@@ -52,13 +54,15 @@ export function DueReview({ progress, onOpenReview, onSelectSymbol }: DueReviewP
             onClick={() => onSelectSymbol(sym)}
             className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xs transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow"
           >
-            <SymbolDisplay
-              value={sym.symbol}
-              latex={sym.latex}
-              svgKey={sym.svgKey}
-              renderMode={sym.renderMode}
-              size="sm"
-            />
+            <Suspense fallback={null}>
+              <SymbolDisplay
+                value={sym.symbol}
+                latex={sym.latex}
+                svgKey={sym.svgKey}
+                renderMode={sym.renderMode}
+                size="sm"
+              />
+            </Suspense>
             <span className="max-w-36 truncate text-xs font-semibold text-slate-600">
               {sym.nameZh}
             </span>

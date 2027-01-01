@@ -4,6 +4,7 @@ import type { LineConfig, PlatformConfig, UserProgress } from '../../types/learn
 import { ACCENT_STYLES } from '../../utils/accent';
 import type { AtlasTab } from '../../utils/routes';
 import { LineCard } from './LineCard';
+import { platformAnchor } from './PlatformNav';
 
 interface PlatformActions {
   progress: UserProgress;
@@ -119,7 +120,12 @@ export function PlatformSection({
   const platformLines = LINES.filter((l) => l.platformId === platform.id);
 
   return (
-    <section className="space-y-4">
+    <section
+      id={platformAnchor(platform.id)}
+      tabIndex={-1}
+      aria-label={platform.name}
+      className="scroll-mt-20 space-y-4 outline-none"
+    >
       <div className="flex flex-col justify-between gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-end">
         <div>
           <div className="flex items-center gap-2">
