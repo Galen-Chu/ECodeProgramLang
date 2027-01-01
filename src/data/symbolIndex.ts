@@ -128,9 +128,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["kotlin-reified","kotlin-variance"],
   },
   'dart': {
-    L1: ["dart-cascade","dart-spread-null","dart-private-underscore","dart-null-assign","dart-interp"],
-    L2: ["dart-arrow-named","dart-late-final","dart-future"],
-    L3: ["dart-record","dart-stream"],
+    L1: ["dart-cascade","dart-spread-null","dart-private-underscore","dart-null-assign","dart-interp","dart-optional"],
+    L2: ["dart-arrow-named","dart-late-final","dart-future","dart-mixin"],
+    L3: ["dart-record","dart-stream","dart-extension","dart-sealed"],
   },
   'swift': {
     L1: ["swift-optional","swift-range","swift-let-var","swift-interp","swift-if-let"],
@@ -138,19 +138,19 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["swift-async","swift-some-any"],
   },
   'lisp': {
-    L1: ["lisp-sexpr","lisp-quote","lisp-define","lisp-let","lisp-cons"],
-    L2: ["lisp-lambda","lisp-cond","lisp-set"],
-    L3: ["lisp-quasiquote","lisp-syntax-rules"],
+    L1: ["lisp-sexpr","lisp-quote","lisp-define","lisp-let","lisp-cons","lisp-if"],
+    L2: ["lisp-lambda","lisp-cond","lisp-set","lisp-apply"],
+    L3: ["lisp-quasiquote","lisp-syntax-rules","lisp-callcc","lisp-delay"],
   },
   'erlang-elixir': {
-    L1: ["erlang-elixir-pipe-match","erlang-elixir-cons","erlang-elixir-atom","erlang-elixir-interp"],
-    L2: ["erlang-elixir-capture-actor","erlang-elixir-map","erlang-elixir-guard","erlang-elixir-receive"],
-    L3: ["erlang-elixir-binary","erlang-elixir-with"],
+    L1: ["erlang-elixir-pipe-match","erlang-elixir-cons","erlang-elixir-atom","erlang-elixir-interp","erlang-elixir-def"],
+    L2: ["erlang-elixir-capture-actor","erlang-elixir-map","erlang-elixir-guard","erlang-elixir-receive","erlang-elixir-for"],
+    L3: ["erlang-elixir-binary","erlang-elixir-with","erlang-elixir-genserver","erlang-elixir-link"],
   },
   'haskell': {
-    L1: ["haskell-type-sig","haskell-fn-arrow","haskell-lambda","haskell-guard"],
-    L2: ["haskell-constraint","haskell-compose","haskell-data","haskell-do"],
-    L3: ["haskell-fmap","haskell-bind"],
+    L1: ["haskell-type-sig","haskell-fn-arrow","haskell-lambda","haskell-guard","haskell-list-comp"],
+    L2: ["haskell-constraint","haskell-compose","haskell-data","haskell-do","haskell-class"],
+    L3: ["haskell-fmap","haskell-bind","haskell-ap","haskell-gadt"],
   },
   'ocaml-fsharp': {
     L1: ["ocaml-fsharp-pipe","ocaml-fsharp-poly-tick","ocaml-fsharp-match","ocaml-fsharp-let-rec"],
@@ -188,9 +188,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["julia-macro-def","julia-parametric"],
   },
   'prolog': {
-    L1: ["prolog-neck","prolog-and-or","prolog-is","prolog-anon"],
-    L2: ["prolog-query-unify","prolog-compare","prolog-negation","prolog-findall"],
-    L3: ["prolog-list-cut","prolog-dcg"],
+    L1: ["prolog-neck","prolog-and-or","prolog-is","prolog-anon","prolog-arity"],
+    L2: ["prolog-query-unify","prolog-compare","prolog-negation","prolog-findall","prolog-ite"],
+    L3: ["prolog-list-cut","prolog-dcg","prolog-assert","prolog-clpfd"],
   },
   'sql': {
     L1: ["sql-neq","sql-like-wildcards","sql-star","sql-in-between","sql-null","sql-join"],
