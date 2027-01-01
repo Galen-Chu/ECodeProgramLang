@@ -23,9 +23,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["proof-theory-sequent","proof-theory-beta-red","proof-theory-godel","proof-theory-forcing","proof-theory-epsilon-zero","proof-theory-structural"],
   },
   'fuzzy-linear': {
-    L1: ["fuzzy-linear-fuzzy","fuzzy-linear-kleene"],
-    L2: ["fuzzy-linear-lollipop","fuzzy-linear-counterfactual","fuzzy-linear-lukasiewicz","fuzzy-linear-intuitionistic"],
-    L3: ["fuzzy-linear-linear-ops","fuzzy-linear-bang","fuzzy-linear-plus","fuzzy-linear-paraconsistent"],
+    L1: ["fuzzy-linear-fuzzy","fuzzy-linear-kleene","fuzzy-linear-alpha-cut"],
+    L2: ["fuzzy-linear-lollipop","fuzzy-linear-counterfactual","fuzzy-linear-lukasiewicz","fuzzy-linear-intuitionistic","fuzzy-linear-t-norm"],
+    L3: ["fuzzy-linear-linear-ops","fuzzy-linear-bang","fuzzy-linear-plus","fuzzy-linear-paraconsistent","fuzzy-linear-might","fuzzy-linear-dual"],
   },
   'set-theory': {
     L1: ["set-theory-in","set-theory-subseteq","set-theory-cup","set-theory-cap","set-theory-emptyset","set-theory-naturals","set-theory-integers","set-theory-rationals","set-theory-reals","set-theory-approx","set-theory-define","set-theory-cardinality","set-theory-complement","set-theory-product","set-theory-interval","set-theory-builder"],
