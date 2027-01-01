@@ -4,6 +4,7 @@ import { LINE_MAP } from '../data';
 import type { QuizSession } from '../hooks/useQuizSession';
 import { BLANK, LEVEL_META, type CodeExercise, type FormulaExercise } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
+import { KEY_HINT, optionStyle } from '../utils/quizOption';
 import { answerOf, practiceCopy } from '../utils/quizQuestions';
 import { FitWidth } from './FitWidth';
 import { NotationText } from './NotationText';
@@ -66,10 +67,6 @@ function CodePrompt({
     </div>
   );
 }
-
-/** 寬螢幕在選項左上角顯示數字鍵提示；用偽元素，選項的文字內容不變 */
-const KEY_HINT =
-  'relative sm:before:absolute sm:before:top-1.5 sm:before:left-2.5 sm:before:text-[11px] sm:before:font-bold sm:before:text-slate-500 sm:before:content-[attr(data-key)]';
 
 interface QuizRunnerProps {
   quiz: QuizSession;
@@ -261,19 +258,7 @@ export function QuizRunner({
             const optId = typeof opt === 'string' ? opt : opt.id;
             const isPicked = pickedId === optId;
             const isRightOption = optId === answerOf(q);
-            let stateStyle =
-              'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50';
-            if (isAnswered) {
-              if (isRightOption) {
-                stateStyle =
-                  'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
-              } else if (isPicked) {
-                stateStyle =
-                  'border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500';
-              } else {
-                stateStyle = 'border-slate-200 bg-slate-100';
-              }
-            }
+            const stateStyle = optionStyle(isAnswered, isRightOption, isPicked);
 
             return (
               <button

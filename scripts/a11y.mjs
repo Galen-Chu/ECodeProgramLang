@@ -50,6 +50,11 @@ for (const id of lineIds) {
     name: `${hash} 對決（作答後）`,
     steps: [tab('易混淆對決'), (page) => page.locator('button.min-h-24').first().click()],
   });
+  jobs.push({
+    hash: `${hash}/patterns`,
+    name: `${hash} 句型練習（作答後）`,
+    steps: [tab('^句型練習$'), (page) => page.locator('button[data-key]').first().click()],
+  });
   for (const mode of ['模式 A', '模式 B']) {
     jobs.push({
       hash,

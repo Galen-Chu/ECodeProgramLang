@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpenCheck, CheckCircle2, Lightbulb } from 'lucide-react';
+import { BookOpenCheck, CheckCircle2, Lightbulb, PencilLine } from 'lucide-react';
 import {
   LEVEL_META,
   type DifficultyLevel,
@@ -8,6 +8,7 @@ import {
   type UserProgress,
 } from '../types/learning';
 import { ACCENT_STYLES } from '../utils/accent';
+import { PatternPractice } from './PatternPractice';
 import { SymbolDisplay } from './SymbolDisplay';
 
 interface ReadingGuideViewProps {
@@ -24,12 +25,25 @@ export function ReadingGuideView({
   onToggleRead,
 }: ReadingGuideViewProps) {
   const [levelFilter, setLevelFilter] = useState<'ALL' | DifficultyLevel>('ALL');
+  const [practicing, setPracticing] = useState(false);
   const accent = ACCENT_STYLES[line.accent];
 
   const filtered =
     levelFilter === 'ALL'
       ? patterns
       : patterns.filter((p) => p.level === levelFilter);
+
+  if (practicing) {
+    return (
+      <PatternPractice
+        line={line}
+        patterns={patterns}
+        progress={progress}
+        onToggleRead={onToggleRead}
+        onClose={() => setPracticing(false)}
+      />
+    );
+  }
 
   return (
     <div className="space-y-5">
@@ -67,6 +81,15 @@ export function ReadingGuideView({
             );
           })}
         </div>
+
+        <button
+          type="button"
+          onClick={() => setPracticing(true)}
+          className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold sm:w-auto ${accent.solidBg}`}
+        >
+          <PencilLine className="h-4 w-4" />
+          句型練習
+        </button>
       </div>
 
       {filtered.length === 0 ? (

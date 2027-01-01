@@ -157,7 +157,7 @@ export function EvolutionTreePanel({ onSelectLine }: EvolutionTreePanelProps) {
         )}
       </div>
 
-      {/* Six Evolutionary Systems Swimlanes */}
+      {/* Seven Evolutionary Systems Swimlanes */}
       <div className="grid gap-4 lg:grid-cols-2">
         {PROG_SYSTEMS.map((sys) => {
           const accent = ACCENT_STYLES[sys.accent];

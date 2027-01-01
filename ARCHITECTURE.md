@@ -34,7 +34,7 @@ App.tsx (view state: hub | tracks | line | progress | labs | atlas + activeSymbo
  │    ├── Home               — Mascot, LineHistoryCard, 5-step lesson roadmap, Daily Symbol, L1/L2/L3 mastery bars
  │    ├── SymbolTable        — Categorized grid with 3-dot practice meters & audio buttons
  │    ├── FlashcardsView     — Bidirectional flip cards with deterministic shuffle
- │    ├── ReadingGuideView   — Token-by-token breakdown of full multi-symbol expressions
+ │    ├── ReadingGuideView   — Token-by-token breakdown of full multi-symbol expressions, plus PatternPractice
  │    ├── QuizRunner         — Question, feedback and results screens shared by QuizView and ReviewView
  │    ├── ReviewView         — Cross-line quiz over due symbols (`#/review`)
  │    ├── QuizView           — Mode A/B, Mode C (Confusable Traps), Mode D (code practice), Mistake Monster drill
