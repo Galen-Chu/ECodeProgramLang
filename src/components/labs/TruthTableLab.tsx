@@ -35,10 +35,10 @@ const PRESETS = [
     note: '矛盾式（⊥）：無論 P 真假永遠為假',
   },
   {
-    label: '三變數偶真式',
+    label: '三段論傳遞律',
     level: 'L2',
     formula: '(P → Q) ∧ (Q → R) → (P → R)',
-    note: '三段論傳遞律（8 列真值表）',
+    note: '恆真式：三個變數，真值表共 8 列',
   },
   {
     label: '皮爾士定律 (Peirce)',

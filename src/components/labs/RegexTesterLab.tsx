@@ -38,7 +38,7 @@ const REGEX_PRESETS: RegexPreset[] = [
   {
     label: 'URL 網址匹配',
     level: 'L2',
-    pattern: 'https?://[\\w.-]+(?:/[\\w./-]*)?',
+    pattern: 'https?://[\\w.-]+(?::\\d+)?(?:/[\\w./-]*)?',
     flags: 'g',
     sample: '參考站點 https://jh-learn.web.app/nippon/ 與 http://localhost:5173 都能測試！',
     explain: 's? 表示 http 或 https 皆可，(?:...) 是不佔編號的非捕獲群組。',
@@ -237,7 +237,10 @@ export function RegexTesterLab() {
             <button
               key={item.tok}
               type="button"
-              onClick={() => setPattern((prev) => prev + item.tok)}
+              onClick={() => {
+                setPattern((prev) => prev + item.tok);
+                setActiveNote('');
+              }}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs transition hover:border-amber-300 hover:bg-amber-50"
             >
               <code className="font-code font-bold text-slate-900">{item.tok}</code>
