@@ -233,9 +233,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["html-xml-xmlns","html-xml-dtd","html-xml-script-defer"],
   },
   'graph-syntax': {
-    L1: ["graph-syntax-graph-arrows","graph-syntax-subgraph"],
-    L2: ["graph-syntax-svg-path","graph-syntax-dot-attr","graph-syntax-svg-hv","graph-syntax-sequence","graph-syntax-state"],
-    L3: ["graph-syntax-svg-qa","graph-syntax-class","graph-syntax-er"],
+    L1: ["graph-syntax-graph-arrows","graph-syntax-subgraph","graph-syntax-shapes"],
+    L2: ["graph-syntax-svg-path","graph-syntax-dot-attr","graph-syntax-svg-hv","graph-syntax-sequence","graph-syntax-state","graph-syntax-viewbox"],
+    L3: ["graph-syntax-svg-qa","graph-syntax-class","graph-syntax-er","graph-syntax-transform","graph-syntax-gantt"],
   },
   'url': {
     L1: ["url-scheme-auth","url-query-hash","url-relative"],
@@ -248,19 +248,19 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["css-var-attr","css-has","css-nesting","css-container"],
   },
   'xpath': {
-    L1: ["xpath-slash","xpath-dot-wild"],
-    L2: ["xpath-attr-pred","xpath-jsonpath","xpath-jp-filter","xpath-functions","xpath-union","xpath-jp-bracket"],
-    L3: ["xpath-axes","xpath-first"],
+    L1: ["xpath-slash","xpath-dot-wild","xpath-text"],
+    L2: ["xpath-attr-pred","xpath-jsonpath","xpath-jp-filter","xpath-functions","xpath-union","xpath-jp-bracket","xpath-count"],
+    L3: ["xpath-axes","xpath-first","xpath-namespace","xpath-for"],
   },
   'yaml-markdown': {
-    L1: ["yaml-markdown-markdown","yaml-markdown-yaml-basic","yaml-markdown-md-list","yaml-markdown-md-table"],
-    L2: ["yaml-markdown-yaml-block","yaml-markdown-cron","yaml-markdown-yaml-types","yaml-markdown-yaml-docs"],
-    L3: ["yaml-markdown-yaml-anchor","yaml-markdown-cron-or"],
+    L1: ["yaml-markdown-markdown","yaml-markdown-yaml-basic","yaml-markdown-md-list","yaml-markdown-md-table","yaml-markdown-md-escape"],
+    L2: ["yaml-markdown-yaml-block","yaml-markdown-cron","yaml-markdown-yaml-types","yaml-markdown-yaml-docs","yaml-markdown-md-ref"],
+    L3: ["yaml-markdown-yaml-anchor","yaml-markdown-cron-or","yaml-markdown-yaml-chomp","yaml-markdown-yaml-tag"],
   },
   'schema-contract': {
-    L1: ["schema-contract-gql-ops","schema-contract-proto-header","schema-contract-gql-alias"],
-    L2: ["schema-contract-proto-tag","schema-contract-gql-bang","schema-contract-proto-oneof","schema-contract-proto-rpc","schema-contract-gql-input"],
-    L3: ["schema-contract-proto-reserved","schema-contract-gql-union"],
+    L1: ["schema-contract-gql-ops","schema-contract-proto-header","schema-contract-gql-alias","schema-contract-js-type"],
+    L2: ["schema-contract-proto-tag","schema-contract-gql-bang","schema-contract-proto-oneof","schema-contract-proto-rpc","schema-contract-gql-input","schema-contract-js-required"],
+    L3: ["schema-contract-proto-reserved","schema-contract-gql-union","schema-contract-js-ref","schema-contract-js-oneof"],
   },
   'staff-notation': {
     L1: ["staff-notation-clefs","staff-notation-accidentals","staff-notation-values","staff-notation-time","staff-notation-rests","staff-notation-dynamics","staff-notation-tempo"],

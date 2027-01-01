@@ -1002,9 +1002,9 @@ export const LINES: LineConfig[] = [
     code: 'MK10',
     yearBadge: '2008 / 2015',
     platformId: 'markup',
-    name: 'Protobuf 與 GraphQL 契約線',
-    enName: 'Protocol Buffers & GraphQL SDL',
-    tagline: '欄位編號 = 1、重複 repeated、GraphQL 非空 !、展開片段 ...Frag 與指令 @deprecated',
+    name: 'Protobuf・GraphQL 與 JSON Schema 契約線',
+    enName: 'Protocol Buffers, GraphQL SDL & JSON Schema',
+    tagline: '欄位編號 = 1、重複 repeated、GraphQL 非空 !、展開片段 ...Frag、JSON Schema 的 required 與 $ref',
     badgeGlyph: 'ID!',
     accent: 'rose',
     mascot: {
