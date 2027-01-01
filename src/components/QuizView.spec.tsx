@@ -6,16 +6,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ALL_SYMBOLS, CODE_EXERCISES, FORMULA_EXERCISES } from '../data/all';
 import { LINE_MAP } from '../data/lines';
 import { BLANK, type FormulaExercise, type UserProgress } from '../types/learning';
-import { PRACTICE_ROUND } from '../utils/quizQuestions';
+import { PRACTICE_ROUND, pickRound } from '../utils/quizQuestions';
 import { NotationText } from './NotationText';
 import { QuizView } from './QuizView';
 import { SymbolDisplay } from './SymbolDisplay';
 
 afterEach(cleanup);
 
-async function openQuiz(lineId: string, atSetup = true) {
+async function openQuiz(lineId: string, atSetup = true, progressOverrides: Partial<UserProgress> = {}) {
   const onCompleteQuiz = vi.fn();
-  const progress = { mistakeIds: [] as string[] } as UserProgress;
+  const progress = {
+    masteredIds: [] as string[],
+    mistakeIds: [] as string[],
+    ...progressOverrides,
+  } as UserProgress;
   await act(async () => {
     render(
       <Suspense fallback="載入中">
@@ -39,7 +43,7 @@ describe('程式實戰模式', () => {
     const exercises = CODE_EXERCISES.filter((e) => e.symbolId.startsWith('python-'));
     const right: string[] = [];
     let wrong = '';
-    for (let i = 0; i < exercises.length; i++) {
+    for (let i = 0; i < PRACTICE_ROUND; i++) {
       const code = document.querySelector('pre')?.textContent ?? '';
       const e = exercises.find((x) => code.startsWith(x.code.split('▢')[0]));
       if (!e) throw new Error(`找不到題目：${code}`);
@@ -97,6 +101,33 @@ describe('測驗流程', () => {
   });
 });
 
+describe('抽題順序', () => {
+  it('沒答過的符號優先，其次是錯題，最後才是答對過的', () => {
+    const ids = Array.from({ length: 20 }, (_, i) => `s${i}`);
+    const progress = { masteredIds: ids.slice(0, 12), mistakeIds: ids.slice(10, 15) };
+    for (let run = 0; run < 20; run++) {
+      const picked = pickRound(ids, (id) => id, progress, 12);
+      expect(new Set(picked.slice(0, 5))).toEqual(new Set(ids.slice(15)));
+      expect(new Set(picked.slice(5, 10))).toEqual(new Set(ids.slice(10, 15)));
+      for (const id of picked.slice(10)) expect(ids.slice(0, 10)).toContain(id);
+    }
+  });
+
+  it('實戰題會抽到唯一還沒答過的符號', async () => {
+    const ids = CODE_EXERCISES.filter((e) => e.symbolId.startsWith('python-')).map((e) => e.symbolId);
+    const fresh = CODE_EXERCISES.find((e) => e.symbolId === 'python-yield')!;
+    await openQuiz('python', true, { masteredIds: ids.filter((id) => id !== fresh.symbolId) });
+    fireEvent.click(screen.getByText('預測輸出與填空'));
+    const shown: string[] = [];
+    for (let i = 0; i < PRACTICE_ROUND; i++) {
+      shown.push(document.querySelector('pre')!.textContent!);
+      fireEvent.keyDown(window, { key: '1' });
+      fireEvent.click(screen.getByText(/下一題|查看結算/));
+    }
+    expect(shown).toContain(fresh.code);
+  });
+});
+
 describe('語法實戰模式', () => {
   it('標記語言路線顯示對應的說法與題目', async () => {
     await openQuiz('css');
@@ -148,7 +179,7 @@ describe('演算實戰模式', () => {
       );
     };
     expect(exercises.length).toBeGreaterThan(PRACTICE_ROUND);
-    screen.getByText(/隨機/);
+    screen.getByText(/每輪 10 題/);
     fireEvent.click(screen.getByText('求值與填空'));
     const right: string[] = [];
     let wrong = '';

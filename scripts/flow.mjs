@@ -72,12 +72,12 @@ try {
       await button(page, /模式 D/).click();
       await page.keyboard.press('1');
       await page.keyboard.press('Enter');
-      await page.getByText(/第 2 \/ 4 題/).waitFor();
+      await page.getByText(/第 2 \/ 10 題/).waitFor();
       const code = await page.locator('pre').innerText();
       await page.goBack();
       await hashIs(page, '#/line/python');
       await page.goForward();
-      await page.getByText(/第 2 \/ 4 題/).waitFor();
+      await page.getByText(/第 2 \/ 10 題/).waitFor();
       assert.equal(await page.locator('pre').innerText(), code);
     }),
     check(

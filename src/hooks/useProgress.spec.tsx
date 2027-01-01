@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReviewState, UserProgress } from '../types/learning';
-import { getDueReviewIds, getLevelInfo, useProgress } from './useProgress';
+import { getDueReviewIds, getLevelInfo, parseBackup, useProgress } from './useProgress';
 
 const KEY = 'symboline_progress_v1';
 
@@ -202,6 +202,51 @@ describe('importProgress 與 resetProgress', () => {
     act(() => result.current.importProgress(seedProgress({ xp: 500 })));
     act(() => result.current.resetProgress());
     expect(result.current.progress.xp).toBe(0);
+  });
+});
+
+describe('備份檔', () => {
+  it('匯出的內容可以原樣讀回', () => {
+    const progress = seedProgress({
+      xp: 120,
+      practiceCounts: { 'fol-and': 3 },
+      masteredIds: ['fol-and'],
+      mistakeIds: ['fol-or'],
+      review: { 'fol-and': { due: '2026-01-02', interval: 2 } },
+    });
+    expect(parseBackup(JSON.stringify(progress, null, 2))).toEqual({ data: progress });
+  });
+
+  it('不是 JSON 或不是本站備份時說明原因', () => {
+    expect(parseBackup('{')).toEqual({ error: 'json' });
+    for (const text of ['null', '[]', '"x"', '{}', '{"xp":"9","practiceCounts":{}}', '{"xp":1,"practiceCounts":[]}']) {
+      expect(parseBackup(text), text).toEqual({ error: 'format' });
+    }
+  });
+
+  it('舊備份缺少的欄位補預設值，型別不對的內容丟掉', () => {
+    const text = JSON.stringify({
+      xp: 5,
+      practiceCounts: { a: 2, b: 'x', c: -1 },
+      masteredIds: ['a', 'a', 7, null],
+      mistakeIds: 'abc',
+      lastActiveDate: '昨天',
+      review: { a: null, b: { due: 5, interval: 1 }, c: { due: '2026-01-02', interval: 4 } },
+    });
+    expect(parseBackup(text)).toEqual({
+      data: seedProgress({
+        xp: 5,
+        practiceCounts: { a: 2 },
+        masteredIds: ['a'],
+        review: { c: { due: '2026-01-02', interval: 4 } },
+      }),
+    });
+  });
+
+  it('已存的紀錄有壞掉的欄位時仍能開啟', () => {
+    window.localStorage.setItem(KEY, '{"xp":40,"mistakeIds":null,"review":{"a":null}}');
+    const { result } = renderHook(() => useProgress());
+    expect(result.current.progress).toMatchObject({ xp: 40, mistakeIds: [], review: {} });
   });
 });
 
