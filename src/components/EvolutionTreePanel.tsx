@@ -45,6 +45,7 @@ export function EvolutionTreePanel({ onSelectLine }: EvolutionTreePanelProps) {
                 <button
                   key={anc.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedAncestor(active ? null : anc)}
                   className="group relative flex min-w-28 flex-1 flex-col items-center rounded-lg text-center"
                 >

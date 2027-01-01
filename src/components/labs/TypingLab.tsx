@@ -125,6 +125,7 @@ export function TypingLab({ onEarnXp }: TypingLabProps) {
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="練習模式">
         <button
           type="button"
+          aria-pressed={mode === 'symbol'}
           onClick={() => switchMode('symbol')}
           className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
             mode === 'symbol'
@@ -136,6 +137,7 @@ export function TypingLab({ onEarnXp }: TypingLabProps) {
         </button>
         <button
           type="button"
+          aria-pressed={mode === 'latex'}
           onClick={() => switchMode('latex')}
           className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
             mode === 'latex'

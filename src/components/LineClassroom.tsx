@@ -13,10 +13,7 @@ import { ReadingGuideView } from './ReadingGuideView';
 import { SymbolTable } from './SymbolTable';
 import { ClassroomHeader } from './classroom/ClassroomHeader';
 import { ClassroomHome } from './classroom/ClassroomHome';
-import { PLATFORM_LAB } from './classroom/platformLab';
-import { ConfusableDuelLab } from './labs/ConfusableDuelLab';
-import { RegexTesterLab } from './labs/RegexTesterLab';
-import { TruthTableLab } from './labs/TruthTableLab';
+import { ClassroomLabs } from './classroom/ClassroomLabs';
 
 // 測驗含題庫，點開測驗頁才下載
 const QuizView = lazy(() => import('./QuizView').then((m) => ({ default: m.QuizView })));
@@ -59,7 +56,6 @@ export function LineClassroom({
 
   const doneCount = symbols.filter((s) => isLearned(progress, s.id)).length;
   const mistakeCount = symbols.filter((s) => progress.mistakeIds.includes(s.id)).length;
-  const lab = PLATFORM_LAB[line.platformId];
 
   const selectTab = (next: ClassroomTab, level: 'ALL' | DifficultyLevel = 'ALL') => {
     if (next === 'symbols') setSymbolLevelPreset(level);
@@ -144,9 +140,7 @@ export function LineClassroom({
           </Suspense>
         )}
 
-        {tab === 'lab' && lab === 'truth-table' && <TruthTableLab />}
-        {tab === 'lab' && lab === 'regex' && <RegexTesterLab />}
-        {tab === 'lab' && lab === 'confusable-duel' && <ConfusableDuelLab onEarnXp={onEarnXp} />}
+        {tab === 'lab' && <ClassroomLabs line={line} onEarnXp={onEarnXp} />}
       </main>
     </div>
   );

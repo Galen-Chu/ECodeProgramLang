@@ -118,6 +118,7 @@ export function FlashcardsView({
               <button
                 key={lvl}
                 type="button"
+                aria-pressed={levelFilter === lvl}
                 onClick={() => handleLevelChange(lvl)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   levelFilter === lvl

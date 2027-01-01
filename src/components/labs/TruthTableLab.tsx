@@ -133,6 +133,7 @@ export function TruthTableLab() {
             type="text"
             value={formula}
             onChange={(e) => setFormula(e.target.value)}
+            aria-label="命題公式"
             placeholder="例如：(P → Q) ↔ (¬P ∨ Q)"
             className="font-code flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-base font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
           />

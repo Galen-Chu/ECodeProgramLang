@@ -48,6 +48,27 @@ describe('路線教室', () => {
     expect(screen.getByRole('main').querySelectorAll('button').length).toBeGreaterThan(0);
   });
 
+  it('程式語言線預設出本線的對決題，也能切換到 Regex 測試器', async () => {
+    await setup('rust', 'lab');
+    expect(button('互動實驗室').getAttribute('aria-current')).toBe('page');
+    expect(await screen.findByText(`${LINE_MAP.rust.name}・易混淆對決`)).toBeTruthy();
+    const regex = button('Regex 測試器');
+    expect(regex.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(regex);
+    expect(regex.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByLabelText('正規表達式')).toBeTruthy();
+  });
+
+  it('級別篩選標示選取狀態，搜尋框有名稱', async () => {
+    await setup('set-theory', 'symbols');
+    const all = button(/^全部級別/);
+    const l2 = button(/^L2/);
+    expect([all, l2].map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
+    fireEvent.click(l2);
+    expect([all, l2].map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
+    expect(screen.getByLabelText('搜尋本線符號')).toBeTruthy();
+  });
+
   it('學習路徑依進度標示完成，並帶往對應的分頁', async () => {
     const symbols = symbolsOf('set-theory');
     const L1 = symbols.filter((s) => s.level === 'L1').map((s) => s.id);

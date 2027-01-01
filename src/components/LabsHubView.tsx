@@ -86,6 +86,7 @@ export function LabsHubView({
                 <button
                   key={t.id}
                   type="button"
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => setTab(t.id)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
                     active
@@ -105,8 +106,7 @@ export function LabsHubView({
       <main className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
         {tab === 'truth-table' && <TruthTableLab />}
         {tab === 'regex' && <RegexTesterLab />}
-        {tab === 'confusable-duel' && <ConfusableDuelLab onEarnXp={onEarnXp} />}
-        {tab === 'typing' && (
+        {(tab === 'confusable-duel' || tab === 'typing') && (
           <Suspense
             fallback={
               <p className="py-10 text-center text-sm text-slate-500" role="status">
@@ -114,7 +114,11 @@ export function LabsHubView({
               </p>
             }
           >
-            <TypingLab onEarnXp={onEarnXp} />
+            {tab === 'typing' ? (
+              <TypingLab onEarnXp={onEarnXp} />
+            ) : (
+              <ConfusableDuelLab onEarnXp={onEarnXp} />
+            )}
           </Suspense>
         )}
       </main>

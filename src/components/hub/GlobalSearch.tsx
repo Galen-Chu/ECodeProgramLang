@@ -41,6 +41,7 @@ export function GlobalSearch({ onSelectSymbol }: GlobalSearchProps) {
           setSearchActive(true);
           setGlobalQuery(e.target.value);
         }}
+        aria-label="全站搜尋符號"
         placeholder="全站即時查符號：試試輸入 ∀、⊢、∈、\nabla、:=、?.、>>= 或「借用」..."
         className="w-full rounded-2xl border border-glow/15 bg-glow/10 py-3 pr-4 pl-10 text-sm text-white placeholder-slate-400 backdrop-blur-sm outline-none transition focus:border-indigo-400 focus:bg-glow/15"
       />
