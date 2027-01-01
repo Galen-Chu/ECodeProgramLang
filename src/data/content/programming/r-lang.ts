@@ -343,6 +343,54 @@ export const content: LineContent = {
         { symbol: 'NA', targetId: 'r-lang-na', diff: 'NA 是缺值，可以繼續運算；錯誤則會中斷程式，要用 tryCatch() 攔住。' },
       ],
     },
+    {
+      id: 'r-lang-superassign',
+      lineId: 'r-lang',
+      symbol: '<<-',
+      renderMode: 'code',
+      nameZh: '修改外層的變數',
+      nameEn: 'Superassignment',
+      spokenZh: '指派到外層',
+      spokenEn: 'super assignment',
+      level: 'L3',
+      category: 'R 統計核心符號',
+      summary: '往外層尋找同名變數並修改它；普通的 <- 只會在函式裡建立新變數。',
+      explanation:
+        '函式會記得自己被建立時的環境，所以搭配 <<- 可以做出有記憶的函式，例如計數器。尋找時從外一層開始，一直找到全域；都找不到就在全域建立新變數，這常常不是你要的結果，所以寫錯名稱時不會有任何提醒。一般分析程式應該用回傳值，不要用它修改外面的資料。',
+      example: {
+        expr: 'counter <- function() {\n  n <- 0\n  function() {\n    n <<- n + 1\n    n\n  }\n}\nnext_id <- counter()\nnext_id()   # 1\nnext_id()   # 2',
+        renderMode: 'code',
+        readingZh: 'n 存在 counter 建立的環境裡，每次呼叫都會加 1 並留下來。',
+      },
+      confusables: [
+        { symbol: '<-', targetId: 'r-lang-left-assign', diff: '只寫 <- 會在目前的函式裡建立新變數，離開就消失；<<- 改的是外層的變數。' },
+        { symbol: 'assign()', diff: 'assign() 可以用文字指定變數名稱與環境；<<- 只會沿著外層往上找。' },
+      ],
+    },
+    {
+      id: 'r-lang-substitute',
+      lineId: 'r-lang',
+      symbol: 'quote() / substitute()',
+      renderMode: 'code',
+      nameZh: '取得程式碼本身',
+      nameEn: 'Non-standard Evaluation',
+      spokenZh: '引用、取代',
+      spokenEn: 'quote, substitute',
+      level: 'L3',
+      category: 'R 統計核心符號',
+      summary: '不計算，而是拿到「還沒執行的式子」，之後可以檢視、修改或用 eval 執行。',
+      explanation:
+        'quote(a + b) 得到你寫的式子；substitute(x) 用在函式裡，得到呼叫者傳進來的原始寫法。R 的參數要用到時才計算，所以做得到。library(dplyr) 不用加引號、subset(df, age > 20) 可以直接寫欄位名稱，都是靠它。畫圖時座標軸自動標上變數名稱，用的是 deparse(substitute(x))，先取得式子再轉成文字。',
+      example: {
+        expr: 'e <- quote(a + b)\neval(e, list(a = 1, b = 2))   # 3\n\nlabel <- function(x) deparse(substitute(x))\nlabel(height / 100)           # "height/100"',
+        renderMode: 'code',
+        readingZh: '第一段先存下式子，之後才給值計算；第二段取得呼叫時寫的文字。',
+      },
+      confusables: [
+        { symbol: 'y ~ x1 + x2', targetId: 'r-lang-formula', diff: 'y ~ x1 + x2 也不會立刻計算，但它是公式，交給模型函式解讀；quote() 得到的是一般的式子。' },
+        { symbol: '\\(x)', targetId: 'r-lang-lambda', diff: '\\(x) 建立函式，呼叫時給參數；quote() 只存下一段式子，要用 eval 執行。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -530,6 +578,23 @@ export const content: LineContent = {
       answer: 'F E',
       wrong: ['E F', 'F x', 'x'],
       why: 'finally 在 tryCatch 結束時就先印出 F；error 回傳的 "E" 存進 r，最後才印出。',
+    },
+    {
+      symbolId: 'r-lang-superassign',
+      kind: 'blank',
+      code: 'n <- 0\nadd <- function() {\n  n ▢ n + 1\n}\nadd()\nadd()\nprint(n)',
+      answer: '<<-',
+      output: '[1] 2',
+      wrong: ['<-', '=', '=='],
+      why: '<- 與 = 都只在函式裡建立新的 n，外面仍是 0；== 是比較，不會改變任何值。',
+    },
+    {
+      symbolId: 'r-lang-substitute',
+      kind: 'output',
+      code: 'show <- function(x) deparse(substitute(x))\nshow(a + b)',
+      answer: '[1] "a + b"',
+      wrong: ['[1] "x"', '錯誤：找不到物件 a', '[1] NA'],
+      why: 'substitute 取得呼叫時寫的 a + b，全程沒有計算，所以 a 與 b 不存在也沒關係。',
     },
   ],
 };

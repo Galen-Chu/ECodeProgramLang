@@ -65,7 +65,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'prog-universal': {
     L1: ["prog-universal-assign","prog-universal-eq","prog-universal-mod","prog-universal-and","prog-universal-or","prog-universal-ternary"],
     L2: ["prog-universal-bit-and","prog-universal-bit-xor","prog-universal-shift","prog-universal-regex-anchors","prog-universal-regex-quant","prog-universal-generics"],
-    L3: ["prog-universal-regex-lookahead","prog-universal-pipe"],
+    L3: ["prog-universal-regex-lookahead","prog-universal-pipe","prog-universal-regex-backref","prog-universal-bit-not"],
   },
   'vhdl': {
     L1: ["vhdl-sig-var","vhdl-port-map","vhdl-rising","vhdl-literal"],
@@ -105,7 +105,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'zig': {
     L1: ["zig-err-union","zig-try-catch","zig-opt-orelse","zig-const-var","zig-capture"],
     L2: ["zig-dot-lit","zig-comptime","zig-defer","zig-switch","zig-slice"],
-    L3: ["zig-pointers","zig-allocator"],
+    L3: ["zig-pointers","zig-allocator","zig-anytype","zig-packed"],
   },
   'rattle': {
     L1: ["rattle-result","rattle-ops-proof"],
@@ -155,7 +155,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'ocaml-fsharp': {
     L1: ["ocaml-fsharp-pipe","ocaml-fsharp-poly-tick","ocaml-fsharp-match","ocaml-fsharp-let-rec"],
     L2: ["ocaml-fsharp-float-dot","ocaml-fsharp-ref-mut","ocaml-fsharp-cons-semi","ocaml-fsharp-variant","ocaml-fsharp-record"],
-    L3: ["ocaml-fsharp-computation","ocaml-fsharp-module-sig"],
+    L3: ["ocaml-fsharp-computation","ocaml-fsharp-module-sig","ocaml-fsharp-functor","ocaml-fsharp-letop"],
   },
   'python': {
     L1: ["python-floor-div","python-pow","python-slice","python-fstring","python-is","python-in"],
@@ -165,12 +165,12 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'lua': {
     L1: ["lua-neq","lua-concat","lua-len","lua-comment-vararg","lua-local","lua-ipairs"],
     L2: ["lua-colon-self","lua-table-meta","lua-and-or"],
-    L3: ["lua-coroutine","lua-metamethods"],
+    L3: ["lua-coroutine","lua-metamethods","lua-pcall","lua-close"],
   },
   'r-lang': {
     L1: ["r-lang-left-assign","r-lang-formula","r-lang-c","r-lang-na","r-lang-library","r-lang-for"],
     L2: ["r-lang-pipe-dollar","r-lang-matmul-in","r-lang-index","r-lang-lambda","r-lang-vector-logic","r-lang-ggplot"],
-    L3: ["r-lang-s3","r-lang-trycatch"],
+    L3: ["r-lang-s3","r-lang-trycatch","r-lang-superassign","r-lang-substitute"],
   },
   'php': {
     L1: ["php-dollar","php-dot-concat","php-obj-arrow","php-array-arrow","php-strict-eq"],
@@ -185,7 +185,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'julia': {
     L1: ["julia-broadcast","julia-math-unicode","julia-pipe-comp","julia-range-comp","julia-index","julia-bang"],
     L2: ["julia-subtype","julia-macro","julia-dispatch","julia-do-block"],
-    L3: ["julia-macro-def","julia-parametric"],
+    L3: ["julia-macro-def","julia-parametric","julia-where","julia-iterate"],
   },
   'prolog': {
     L1: ["prolog-neck","prolog-and-or","prolog-is","prolog-anon","prolog-arity"],
@@ -205,7 +205,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'apl': {
     L1: ["apl-iota","apl-rho","apl-reduce","apl-floor-ceil","apl-assign","apl-compress"],
     L2: ["apl-outer","apl-rotate","apl-dfn","apl-scan"],
-    L3: ["apl-each","apl-tacit"],
+    L3: ["apl-each","apl-tacit","apl-power","apl-domino"],
   },
   'wolfram': {
     L1: ["wolfram-list","wolfram-call","wolfram-part","wolfram-equal"],

@@ -270,6 +270,54 @@ export const content: LineContent = {
         { symbol: '..', targetId: 'lua-concat', diff: '兩個 table 用 .. 串接會出錯，除非在元表定義 __concat。' },
       ],
     },
+    {
+      id: 'lua-pcall',
+      lineId: 'lua',
+      symbol: 'pcall / error',
+      renderMode: 'code',
+      nameZh: '受保護的呼叫',
+      nameEn: 'Protected Call',
+      spokenZh: '保護呼叫、拋出錯誤',
+      spokenEn: 'p call, error',
+      level: 'L3',
+      category: 'Lua Table 與元表機制',
+      summary: 'Lua 沒有 try 與 catch；用 pcall 呼叫函式，出錯時得到 false 和錯誤內容。',
+      explanation:
+        '成功時第一個回傳值是 true，後面接著函式的回傳值。error 可以拋出任何值，不一定要是文字，所以能用 table 帶錯誤代碼。拋出文字時，Lua 會在前面加上檔名與行號，不想要就把第二個參數寫成 0：error("壞了", 0)。需要完整的呼叫過程時，改用 xpcall 搭配 debug.traceback。',
+      example: {
+        expr: 'local function parse(s)\n  return tonumber(s) or error("不是數字", 0)\nend\n\nlocal ok, result = pcall(parse, "12a")\nif ok then\n  print("得到 " .. result)\nelse\n  print("失敗：" .. result)\nend',
+        renderMode: 'code',
+        readingZh: '先看 ok；失敗時 result 放的是錯誤內容，這裡會印出「失敗：不是數字」。',
+      },
+      confusables: [
+        { symbol: 'coroutine.yield(x)', targetId: 'lua-coroutine', diff: 'coroutine.yield(x) 是暫停，之後還能繼續；error 會中斷執行，一路回到最近的 pcall。' },
+        { symbol: 'assert(x, msg)', diff: 'assert(x, msg) 在 x 是 nil 或 false 時才拋出錯誤，否則直接回傳 x；error 一定會拋出。' },
+      ],
+    },
+    {
+      id: 'lua-close',
+      lineId: 'lua',
+      symbol: '<close>',
+      renderMode: 'code',
+      nameZh: '離開時自動關閉',
+      nameEn: 'To-be-closed Variables',
+      spokenZh: '待關閉',
+      spokenEn: 'close',
+      level: 'L3',
+      category: 'Lua Table 與元表機制',
+      summary: '宣告成 <close> 的變數離開區塊時，會自動呼叫它的 __close。Lua 5.4 開始支援。',
+      explanation:
+        '不管是正常結束、break、return 還是發生錯誤，都會執行，適合檔案與鎖。io.open 得到的檔案本身就支援。變數的值必須有 __close 元方法，或是 nil、false，否則會出錯。同一個區塊有好幾個時，後宣告的先關閉。LuaJIT 與 Roblox 的 Luau 沒有這個功能。',
+      example: {
+        expr: 'do\n  local f <close> = assert(io.open("log.txt", "w"))\n  f:write("開始")\nend   -- 到這裡檔案已經關閉',
+        renderMode: 'code',
+        readingZh: '離開 do … end 時自動關檔，不用自己寫 f:close()。',
+      },
+      confusables: [
+        { symbol: 'local x = 1', targetId: 'lua-local', diff: 'local x = 1 離開區塊後變數消失，但檔案要等垃圾回收才會關；<close> 會立刻關閉。' },
+        { symbol: '<const>', diff: '<const> 表示變數不能重新指派；<close> 也不能重新指派，另外還會在離開時執行清理。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -429,6 +477,22 @@ export const content: LineContent = {
       answer: '10',
       wrong: ['7', '25', 'nil'],
       why: '+ 做什麼由 __add 決定；這裡寫成相乘，所以是 10。',
+    },
+    {
+      symbolId: 'lua-pcall',
+      kind: 'output',
+      code: 'local ok, e = pcall(function()\n  error({ code = 404 })\nend)\nprint(ok and "成功" or e.code)',
+      answer: '404',
+      wrong: ['成功', 'nil', '沒有輸出，程式中止'],
+      why: '錯誤被 pcall 接住，ok 是 false，e 就是拋出的那個 table，所以印出 404。',
+    },
+    {
+      symbolId: 'lua-close',
+      kind: 'output',
+      code: 'local mt = { __close = function() io.write("關") end }\n\ndo\n  local f <close> = setmetatable({}, mt)\n  io.write("用")\nend\nio.write("完")',
+      answer: '用關完',
+      wrong: ['用完關', '關用完', '用完'],
+      why: '__close 在離開 do … end 的當下執行，所以「關」在「完」之前。',
     },
   ],
 };

@@ -297,6 +297,54 @@ export const content: LineContent = {
         { symbol: 'a[1]', targetId: 'julia-index', diff: 'a[1] 的中括號是取元素；P{Float64} 的大括號是指定型別參數。' },
       ],
     },
+    {
+      id: 'julia-where',
+      lineId: 'julia',
+      symbol: 'f(x::T) where {T}',
+      renderMode: 'code',
+      nameZh: '方法的型別參數',
+      nameEn: 'Parametric Methods',
+      spokenZh: '其中 T 是',
+      spokenEn: 'where T',
+      level: 'L3',
+      category: 'Julia 科學計算特色',
+      summary: '替參數的型別取名，就能要求兩個參數型別相同，或在函式裡使用那個型別。',
+      explanation:
+        '同一個 T 出現兩次，代表兩邊的型別必須完全相同；where {T<:Real} 則再限制 T 是 Real 的子型別。只需要限制、不需要用到名稱時，寫成 x::Real 就夠了。加上型別不會讓函式變快，Julia 本來就會替每種參數型別編譯專用版本；它的作用是決定哪個版本可以用。',
+      example: {
+        expr: 'zeros_like(v::Vector{T}) where {T} = zeros(T, length(v))\n\nzeros_like([1, 2])      # [0, 0]\nzeros_like([1.5, 2.5])  # [0.0, 0.0]',
+        renderMode: 'code',
+        readingZh: '傳入整數陣列就得到整數 0，傳入浮點數陣列就得到 0.0。',
+      },
+      confusables: [
+        { symbol: 'struct P{T<:Real}', targetId: 'julia-parametric', diff: 'struct P{T<:Real} 是替資料結構加上型別參數；where {T} 是替函式加上型別參數。' },
+        { symbol: 'f(x::Int) = ...', targetId: 'julia-dispatch', diff: 'f(x::Int) = ... 直接指定一種型別；where {T} 接受許多型別，並記住實際是哪一種。' },
+      ],
+    },
+    {
+      id: 'julia-iterate',
+      lineId: 'julia',
+      symbol: 'Base.iterate(x, state)',
+      renderMode: 'code',
+      nameZh: '讓自己的型別能用 for',
+      nameEn: 'Iteration Interface',
+      spokenZh: '迭代介面',
+      spokenEn: 'iterate',
+      level: 'L3',
+      category: 'Julia 科學計算特色',
+      summary: '定義 iterate，自己的型別就能放進 for；回傳（值, 下一個狀態），結束時回傳 nothing。',
+      explanation:
+        'for x in xs 會先呼叫 iterate(xs)，之後每次把上次的狀態傳回去，直到得到 nothing。定義好之後，sum、maximum 等函式也能直接使用。要讓 collect 正常運作，還要定義 length，或宣告長度未知。名稱前面要寫 Base.，才是替內建的函式增加版本，而不是另外建立同名函式。',
+      example: {
+        expr: 'struct Squares\n    n::Int\nend\n\nBase.iterate(s::Squares, i = 1) =\n    i > s.n ? nothing : (i^2, i + 1)\n\nfor x in Squares(3)\n    println(x)   # 1、4、9\nend',
+        renderMode: 'code',
+        readingZh: '狀態是目前的編號 i；超過 n 就回傳 nothing，迴圈結束。',
+      },
+      confusables: [
+        { symbol: '1:2:9 / [x^2 for x in 1:5]', targetId: 'julia-range-comp', diff: '1:2:9 / [x^2 for x in 1:5] 是現成的範圍與陣列；iterate 讓自己的型別也能這樣走訪。' },
+        { symbol: '__iter__', diff: 'Python 的 __iter__ 回傳一個會記住位置的物件；Julia 的狀態由 for 迴圈保管，每次傳進來。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -464,6 +512,22 @@ export const content: LineContent = {
       answer: 'P{Float64}',
       wrong: ['P{Real}', 'P', 'Float64'],
       why: 'T 由傳入的值決定；1.5 是 Float64。Real 只是 T 的上限。',
+    },
+    {
+      symbolId: 'julia-where',
+      kind: 'output',
+      code: 'same(a::T, b::T) where {T} = "相同"\nsame(a, b) = "不同"\n\nprintln(same(1, 2.0))',
+      answer: '不同',
+      wrong: ['相同', 'true', '錯誤：找不到方法'],
+      why: '1 是 Int64，2.0 是 Float64，不能用同一個 T，所以選到第二個版本。Julia 不會為了配合而自動轉換型別。',
+    },
+    {
+      symbolId: 'julia-iterate',
+      kind: 'output',
+      code: 'struct Down\n    n::Int\nend\n\nBase.iterate(d::Down, i = d.n) =\n    i < 1 ? nothing : (i, i - 1)\n\nfor x in Down(3)\n    print(x)\nend',
+      answer: '321',
+      wrong: ['123', '3210', '32'],
+      why: '從 d.n 也就是 3 開始，每次減 1；i 變成 0 時回傳 nothing，所以 0 不會印出。',
     },
   ],
 };
