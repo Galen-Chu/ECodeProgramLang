@@ -8,9 +8,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["syllogism-predicate","syllogism-reduction"],
   },
   'fol': {
-    L1: ["fol-neg","fol-and","fol-or","fol-implies","fol-iff","fol-forall","fol-exists","fol-therefore","fol-contrapositive"],
-    L2: ["fol-xor","fol-top","fol-bot","fol-exists-unique","fol-double-implies","fol-equality","fol-binding","fol-quantifier-negation"],
-    L3: ["fol-turnstile","fol-double-turnstile","fol-denotation-brackets","fol-nand"],
+    L1: ["fol-neg","fol-and","fol-or","fol-implies","fol-iff","fol-forall","fol-exists","fol-therefore","fol-contrapositive","fol-predicate"],
+    L2: ["fol-xor","fol-top","fol-bot","fol-exists-unique","fol-double-implies","fol-equality","fol-binding","fol-quantifier-negation","fol-quantifier-order"],
+    L3: ["fol-turnstile","fol-double-turnstile","fol-denotation-brackets","fol-nand","fol-prenex","fol-skolem","fol-not-provable"],
   },
   'modal': {
     L1: ["modal-world"],
@@ -28,9 +28,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["fuzzy-linear-linear-ops","fuzzy-linear-bang","fuzzy-linear-plus","fuzzy-linear-paraconsistent"],
   },
   'set-theory': {
-    L1: ["set-theory-in","set-theory-subseteq","set-theory-cup","set-theory-cap","set-theory-emptyset","set-theory-naturals","set-theory-integers","set-theory-rationals","set-theory-reals","set-theory-approx","set-theory-define","set-theory-cardinality","set-theory-complement","set-theory-product","set-theory-interval"],
-    L2: ["set-theory-setminus","set-theory-complex","set-theory-mapsto","set-theory-compose","set-theory-congruent","set-theory-big-union","set-theory-bijection","set-theory-equivalence"],
-    L3: ["set-theory-powerset","set-theory-ordinal","set-theory-choice"],
+    L1: ["set-theory-in","set-theory-subseteq","set-theory-cup","set-theory-cap","set-theory-emptyset","set-theory-naturals","set-theory-integers","set-theory-rationals","set-theory-reals","set-theory-approx","set-theory-define","set-theory-cardinality","set-theory-complement","set-theory-product","set-theory-interval","set-theory-builder"],
+    L2: ["set-theory-setminus","set-theory-complex","set-theory-mapsto","set-theory-compose","set-theory-congruent","set-theory-big-union","set-theory-bijection","set-theory-equivalence","set-theory-symdiff"],
+    L3: ["set-theory-powerset","set-theory-ordinal","set-theory-choice","set-theory-zfc"],
   },
   'analysis': {
     L1: ["analysis-sum","analysis-int","analysis-epsilon","analysis-infinity","analysis-limit","analysis-derivative","analysis-delta","analysis-log"],
@@ -48,8 +48,8 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["algebra-normal-iso","algebra-semidirect","algebra-field"],
   },
   'prob-stat': {
-    L1: ["prob-stat-cond-prob","prob-stat-expectation","prob-stat-prop","prob-stat-transpose","prob-stat-variance","prob-stat-sample-mean","prob-stat-matinv"],
-    L2: ["prob-stat-dist","prob-stat-inner","prob-stat-det","prob-stat-covariance","prob-stat-hypothesis","prob-stat-estimator"],
+    L1: ["prob-stat-cond-prob","prob-stat-expectation","prob-stat-prop","prob-stat-transpose","prob-stat-variance","prob-stat-sample-mean","prob-stat-matinv","prob-stat-normal"],
+    L2: ["prob-stat-dist","prob-stat-inner","prob-stat-det","prob-stat-covariance","prob-stat-hypothesis","prob-stat-estimator","prob-stat-binomial","prob-stat-poisson","prob-stat-cdf","prob-stat-ci","prob-stat-rank"],
     L3: ["prob-stat-indep","prob-stat-tensor","prob-stat-d-separation","prob-stat-entropy"],
   },
   'math-physics': {
