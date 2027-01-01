@@ -87,28 +87,28 @@ describe('字卡', () => {
     render(<FlashcardsView line={line} symbols={symbols} progress={progressOf(overrides)} {...props} />);
     return props;
   };
-  const card = () => screen.getByText('點擊翻轉卡片').closest<HTMLElement>('[role="button"]')!;
+  const card = () => button(/^翻[到回]/).closest<HTMLElement>('.cursor-pointer')!;
   const isFlipped = () => screen.queryByText('朗讀') !== null;
 
-  it('翻到背面才算一次練習，翻回正面不算；Enter 與空白鍵也能翻', () => {
+  it('翻到背面才算一次練習，翻回正面不算；點卡片或翻面按鈕都能翻', () => {
     const { onPractice } = setup();
     fireEvent.click(card());
     expect(isFlipped()).toBe(true);
-    fireEvent.keyDown(card(), { key: 'Enter' });
+    fireEvent.click(button('翻回正面'));
     expect(isFlipped()).toBe(false);
     expect(onPractice.mock.calls).toEqual([[symbols[0].id]]);
-    fireEvent.keyDown(card(), { key: ' ' });
+    fireEvent.click(button('翻到背面'));
+    expect(isFlipped()).toBe(true);
     expect(onPractice).toHaveBeenCalledTimes(2);
   });
 
-  it('在「朗讀」上按滑鼠或鍵盤都不會翻面', () => {
+  it('點「朗讀」不會翻面，按鈕也不包在另一個按鈕裡', () => {
     setup();
     fireEvent.click(card());
     fireEvent.click(button('朗讀'));
     expect(speakSymbolReading).toHaveBeenCalledWith(symbols[0].spokenZh, symbols[0].spokenEn);
-    // 事件若被取消，瀏覽器就不會把 Enter 轉成點擊
-    expect(fireEvent.keyDown(button('朗讀'), { key: 'Enter' })).toBe(true);
     expect(isFlipped()).toBe(true);
+    expect(button('朗讀').parentElement!.closest('button, [role="button"]')).toBeNull();
   });
 
   it('前後切換會循環，並回到正面', () => {

@@ -12,6 +12,7 @@ import {
   parseHash,
   routeToHash,
   type AppView,
+  type ClassroomTab,
 } from './utils/routes';
 
 // 大型視圖走 React.lazy 分塊，降低首屏 JS 體積（KaTeX 另由 manualChunks 獨立成塊）
@@ -131,8 +132,8 @@ export default function App() {
     importProgress,
   } = useProgress();
 
-  const handleOpenLine = (lineId: string) => {
-    setView({ type: 'line', lineId, tab: 'home' });
+  const handleOpenLine = (lineId: string, tab: ClassroomTab = 'home') => {
+    setView({ type: 'line', lineId, tab });
   };
 
   return (

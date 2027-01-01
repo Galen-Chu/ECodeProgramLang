@@ -46,6 +46,8 @@ npm run test:a11y  # axe WCAG 2.1 AA check on dist/ at 390px and 1280px, light a
   - `symbolIndex.ts` — **Generated** id/level index so the hub can show progress without loading content. Run `npm run gen:index` after adding, removing, or re-levelling symbols.
   - `index.ts` — Light entry point for components. `all.ts` loads everything synchronously: tests and `scripts/` only, never components.
 - `src/components/` — UI views (`StationHub`, `LearningTracksView`, `LabsHubView`, `LineClassroom`, `SymbolTable`, `SymbolModal`, `FlashcardsView`, `ReadingGuideView`, `QuizView`, `ReviewView` (both render questions through `QuizRunner`), `ProgressView`, `LanguageAtlasView`, `EvolutionTreePanel`, `CodeComparisonPanel`, `LineHistoryCard`, `SymbolDisplay`, `NotationText`, `LabanSvgGlyph`).
+- `src/components/hub/` — Sections of `StationHub` (header with its own ticking clock, due review, hero and global search, track and lab strips, platform sections, line card, ticker).
+- `src/components/classroom/` — Header, home tab, roadmap and daily symbol of `LineClassroom`; `platformLab.ts` maps every platform to its lab tab.
 - `src/components/labs/` — Interactive labs (`TruthTableLab`, `RegexTesterLab`, `ConfusableDuelLab`, `TypingLab`).
 - `pwa/` — `plugin.ts` writes the file list and content hash into `dist/sw.js` at build time; `sw.js` is the service worker template. A new version waits until the user presses 「立即更新」 (`UpdateNotice.tsx`, `src/utils/serviceWorker.ts`). Registered in production builds only.
 - `src/hooks/useQuizSession.ts` — Quiz state, kept in memory per line so leaving and returning resumes the same question.
