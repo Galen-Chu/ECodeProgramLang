@@ -298,9 +298,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["ipa-diacritics","ipa-nonpulmonic"],
   },
   'labanotation': {
-    L1: ["labanotation-staff","labanotation-directions","labanotation-levels","labanotation-columns"],
-    L2: ["labanotation-turns","labanotation-backdiag","labanotation-duration","labanotation-narrow"],
-    L3: ["labanotation-jump","labanotation-hold"],
+    L1: ["labanotation-staff","labanotation-directions","labanotation-levels","labanotation-columns","labanotation-start"],
+    L2: ["labanotation-turns","labanotation-backdiag","labanotation-duration","labanotation-narrow","labanotation-wide"],
+    L3: ["labanotation-jump","labanotation-hold","labanotation-path","labanotation-contact"],
   },
   'jianpu': {
     L1: ["jianpu-scale","jianpu-octave-dots","jianpu-duration","jianpu-rest","jianpu-key"],
@@ -308,9 +308,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["jianpu-modulation","jianpu-grace"],
   },
   'xiangqi': {
-    L1: ["xiangqi-pieces","xiangqi-files","xiangqi-moves","xiangqi-opening-read","xiangqi-board"],
-    L2: ["xiangqi-ambiguity","xiangqi-special-moves","xiangqi-wxf"],
-    L3: ["xiangqi-numeric","xiangqi-fen"],
+    L1: ["xiangqi-pieces","xiangqi-files","xiangqi-moves","xiangqi-opening-read","xiangqi-board","xiangqi-cannon"],
+    L2: ["xiangqi-ambiguity","xiangqi-special-moves","xiangqi-wxf","xiangqi-stalemate"],
+    L3: ["xiangqi-numeric","xiangqi-fen","xiangqi-perpetual","xiangqi-horse-cannon"],
   },
   'esperanto': {
     L1: ["esperanto-word-classes","esperanto-tense-endings","esperanto-j-n","esperanto-mal","esperanto-supersignoj"],
@@ -318,13 +318,13 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["esperanto-participles","esperanto-direction-n"],
   },
   'lojban': {
-    L1: ["lojban-bridi","lojban-cu","lojban-connectives","lojban-attitudinal"],
-    L2: ["lojban-lo-le","lojban-fa","lojban-se","lojban-gismu"],
-    L3: ["lojban-terminators","lojban-abstractions"],
+    L1: ["lojban-bridi","lojban-cu","lojban-connectives","lojban-attitudinal","lojban-questions"],
+    L2: ["lojban-lo-le","lojban-fa","lojban-se","lojban-gismu","lojban-tense"],
+    L3: ["lojban-terminators","lojban-abstractions","lojban-relative","lojban-quantifier"],
   },
   'toki-pona': {
-    L1: ["toki-pona-li","toki-pona-e","toki-pona-ala","toki-pona-seme"],
-    L2: ["toki-pona-la","toki-pona-taso","toki-pona-prepositions","toki-pona-kin-en"],
-    L3: ["toki-pona-pi","toki-pona-nanpa"],
+    L1: ["toki-pona-li","toki-pona-e","toki-pona-ala","toki-pona-seme","toki-pona-o"],
+    L2: ["toki-pona-la","toki-pona-taso","toki-pona-prepositions","toki-pona-kin-en","toki-pona-anu"],
+    L3: ["toki-pona-pi","toki-pona-nanpa","toki-pona-preverb","toki-pona-names"],
   },
 };
