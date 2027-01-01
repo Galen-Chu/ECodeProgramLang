@@ -5,7 +5,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'syllogism': {
     L1: ["syllogism-aeio","syllogism-spm","syllogism-square","syllogism-because","syllogism-valid-sound"],
     L2: ["syllogism-conversion","syllogism-distribution","syllogism-subaltern","syllogism-obversion","syllogism-figures"],
-    L3: ["syllogism-predicate","syllogism-reduction"],
+    L3: ["syllogism-predicate","syllogism-reduction","syllogism-sorites","syllogism-antilogism"],
   },
   'fol': {
     L1: ["fol-neg","fol-and","fol-or","fol-implies","fol-iff","fol-forall","fol-exists","fol-therefore","fol-contrapositive","fol-predicate"],
@@ -35,7 +35,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'analysis': {
     L1: ["analysis-sum","analysis-int","analysis-epsilon","analysis-infinity","analysis-limit","analysis-derivative","analysis-delta","analysis-log"],
     L2: ["analysis-prod","analysis-partial","analysis-norm","analysis-floor","analysis-binom","analysis-lambda","analysis-taylor","analysis-sup","analysis-argmax","analysis-multi-int"],
-    L3: ["analysis-nabla","analysis-aleph"],
+    L3: ["analysis-nabla","analysis-aleph","analysis-gamma","analysis-uniform"],
   },
   'geometry': {
     L1: ["geometry-geom","geometry-sim-cong","geometry-radian","geometry-cross"],
@@ -70,17 +70,17 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'vhdl': {
     L1: ["vhdl-sig-var","vhdl-port-map","vhdl-rising","vhdl-literal"],
     L2: ["vhdl-neq-concat","vhdl-entity-arch","vhdl-when-else","vhdl-unsigned","vhdl-generic","vhdl-case-is"],
-    L3: ["vhdl-generate","vhdl-testbench"],
+    L3: ["vhdl-generate","vhdl-testbench","vhdl-resolution","vhdl-attributes"],
   },
   'verilog': {
     L1: ["verilog-nonblocking","verilog-bit-literal","verilog-posedge","verilog-blocking","verilog-module"],
     L2: ["verilog-bus-concat","verilog-slice","verilog-case","verilog-delay"],
-    L3: ["verilog-case-eq","verilog-generate"],
+    L3: ["verilog-case-eq","verilog-generate","verilog-signed","verilog-fork"],
   },
   'assembly': {
     L1: ["assembly-bit-set","assembly-bit-clear","assembly-hex-mmio","assembly-mov","assembly-cmp-jump"],
     L2: ["assembly-asm-addr","assembly-asm-label","assembly-xor-zero","assembly-call-stack"],
-    L3: ["assembly-lea","assembly-att"],
+    L3: ["assembly-lea","assembly-att","assembly-syscall","assembly-cmpxchg"],
   },
   'cpp': {
     L1: ["cpp-deref","cpp-addr","cpp-member-arrow","cpp-include","cpp-printf","cpp-range-for"],
@@ -210,7 +210,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'wolfram': {
     L1: ["wolfram-list","wolfram-call","wolfram-part","wolfram-equal"],
     L2: ["wolfram-pure","wolfram-map-apply","wolfram-rule","wolfram-setdelay","wolfram-pattern","wolfram-assoc"],
-    L3: ["wolfram-sugar","wolfram-module"],
+    L3: ["wolfram-sugar","wolfram-module","wolfram-replace-repeated","wolfram-hold"],
   },
   'bnf': {
     L1: ["bnf-bnf-def","bnf-terminal","bnf-iso"],
@@ -220,7 +220,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'make-docker': {
     L1: ["make-docker-target","make-docker-docker","make-docker-workdir"],
     L2: ["make-docker-auto-vars","make-docker-make-assign","make-docker-make-prefix","make-docker-docker-args","make-docker-entrypoint","make-docker-functions","make-docker-user-health","make-docker-compose"],
-    L3: ["make-docker-order-only","make-docker-recipe-shell"],
+    L3: ["make-docker-order-only","make-docker-recipe-shell","make-docker-call","make-docker-run-mount"],
   },
   'tex': {
     L1: ["tex-cmd-math","tex-sub-sup","tex-leftright","tex-spacing"],
