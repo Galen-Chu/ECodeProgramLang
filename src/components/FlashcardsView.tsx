@@ -155,6 +155,8 @@ export function FlashcardsView({
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
+          // 卡片裡的朗讀按鈕自己處理按鍵
+          if (e.target !== e.currentTarget) return;
           if (e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
             setFlipped((f) => !f);

@@ -76,18 +76,19 @@ export function TypingLab({ onEarnXp }: TypingLabProps) {
 
   const check = useCallback(() => {
     if (!current || status === 'correct') return;
-    if (normalize(input) === target) {
-      setStatus('correct');
+    const isCorrect = normalize(mode === 'latex' ? stripDollars(input) : input) === target;
+    setStatus(isCorrect ? 'correct' : 'wrong');
+    // 偷看過答案的題目不計分
+    if (revealed) return;
+    setDone((d) => d + 1);
+    if (isCorrect) {
       setStreak((s) => s + 1);
-      setDone((d) => d + 1);
       setCorrectCount((c) => c + 1);
-      if (!revealed) onEarnXp?.(3);
+      onEarnXp?.(3);
     } else {
-      setStatus('wrong');
       setStreak(0);
-      setDone((d) => d + 1);
     }
-  }, [current, input, status, target, revealed, onEarnXp]);
+  }, [current, input, mode, status, target, revealed, onEarnXp]);
 
   const line = current ? LINE_MAP[current.lineId] : undefined;
   const accuracy = done > 0 ? Math.round((correctCount / done) * 100) : 100;
