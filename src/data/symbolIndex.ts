@@ -108,9 +108,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["zig-pointers","zig-allocator"],
   },
   'rattle': {
-    L1: ["rattle-result"],
-    L2: ["rattle-requires","rattle-ensures"],
-    L3: ["rattle-hoare-quant","rattle-invariant"],
+    L1: ["rattle-result","rattle-ops-proof"],
+    L2: ["rattle-requires","rattle-ensures","rattle-total","rattle-old-new","rattle-linear","rattle-prove"],
+    L3: ["rattle-hoare-quant","rattle-invariant","rattle-ghost"],
   },
   'ruby': {
     L1: ["ruby-block","ruby-symbol","ruby-pred-bang","ruby-interp","ruby-ivar"],
@@ -213,9 +213,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["wolfram-sugar","wolfram-module"],
   },
   'bnf': {
-    L1: ["bnf-bnf-def","bnf-terminal"],
-    L2: ["bnf-ebnf-quant","bnf-group-except","bnf-ebnf-regex","bnf-precedence","bnf-recursion"],
-    L3: ["bnf-abnf","bnf-peg"],
+    L1: ["bnf-bnf-def","bnf-terminal","bnf-iso"],
+    L2: ["bnf-ebnf-quant","bnf-group-except","bnf-ebnf-regex","bnf-precedence","bnf-recursion","bnf-epsilon"],
+    L3: ["bnf-abnf","bnf-peg","bnf-ambiguity"],
   },
   'make-docker': {
     L1: ["make-docker-target","make-docker-docker","make-docker-workdir"],
@@ -228,9 +228,9 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["tex-atom-class","tex-expansion"],
   },
   'html-xml': {
-    L1: ["html-xml-tags","html-xml-entity","html-xml-doctype","html-xml-attr"],
-    L2: ["html-xml-comment-cdata","html-xml-void","html-xml-xmldecl"],
-    L3: ["html-xml-xmlns","html-xml-dtd"],
+    L1: ["html-xml-tags","html-xml-entity","html-xml-doctype","html-xml-attr","html-xml-id-class"],
+    L2: ["html-xml-comment-cdata","html-xml-void","html-xml-xmldecl","html-xml-numeric-ref"],
+    L3: ["html-xml-xmlns","html-xml-dtd","html-xml-script-defer"],
   },
   'graph-syntax': {
     L1: ["graph-syntax-graph-arrows","graph-syntax-subgraph"],
@@ -274,8 +274,8 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   },
   'braille': {
     L1: ["braille-cell","braille-letters","braille-decades"],
-    L2: ["braille-number-capital","braille-punctuation","braille-numeric"],
-    L3: ["braille-contractions","braille-8dot-unicode","braille-zhuyin"],
+    L2: ["braille-number-capital","braille-punctuation","braille-numeric","braille-brackets","braille-wordsigns"],
+    L3: ["braille-contractions","braille-8dot-unicode","braille-zhuyin","braille-typeform"],
   },
   'morse': {
     L1: ["morse-dot-dash","morse-spacing","morse-sos"],
@@ -283,8 +283,8 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["morse-wpm","morse-tree"],
   },
   'railway-signalling': {
-    L1: ["railway-signalling-semaphore","railway-signalling-colors"],
-    L2: ["railway-signalling-block-home","railway-signalling-speed-route","railway-signalling-distant","railway-signalling-aspects-jp"],
+    L1: ["railway-signalling-semaphore","railway-signalling-colors","railway-signalling-three-kinds"],
+    L2: ["railway-signalling-block-home","railway-signalling-speed-route","railway-signalling-distant","railway-signalling-aspects-jp","railway-signalling-block","railway-signalling-whistle"],
     L3: ["railway-signalling-interlocking","railway-signalling-atp","railway-signalling-trackcircuit"],
   },
   'chess-notation': {
@@ -298,8 +298,8 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
     L3: ["ipa-diacritics","ipa-nonpulmonic"],
   },
   'labanotation': {
-    L1: ["labanotation-staff","labanotation-directions","labanotation-levels"],
-    L2: ["labanotation-turns","labanotation-backdiag","labanotation-duration"],
+    L1: ["labanotation-staff","labanotation-directions","labanotation-levels","labanotation-columns"],
+    L2: ["labanotation-turns","labanotation-backdiag","labanotation-duration","labanotation-narrow"],
     L3: ["labanotation-jump","labanotation-hold"],
   },
   'jianpu': {

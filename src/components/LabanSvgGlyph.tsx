@@ -29,22 +29,22 @@ export function LabanSvgGlyph({
         aria-label="拉邦舞譜垂直三線譜"
       >
         {/* 3 vertical staff lines */}
-        <line x1="36" y1="6" x2="36" y2="66" stroke="currentColor" strokeWidth="1.8" />
+        <line x1="24" y1="6" x2="24" y2="66" stroke="currentColor" strokeWidth="1.8" />
         <line x1="60" y1="6" x2="60" y2="66" stroke="currentColor" strokeWidth="2.4" />
-        <line x1="84" y1="6" x2="84" y2="66" stroke="currentColor" strokeWidth="1.8" />
+        <line x1="96" y1="6" x2="96" y2="66" stroke="currentColor" strokeWidth="1.8" />
         {/* Double starting barline at bottom & measure barline */}
-        <line x1="32" y1="60" x2="88" y2="60" stroke="currentColor" strokeWidth="1.6" />
-        <line x1="32" y1="64" x2="88" y2="64" stroke="currentColor" strokeWidth="1.6" />
-        <line x1="34" y1="34" x2="86" y2="34" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 2" />
+        <line x1="20" y1="60" x2="100" y2="60" stroke="currentColor" strokeWidth="1.6" />
+        <line x1="20" y1="64" x2="100" y2="64" stroke="currentColor" strokeWidth="1.6" />
+        <line x1="22" y1="34" x2="98" y2="34" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 2" />
         {/* Sample step symbols */}
-        <rect x="40" y="38" width="16" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="48" cy="47" r="2.2" fill="currentColor" />
-        <rect x="64" y="14" width="16" height="18" fill="currentColor" />
+        <rect x="42" y="38" width="16" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="50" cy="47" r="2.2" fill="currentColor" />
+        <rect x="62" y="14" width="16" height="18" fill="currentColor" />
         {/* Upward reading direction arrow */}
-        <line x1="16" y1="60" x2="16" y2="12" stroke="#7c3aed" strokeWidth="2" />
-        <polygon points="16,6 11,15 21,15" fill="#7c3aed" />
-        <text x="94" y="22" fontSize="9" fill="#64748b" fontWeight="700">R</text>
-        <text x="23" y="22" fontSize="9" fill="#64748b" fontWeight="700">L</text>
+        <line x1="8" y1="60" x2="8" y2="12" stroke="#7c3aed" strokeWidth="2" />
+        <polygon points="8,6 3,15 13,15" fill="#7c3aed" />
+        <text x="102" y="22" fontSize="9" fill="#64748b" fontWeight="700">R</text>
+        <text x="14" y="22" fontSize="9" fill="#64748b" fontWeight="700">L</text>
       </svg>
     );
   }
@@ -163,31 +163,64 @@ export function LabanSvgGlyph({
         }
       >
         <g stroke="currentColor" strokeWidth="1.8">
-          <line x1="36" y1="4" x2="36" y2="66" />
+          <line x1="24" y1="4" x2="24" y2="66" />
           <line x1="60" y1="4" x2="60" y2="66" strokeWidth="2.4" />
-          <line x1="84" y1="4" x2="84" y2="66" />
-          <line x1="32" y1="62" x2="88" y2="62" />
-          <line x1="32" y1="66" x2="88" y2="66" />
+          <line x1="96" y1="4" x2="96" y2="66" />
+          <line x1="20" y1="62" x2="100" y2="62" />
+          <line x1="20" y1="66" x2="100" y2="66" />
         </g>
         {isJump ? (
           <g fill="currentColor">
-            <rect x="40" y="44" width="16" height="16" />
-            <rect x="64" y="44" width="16" height="16" />
-            <rect x="40" y="6" width="16" height="16" />
-            <rect x="64" y="6" width="16" height="16" />
+            <rect x="42" y="44" width="16" height="16" />
+            <rect x="62" y="44" width="16" height="16" />
+            <rect x="42" y="6" width="16" height="16" />
+            <rect x="62" y="6" width="16" height="16" />
           </g>
         ) : (
           <g fill="none" stroke="currentColor" strokeWidth="1.8">
-            <rect x="40" y="43" width="16" height="16" />
-            <rect x="64" y="7" width="16" height="33" />
+            <rect x="42" y="43" width="16" height="16" />
+            <rect x="62" y="7" width="16" height="33" />
           </g>
         )}
         {!isJump && (
           <g fill="currentColor">
-            <circle cx="48" cy="51" r="2.2" />
-            <circle cx="72" cy="23.5" r="2.2" />
+            <circle cx="50" cy="51" r="2.2" />
+            <circle cx="70" cy="23.5" r="2.2" />
           </g>
         )}
+      </svg>
+    );
+  }
+
+  if (svgKey === 'laban-columns') {
+    const numbers: [number, number][] = [
+      [1, 11],
+      [2, 29],
+      [3, 47],
+      [4, 65],
+      [5, 83],
+    ];
+    return (
+      <svg
+        viewBox="0 0 188 64"
+        className={`laban-paper ${heightClass} ${className}`}
+        role="img"
+        aria-label="拉邦舞譜欄位：從中線往左右兩側依序是支撐、腿、軀幹、手臂、頭；前兩欄在線內"
+      >
+        <g stroke="currentColor" strokeWidth="1.8">
+          <line x1="94" y1="4" x2="94" y2="60" strokeWidth="2.4" />
+          <line x1="56" y1="4" x2="56" y2="60" />
+          <line x1="132" y1="4" x2="132" y2="60" />
+        </g>
+        <g fill="currentColor" fontSize="13" fontWeight="700" textAnchor="middle">
+          {numbers.flatMap(([n, offset]) =>
+            [94 - offset, 94 + offset].map((x) => (
+              <text key={x} x={x} y="37">
+                {n}
+              </text>
+            )),
+          )}
+        </g>
       </svg>
     );
   }

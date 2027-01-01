@@ -17,7 +17,7 @@ export const content: LineContent = {
       category: '拉邦舞譜空間與時間骨架',
       summary: '與五線譜由左向右不同，拉邦舞譜「由下往上讀」——讓舞者低頭看譜時，紙面左右剛好直接對應身體左右！',
       explanation:
-        '三條主縱線構成最內側兩格「重心支撐欄（左右腳步）」；往外依次是腿部姿態欄、軀幹欄、手臂欄，水平橫線則是小節線（Barlines）。',
+        '三條主縱線之內，中線兩旁是「重心支撐欄（左右腳步）」，再往外是腿部姿態欄；線外依次是軀幹欄、手臂欄，水平橫線則是小節線（Barlines）。',
       example: {
         expr: '下 → 上：時間推進  |  中線左＝左半身，中線右＝右半身  |  內欄＝重心腳步，外欄＝手臂',
         renderMode: 'code',
@@ -76,6 +76,31 @@ export const content: LineContent = {
       confusables: [
         { symbol: '高（斜線）與低（全黑）', diff: '斜線是高、圓點是中、全黑是低。全黑看起來最醒目，但不是最高。' },
         { symbol: '符號長度', targetId: 'labanotation-duration', diff: '填色管高低，長度管時間。拉長符號是動作變慢，不是變高。' },
+      ],
+    },
+    {
+      id: 'labanotation-columns',
+      lineId: 'labanotation',
+      symbol: '支撐／腿／軀幹／手臂／頭',
+      svgKey: 'laban-columns',
+      renderMode: 'code',
+      nameZh: '欄位順序',
+      nameEn: 'Staff Columns',
+      spokenZh: '從中線往外：支撐、腿部姿態、軀幹、手臂、頭',
+      spokenEn: 'support / leg / body / arm / head',
+      level: 'L1',
+      category: '拉邦舞譜空間與時間骨架',
+      summary: '同一個方向符號放在不同的欄，就由不同的身體部位來做；從中線往外，依序是支撐、腿、軀幹、手臂、頭。',
+      explanation:
+        '支撐欄和腿部欄在三條縱線之內，軀幹、手臂和頭在線外。支撐欄記錄體重移到哪裡，所以踏步寫在這裡；腿部欄記錄沒有承重的腿，例如踢腿。中線右邊是身體的右側，左邊是左側，需要時還可以往外增加欄位。',
+      example: {
+        expr: '1 支撐　2 腿部姿態 │ 3 軀幹　4 手臂　5 頭\n（│ 是最外側的縱線）',
+        renderMode: 'code',
+        readingZh: '數字從中線往外數；左右兩側對稱。',
+      },
+      confusables: [
+        { symbol: '方向符號', targetId: 'labanotation-directions', diff: '方向符號說明往哪裡動；它所在的欄說明由身體的哪個部位來做。' },
+        { symbol: '支撐欄留白', targetId: 'labanotation-jump', diff: '支撐欄留白表示身體在空中；腿部欄留白只表示沒有另外的腿部動作。' },
       ],
     },
     {
@@ -154,6 +179,30 @@ export const content: LineContent = {
       ],
       crossLang: [
         { lang: '五線譜', syntax: '♩ / 𝅗𝅥', note: '用不同形狀表示時值；拉邦舞譜則用長度。' },
+      ],
+    },
+    {
+      id: 'labanotation-narrow',
+      lineId: 'labanotation',
+      symbol: '×',
+      renderMode: 'code',
+      nameZh: '幅度記號：步伐縮短或肢體彎曲',
+      nameEn: 'Narrow Sign',
+      spokenZh: '在支撐欄是小步；在姿態欄是彎曲',
+      spokenEn: 'narrow sign',
+      level: 'L2',
+      category: '拉邦舞譜高度與動態',
+      summary: '同一個 ×，寫在支撐欄表示步伐變短，寫在手臂或腿的欄位表示肢體彎曲。',
+      explanation:
+        '兩種意思其實相同：都是讓距離變小。步伐縮短是兩腳之間的距離變小，肢體彎曲是手或腳到身體的距離變小。步伐的長短以舞者自己平常走路的距離為準，不是固定的公分數。× 寫在它所修飾的方向符號之前，也就是下方。',
+      example: {
+        expr: '支撐欄：× ＋ 向前 = 向前一小步\n手臂欄：× ＋ 向前 = 手臂向前，手肘彎曲',
+        renderMode: 'code',
+        readingZh: '先看 × 在哪一欄，再決定是步伐變短還是肢體彎曲。',
+      },
+      confusables: [
+        { symbol: '符號的長度', targetId: 'labanotation-duration', diff: '方向符號畫得短，表示時間短；加上 × 才表示步伐小。' },
+        { symbol: '低位的全黑', targetId: 'labanotation-levels', diff: '支撐欄的全黑符號表示膝蓋彎曲、重心降低；× 在支撐欄表示步伐短。' },
       ],
     },
     {
@@ -356,6 +405,26 @@ export const content: LineContent = {
       answer: '仍指向門',
       wrong: ['門的右邊 90°', '門的左邊 90°', '正後方'],
       why: '◇ 保持空間中的方向，所以仍指向門。如果標的是 ○，手臂會跟著身體轉到門的右邊 90°。',
+    },
+    {
+      symbolId: 'labanotation-columns',
+      lang: '拉邦舞譜',
+      kind: 'output',
+      code: '中線右側\n第 2 欄（腿部姿態）\n向前的符號',
+      ask: '這個符號表示什麼動作？',
+      answer: '右腿向前抬，不承重',
+      wrong: ['右腳向前踏一步', '左腿向前抬，不承重', '右手臂向前伸'],
+      why: '中線右側是右半身；第 2 欄是沒有承重的腿。向前踏一步要寫在第 1 欄，手臂在第 4 欄。',
+    },
+    {
+      symbolId: 'labanotation-narrow',
+      lang: '拉邦舞譜',
+      kind: 'output',
+      code: '右側支撐欄：\n× ＋ 向前的符號（高兩拍）',
+      ask: '這一步怎麼走？',
+      answer: '向前一小步，走兩拍',
+      wrong: ['向前一大步，走兩拍', '向前一小步，走一拍', '右膝彎曲，留在原地'],
+      why: '× 在支撐欄表示步伐短；時間仍由符號的長度決定，所以是兩拍。',
     },
   ],
 };
