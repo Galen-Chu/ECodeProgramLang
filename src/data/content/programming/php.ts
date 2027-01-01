@@ -245,6 +245,31 @@ export const content: LineContent = {
         { symbol: '&x (C++)', targetId: 'cpp-addr', diff: 'C++ 的參考要標註在型別上，取址則得到指標；PHP 沒有指標。' },
       ],
     },
+    {
+      id: 'php-generator',
+      lineId: 'php',
+      symbol: 'yield',
+      renderMode: 'code',
+      nameZh: '產生器',
+      nameEn: 'Generator',
+      spokenZh: '送出一個值並暫停',
+      spokenEn: 'yield',
+      level: 'L3',
+      category: 'PHP 核心語法符號',
+      summary: '函式裡有 yield 就成為產生器：要一個值才算一個，不必先建好整個陣列。',
+      explanation:
+        '讀很大的檔案時可以一行一行送出，記憶體用量幾乎不變。yield $k => $v 可以同時送出鍵和值，yield from 轉送另一個產生器或陣列的內容。return 的值不會出現在 foreach，要用 getReturn() 取得。產生器只能走訪一次。',
+      example: {
+        expr: "function lines(string $path) {\n    $f = fopen($path, 'r');\n    while (($line = fgets($f)) !== false) yield $line;\n    fclose($f);\n}",
+        renderMode: 'code',
+        readingZh: '每次只讀一行並送出，讀完才關閉檔案。',
+      },
+      confusables: [
+        { symbol: 'return', diff: 'return 結束函式；yield 只是暫停，下次會從原處繼續。' },
+        { symbol: 'yield (Python)', targetId: 'python-yield', diff: 'yield (Python) 一次只送出一個值；PHP 還可以寫 yield $k => $v，同時送出鍵和值。' },
+        { symbol: '=>', targetId: 'php-array-arrow', diff: 'yield $k => $v 的 => 是鍵對應值，和陣列裡的 => 意思相同。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -383,6 +408,14 @@ export const content: LineContent = {
       output: '5',
       wrong: ['int', 'var int', 'static int'],
       why: '參數前面有 public，才會自動變成屬性；只寫 int 是普通參數，函式結束就消失。',
+    },
+    {
+      symbolId: 'php-generator',
+      kind: 'output',
+      code: 'function g() {\n    yield 1;\n    yield 2;\n    return 3;\n}\n\necho implode(",", iterator_to_array(g()));',
+      answer: '1,2',
+      wrong: ['1,2,3', '3', '1'],
+      why: '走訪只會得到 yield 送出的值；return 的 3 要用 getReturn() 取得。',
     },
   ],
 };

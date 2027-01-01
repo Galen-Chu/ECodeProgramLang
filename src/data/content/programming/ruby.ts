@@ -246,6 +246,31 @@ export const content: LineContent = {
         { symbol: '=~', targetId: 'ruby-spaceship', diff: '=~ 比對文字；in 比對資料結構。' },
       ],
     },
+    {
+      id: 'ruby-define-method',
+      lineId: 'ruby',
+      symbol: 'define_method / method_missing',
+      renderMode: 'code',
+      nameZh: '動態定義方法',
+      nameEn: 'Metaprogramming',
+      spokenZh: '執行時定義方法；攔截找不到的方法',
+      spokenEn: 'define method / method missing',
+      level: 'L3',
+      category: 'Ruby 特色運算子',
+      summary: '程式執行時才產生方法；呼叫不存在的方法時，也可以自己決定怎麼處理。',
+      explanation:
+        'define_method(:name) { … } 適合一次產生一批相似的方法。method_missing(name, *args) 會收到所有找不到的呼叫，不處理時要呼叫 super，並一起定義 respond_to_missing?。Rails 大量使用這些技巧。缺點是搜尋原始碼時找不到方法名稱。',
+      example: {
+        expr: 'class Status\n  %w[open closed].each do |s|\n    define_method("#{s}?") { @state == s }\n  end\nend',
+        renderMode: 'code',
+        readingZh: '一次產生 open? 和 closed? 兩個方法，各自檢查狀態。',
+      },
+      confusables: [
+        { symbol: 'def', diff: 'def 的方法名稱寫死在程式裡，內部看不到外面的區域變數；define_method 的名稱可以計算，區塊裡也能用外面的變數。' },
+        { symbol: 'send(:name)', diff: 'send(:name) 用名稱呼叫已存在的方法；define_method 用名稱建立方法。' },
+        { symbol: ':symbol', targetId: 'ruby-symbol', diff: ':symbol 只是一個名稱；傳給 define_method 後，才會變成方法。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -381,6 +406,14 @@ export const content: LineContent = {
       output: '7',
       wrong: ['when', 'of', 'if'],
       why: 'in 比對結構並取出值；when 只比較是否相符，不能這樣取值。',
+    },
+    {
+      symbolId: 'ruby-define-method',
+      kind: 'output',
+      code: 'class A\n  %w[a b].each do |n|\n    define_method(n) { n * 2 }\n  end\nend\n\nputs A.new.b',
+      answer: 'bb',
+      wrong: ['b', 'ab', 'aabb'],
+      why: '產生了 a 和 b 兩個方法；b 方法記得當時的 n 是 "b"，"b" * 2 得到 "bb"。',
     },
   ],
 };

@@ -302,6 +302,23 @@ export const content: LineContent = {
       ],
       tip: '預設允許出現沒定義的欄位。要禁止時，加上 "additionalProperties": false。',
     },
+    {
+      id: 'schema-contract-pattern-pagination',
+      lineId: 'schema-contract',
+      level: 'L3',
+      category: 'GraphQL Schema 與查詢',
+      title: '用游標分頁',
+      expr: 'query {\n  posts(first: 10, after: "c10") {\n    edges { node { title } }\n    pageInfo { hasNextPage endCursor }\n  }\n}',
+      renderMode: 'code',
+      readingZh: '從游標 c10 之後取 10 篇文章的標題，並問還有沒有下一頁。',
+      tokens: [
+        { part: 'first: 10', renderMode: 'code', role: '筆數', meaning: '最多拿 10 筆' },
+        { part: 'after: "c10"', renderMode: 'code', role: '起點', meaning: '上一頁最後一筆的游標' },
+        { part: 'edges { node { … } }', renderMode: 'code', role: '資料', meaning: '每筆資料包在 node 裡' },
+        { part: 'pageInfo { … }', renderMode: 'code', role: '分頁資訊', meaning: 'endCursor 拿來當下一次的 after' },
+      ],
+      tip: '這是 Relay 訂下的慣例，不是 GraphQL 內建的語法。用游標而不用頁碼，就算中途新增資料，也不會重複或漏掉。',
+    },
   ],
   codeExercises: [
     {

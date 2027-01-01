@@ -246,6 +246,31 @@ export const content: LineContent = {
         { symbol: 'x <- m (Haskell)', targetId: 'haskell-do', diff: 'Haskell 的 do 是同一個概念。' },
       ],
     },
+    {
+      id: 'ocaml-fsharp-module-sig',
+      lineId: 'ocaml-fsharp',
+      symbol: 'module M : sig … end',
+      renderMode: 'code',
+      nameZh: '模組簽名（OCaml）',
+      nameEn: 'Module Signature',
+      spokenZh: '模組 M，只公開簽名裡列出的項目',
+      spokenEn: 'module M with signature',
+      level: 'L3',
+      category: 'ML 管線與函數式核心',
+      summary: 'sig … end 列出對外公開的名稱與型別，沒列出的外面用不到。',
+      explanation:
+        'struct … end 放實作。簽名裡只寫 type t 而不寫內容，外面就不知道 t 是什麼，只能用模組提供的函式操作。通常簽名寫在 .mli 檔、實作寫在 .ml 檔。以模組為參數的模組叫函子，例如 Map.Make(String)。F# 沒有函子，模組用 private 隱藏內容。',
+      example: {
+        expr: 'module Counter : sig\n  type t\n  val zero : t\n  val next : t -> t\n  val value : t -> int\nend = struct\n  type t = int\n  let zero = 0\n  let next n = n + 1\n  let value n = n\nend',
+        renderMode: 'code',
+        readingZh: '外面只知道有 Counter.t，不知道它其實是 int，所以不能直接寫數字。',
+      },
+      confusables: [
+        { symbol: 'interface', diff: 'interface 描述物件有哪些方法；sig 描述整個模組，裡面還可以有型別。' },
+        { symbol: 'let open M in', diff: 'let open M in 讓後面可以省略 M. 的字首；sig 決定有哪些名稱可以用。' },
+        { symbol: "'a", targetId: 'ocaml-fsharp-poly-tick', diff: "'a 是任意型別；簽名裡的 type t 是一個確定但不公開內容的型別。" },
+      ],
+    },
   ],
   patterns: [
     {
@@ -395,6 +420,16 @@ export const content: LineContent = {
       output: '11',
       wrong: ['let', 'do!', 'return!'],
       why: 'let! 執行裡面的 async，再取出 10；只寫 let，a 還是一個 async，不能加 1。',
+    },
+    {
+      symbolId: 'ocaml-fsharp-module-sig',
+      lang: 'OCaml',
+      kind: 'output',
+      code: 'module M : sig\n  val x : int\nend = struct\n  let y = 4\n  let x = y + 1\nend',
+      ask: '哪一個在模組外面可以使用？',
+      answer: 'M.x',
+      wrong: ['M.y', 'x', 'y'],
+      why: '簽名只列出 x，所以 y 被隱藏；沒有先 open M，也不能省略 M.。',
     },
   ],
 };

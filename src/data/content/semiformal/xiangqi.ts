@@ -302,6 +302,23 @@ export const content: LineContent = {
       ],
       tip: '最後一個數字先看棋子再讀：直走的棋子「進、退」接步數，其他情況都接縱線。',
     },
+    {
+      id: 'xiangqi-pattern-fen',
+      lineId: 'xiangqi',
+      level: 'L3',
+      category: '棋譜判讀',
+      title: '由局面字串看出走了哪一步',
+      expr: 'rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR b - - 0 1',
+      renderMode: 'code',
+      readingZh: '紅方剛走完炮二平五，輪到黑方。',
+      tokens: [
+        { part: 'rnbakabnr', renderMode: 'code', role: '黑方底線', meaning: '小寫是黑方，從黑方底線開始寫' },
+        { part: '1C2C4', renderMode: 'code', role: '紅方的炮', meaning: '兩個炮之間只隔兩格，後面空四格；開局時是 1C5C1' },
+        { part: '9', renderMode: 'code', role: '整列空白', meaning: '一列有九個交叉點' },
+        { part: 'b', renderMode: 'code', role: '輪到黑方', meaning: 'w 代表紅方' },
+      ],
+      tip: '每一列加起來都要等於 9：1C2C4 是 1+1+2+1+4。數不到 9，就是抄錯了。',
+    },
   ],
   codeExercises: [
     {

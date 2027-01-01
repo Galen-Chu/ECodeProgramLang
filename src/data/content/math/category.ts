@@ -411,6 +411,22 @@ export const content: LineContent = {
       ],
       tip: '程式裡的 map 就是例子：xs.map(f).map(g) 與 xs.map(x => g(f(x))) 結果相同，所以可以把兩次走訪合併成一次。',
     },
+    {
+      id: 'category-pattern-currying',
+      lineId: 'category',
+      level: 'L3',
+      category: '範疇論（Category Theory）',
+      title: '柯里化是一組伴隨',
+      expr: '\\operatorname{Hom}(A \\times B,\\, C) \\;\\cong\\; \\operatorname{Hom}(A,\\, C^{B})',
+      renderMode: 'katex',
+      readingZh: '「吃一對 (a, b) 的函數」和「吃 a、回傳一個吃 b 的函數」一一對應。',
+      tokens: [
+        { part: 'A \\times B', renderMode: 'katex', role: '左伴隨', meaning: '固定 B，把 A 變成 A × B' },
+        { part: 'C^{B}', renderMode: 'katex', role: '右伴隨', meaning: '從 B 到 C 的所有函數' },
+        { part: '\\cong', renderMode: 'katex', role: '自然同構', meaning: '對應方式不依賴 A 和 C 的選擇' },
+      ],
+      tip: '程式裡就是 f(a, b) 和 f(a)(b) 的互換。用有限集合檢查個數：兩邊都是 |C| 的 |A|·|B| 次方。',
+    },
   ],
   formulaExercises: [
     {

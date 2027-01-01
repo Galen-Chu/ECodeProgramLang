@@ -385,6 +385,22 @@ export const content: LineContent = {
       ],
       tip: '合起來是 mẍ = −V′(x)。好處是換成角度等其他座標時，方程式的形式不變。',
     },
+    {
+      id: 'math-physics-pattern-uncertainty',
+      lineId: 'math-physics',
+      level: 'L3',
+      category: '量子力學狄拉克記法',
+      title: '測不準原理來自不可交換',
+      expr: '\\Delta x\\,\\Delta p \\;\\ge\\; \\tfrac{1}{2}\\,\\bigl|\\langle[\\hat{x}, \\hat{p}]\\rangle\\bigr| \\;=\\; \\tfrac{\\hbar}{2}',
+      renderMode: 'katex',
+      readingZh: '位置和動量的標準差相乘，不可能小於 ħ/2。',
+      tokens: [
+        { part: '\\Delta x\\,\\Delta p', renderMode: 'katex', role: '兩個標準差的乘積', meaning: 'Δ 在這裡是分散程度，不是變化量' },
+        { part: '[\\hat{x}, \\hat{p}]', renderMode: 'katex', role: '對易子', meaning: '等於 iħ，表示先後順序會影響結果' },
+        { part: '\\tfrac{\\hbar}{2}', renderMode: 'katex', role: '下限', meaning: '與使用的儀器無關' },
+      ],
+      tip: '兩個算符可以交換時，右邊是 0，就能同時準確測量，例如 x̂ 和 p̂ᵧ。',
+    },
   ],
   formulaExercises: [
     {

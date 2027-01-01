@@ -181,6 +181,31 @@ export const content: LineContent = {
         { symbol: '其他欄位留白', targetId: 'labanotation-staff', diff: '只有支撐欄空白才是跳躍；手臂欄空白只表示手臂沒有新動作。' },
       ],
     },
+    {
+      id: 'labanotation-hold',
+      lineId: 'labanotation',
+      symbol: '○ / ◇',
+      renderMode: 'code',
+      nameZh: '保持記號',
+      nameEn: 'Hold Signs',
+      spokenZh: '保持和身體的關係；保持空間中的方向',
+      spokenEn: 'body hold / space hold',
+      level: 'L3',
+      category: '拉邦舞譜高度與動態',
+      summary: '小圓圈表示維持原狀；菱形表示不論身體怎麼轉，仍指向空間中的同一個方向。',
+      explanation:
+        '支撐欄留白代表離開地面，所以站著不動時要畫 ○，表示重心留在原地。轉身時手臂標 ○，會跟著身體一起轉；標 ◇，手臂仍指向原來的方向，和身體的相對位置就會改變。',
+      example: {
+        expr: '支撐欄 ○：重心不動\n手臂欄 ○ ＋ 轉身：手臂跟著轉\n手臂欄 ◇ ＋ 轉身：手臂仍指向原方向',
+        renderMode: 'code',
+        readingZh: '同樣是「保持」，要看是對身體保持，還是對空間保持。',
+      },
+      confusables: [
+        { symbol: '支撐欄留白', targetId: 'labanotation-jump', diff: '支撐欄留白表示雙腳都離地，是跳躍；畫上 ○ 才是站著不動。' },
+        { symbol: '●', targetId: 'labanotation-levels', diff: '中位高度符號裡的 ● 是實心點，寫在方向符號裡；○ 是空心圓，單獨出現。' },
+        { symbol: '𝄐', targetId: 'staff-notation-fermata', diff: '樂譜的 𝄐 讓音自由延長；舞譜的 ○ 保持多久，由它所在的時間長度決定。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -233,6 +258,22 @@ export const content: LineContent = {
         { part: '1 拍', role: '符號長度', meaning: '兩步一樣長，速度均勻' },
       ],
       tip: '這裡依時間先後由上往下列出；畫成舞譜時要反過來，由下往上排，左右兩欄交錯，就像踩在紙上的腳印。',
+    },
+    {
+      id: 'labanotation-pattern-parallel',
+      lineId: 'labanotation',
+      level: 'L2',
+      category: '拉邦舞譜空間與時間骨架',
+      title: '腳和手臂不同步',
+      expr: '支撐欄：原位・低位（2 拍）\n右臂欄：空白（1 拍）→ 向前・高位（1 拍）',
+      renderMode: 'code',
+      readingZh: '用兩拍慢慢屈膝；第一拍手臂不動，第二拍右臂舉向前上方。',
+      tokens: [
+        { part: '支撐欄（2 拍）', renderMode: 'code', role: '身體重心', meaning: '符號較長，動作較慢' },
+        { part: '右臂欄 空白', renderMode: 'code', role: '手臂停留', meaning: '維持先前的位置' },
+        { part: '向前・高位（1 拍）', renderMode: 'code', role: '手臂動作', meaning: '從第二拍開始' },
+      ],
+      tip: '同一個高度就是同一個時間，橫著看各欄就知道誰和誰同時動。支撐欄空白是離地，手臂欄空白只是沒有動作。',
     },
   ],
   codeExercises: [
@@ -305,6 +346,16 @@ export const content: LineContent = {
       answer: '向後',
       wrong: ['向前', '前斜角', '後斜角'],
       why: '缺角在下是向後，在上是向前；整個下緣削成斜邊才是後斜角。',
+    },
+    {
+      symbolId: 'labanotation-hold',
+      lang: '拉邦舞譜',
+      kind: 'output',
+      code: '右臂指向教室的門\n右臂欄：◇\n身體向右轉 90°',
+      ask: '轉身之後，右臂指向哪裡？',
+      answer: '仍指向門',
+      wrong: ['門的右邊 90°', '門的左邊 90°', '正後方'],
+      why: '◇ 保持空間中的方向，所以仍指向門。如果標的是 ○，手臂會跟著身體轉到門的右邊 90°。',
     },
   ],
 };

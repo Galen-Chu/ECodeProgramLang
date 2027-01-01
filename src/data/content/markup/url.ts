@@ -328,6 +328,23 @@ export const content: LineContent = {
       ],
       tip: '不是每種網址都有 //。tel: 和 data: 也沒有。',
     },
+    {
+      id: 'url-pattern-oauth',
+      lineId: 'url',
+      level: 'L2',
+      category: 'RFC 3986 網址結構',
+      title: '網址裡再放一個網址',
+      expr: 'https://auth.example.com/authorize?response_type=code&client_id=app&redirect_uri=https%3A%2F%2Fapp.example%2Fcb%3Fv%3D1&state=x7',
+      renderMode: 'code',
+      readingZh: '前往登入頁；登入後回到 https://app.example/cb?v=1，並帶回 state 供核對。',
+      tokens: [
+        { part: 'response_type=code', renderMode: 'code', role: '要求的結果', meaning: '先拿授權碼，再換取權杖' },
+        { part: 'redirect_uri=…', renderMode: 'code', role: '回來的網址', meaning: '整個網址編碼成一個參數值' },
+        { part: '%3A%2F%2F', renderMode: 'code', role: '編碼後的 ://', meaning: '%3F 是 ?、%3D 是 =' },
+        { part: 'state=x7', renderMode: 'code', role: '核對用的隨機值', meaning: '防止別人偽造登入請求' },
+      ],
+      tip: '內層網址沒有編碼時，裡面的 & 會被當成外層的分隔，後半段就不見了。JavaScript 用 encodeURIComponent 或 URLSearchParams 處理。',
+    },
   ],
   codeExercises: [
     {

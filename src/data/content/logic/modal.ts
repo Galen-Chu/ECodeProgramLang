@@ -381,6 +381,22 @@ export const content: LineContent = {
       ],
       tip: '公平的抽獎只滿足左邊。這和 ∀∃ 與 ∃∀ 的差別是同一個道理：看誰在外層。',
     },
+    {
+      id: 'modal-pattern-axiom-k',
+      lineId: 'modal',
+      level: 'L3',
+      category: '模態邏輯算子',
+      title: '公理 K：必然性可以分配到條件句',
+      expr: '\\Box(P \\to Q) \\to (\\Box P \\to \\Box Q)',
+      renderMode: 'katex',
+      readingZh: '如果 P 必然推得 Q，那麼 P 必然為真時，Q 也必然為真。',
+      tokens: [
+        { part: '\\Box(P \\to Q)', renderMode: 'katex', role: '必然的條件句', meaning: '每個可達世界裡，P 真則 Q 真' },
+        { part: '\\Box P', renderMode: 'katex', role: '必然的前件', meaning: '每個可達世界裡 P 都真' },
+        { part: '\\Box Q', renderMode: 'katex', role: '結論', meaning: '所以每個可達世界裡 Q 都真' },
+      ],
+      tip: '不論可達關係長什麼樣子，這條都成立，所以它是最基本的模態系統 K 的公理。反過來不成立：由 □P → □Q 推不出 □(P → Q)。',
+    },
   ],
   formulaExercises: [
     {

@@ -70,7 +70,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'vhdl': {
     L1: ["vhdl-sig-var","vhdl-port-map","vhdl-rising","vhdl-literal"],
     L2: ["vhdl-neq-concat","vhdl-entity-arch","vhdl-when-else","vhdl-unsigned","vhdl-generic","vhdl-case-is"],
-    L3: ["vhdl-generate"],
+    L3: ["vhdl-generate","vhdl-testbench"],
   },
   'verilog': {
     L1: ["verilog-nonblocking","verilog-bit-literal","verilog-posedge","verilog-blocking","verilog-module"],
@@ -115,7 +115,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'ruby': {
     L1: ["ruby-block","ruby-symbol","ruby-pred-bang","ruby-interp","ruby-ivar"],
     L2: ["ruby-spaceship","ruby-amp-proc","ruby-safe-nav","ruby-splat"],
-    L3: ["ruby-case-in"],
+    L3: ["ruby-case-in","ruby-define-method"],
   },
   'java-csharp': {
     L1: ["java-csharp-annotation","java-csharp-var","java-csharp-lambda","java-csharp-foreach","java-csharp-null-ops"],
@@ -125,7 +125,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'kotlin': {
     L1: ["kotlin-elvis","kotlin-it-range","kotlin-val-var","kotlin-template"],
     L2: ["kotlin-bang-as","kotlin-scope-let","kotlin-member-ref","kotlin-destruct-when","kotlin-data-class","kotlin-extension"],
-    L3: ["kotlin-reified"],
+    L3: ["kotlin-reified","kotlin-variance"],
   },
   'dart': {
     L1: ["dart-cascade","dart-spread-null","dart-private-underscore","dart-null-assign","dart-interp"],
@@ -155,7 +155,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'ocaml-fsharp': {
     L1: ["ocaml-fsharp-pipe","ocaml-fsharp-poly-tick","ocaml-fsharp-match","ocaml-fsharp-let-rec"],
     L2: ["ocaml-fsharp-float-dot","ocaml-fsharp-ref-mut","ocaml-fsharp-cons-semi","ocaml-fsharp-variant","ocaml-fsharp-record"],
-    L3: ["ocaml-fsharp-computation"],
+    L3: ["ocaml-fsharp-computation","ocaml-fsharp-module-sig"],
   },
   'python': {
     L1: ["python-floor-div","python-pow","python-slice","python-fstring","python-is","python-in"],
@@ -165,17 +165,17 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'lua': {
     L1: ["lua-neq","lua-concat","lua-len","lua-comment-vararg","lua-local","lua-ipairs"],
     L2: ["lua-colon-self","lua-table-meta","lua-and-or"],
-    L3: ["lua-coroutine"],
+    L3: ["lua-coroutine","lua-metamethods"],
   },
   'r-lang': {
     L1: ["r-lang-left-assign","r-lang-formula","r-lang-c","r-lang-na","r-lang-library","r-lang-for"],
     L2: ["r-lang-pipe-dollar","r-lang-matmul-in","r-lang-index","r-lang-lambda","r-lang-vector-logic","r-lang-ggplot"],
-    L3: ["r-lang-s3"],
+    L3: ["r-lang-s3","r-lang-trycatch"],
   },
   'php': {
     L1: ["php-dollar","php-dot-concat","php-obj-arrow","php-array-arrow","php-strict-eq"],
     L2: ["php-paamayim","php-null-spaceship","php-match","php-promotion"],
-    L3: ["php-reference"],
+    L3: ["php-reference","php-generator"],
   },
   'typescript': {
     L1: ["typescript-strict-eq","typescript-arrow","typescript-opt-chain","typescript-spread","typescript-template","typescript-destructure","typescript-optional"],
@@ -185,7 +185,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'julia': {
     L1: ["julia-broadcast","julia-math-unicode","julia-pipe-comp","julia-range-comp","julia-index","julia-bang"],
     L2: ["julia-subtype","julia-macro","julia-dispatch","julia-do-block"],
-    L3: ["julia-macro-def"],
+    L3: ["julia-macro-def","julia-parametric"],
   },
   'prolog': {
     L1: ["prolog-neck","prolog-and-or","prolog-is","prolog-anon"],
@@ -220,7 +220,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'make-docker': {
     L1: ["make-docker-target","make-docker-docker","make-docker-workdir"],
     L2: ["make-docker-auto-vars","make-docker-make-assign","make-docker-make-prefix","make-docker-docker-args","make-docker-entrypoint","make-docker-functions","make-docker-user-health","make-docker-compose"],
-    L3: ["make-docker-order-only"],
+    L3: ["make-docker-order-only","make-docker-recipe-shell"],
   },
   'tex': {
     L1: ["tex-cmd-math","tex-sub-sup","tex-leftright","tex-spacing"],
@@ -280,7 +280,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'morse': {
     L1: ["morse-dot-dash","morse-spacing","morse-sos"],
     L2: ["morse-frequency-design","morse-digits","morse-chinese-telegraph","morse-legacy","morse-prosign","morse-qcode"],
-    L3: ["morse-wpm"],
+    L3: ["morse-wpm","morse-tree"],
   },
   'railway-signalling': {
     L1: ["railway-signalling-semaphore","railway-signalling-colors"],
@@ -295,12 +295,12 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'ipa': {
     L1: ["ipa-brackets","ipa-stress-len","ipa-plosives","ipa-vowels"],
     L2: ["ipa-consonants","ipa-tone-bars","ipa-affricates","ipa-fricatives","ipa-rhotics"],
-    L3: ["ipa-diacritics"],
+    L3: ["ipa-diacritics","ipa-nonpulmonic"],
   },
   'labanotation': {
     L1: ["labanotation-staff","labanotation-directions","labanotation-levels"],
     L2: ["labanotation-turns","labanotation-backdiag","labanotation-duration"],
-    L3: ["labanotation-jump"],
+    L3: ["labanotation-jump","labanotation-hold"],
   },
   'jianpu': {
     L1: ["jianpu-scale","jianpu-octave-dots","jianpu-duration","jianpu-rest","jianpu-key"],

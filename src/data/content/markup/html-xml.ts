@@ -276,6 +276,24 @@ export const content: LineContent = {
       ],
       tip: 'SVG 的 y 座標往下遞增，和數學課的座標相反。',
     },
+    {
+      id: 'html-xml-pattern-srcset',
+      lineId: 'html-xml',
+      level: 'L3',
+      category: '樹狀標記骨架',
+      title: '讓瀏覽器自己挑圖片大小',
+      expr: '<img src="s.jpg"\n     srcset="s.jpg 400w, l.jpg 800w"\n     sizes="(width >= 600px) 50vw, 100vw"\n     alt="火車">',
+      renderMode: 'code',
+      readingZh: '提供 400 和 800 像素寬的兩張圖，並說明圖片會佔多寬，由瀏覽器選擇。',
+      tokens: [
+        { part: '400w / 800w', renderMode: 'code', role: '圖檔的實際寬度', meaning: 'w 不是顯示寬度' },
+        { part: '(width >= 600px) 50vw', renderMode: 'code', role: '寬螢幕', meaning: '圖片佔視窗的一半' },
+        { part: '100vw', renderMode: 'code', role: '其他情況', meaning: '圖片佔滿視窗' },
+        { part: 'src', renderMode: 'code', role: '備用', meaning: '不支援 srcset 時使用' },
+        { part: 'alt', renderMode: 'code', role: '替代文字', meaning: '圖片看不到時的說明' },
+      ],
+      tip: '視窗寬 1000px、一般螢幕：圖片顯示 500px，400 不夠，所以選 l.jpg。高解析度螢幕要乘上倍數再比較。',
+    },
   ],
   codeExercises: [
     {

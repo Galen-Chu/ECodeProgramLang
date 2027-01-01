@@ -383,6 +383,22 @@ export const content: LineContent = {
       ],
       tip: '例如 u = (1, 0)、v = (1, 1)：點積是 1，長度是 1 和 √2，所以 cos θ = 1/√2，夾角 45°。',
     },
+    {
+      id: 'geometry-pattern-divergence',
+      lineId: 'geometry',
+      level: 'L3',
+      category: '向量微積分與場論',
+      title: '散度定理：流出表面的量等於內部產生的量',
+      expr: '\\oiint_{\\partial V} \\mathbf{F} \\cdot d\\mathbf{S} = \\iiint_V (\\nabla \\cdot \\mathbf{F})\\, dV',
+      renderMode: 'katex',
+      readingZh: '穿過封閉表面往外的總流量，等於內部各點散度的總和。',
+      tokens: [
+        { part: '\\oiint_{\\partial V}', renderMode: 'katex', role: '封閉曲面積分', meaning: '∂V 是立體 V 的表面' },
+        { part: '\\mathbf{F} \\cdot d\\mathbf{S}', renderMode: 'katex', role: '往外的流量', meaning: 'd𝐒 指向外側' },
+        { part: '\\nabla \\cdot \\mathbf{F}', renderMode: 'katex', role: '散度', meaning: '每一點往外流出的強度' },
+      ],
+      tip: '用 𝐅 = (x, y, z) 檢查半徑 1 的球：散度是 3，乘上體積 4π/3 得到 4π；表面上往外的分量是 1，乘上面積也是 4π。',
+    },
   ],
   formulaExercises: [
     {

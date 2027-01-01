@@ -272,6 +272,31 @@ export const content: LineContent = {
         { symbol: '`,x', targetId: 'lisp-quasiquote', diff: 'quote 與 $ 就是 Lisp 的準引用與反引用。' },
       ],
     },
+    {
+      id: 'julia-parametric',
+      lineId: 'julia',
+      symbol: 'struct P{T<:Real}',
+      renderMode: 'code',
+      nameZh: '參數化型別',
+      nameEn: 'Parametric Types',
+      spokenZh: 'P 的欄位型別 T 必須是 Real 的子型別',
+      spokenEn: 'struct P of T',
+      level: 'L3',
+      category: 'Julia 科學計算特色',
+      summary: '大括號裡放型別參數，同一個結構可以裝不同的數值型別，仍保持高效率。',
+      explanation:
+        '建立 P(1.5) 時會自動推得 T 是 Float64。欄位直接寫成 x::Real 也能用，但編譯器不知道實際型別，會變慢。P{Float64} 不是 P{Real} 的子型別；要接受任何一種，寫成 P{<:Real}。',
+      example: {
+        expr: 'struct Point{T<:Real}\n    x::T\n    y::T\nend\nnorm2(p::Point) = p.x^2 + p.y^2',
+        renderMode: 'code',
+        readingZh: 'x 和 y 必須是同一種實數型別；norm2 接受任何 Point。',
+      },
+      confusables: [
+        { symbol: 'T <: Real', targetId: 'julia-subtype', diff: '單獨寫 T <: Real 是在問是不是子型別，得到 true 或 false；寫在 struct 的大括號裡是限制。' },
+        { symbol: '<T>', diff: 'TypeScript 與 Java 的型別參數寫在 <T> 裡，Julia 寫在大括號裡。' },
+        { symbol: 'a[1]', targetId: 'julia-index', diff: 'a[1] 的中括號是取元素；P{Float64} 的大括號是指定型別參數。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -414,6 +439,14 @@ export const content: LineContent = {
       answer: '9',
       wrong: ['3', '6', '1'],
       why: '巨集拿到的是程式碼 n *= 3，把它放了兩份，所以乘了兩次。',
+    },
+    {
+      symbolId: 'julia-parametric',
+      kind: 'output',
+      code: 'struct P{T<:Real}\n    x::T\nend\n\nprintln(typeof(P(1.5)))',
+      answer: 'P{Float64}',
+      wrong: ['P{Real}', 'P', 'Float64'],
+      why: 'T 由傳入的值決定；1.5 是 Float64。Real 只是 T 的上限。',
     },
   ],
 };

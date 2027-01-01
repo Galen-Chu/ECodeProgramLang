@@ -318,6 +318,31 @@ export const content: LineContent = {
         { symbol: 'f(x::T) (Julia)', targetId: 'julia-dispatch', diff: 'S3 只看第一個參數的類別；Julia 看所有參數。' },
       ],
     },
+    {
+      id: 'r-lang-trycatch',
+      lineId: 'r-lang',
+      symbol: 'tryCatch()',
+      renderMode: 'code',
+      nameZh: '攔截錯誤與警告',
+      nameEn: 'Condition Handling',
+      spokenZh: '嘗試執行；出錯時改做這件事',
+      spokenEn: 'try catch',
+      level: 'L3',
+      category: 'R 統計核心符號',
+      summary: '執行第一個參數；出錯時改呼叫 error 的函式，它的回傳值就是整個式子的結果。',
+      explanation:
+        '可以分別處理 error、warning 與 message；finally 一定會執行。例如 as.numeric("x") 只會產生警告並得到 NA，不是錯誤，要寫 warning = 才攔得到。自己拋出錯誤用 stop()，警告用 warning()。',
+      example: {
+        expr: 'x <- tryCatch(\n  as.numeric("abc"),\n  warning = function(w) 0\n)\nx   # 0',
+        renderMode: 'code',
+        readingZh: '轉換失敗會產生警告；攔下警告並改用 0。',
+      },
+      confusables: [
+        { symbol: 'try / except', targetId: 'python-except', diff: 'Python 的 try / except 是敘述；R 的 tryCatch() 是函式，處理方式用參數傳入。' },
+        { symbol: 'try()', diff: 'try() 只是不讓錯誤中斷程式，並回傳錯誤物件；tryCatch() 可以指定改用什麼值。' },
+        { symbol: 'NA', targetId: 'r-lang-na', diff: 'NA 是缺值，可以繼續運算；錯誤則會中斷程式，要用 tryCatch() 攔住。' },
+      ],
+    },
   ],
   patterns: [
     {
@@ -481,6 +506,14 @@ export const content: LineContent = {
       answer: '+',
       wrong: ['|>', '%>%', '&'],
       why: 'ggplot2 用 + 疊加圖層；管線符號會把圖形物件當成 geom_point 的第一個參數而出錯。',
+    },
+    {
+      symbolId: 'r-lang-trycatch',
+      kind: 'output',
+      code: 'r <- tryCatch(\n  stop("x"),\n  error = function(e) "E",\n  finally = cat("F ")\n)\ncat(r)',
+      answer: 'F E',
+      wrong: ['E F', 'F x', 'x'],
+      why: 'finally 在 tryCatch 結束時就先印出 F；error 回傳的 "E" 存進 r，最後才印出。',
     },
   ],
 };

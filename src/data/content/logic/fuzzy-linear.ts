@@ -309,6 +309,22 @@ export const content: LineContent = {
       ],
       tip: '把 & 換成 ⊕，就變成「給你其中一種，但由店家決定」。選擇權在誰手上，是這兩個符號的差別。',
     },
+    {
+      id: 'fuzzy-linear-pattern-bang-copy',
+      lineId: 'fuzzy-linear',
+      level: 'L3',
+      category: '線性邏輯（資源敏感邏輯）',
+      title: '驚嘆號讓資源可以重複使用',
+      expr: '{!A} \\multimap A \\otimes A \\qquad\\text{但}\\qquad \\nvdash\\; A \\multimap A \\otimes A',
+      renderMode: 'katex',
+      readingZh: '標了 ! 的 A 可以拿出兩份；普通的 A 用一份就少一份，不能變成兩份。',
+      tokens: [
+        { part: '{!A}', renderMode: 'katex', role: '可重複的資源', meaning: '要用幾次都可以，不用也可以' },
+        { part: 'A \\otimes A', renderMode: 'katex', role: '同時擁有兩份', meaning: '兩份都拿在手上' },
+        { part: '\\nvdash', renderMode: 'katex', role: '推不出', meaning: '一般的資源不能複製' },
+      ],
+      tip: '把 A 想成一張十元鈔票就很清楚：一張換不到兩張。!A 則像食譜，用過還在。',
+    },
   ],
   formulaExercises: [
     {

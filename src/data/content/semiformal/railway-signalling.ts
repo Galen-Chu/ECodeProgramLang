@@ -271,6 +271,22 @@ export const content: LineContent = {
       ],
       tip: '實際路線不一定五種都用，常見的是綠、黃、紅三種。單黃與雙黃容易記反：雙黃比單黃更慢。',
     },
+    {
+      id: 'railway-signalling-pattern-interlock',
+      lineId: 'railway-signalling',
+      level: 'L3',
+      category: '號誌聯鎖解讀',
+      title: '什麼條件下才能顯示綠燈',
+      expr: '進站號誌🟢 ⇐ 轉轍器到位且鎖定 ∧ 進路上沒有車 ∧ 敵對進路未排',
+      renderMode: 'code',
+      readingZh: '三個條件都成立，聯鎖裝置才允許進站號誌開放。',
+      tokens: [
+        { part: '轉轍器到位且鎖定', renderMode: 'code', role: '道岔', meaning: '方向正確，而且列車通過前不能再扳動' },
+        { part: '進路上沒有車', renderMode: 'code', role: '軌道電路', meaning: '偵測到佔用就不能開放' },
+        { part: '敵對進路未排', renderMode: 'code', role: '互相衝突的路線', meaning: '會交叉或對撞的路線不能同時開放' },
+      ],
+      tip: '任何一項無法確認時，一律當成不成立，維持紅燈。這就是「故障也要偏向安全」。',
+    },
   ],
   codeExercises: [
     {
