@@ -75,7 +75,7 @@ describe('收報', () => {
 });
 
 describe('發報', () => {
-  const key = () => button('電鍵');
+  const key = () => button(/電鍵/);
   const send = (code: string, down = 'pointerDown' as 'pointerDown' | 'keyDown') => {
     for (const mark of code) {
       if (down === 'keyDown') fireEvent.keyDown(key(), { key: ' ' });

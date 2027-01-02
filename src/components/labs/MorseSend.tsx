@@ -47,7 +47,6 @@ export function MorseSend({ text, wpm, sound, onResult, onNext }: MorseDrillProp
 
       <button
         type="button"
-        aria-label="電鍵"
         aria-describedby="morse-key-help"
         aria-disabled={result !== null}
         onPointerDown={(e) => e.button === 0 && press()}
@@ -70,7 +69,7 @@ export function MorseSend({ text, wpm, sound, onResult, onNext }: MorseDrillProp
           result ? 'bg-slate-100 text-slate-500' : 'bg-indigo-600 text-white hover:bg-indigo-700'
         }`}
       >
-        {result ? '這題已結束' : '按住這裡發報'}
+        {result ? '電鍵已停用，這題結束了' : '按住電鍵發報'}
       </button>
       <p id="morse-key-help" className="text-xs leading-relaxed text-slate-500">
         也可以用空白鍵，或改用下面不計時的按鈕。按不到 {limits.dash} 毫秒是短音，更久是長音；停 {limits.letterEnd} 毫秒就換下一個字母。
