@@ -215,7 +215,7 @@ export const content: LineContent = {
       category: 'Markdown 文件語法',
       summary: '- 開頭是項目清單，1. 開頭是編號清單；[ ] 與 [x] 是 GitHub 擴充的待辦框。',
       explanation:
-        '子項目要縮排到上層文字的起點。編號清單只有第一個數字有作用，後面都寫 1. 也會自動遞增。',
+        '子項目要縮排到上層文字的起點。編號清單只有第一個數字有作用，後面都寫 1. 也會自動遞增。清單前面最好空一行，有些工具才會正確辨識。',
       example: {
         expr: '1. 安裝\n1. 測試\n   - 單元測試\n1. 部署',
         renderMode: 'code',

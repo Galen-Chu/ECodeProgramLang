@@ -26,6 +26,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '→', targetId: 'fol-implies', diff: '→ 是公式裡的連接詞；橫線是證明的一步，表示由上方得到下方。' },
+        { symbol: '分數線', diff: '分數線表示相除，結果是一個數；推論的橫線上方是前提、下方是結論，不做任何計算。' },
       ],
     },
     {
@@ -77,6 +78,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊢', targetId: 'fol-turnstile', diff: '⇒ 是相繼式本身的分隔符；⊢ 說的是「可以推導出來」。也有教材直接用 ⊢ 寫相繼式。' },
+        { symbol: '→', targetId: 'fol-implies', diff: '→ 出現在單一公式裡；⇒ 分開左右兩串公式，左邊的逗號像「而且」，右邊的逗號像「或者」。' },
       ],
     },
     {
@@ -102,6 +104,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'Γ ⊢ φ', targetId: 'fol-turnstile', diff: '邏輯的 ⊢ 右邊是一個公式；型別判斷的右邊是「程式 : 型別」。' },
+        { symbol: '∈', targetId: 'set-theory-in', diff: 'x ∈ A 是一個可真可假的命題；e : τ 是判斷，由型別規則推導出來，不能拿來否定或做 ∨。' },
       ],
       crossLang: [
         { lang: 'Haskell', syntax: 'e :: tau' },
@@ -124,7 +127,7 @@ export const content: LineContent = {
       category: '柯里—霍華德與 λ-演算',
       summary: '→β 是整個函數式計算的唯一引擎（把引數代換進函式主體）；=α 表示 λx. x 與 λy. y 本質上是同一個函式。',
       explanation:
-        '多步歸約記作 ↠β。在證明論裡，β-歸約竟然精確對應到「化簡多餘的證明步驟（證明正規化）」！',
+        '多步歸約記作 ↠β。在證明論裡，β-歸約竟然精確對應到「化簡多餘的證明步驟（證明正規化）」！而 =α 只是換掉變數名稱，計算結果不受影響。',
       example: {
         expr: '(\\lambda x.\\, x + 1)\\, 5 \\;\\to_\\beta\\; 5 + 1 \\;=\\; 6',
         renderMode: 'katex',
@@ -132,6 +135,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '→', targetId: 'fol-implies', diff: '→ 是「如果…則」；→β 是計算一步，把引數代進函式。' },
+        { symbol: '→η', diff: '→β 把引數代進函式本體；→η 把 λx. f x 簡化成 f，只是去掉多餘的一層包裝。' },
       ],
     },
     {
@@ -157,6 +161,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⌈x⌉', diff: '上取整的兩側是長直線；⌜φ⌝ 只有上方的小角。' },
+        { symbol: '"φ"', diff: '一般引號 "φ" 指的是這串文字本身；⌜φ⌝ 是代表這串文字的數，所以可以放進算術公式裡。' },
       ],
     },
     {
@@ -182,6 +187,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊢ / ⊨', targetId: 'fol-turnstile', diff: '⊢ 單豎單橫（語法可證）；⊨ 單豎雙橫（語意滿足）；⊩ 雙豎單橫（集合論力迫法）。' },
+        { symbol: '⊆', targetId: 'set-theory-subseteq', diff: 'ℳ ⊆ 𝒩 只說元素都在裡面；ℳ ≺ 𝒩 還要求以 ℳ 的元素代入任何公式，兩邊的真假都一致。' },
       ],
     },
     {
@@ -206,6 +212,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ε', targetId: 'analysis-epsilon', diff: '分析裡的 ε 是任意小的正數；ε₀ 是一個無限大的序數。' },
+        { symbol: 'ω', targetId: 'set-theory-ordinal', diff: 'ω 是第一個無限序數；ε₀ 是滿足 ω^α = α 的最小序數 α，比它大得多。' },
       ],
     },
     {
@@ -255,6 +262,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∧E', targetId: 'proof-theory-and-rules', diff: '有 P ∧ Q 就能直接得到 P；有 P ∨ Q 不行，兩種情況都要證。' },
+        { symbol: '∨I', diff: '∨I 由 P 得到 P ∨ Q，是造出「或」；∨E 是使用「或」，要把兩種情況都推到同一個結論。' },
       ],
     },
     {
@@ -279,6 +287,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '¬I', diff: '¬I 是由 P 推出矛盾、得到 ¬P；歸謬法是由 ¬P 推出矛盾、得到 P。' },
+        { symbol: '¬¬P → P', targetId: 'fuzzy-linear-intuitionistic', diff: '歸謬法和 ¬¬P → P 效力相同，所以直覺主義兩個都不接受。' },
       ],
     },
     {

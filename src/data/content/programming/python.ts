@@ -399,7 +399,7 @@ export const content: LineContent = {
       category: 'Python 特色語法糖',
       summary: 'Python 3.8 引入，允許在 if / while 條件或推導式「內部」一邊指派變數一邊使用其值。',
       explanation:
-        '長得像側躺的海象眼睛與長牙。它解決了「先算一次、檢查是否為空、又要用結果」得寫兩行的繁瑣問題。',
+        '長得像側躺的海象眼睛與長牙。它解決了「先算一次、檢查是否為空、又要用結果」得寫兩行的繁瑣問題。寫成獨立一行時必須加上括號，所以一般的指派仍然用 =。',
       example: {
         expr: 'while (line := file.readline()):\n    process(line)',
         renderMode: 'code',

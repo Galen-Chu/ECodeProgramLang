@@ -70,7 +70,7 @@ export const content: LineContent = {
       category: '向量微積分與場論',
       summary: '把 Nabla 算子 ∇ 當成向量：點乘 ∇·F 衡量空間某點像噴泉還是排水孔；叉乘 ∇×F 衡量流體在該點的打轉程度。',
       explanation:
-        '馬克士威電磁方程式四條核心定律，全都寫成 ∇·E、∇·B、∇×E、∇×B 的簡潔形式！',
+        '馬克士威電磁方程式四條核心定律，全都寫成 ∇·E、∇·B、∇×E、∇×B 的簡潔形式！散度的結果是一個數，旋度的結果是一個向量。例如 ∇·B = 0，表示磁場沒有單獨的起點或終點。',
       example: {
         expr: '\\nabla \\cdot \\mathbf{B} = 0,\\qquad \\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}',
         renderMode: 'katex',
@@ -104,6 +104,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∧ (邏輯)', targetId: 'fol-and', diff: '邏輯中 ∧ 是命題合取（對稱）；外代數中 ∧ 是反對稱楔積（dx ∧ dy = -dy ∧ dx）。' },
+        { symbol: '×', targetId: 'geometry-cross', diff: '× 只在三維得到一個向量；∧ 在任何維度都能用，得到的是有方向的面積。兩者交換順序都會變號。' },
       ],
     },
     {
@@ -297,7 +298,7 @@ export const content: LineContent = {
       category: '一般拓撲學',
       summary: '凸多面體不管長什麼樣子，V − E + F 都是 2。',
       explanation:
-        '它是拓撲不變量：連續變形不會改變它。球面是 2，甜甜圈（環面）是 0，所以兩者不可能同胚。',
+        '它是拓撲不變量：連續變形不會改變它。球面是 2，甜甜圈（環面）是 0，所以兩者不可能同胚。立方體有 8 個頂點、12 條邊、6 個面，8 − 12 + 6 = 2。',
       example: {
         expr: '\\text{立方體：}\\; 8 - 12 + 6 = 2',
         renderMode: 'katex',

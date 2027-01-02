@@ -60,9 +60,8 @@ describe('符號資料完整性', () => {
     expect(ALL_SYMBOLS.filter((s) => !s.confusables?.length).map((s) => s.id)).toEqual([]);
   });
 
-  it('程式語言線的每個符號至少有兩則易混淆比較，對決才有足夠的題目', () => {
-    const programming = new Set(LINES.filter((l) => l.platformId === 'programming').map((l) => l.id));
-    const few = ALL_SYMBOLS.filter((s) => programming.has(s.lineId) && (s.confusables?.length ?? 0) < 2);
+  it('每個符號至少有兩則易混淆比較，對決才有足夠的題目', () => {
+    const few = ALL_SYMBOLS.filter((s) => (s.confusables?.length ?? 0) < 2);
     expect(few.map((s) => s.id)).toEqual([]);
   });
 

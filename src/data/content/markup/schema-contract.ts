@@ -216,7 +216,7 @@ export const content: LineContent = {
       category: 'Protocol Buffers (IDL)',
       summary: '.proto 檔先宣告 syntax，再宣告 package。常用型別有 string、bool、int32、int64、double、bytes。',
       explanation:
-        '欄位是「型別 名稱 = 編號;」。編號 1 到 15 只佔一個位元組的標籤，留給最常用的欄位。',
+        '欄位是「型別 名稱 = 編號;」。編號 1 到 15 只佔一個位元組的標籤，留給最常用的欄位。編號用過就不要改，因為傳輸的內容只認編號，不認名稱。',
       example: {
         expr: 'syntax = "proto3";\npackage shop;\n\nmessage Item {\n  string name = 1;\n  int32 qty = 2;\n}',
         renderMode: 'code',
@@ -240,7 +240,7 @@ export const content: LineContent = {
       category: 'Protocol Buffers (IDL)',
       summary: 'service 區塊列出可以遠端呼叫的方法。stream 放在請求、回應或兩邊，就有四種溝通方式。',
       explanation:
-        '每個方法都只有一個請求訊息與一個回應訊息；沒有參數也要傳一個空訊息，日後才好加欄位。',
+        '每個方法都只有一個請求訊息與一個回應訊息；沒有參數也要傳一個空訊息，日後才好加欄位。串流適合持續更新的資料，例如即時報價或聊天訊息。',
       example: {
         expr: 'service Lines {\n  rpc Get (LineId) returns (Line);\n  rpc Watch (LineId) returns (stream Line);\n}',
         renderMode: 'code',
@@ -264,7 +264,7 @@ export const content: LineContent = {
       category: 'GraphQL Schema 與查詢',
       summary: '參數較多時包成 input 型別；等號給預設值，enum 限制只能用列出的值。',
       explanation:
-        'type 只能用在輸出、input 只能用在輸入，不能互換。enum 的值不加引號，慣例全大寫。',
+        'type 只能用在輸出、input 只能用在輸入，不能互換。enum 的值不加引號，慣例全大寫。型別後面加上 ! 表示必填；有預設值的參數可以省略不傳。',
       example: {
         expr: 'enum Level { L1 L2 L3 }\ninput Filter { level: Level = L1, limit: Int = 10 }\ntype Query { symbols(filter: Filter!): [String!]! }',
         renderMode: 'code',

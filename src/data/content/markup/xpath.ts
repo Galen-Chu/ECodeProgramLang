@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'A > B', targetId: 'css-combinators', diff: 'CSS 的 > 相當於 XPath 的 /；// 相當於 CSS 的空白。' },
+        { symbol: '..', targetId: 'xpath-dot-wild', diff: '/ 與 // 都往下找；.. 往上回到父節點。' },
       ],
     },
     {
@@ -49,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '@.k', targetId: 'xpath-jp-filter', diff: 'XPath 的 @ 是「屬性」；JSONPath 的 @ 是「目前這一筆」。' },
+        { symbol: '[attr="x"]', targetId: 'css-var-attr', diff: 'CSS 寫 [attr="x"]；XPath 要加上 @，寫成 [@attr="x"]，少了 @ 會變成找同名的子元素。' },
       ],
     },
     {
@@ -73,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'jq 的 .a.b', diff: 'jq 的路徑以點開頭，不寫 $；兩者是不同的語法。' },
+        { symbol: '//', targetId: 'xpath-slash', diff: 'XPath 用 // 找任意深度的節點；JSONPath 用兩個點。' },
       ],
     },
     {
@@ -97,6 +100,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '$..key', targetId: 'xpath-jsonpath', diff: 'XPath 的 .. 是往上一層；JSONPath 的 .. 是往下搜尋每一層。' },
+        { symbol: 'node()', diff: '* 只選元素；node() 連文字和註解也一起選。' },
       ],
     },
     {
@@ -145,6 +149,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '::before', targetId: 'css-pseudo', diff: 'CSS 的 :: 接偽元素；XPath 的 :: 前面是軸，後面是節點名稱。' },
+        { symbol: '//', targetId: 'xpath-slash', diff: '// 只能往下找；軸可以指定方向，例如往上找祖先、往旁邊找兄弟。' },
       ],
     },
     {
@@ -193,6 +198,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '$.a[0]', targetId: 'xpath-jp-bracket', diff: 'JSONPath 從 0 開始算；XPath 從 1 開始，[0] 選不到任何節點。' },
+        { symbol: 'last()', targetId: 'xpath-count', diff: '[1] 取第一個，[last()] 取最後一個；兩者都是在各自的父節點裡計算，除非外面加上括號。' },
       ],
     },
     {
@@ -264,6 +270,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'text() = "登入"', diff: '逐一比對文字節點，前後多一個空白就不相等；normalize-space() 會先整理空白。' },
+        { symbol: 'contains()', diff: 'starts-with() 只看開頭；contains() 只要字串裡任何地方出現就算。' },
       ],
     },
     {
@@ -287,6 +294,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '||', diff: '程式語言的「或」。XPath 1.0 用 or；到 3.1 版 || 是字串相接。' },
+        { symbol: ',', diff: 'XPath 2.0 起可以用 , 把結果依序接起來，重複的會保留；| 會去掉重複，並照文件順序排列。' },
       ],
     },
     {

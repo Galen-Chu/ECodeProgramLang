@@ -166,7 +166,7 @@ export const content: LineContent = {
       category: 'Dockerfile 容器宣告',
       summary: 'WORKDIR 設定後續指令的目錄（不存在會自動建立）；COPY 來源在主機、目的在映像。EXPOSE 只是說明，不會真的開埠。',
       explanation:
-        '先只複製套件清單並安裝，再複製其餘程式碼，這樣改程式時就能重用安裝好的快取層。',
+        '先只複製套件清單並安裝，再複製其餘程式碼，這樣改程式時就能重用安裝好的快取層。從主機複製時，來源只能在建置時指定的資料夾裡，不能用 ../ 拿外面的檔案。',
       example: {
         expr: 'FROM node:24-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nEXPOSE 3000',
         renderMode: 'code',
@@ -191,7 +191,7 @@ export const content: LineContent = {
       category: 'Dockerfile 容器宣告',
       summary: '兩者並用時，CMD 會接在 ENTRYPOINT 後面當參數。docker run 映像名稱後面寫的字只會取代 CMD。',
       explanation:
-        '請用陣列（exec）形式；寫成一般字串會多包一層 /bin/sh -c，停止訊號就傳不到程式。',
+        '請用陣列（exec）形式；寫成一般字串會多包一層 /bin/sh -c，停止訊號就傳不到程式。要在執行時換掉 ENTRYPOINT，得加上 --entrypoint。',
       example: {
         expr: 'FROM alpine\nENTRYPOINT ["ping", "-c", "3"]\nCMD ["localhost"]',
         renderMode: 'code',
@@ -289,7 +289,7 @@ export const content: LineContent = {
       category: 'Makefile 依賴圖語法',
       summary: '資料夾的修改時間常常變動，若當成一般依賴會害檔案一直重建。放在 | 右邊就只要求先存在。',
       explanation:
-        '豎線右邊的項目不會出現在 $^ 與 $< 裡，要用 $| 取得。',
+        '豎線右邊的項目不會出現在 $^ 與 $< 裡，要用 $| 取得。常見的用途是建立輸出資料夾：只在資料夾不存在時才執行 mkdir。',
       example: {
         expr: 'build/app.txt: src.txt | build\n\tcp $< $@\nbuild:\n\tmkdir -p $@',
         renderMode: 'code',

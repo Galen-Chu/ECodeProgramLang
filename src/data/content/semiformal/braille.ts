@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⣿', targetId: 'braille-8dot-unicode', diff: '八點細胞，多了下方的第 7、8 點；一般盲文的 ⠿ 只有六點。' },
+        { symbol: '⠀', targetId: 'braille-8dot-unicode', diff: '⠿ 六個點全部凸起；⠀ 是一個點都沒有的空白格，用來分隔單字。' },
       ],
     },
     {
@@ -49,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⠼ 數字號 vs ⠠ 大寫號', diff: '兩個都是「切換前綴」：⠼ 之後變數字、⠠ 之後首字母大寫——功能前綴的點字版。' },
+        { symbol: '⠂', targetId: 'braille-punctuation', diff: '⠁ 是第 1 點，字母 a；⠂ 是第 2 點，逗號。只差高低，單獨出現時摸起來很像。' },
       ],
     },
     {
@@ -73,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⠰', targetId: 'braille-numeric', diff: '⠠（第 6 點）表示大寫；⠰（第 5、6 點）表示接下來是字母。只差一個點。' },
+        { symbol: '⠨', targetId: 'braille-typeform', diff: '⠼ 後面接數字；⠨ 是斜體、方括號等記號的第一格，單獨出現沒有意義。' },
       ],
     },
     {
@@ -166,7 +169,7 @@ export const content: LineContent = {
       category: '點字基礎',
       summary: '只要背前十個字母：加上第 3 點得到 k–t，再加上第 6 點得到 u、v、x、y、z。',
       explanation:
-        'w 是例外，寫作 ⠺（第 2、4、5、6 點），因為點字誕生於法國，當時的法文字母表沒有 w。',
+        'w 是例外，寫作 ⠺（第 2、4、5、6 點），因為點字誕生於法國，當時的法文字母表沒有 w。所以背熟 a 到 j 的形狀，就能推出大部分的字母。',
       example: {
         expr: 'a ⠁ → k ⠅ → u ⠥\nb ⠃ → l ⠇ → v ⠧\nj ⠚ → t ⠞',
         renderMode: 'code',
@@ -174,6 +177,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⠺', diff: 'w 不在這套規則裡：它是 j（⠚）再加第 6 點。' },
+        { symbol: '⠼', targetId: 'braille-number-capital', diff: 'a 到 j 前面加 ⠼ 就變成數字；要變成 k 到 t，則是在同一格裡加上第 3 點。' },
       ],
     },
     {
@@ -213,7 +217,7 @@ export const content: LineContent = {
       category: '點字進階',
       summary: '統一英文點字的括號各佔兩格：第一格說明是哪一種括號，第二格 ⠣ 是開、⠜ 是關。',
       explanation:
-        '把第一格換掉就成為別的括號：⠐⠣ 是 (，⠨⠣ 是 [。這樣開與關永遠是同一對圖樣，左右不會弄混。',
+        '把第一格換掉就成為別的括號：⠐⠣ 是 (，⠨⠣ 是 [。這樣開與關永遠是同一對圖樣，左右不會弄混。右括號前面也要寫同一個第一格，所以一對圓括號總共佔四格。',
       example: {
         expr: '(5) = ⠐⠣⠼⠑⠐⠜\n[5] = ⠨⠣⠼⠑⠨⠜',
         renderMode: 'code',
@@ -261,7 +265,7 @@ export const content: LineContent = {
       category: '點字進階',
       summary: '臺灣的國語點字以注音符號為基礎，一個字最多三格。介音與韻母合成一格，例如 ㄨㄥ 只佔一格。',
       explanation:
-        '聲調一律要標，一聲也不例外。它記的是讀音而不是字形，所以同音字的點字相同，要靠上下文判斷。',
+        '聲調一律要標，一聲也不例外。它記的是讀音而不是字形，所以同音字的點字相同，要靠上下文判斷。例如「中」和「鐘」都是 ㄓㄨㄥ，點出來完全一樣。',
       example: {
         expr: '中 ㄓㄨㄥ = ⠁⠯⠄\n文 ㄨㄣˊ = ⠿⠂',
         renderMode: 'code',
@@ -269,6 +273,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⠁', targetId: 'braille-letters', diff: '同樣的 ⠁，在國語點字是聲母 ㄓ，在英文是字母 a。' },
+        { symbol: '⠼', targetId: 'braille-number-capital', diff: '⠼ 之後的點字讀成數字；沒有它的時候，同樣的圖樣在國語點字裡是聲母、韻母或聲調。' },
       ],
     },
     {

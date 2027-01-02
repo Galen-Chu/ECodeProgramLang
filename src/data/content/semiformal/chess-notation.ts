@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'e2e4', targetId: 'chess-notation-uci', diff: 'UCI 一定寫起點和終點；標準棋譜只寫終點，所以同一步寫成 e4。' },
+        { symbol: 'N-KB3', targetId: 'chess-notation-descriptive', diff: '舊式英文棋書的 N-KB3，格子名稱要看是哪一方走的；Nf3 的格子名稱對雙方都相同。' },
       ],
     },
     {
@@ -99,6 +100,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'b1d2', targetId: 'chess-notation-uci', diff: 'UCI 每一步都寫完整起點；標準棋譜只在兩子都能到時才補 b 或 1。' },
+        { symbol: 'Nxd2', diff: 'Nxd2 的 x 表示吃子；Nbd2 的 b 表示原本在 b 線的那個騎士，沒有吃子。' },
       ],
     },
     {
@@ -123,6 +125,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '=', targetId: 'chess-notation-advantage', diff: '= 是「局勢均等」，棋還在下；1/2-1/2 是這盤已經和棋。' },
+        { symbol: '*', diff: '* 表示這盤還沒下完或結果不明；1-0 是白勝，0-1 是黑勝。' },
       ],
     },
     {
@@ -147,6 +150,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: ';B[dd]', diff: 'SGF 由左上角起算，用兩個小寫字母，而且不跳過 i；D4 由左下角起算，跳過 I。' },
+        { symbol: 'e4', targetId: 'chess-notation-move', diff: '西洋棋的 e4 用小寫，直線只到 h；圍棋的 E4 用大寫，直線到 T，而且跳過 I。' },
       ],
     },
     {
@@ -162,7 +166,7 @@ export const content: LineContent = {
       category: '西洋棋代數記譜（SAN / PGN）',
       summary: '一行文字記下整個局面：由第 8 橫行寫到第 1 橫行，斜線換行，數字代表幾個空格。',
       explanation:
-        '後面五欄依序是：輪到誰走、還能易位的方向、可吃過路兵的格子、距上次吃子或動兵的半回合數、回合數。',
+        '後面五欄依序是：輪到誰走、還能易位的方向、可吃過路兵的格子、距上次吃子或動兵的半回合數、回合數。易位欄的大寫是白方、小寫是黑方，都不能易位時寫一個減號。',
       example: {
         expr: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1',
         renderMode: 'code',
@@ -170,6 +174,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '1. e4 e5', targetId: 'chess-notation-pgn-result', diff: 'PGN 記下每一步；FEN 只記一個局面，看不出之前怎麼走。' },
+        { symbol: '[Event "..."]', targetId: 'chess-notation-pgn-result', diff: '[Event "..."] 是 PGN 的標籤，記錄比賽資訊；FEN 只有一行，記錄棋子的位置和輪到誰。' },
       ],
     },
     {
@@ -185,7 +190,7 @@ export const content: LineContent = {
       category: '西洋棋代數記譜（SAN / PGN）',
       summary: '棋類引擎用的格式：起點格加終點格，不寫棋子名稱，也不標將軍或吃子。',
       explanation:
-        '易位寫的是國王的移動（e1g1），升變在最後加小寫字母（e7e8q）。程式不必理解盤面就能讀寫。',
+        '易位寫的是國王的移動（e1g1），升變在最後加小寫字母（e7e8q）。程式不必理解盤面就能讀寫。因為沒有寫出棋子，單看 e1g1 不能確定是易位，還要知道 e1 上是不是國王。',
       example: {
         expr: 'SAN：1. e4 e5 2. Nf3 Nc6\nUCI：e2e4 e7e5 g1f3 b8c6',
         renderMode: 'code',
@@ -317,6 +322,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '!', diff: '評價「這一步」走得好不好；± 評價的是走完之後的「局面」。' },
+        { symbol: '1-0', targetId: 'chess-notation-pgn-result', diff: '1-0 是已經結束的結果；+− 表示白方明顯佔優，但棋還沒有下完。' },
       ],
     },
   ],

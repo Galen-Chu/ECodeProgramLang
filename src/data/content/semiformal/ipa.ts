@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⟨p⟩', diff: '尖括號表示「拼字」，不是發音。' },
+        { symbol: 'ˈ', targetId: 'ipa-stress-len', diff: 'ˈ 放在重音音節的前面；ʰ 放在子音的後面，表示送氣。' },
       ],
     },
     {
@@ -49,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '\' 與 :', diff: '鍵盤上的撇號和冒號只是替代品；正式的重音是 ˈ，長音是兩個小三角 ː。' },
+        { symbol: '˥', targetId: 'ipa-tone-bars', diff: '˥ 表示音節唸多高，會分辨字義；ˈ 表示哪個音節唸得比較重。' },
       ],
     },
     {
@@ -73,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ʂ', targetId: 'ipa-fricatives', diff: 'ʃ 是英語的 sh；ʂ 是華語的 ㄕ，舌尖往後翹。' },
+        { symbol: 'th', diff: '英文拼字 th 可能唸 θ（think），也可能唸 ð（this）；IPA 一個符號只代表一個音。' },
       ],
     },
     {
@@ -97,6 +100,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ˈ', targetId: 'ipa-stress-len', diff: 'ˈ 是重音，放在音節前面；˥ 是聲調，放在音節後面。' },
+        { symbol: 'á（聲調符號）', diff: 'IPA 也能用 á 表示高調，寫在元音上面；˥ 寫在音節後面，能畫出升降的過程。' },
       ],
     },
     {
@@ -112,7 +116,7 @@ export const content: LineContent = {
       category: 'IPA 常見音素符號',
       summary: '氣流完全堵住再放開的音。依發音位置分成雙唇 p b、齒齦 t d、軟顎 k ɡ、聲門 ʔ。',
       explanation:
-        'IPA 表格中，同一格左清右濁。ʔ 是喉塞音，像英語 uh-oh 中間的停頓。',
+        'IPA 表格中，同一格左清右濁。ʔ 是喉塞音，像英語 uh-oh 中間的停頓。英語字首的 p 帶有送氣，嚴式標音會寫成 [pʰ]；華語的 ㄅ 則是不送氣的清音 [p]，不是濁音 [b]。',
       example: {
         expr: 'pie /paɪ/ vs buy /baɪ/\nuh-oh [ˈʌʔoʊ]',
         renderMode: 'code',
@@ -144,6 +148,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'y', diff: 'IPA 的 [y] 是華語的 ㄩ；英語 yes 開頭的音寫成 [j]。' },
+        { symbol: 'ɑ', diff: '[a] 是前元音，[ɑ] 是後元音；手寫時很像，在 IPA 是兩個不同的符號。' },
       ],
     },
     {
@@ -159,7 +164,7 @@ export const content: LineContent = {
       category: 'IPA 常見音素符號',
       summary: '先堵住再摩擦的音，用兩個符號加連結弧表示一個音。不致誤會時可以省略弧線。',
       explanation:
-        '華語有三組：ㄗ [t͡s]、ㄐ [t͡ɕ]、ㄓ [ʈ͡ʂ]，加上 ʰ 就是送氣的 ㄘ、ㄑ、ㄔ。',
+        '華語有三組：ㄗ [t͡s]、ㄐ [t͡ɕ]、ㄓ [ʈ͡ʂ]，加上 ʰ 就是送氣的 ㄘ、ㄑ、ㄔ。英語 church 開頭的 [t͡ʃ] 也是塞擦音，但舌頭的位置和這三組都不同。',
       example: {
         expr: '資 [t͡sz̩] | 雞 [t͡ɕi] | 知 [ʈ͡ʂʐ̩]\nchurch /t͡ʃɜːt͡ʃ/',
         renderMode: 'code',
@@ -167,6 +172,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ɕ', targetId: 'ipa-fricatives', diff: 'ㄒ [ɕ] 只有摩擦；ㄐ [t͡ɕ] 前面多一個堵住的動作。' },
+        { symbol: 't.s', targetId: 'ipa-boundary', diff: '[t.s] 中間有音節界線，是分屬兩個音節的兩個音；[t͡s] 合成一個音。' },
       ],
     },
     {
@@ -182,7 +188,7 @@ export const content: LineContent = {
       category: 'IPA 常見音素符號',
       summary: 'ㄙ [s] 舌尖靠齒背，ㄒ [ɕ] 舌面靠近硬顎前段，ㄕ [ʂ] 舌尖往後翹，ㄏ [x] 在舌根。',
       explanation:
-        '英語的 sh 是 [ʃ]，介於 ㄒ 與 ㄕ 之間，所以拿注音去對應英語都不完全準確。',
+        '英語的 sh 是 [ʃ]，介於 ㄒ 與 ㄕ 之間，所以拿注音去對應英語都不完全準確。擦音可以一直拉長，塞音不行，這是分辨兩者最簡單的方法。',
       example: {
         expr: '思 [s] | 西 [ɕ] | 詩 [ʂ] | 喝 [x]',
         renderMode: 'code',
@@ -190,6 +196,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'x', diff: '英文字母 x 讀 /ks/；IPA 的 [x] 是一個軟顎擦音，像 ㄏ。' },
+        { symbol: 'h', diff: '[h] 的摩擦在喉部，例如英語的 h；[x] 的摩擦在舌面後部和軟顎之間，例如華語的 ㄏ。' },
       ],
     },
     {
@@ -213,6 +220,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '/r/', targetId: 'ipa-brackets', diff: '英語字典斜線裡的 /r/ 是簡寫，實際發音是 [ɹ]；方括號的 [r] 是舌尖顫音。' },
+        { symbol: 'l', diff: '[l] 的氣流從舌頭兩側流出；[ɹ] 的氣流從舌頭中間流過，舌尖不碰到上顎。' },
       ],
     },
     {
@@ -228,7 +236,7 @@ export const content: LineContent = {
       category: 'IPA 標音層級與附加符號',
       summary: '在字母上下加小記號，微調發音：◌̃ 鼻化、◌̥ 清化、◌̩ 自成音節、◌̪ 齒音。',
       explanation:
-        '附加符號多用在方括號的嚴式標音。台語的鼻化韻就用波浪號：「三」是 [sã˥]。',
+        '附加符號多用在方括號的嚴式標音。台語的鼻化韻就用波浪號：「三」是 [sã˥]。記號通常放在下方，字母本身有下伸筆畫時，可以改放上方，例如 ŋ̊。',
       example: {
         expr: '法 bon [bɔ̃] | 英 button [ˈbʌtn̩]\n台語「三」[sã˥]',
         renderMode: 'code',

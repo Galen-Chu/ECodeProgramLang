@@ -26,6 +26,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '→', targetId: 'fol-implies', diff: '古典條件 → 允許前提無限次重複使用；線性 ⊸ 嚴格要求恰好消耗一次。' },
+        { symbol: '⊗', targetId: 'fuzzy-linear-linear-ops', diff: 'A ⊗ B 表示兩份資源同時都有；A ⊸ B 表示用掉一份 A 可以換到一份 B。' },
       ],
     },
     {
@@ -69,7 +70,7 @@ export const content: LineContent = {
       category: '線性邏輯（資源敏感邏輯）',
       summary: '為資源貼上「可自由複製（如 Rust 的 Copy/Clone Trait）」通行證，讓線性邏輯能將整個古典邏輯嵌入其中！',
       explanation:
-        '吉拉爾證明古典蘊涵 P → Q 其實就是 (!P) ⊸ Q：先允許前提無限複製，再做線性推論。',
+        '吉拉爾證明古典蘊涵 P → Q 其實就是 (!P) ⊸ Q：先允許前提無限複製，再做線性推論。沒有 ! 的前提只能用一次，用完就沒有了。',
       example: {
         expr: '(A \\to B) \\;\\equiv\\; (!A \\multimap B)',
         renderMode: 'katex',
@@ -232,6 +233,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '¬¬P ≡ P', targetId: 'fol-neg', diff: '古典邏輯中兩者等價；直覺主義只有 P → ¬¬P 這個方向。' },
+        { symbol: 'P ∨ ¬P', targetId: 'fol-or', diff: 'P ∨ ¬P（排中律）在古典邏輯永遠成立，直覺主義不承認它；P → ¬¬P 則兩邊都承認。' },
       ],
     },
     {
@@ -306,6 +308,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊥', targetId: 'fol-bot', diff: '古典的爆炸原理寫成 ⊥ ⊢ Q：由矛盾得到任何結論。' },
+        { symbol: 'T / U / F', targetId: 'fuzzy-linear-kleene', diff: '三值邏輯的 T / U / F 多了一個「未知」，處理的是資訊不足；次協調邏輯處理的是資訊互相矛盾。' },
       ],
     },
     {

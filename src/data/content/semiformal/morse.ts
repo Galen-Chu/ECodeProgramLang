@@ -189,7 +189,7 @@ export const content: LineContent = {
       category: '電碼文化',
       summary: '電報沒有語氣，所以用固定信號表示「我說完了」。AR 結束一則訊息，SK 結束整個通聯，K 邀請對方發報。',
       explanation:
-        'AR 與 SK 連續發送、中間不留字母間隔。發錯時連發八個點，表示更正。',
+        'AR 與 SK 連續發送、中間不留字母間隔。發錯時連發八個點，表示更正。書寫時在字母上方畫一條橫線，提醒要連著發，不能拆成兩個字母。',
       example: {
         expr: 'AR = ·—·—·\nSK = ···—·—\nK  = —·—\n更正 = ········',
         renderMode: 'code',
@@ -311,7 +311,7 @@ export const content: LineContent = {
       category: '電碼文化',
       summary: 'Q 開頭的三字母代碼把常用語句標準化，不同語言的人也能溝通。',
       explanation:
-        '同一代碼不加問號是陳述，加問號是詢問：QTH 是「我的位置是」，QTH? 是「你在哪裡」。',
+        '同一代碼不加問號是陳述，加問號是詢問：QTH 是「我的位置是」，QTH? 是「你在哪裡」。這套代碼最早用於船舶與海岸電台，後來業餘無線電也沿用。',
       example: {
         expr: 'QTH? → 你的位置在哪裡？\nQTH TAIPEI → 我的位置在臺北\nQSL → 我已收到',
         renderMode: 'code',

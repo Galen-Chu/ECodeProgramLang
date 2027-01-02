@@ -18,7 +18,7 @@ export const content: LineContent = {
       category: 'Ruby 區塊與符號',
       summary: '繼承 Smalltalk 區塊理念：大括號或 do...end 包住匿名區塊，兩條豎線 |x| 宣告接收的每個元素。',
       explanation:
-        '後來 Rust 的閉包語法 |x| x + 1 正是直接借用了 Ruby 的豎線參數造型！',
+        '後來 Rust 的閉包語法 |x| x + 1 正是直接借用了 Ruby 的豎線參數造型！區塊不是一般參數，方法裡用 yield 呼叫它；想存起來重複使用，就要轉成 Proc。',
       example: {
         expr: 'nums.select { |n| n.even? }.map { |n| n * 2 }',
         renderMode: 'code',

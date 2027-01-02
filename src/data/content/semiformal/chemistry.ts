@@ -18,7 +18,7 @@ export const content: LineContent = {
       category: '化學反應方程式',
       summary: '單箭頭代表反應幾乎進行到底；雙向魚叉箭頭 ⇌ 代表正反應與逆反應同時進行且速率相等！',
       explanation:
-        '化學方程式像一條「原子與電荷守恆」的代數等式，箭頭上方還常標註催化劑、加熱符號 Δ 或光照 hν。',
+        '化學方程式像一條「原子與電荷守恆」的代數等式，箭頭上方還常標註催化劑、加熱符號 Δ 或光照 hν。平衡時兩邊的濃度不再變化，但反應並沒有停止，只是來回的速率相同。',
       example: {
         expr: '\\mathrm{N_2(g) + 3H_2(g) \\;\\xrightleftharpoons[\\Delta]{\\text{Fe}}\\;} 2\\mathrm{NH_3(g)}',
         renderMode: 'katex',
@@ -45,7 +45,7 @@ export const content: LineContent = {
       category: '分子結構與核種',
       summary: '結構式中的短線數直接對應兩原子間共用的電子對數量，決定分子的鍵長、強度與幾何立體構型。',
       explanation:
-        '在有機化學立體結構裡，實心楔形表示「鍵朝向讀者凸出紙面」，虛線楔形表示「朝向紙面後方延伸」。',
+        '在有機化學立體結構裡，實心楔形表示「鍵朝向讀者凸出紙面」，虛線楔形表示「朝向紙面後方延伸」。同樣是兩個碳，參鍵最短也最強，單鍵最長也最弱。',
       example: {
         expr: '\\mathrm{H{-}C{\\equiv}C{-}H}\\; (\\text{乙炔}),\\qquad \\mathrm{O{=}C{=}O}\\; (\\text{二氧化碳})',
         renderMode: 'katex',
@@ -174,7 +174,7 @@ export const content: LineContent = {
       category: '化學反應方程式',
       summary: '配平只能改係數，不能改下標：改了下標就變成另一種物質（H₂O 是水，H₂O₂ 是過氧化氫）。',
       explanation:
-        '括號外的下標會乘到括號內每個原子：Ca(OH)₂ 有 1 個鈣、2 個氧、2 個氫。',
+        '括號外的下標會乘到括號內每個原子：Ca(OH)₂ 有 1 個鈣、2 個氧、2 個氫。前面的係數乘到整個化學式：3Ca(OH)₂ 共有 6 個氧。',
       example: {
         expr: '2\\,\\mathrm{H_2} + \\mathrm{O_2} \\longrightarrow 2\\,\\mathrm{H_2O}',
         renderMode: 'katex',
@@ -199,7 +199,7 @@ export const content: LineContent = {
       category: '分子結構與核種',
       summary: '置中的點表示結晶裡固定比例的水分子。藍色的硫酸銅晶體加熱失去水後，會變成白色粉末。',
       explanation:
-        '命名讀作「五水合硫酸銅」。計算分子量時，要把 5 個水一起加進去。',
+        '命名讀作「五水合硫酸銅」。計算分子量時，要把 5 個水一起加進去。中點不是乘號，也不是一般的化學鍵記號。',
       example: {
         expr: '\\mathrm{CuSO_4\\cdot 5H_2O(s)} \\xrightarrow{\\Delta} \\mathrm{CuSO_4(s)} + 5\\,\\mathrm{H_2O(g)}',
         renderMode: 'katex',
@@ -224,7 +224,7 @@ export const content: LineContent = {
       category: '化學反應方程式',
       summary: '把氧化還原反應拆成兩半：失去電子是氧化，得到電子是還原，兩邊的電子數必須相等。',
       explanation:
-        '離子電荷的寫法是「數字在前、正負號在後」：Zn²⁺。氧化數則相反，寫作 +2。',
+        '離子電荷的寫法是「數字在前、正負號在後」：Zn²⁺。氧化數則相反，寫作 +2。兩個半反應相加之前，要先把電子數調成一樣，電子才能互相消去。',
       example: {
         expr: '\\begin{aligned}\\mathrm{Zn} &\\to \\mathrm{Zn^{2+}} + 2e^-\\\\ \\mathrm{Cu^{2+}} + 2e^- &\\to \\mathrm{Cu}\\end{aligned}',
         renderMode: 'katex',
@@ -325,7 +325,7 @@ export const content: LineContent = {
       category: '分子結構與核種',
       summary: '給電腦用的化學式：原子依序寫出，= 是雙鍵、# 是參鍵、括號是支鏈、相同數字表示接成環，小寫是芳香環。',
       explanation:
-        '省略的氫由價數自動補足。同一個分子可以有多種寫法，資料庫會轉成統一的「標準 SMILES」再比對。',
+        '省略的氫由價數自動補足。同一個分子可以有多種寫法，資料庫會轉成統一的「標準 SMILES」再比對。環的編號在接好之後可以重複使用，方括號則用來寫出電荷、同位素或不常見的價數。',
       example: {
         expr: 'CCO        乙醇\nCC(=O)O    乙酸\nc1ccccc1   苯',
         renderMode: 'code',

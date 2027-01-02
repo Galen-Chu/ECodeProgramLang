@@ -79,6 +79,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '□', targetId: 'modal-box', diff: '□ 要求所有可達世界皆真；◇ 只需至少一個可達世界為真。' },
+        { symbol: '∃', targetId: 'fol-exists', diff: '∃ 說有某個「東西」符合；◇ 說有某個可達的「世界」符合，可以看成對世界的存在量詞。' },
       ],
     },
     {
@@ -105,6 +106,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '→', targetId: 'fol-implies', diff: 'P → Q 只看當前世界的真假；嚴格蘊涵要求所有可能世界都不出現「前真後假」。' },
+        { symbol: '□', targetId: 'modal-box', diff: '嚴格蘊涵就是在一般條件句前面加上 □：P ⥽ Q 等於 □(P → Q)。' },
       ],
     },
     {
@@ -130,6 +132,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'O(n)', diff: '在演算法與數學分析中，O(n) 是大 O 漸近上界符號，與義務算子無關。' },
+        { symbol: '□', targetId: 'modal-box', diff: '□ 說必然如此，所以現實也如此；O 說應該如此，現實中可能沒有做到。' },
       ],
     },
     {
@@ -155,6 +158,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'P(A)', diff: '機率論中 P(A) 是事件機率；集合論中 𝒫(A) 是冪集。' },
+        { symbol: 'O', targetId: 'modal-deontic-o', diff: 'O 是「必須做」，P 是「可以做」：P φ 等於沒有義務不做 φ，也就是 ¬O¬φ。' },
       ],
     },
     {
@@ -180,6 +184,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'Bₐ', diff: 'Bₐ 表示「主體 a 相信」，不保證 φ 為真；Kₐ 保證 φ 為真。' },
+        { symbol: '□', targetId: 'modal-box', diff: '□ 看所有可能世界；Kₐ 只看主體 a 分辨不出差別的那些世界，換一個人範圍就不同。' },
       ],
     },
     {
@@ -206,6 +211,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'F', targetId: 'modal-temporal-f', diff: 'G 是「未來每刻都真」(Globally)；F 是「未來某刻終將為真」(Finally)。' },
+        { symbol: 'X', targetId: 'modal-next', diff: 'X 只管下一個時刻；G 管現在以及之後的每一個時刻。' },
       ],
     },
     {
@@ -232,6 +238,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'G', targetId: 'modal-temporal-g', diff: 'G 要求全程持續為真；F 只要求未來至少出現一次。' },
+        { symbol: '◇', targetId: 'modal-diamond', diff: '◇ 說有可能發生，不保證真的發生；F 說在這條時間線上，遲早一定會發生。' },
       ],
     },
     {
@@ -256,6 +263,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'F（終將）', diff: 'F ψ 只說 ψ 終將成立；φ U ψ 還要求等待期間 φ 不能缺席——U 攜帶「等待條件」。' },
+        { symbol: 'G', targetId: 'modal-temporal-g', diff: 'G φ 要求 φ 永遠成立；φ U ψ 只要求 φ 撐到 ψ 出現為止，之後就不管了。' },
       ],
     },
     {
@@ -330,6 +338,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'F', targetId: 'modal-temporal-f', diff: 'F 只要求「總有一天」；X 要求「就是下一步」。' },
+        { symbol: 'G', targetId: 'modal-temporal-g', diff: 'G 要求之後每一刻都成立；X 只檢查下一刻，再之後怎麼樣都可以。' },
       ],
     },
   ],
