@@ -119,6 +119,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '&', targetId: 'prog-universal-bit-and', diff: '單個 & 是「位元且」（逐位運算），不具短路特性；在 C/Rust 還代表取址／借用！' },
+        { symbol: 'and（Python）', diff: 'Python 用單字 and，回傳的是其中一個運算元，不一定是 True 或 False；作用和 && 一樣會短路。' },
       ],
       crossLang: [
         { lang: 'C / JS / TS / Rust / Go', syntax: 'a && b' },
@@ -225,6 +226,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<< (C++)', targetId: 'cpp-stream', diff: '在 C++ iostream 中，cout << "Hi" 是串流插入運算子，而非位元左移。' },
+        { symbol: '>>>', diff: '>> 用在有號數時，通常以符號位填補左邊；Java 與 JS 的 >>> 一律補 0。' },
       ],
     },
     {
@@ -249,6 +251,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[^a-z]', diff: '當 ^ 放在方括號 [...] 的第一位時，意思會反轉為「排除括號內的字元」。' },
+        { symbol: '\\b', diff: '\\b 對應字詞的邊界，可以在字串中間；^ 與 $ 對應開頭和結尾。' },
       ],
     },
     {
@@ -273,6 +276,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '.*?', diff: '預設 .* 是貪婪的（吃掉最多字元）；.*? 是非貪婪的（盡可能少吃）。' },
+        { symbol: '{2,4}', diff: '{2,4} 寫明重複 2 到 4 次；* 是零次以上、+ 是一次以上、? 是零次或一次。' },
       ],
     },
     {

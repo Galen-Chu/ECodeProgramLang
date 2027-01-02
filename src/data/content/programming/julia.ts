@@ -246,6 +246,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'do |x| (Ruby)', targetId: 'ruby-block', diff: '外觀相似；Ruby 的區塊是特殊語法，Julia 的只是普通的函式參數。' },
+        { symbol: 'x -> x^2', diff: 'x -> x^2 適合一行寫完的匿名函式；do 區塊也是匿名函式，會當成第一個參數傳入。' },
       ],
     },
     {

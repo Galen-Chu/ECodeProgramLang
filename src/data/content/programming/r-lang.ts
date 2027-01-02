@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<- (Go)', targetId: 'go-chan-arrow', diff: '在 Go 中 <- 是並發通道收發；在 R 中 <- 是一般變數賦值。' },
+        { symbol: '=', targetId: 'prog-universal-assign', diff: '在最外層 = 也能指派；在函式呼叫的括號裡，= 是指定參數名稱，<- 則會真的建立變數。' },
       ],
     },
     {
@@ -73,6 +74,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[1, 2, 3] (Python)', diff: 'Python 的 [1, 2] * 2 是重複整個串列；R 是每個元素乘以 2。' },
+        { symbol: 'list(1, "a")', diff: 'c(1, "a") 會把所有元素變成同一種型別；list(1, "a") 讓每個元素保留自己的型別。' },
       ],
     },
     {
@@ -96,6 +98,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'NULL (SQL)', targetId: 'sql-null', diff: 'SQL 的 NULL 比較像 R 的 NA：代表未知，比較結果也是未知。' },
+        { symbol: 'NaN', diff: 'NaN 是 0/0 這類算不出來的數值；NA 是資料缺漏。is.na() 對兩者都回傳 TRUE。' },
       ],
     },
     {
@@ -243,6 +246,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '\\x (Haskell)', targetId: 'haskell-lambda', diff: '同樣用反斜線模仿 λ；R 的參數要加小括號。' },
+        { symbol: '~ .x + 1', diff: '~ .x + 1 是 purrr 套件接受的簡寫，其他函式不一定認得；\\(x) 是 R 4.1 起內建的語法。' },
       ],
     },
     {

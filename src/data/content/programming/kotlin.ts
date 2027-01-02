@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'a ? b : c', targetId: 'prog-universal-ternary', diff: 'Kotlin 沒有三元運算子 ? :（改用 if/else 表達式），連寫的 ?: 是貓王空值補預設！' },
+        { symbol: '?.', targetId: 'kotlin-scope-let', diff: '?. 在左邊是 null 時整個結果就是 null；貓王運算子接著補上預設值，兩者常一起用。' },
       ],
     },
     {
@@ -97,6 +98,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '$x (Dart)', targetId: 'dart-interp', diff: '規則相同。' },
+        { symbol: '+（字串相加）', diff: '"n = " + n 也能串接，但 + 的左邊必須是字串；模板把變數直接寫在引號裡。' },
       ],
     },
     {
@@ -244,6 +246,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'func (r *T) (Go)', targetId: 'go-receiver', diff: 'Go 只能替自己套件裡的型別加方法；Kotlin 可以替任何型別加。' },
+        { symbol: 'class X : T()', diff: 'class X : T() 是繼承，可以覆寫原本的方法；擴充函式不能覆寫，同名時原本的方法優先。' },
       ],
       crossLang: [
         { lang: 'C#', syntax: 'static string Shout(this string s) => s.ToUpper() + "!";' },

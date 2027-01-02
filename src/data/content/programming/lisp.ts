@@ -74,6 +74,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'def (Python)', diff: 'Python 的 def 要寫 return；Lisp 會自動回傳最後一個值。' },
+        { symbol: 'set!', targetId: 'lisp-set', diff: 'define 建立新的名稱；set! 修改已經存在的變數。' },
       ],
     },
     {
@@ -97,6 +98,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'let (JS)', diff: 'JS 的 let 是一行敘述；Lisp 的 let 有自己的範圍，而且整個式子會產生值。' },
+        { symbol: 'let*', diff: 'let 的各個初始值互相看不到；let* 由上往下依序建立，後面可以用前面的。' },
       ],
     },
     {
@@ -193,6 +195,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '| (Haskell)', targetId: 'haskell-guard', diff: 'Haskell 的守衛是同一個概念，用 otherwise 代替 else。' },
+        { symbol: 'if', targetId: 'lisp-if', diff: 'if 只有兩個分支；cond 可以列出很多個條件，由上往下找第一個成立的。' },
       ],
     },
     {
@@ -216,6 +219,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'push! (Julia)', targetId: 'julia-bang', diff: 'Julia 沿用了 Scheme「會修改就加驚嘆號」的慣例。' },
+        { symbol: 'let', targetId: 'lisp-let', diff: 'let 建立只在裡面有效的新變數；set! 改的是外面原有的那一個。' },
       ],
     },
     {

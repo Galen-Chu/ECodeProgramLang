@@ -48,6 +48,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '2番線數學 f(x)', diff: '數學裡 f(x) 是函數求值；Wolfram 語言裡那是 f×x，呼叫必須寫 f[x]——跨月台第一大坑。' },
+        { symbol: 'list[[2]]', targetId: 'wolfram-part', diff: '單層方括號是呼叫函數；雙層的 list[[2]] 是取出第 2 個元素。' },
       ],
     },
     {
@@ -95,6 +96,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '=== (JS)', targetId: 'typescript-strict-eq', diff: 'JS 比較型別與值；Wolfram 比較整個運算式的結構。' },
+        { symbol: ':=', targetId: 'wolfram-setdelay', diff: '= 立刻計算右邊並存起來；:= 先存下式子，每次使用時才計算。' },
       ],
     },
     {

@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '|| (Shell)', targetId: 'shell-chain', diff: '單豎線 | 是傳遞資料流；雙豎線 || 是「前一個失敗才執行下一個」。' },
+        { symbol: '>', targetId: 'shell-redirect', diff: '> 把輸出寫進檔案；管線把輸出交給另一個指令。' },
       ],
     },
     {
@@ -98,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '# (註解)', diff: '對 Shell 來說 #! 這行也是註解；是作業系統在啟動時讀它。' },
+        { symbol: 'source script.sh', diff: '直接執行腳本時會依第一行選直譯器；source script.sh 由目前的 Shell 執行，第一行只被當成註解。' },
       ],
     },
     {
@@ -121,6 +123,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '`cmd`', targetId: 'shell-cmd-sub', diff: '反引號不是引號，是舊式的命令替換，等同 $(cmd)。' },
+        { symbol: '$\'...\'', diff: '一般單引號裡的 \\n 就是兩個字元；Bash 的 $\'...\' 會把 \\n 變成換行。' },
       ],
     },
     {
@@ -144,6 +147,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '* (Regex)', targetId: 'prog-universal-regex-quant', diff: '正規表達式的 * 是「前一項重複零次以上」；檔名萬用字元的 * 本身就代表任意文字。' },
+        { symbol: '.*（Regex）', targetId: 'prog-universal-regex-quant', diff: '正規表達式用 .* 表示任意文字；檔名比對只寫一個星號。' },
       ],
     },
     {
@@ -242,6 +246,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '? (Rust)', targetId: 'rust-try', diff: 'Rust 的 ? 會自動往上傳遞錯誤；$? 只是一個數字，要自己檢查。' },
+        { symbol: '$!', targetId: 'shell-bg', diff: '$? 是上一個指令的結束狀態；$! 是最近一個背景工作的程序編號。' },
       ],
     },
     {
@@ -265,6 +270,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '$1 (SQL)', targetId: 'sql-placeholder', diff: 'SQL 的 $1 是安全的參數佔位符；Shell 的 $1 會直接展開成文字。' },
+        { symbol: '$0', diff: '$0 是腳本自己的名稱，不算在參數裡；第一個參數從 $1 開始。' },
       ],
     },
     {
@@ -288,6 +294,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[a:b] (Python)', targetId: 'python-slice', diff: 'Shell 的中括號其實是「指令」，所以前後都要有空白。' },
+        { symbol: '[ ... ]', diff: '[ ... ] 是傳統寫法，變數沒加引號時可能被拆開；[[ ... ]] 是 Bash 的語法，不會拆開，還支援 =~。' },
       ],
     },
     {
@@ -311,6 +318,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '??', targetId: 'typescript-nullish', diff: '作用相近，但 :- 連空字串也會換成預設值；要保留空字串就寫 ${VAR-default}。' },
+        { symbol: '${VAR:=default}', diff: '${VAR:=default} 除了使用預設值，還會把它存進變數；:- 只是這一次代用，變數不變。' },
       ],
     },
     {
@@ -334,6 +342,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<< (C++)', targetId: 'cpp-stream', diff: 'C++ 的 << 是串流輸出或位元左移；Shell 的 << 是多行輸入。' },
+        { symbol: '<<<', diff: '<<< 後面只接一個字串；<<EOF 可以接很多行，直到單獨一行的 EOF。' },
       ],
     },
     {

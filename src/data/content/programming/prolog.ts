@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: ':=', targetId: 'python-walrus', diff: ':= 是賦值／定義；Prolog 的 :- 是邏輯推論的「若（←）」。' },
+        { symbol: '-->', targetId: 'prolog-dcg', diff: '--> 用來寫文法規則，系統會自動加上兩個處理串列的參數；:- 是一般規則。' },
       ],
     },
     {
@@ -97,6 +98,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '_ (Go)', targetId: 'go-blank', diff: 'Go 用來丟棄值；Prolog 用來比對任何值。' },
+        { symbol: 'X（具名變數）', diff: '同一條規則裡每個 X 都是同一個值；每個 _ 各自獨立，互不相干。' },
       ],
     },
     {
@@ -169,6 +171,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<=', targetId: 'verilog-nonblocking', diff: 'Prolog 的小於等於是 =<，刻意不寫成像箭頭的 <=。' },
+        { symbol: '=', targetId: 'prolog-query-unify', diff: '= 會嘗試讓兩邊合一，可能因此綁定變數；== 只檢查是否已經相同，=:= 先計算再比數值。' },
       ],
     },
     {
@@ -192,6 +195,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '¬', targetId: 'fol-neg', diff: '邏輯的 ¬P 表示 P 確實為假；\\+ P 只表示「證明不出 P」。' },
+        { symbol: 'dif(X, Y)', diff: 'dif(X, Y) 在變數還沒有值時會先記住限制；\\+ 立刻判斷，變數未定時結果可能出乎意料。' },
       ],
     },
     {
@@ -215,6 +219,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '推導式 (Python)', targetId: 'python-comprehension', diff: '相當於 [c for (p, c) in parent if p == P]。' },
+        { symbol: 'bagof', diff: 'bagof 找不到解時會失敗，還會依沒指定的變數分組；findall 找不到時給空串列。' },
       ],
     },
     {

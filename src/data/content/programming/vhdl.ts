@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<= (Verilog)', targetId: 'verilog-nonblocking', diff: '兩者在硬體裡都用於同步訊號賦值，但 VHDL 以 := 取代 Verilog 的阻塞 =。' },
+        { symbol: '=', diff: 'VHDL 的 = 是比較相等，不是指派；訊號用 <=，變數用 :=。' },
       ],
     },
     {
@@ -197,6 +198,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'a + b (Verilog)', targetId: 'verilog-module', diff: 'Verilog 會自動把位元串當成無號數。' },
+        { symbol: 'signed(x)', diff: '同樣的位元 "1111"，unsigned 看成 15；signed(x) 看成 -1。' },
       ],
     },
     {
@@ -220,6 +222,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '#(parameter W = 8)', targetId: 'verilog-module', diff: 'Verilog 的對應寫法。' },
+        { symbol: 'port', targetId: 'vhdl-entity-arch', diff: 'port 是電路實際的接腳，運作時會變化；generic 在合成之前就固定。' },
       ],
     },
     {
@@ -267,6 +270,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'for (genvar …)', targetId: 'verilog-generate', diff: 'Verilog 的對應寫法；兩者的標籤都會成為階層名稱。' },
+        { symbol: 'for … loop', diff: 'for … loop 寫在 process 裡，是依序描述的步驟；generate 寫在外面，複製出平行的電路。' },
       ],
     },
     {

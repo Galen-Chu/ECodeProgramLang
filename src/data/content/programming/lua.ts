@@ -124,6 +124,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'let (Rust)', targetId: 'rust-let-mut', diff: 'Rust 不宣告就使用會編譯失敗；Lua 會默默建立全域變數。' },
+        { symbol: 'x = 1', diff: 'x = 1 在沒有同名的區域變數時會建立或修改全域變數；加上 local 只在目前的區塊有效。' },
       ],
     },
     {
@@ -147,6 +148,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'for _, v := range (Go)', targetId: 'go-blank', diff: 'Go 的位置從 0 開始；Lua 從 1 開始。' },
+        { symbol: 'pairs', diff: 'pairs 走訪所有的鍵，順序不固定；ipairs 從 1 開始依序走，遇到 nil 就停。' },
       ],
     },
     {
@@ -220,6 +222,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '? :', targetId: 'prog-universal-ternary', diff: '其他語言的三元運算子沒有「a 是假值就出錯」的問題。' },
+        { symbol: 'if', diff: 'if 是敘述，不能寫在等號右邊；and 與 or 組成的式子會產生值。' },
       ],
     },
     {
@@ -243,6 +246,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'yield (Python)', targetId: 'python-yield', diff: 'Python 只能在產生器函式本身 yield；Lua 可以在更深層呼叫的函式裡 yield。' },
+        { symbol: 'return', diff: 'return 結束函式；coroutine.yield 只是暫停，之後 resume 會從同一處繼續。' },
       ],
     },
     {

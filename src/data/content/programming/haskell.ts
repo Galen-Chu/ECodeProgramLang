@@ -50,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '=>', targetId: 'haskell-constraint', diff: '在 Haskell 型別裡，=> 左側是「型別類別約束」，-> 才是輸入到輸出。' },
+        { symbol: '<-', targetId: 'haskell-do', diff: '-> 用在型別、lambda 與 case；<- 用在 do 區塊，把動作的結果取出來命名。' },
       ],
     },
     {
@@ -171,6 +172,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '. (OOP)', diff: '在 JS/Python/Java 中點號是「取物件屬性」，在 Haskell 中點號是「數學函式合成 ∘」！' },
+        { symbol: 'f x', diff: 'f x 的空白就是函式套用，優先順序最高；$ 也是套用，但優先順序最低，用來省括號。' },
       ],
     },
     {

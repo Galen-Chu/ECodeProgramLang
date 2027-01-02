@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '&x', targetId: 'cpp-addr', diff: '& 是「拿到變數的位址」；* 是「拿著位址去取裡面的值」，兩者互為反操作！' },
+        { symbol: 'a * b', diff: '兩個運算元之間的 a * b 是乘法；只寫在一個指標前面的才是取值。' },
       ],
     },
     {
@@ -74,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '-> (Haskell/Rust)', targetId: 'haskell-fn-arrow', diff: '在 C++ 尾置回傳型別 auto f() -> int 也用 ->，但在運算式 p->x 中是指標取成員。' },
+        { symbol: 'obj.field', diff: '左邊是指標才用箭頭；左邊是物件本身或參考時寫 obj.field。' },
       ],
     },
     {
@@ -97,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '# (Python / Shell)', diff: '在 Python 與 Shell，# 是註解；在 C/C++ 是前置處理指令。' },
+        { symbol: 'import（C++20 模組）', diff: '#include 是把整份文字貼進來；C++20 的 import 匯入編譯好的具名模組，不會帶進對方的巨集。' },
       ],
     },
     {
@@ -144,6 +147,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '&x', targetId: 'cpp-addr', diff: '型別後面的 & 是參考；運算式前面的 & 是取址。' },
+        { symbol: 'for (auto x : xs)', diff: 'for (auto x : xs) 每一輪都複製一份，改 x 不會影響容器；加上 & 才是容器裡的元素本身。' },
       ],
     },
     {
@@ -217,6 +221,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'name! (Rust)', targetId: 'rust-macro', diff: 'Rust 巨集處理的是語法結構，不會有括號與優先順序的問題。' },
+        { symbol: 'constexpr', diff: '#define 只做文字替換，沒有型別也沒有作用範圍；constexpr 常數有型別，並遵守作用範圍。' },
       ],
     },
     {
@@ -264,6 +269,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<T>', targetId: 'prog-universal-generics', diff: 'Java 泛型在執行時會抹除型別；C++ 樣板會為每種型別各產生一份程式碼。' },
+        { symbol: 'auto 參數', diff: 'C++20 可以用「auto 參數」省略 template 那一行，效果仍然是樣板；需要重複使用型別名稱 T 時，寫完整的 template 比較方便。' },
       ],
     },
     {
@@ -287,6 +293,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '~x', diff: '寫在整數前面是位元反轉；寫在類別內、後面接類別名稱才是解構子。' },
+        { symbol: 'delete p', diff: 'delete p 是使用者主動釋放，過程中會呼叫解構子；~T() 定義的是物件被銷毀時要做什麼。' },
       ],
       crossLang: [
         { lang: 'Rust', syntax: 'impl Drop for Guard { fn drop(&mut self) { … } }' },
@@ -340,6 +347,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'a && b', targetId: 'prog-universal-and', diff: '在布林運算中 && 是邏輯且；在型別位置 T&& 是右值參考（模板中稱轉發參考）。' },
+        { symbol: 'const T&', diff: 'const T& 什麼值都能接，但不能修改；T&& 接的是即將消失的值，可以把內容搬走。' },
       ],
     },
     {
@@ -387,6 +395,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<=> (PHP / Ruby)', diff: 'PHP 與 Ruby 的 <=> 直接回傳 -1、0、1。' },
+        { symbol: 'strcmp', diff: 'strcmp 比較兩個 C 字串，回傳負數、零或正數；<=> 可用在各種型別，回傳 std::strong_ordering 之類的專用結果。' },
       ],
     },
     {

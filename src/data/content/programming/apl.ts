@@ -109,6 +109,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '2番線數學 ⌊x⌋ ⌈x⌉', diff: '符號完全相同——這不是混淆陷阱，而是「程式語言沿用數學記法」的最佳示範。' },
+        { symbol: '|', diff: '單一個參數時 ⌊ 取整；兩邊都有數值時 ⌊ 是取較小的那個。取餘數則用 |，例如 3|7 得到 1。' },
       ],
     },
     {
@@ -160,6 +161,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '+/', targetId: 'apl-reduce', diff: '/ 左邊是函式時是「逐項合併」；左邊是數字陣列時是「篩選」。' },
+        { symbol: '⌿', targetId: 'apl-reduce', diff: 'mask / x 沿最後一軸篩選，矩陣是挑「欄」；⌿ 沿第一軸，矩陣是挑「列」。' },
       ],
       crossLang: [
         { lang: 'NumPy', syntax: 'x[mask]' },

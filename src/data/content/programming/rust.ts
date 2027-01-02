@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '& (C/C++)', targetId: 'cpp-addr', diff: 'C 的 & 產生裸指標（不檢查生命週期或資料競爭）；Rust 的 & / &mut 受借用檢查器嚴格把關。' },
+        { symbol: '.clone()', diff: '借用不複製資料，也不拿走所有權；.clone() 做出另一份獨立的資料。' },
       ],
     },
     {
@@ -98,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'let (JS / TS)', diff: 'JS 的 let 可以重新指派，比較接近 Rust 的 let mut；Rust 的 let 比較接近 JS 的 const。' },
+        { symbol: 'const', diff: 'const 必須寫出型別，值在編譯時就要算得出來；let 的值可以在執行時才決定。' },
       ],
     },
     {
@@ -170,6 +172,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '?. (JS)', targetId: 'typescript-opt-chain', diff: 'JS 的 ?. 遇空回傳 undefined 繼續往下跑；Rust 的 ? 遇錯直接提早 return 離開目前函式。' },
+        { symbol: '.unwrap()', targetId: 'rust-option', diff: '? 遇到錯誤時提早返回，交給呼叫端處理；.unwrap() 遇到錯誤會直接 panic。' },
       ],
     },
     {
@@ -241,6 +244,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: ':= (Python)', targetId: 'python-walrus', diff: 'Python 用海象運算子在條件中指派，但不能比對模式。' },
+        { symbol: 'match', targetId: 'rust-match', diff: 'match 必須處理所有情況；if let 只處理關心的那一種，其他情況直接略過。' },
       ],
     },
     {
@@ -363,6 +367,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'T: Trait', targetId: 'rust-trait-bound', diff: 'T: Trait 在編譯期決定型別，同一個 Vec 只能放一種；dyn Trait 可以混放。' },
+        { symbol: 'impl Trait', targetId: 'rust-trait-bound', diff: '回傳 impl Trait 時，實際只有一種固定型別，編譯時就確定；Box<dyn Trait> 可以在執行時裝不同的型別。' },
       ],
     },
     {

@@ -51,6 +51,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '% (算術)', targetId: 'prog-universal-mod', diff: '在數值運算中 % 是取餘數；放在 LIKE 字串裡則是萬用字元。' },
+        { symbol: '.*（Regex）', targetId: 'prog-universal-regex-quant', diff: '正規表達式的 .* 相當於 LIKE 的 %，單一個 . 相當於 _。' },
       ],
     },
     {
@@ -74,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '* (乘法)', diff: '在運算式 price * qty 中，* 仍然是乘法。' },
+        { symbol: 'COUNT(col)', diff: 'COUNT(*) 計算所有的列；COUNT(col) 會略過該欄是 NULL 的列。' },
       ],
     },
     {
@@ -97,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'in (Python)', targetId: 'python-in', diff: '概念相同，都對應集合的「屬於」；SQL 的清單寫在小括號裡。' },
+        { symbol: '>= AND <', diff: 'BETWEEN 包含兩端；查日期時間區間時，用 >= AND < 比較不會重複或漏算。' },
       ],
     },
     {
@@ -144,6 +147,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⋈', diff: '關聯代數的 ⋈ 就是 SQL 的 JOIN。' },
+        { symbol: 'LEFT JOIN', diff: '一般 JOIN 只留下兩邊都對得上的列；LEFT JOIN 保留左表所有的列，對不上的補 NULL。' },
       ],
     },
     {
@@ -168,6 +172,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '|| (JS/C/Rust)', targetId: 'prog-universal-or', diff: '在主流程式語言中 || 是邏輯 OR；在標準 SQL 中 || 是字串串接。' },
+        { symbol: 'CONCAT()', diff: 'MySQL 預設把 || 當成邏輯或，串接要用 CONCAT()；在 PostgreSQL，|| 遇到 NULL 結果就是 NULL，CONCAT() 則會略過 NULL。' },
       ],
     },
     {
@@ -244,6 +249,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '? :', targetId: 'prog-universal-ternary', diff: '作用相同；CASE 能直接列出多個條件，不需要巢狀。' },
+        { symbol: 'COALESCE()', diff: 'COALESCE() 只做一件事：回傳第一個不是 NULL 的值；CASE 可以寫任何條件。' },
       ],
     },
     {
@@ -267,6 +273,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '$1 (Shell)', targetId: 'shell-args', diff: 'Shell 的 $1 會直接展開成文字，可能被再次解讀；SQL 參數不會。' },
+        { symbol: '\'...\' || x', diff: '用 \'...\' || x 把輸入拼進 SQL，可能遭到注入攻擊；佔位符只會把輸入當成資料。' },
       ],
     },
     {
@@ -290,6 +297,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'with (Python)', targetId: 'python-with', diff: 'Python 的 with 管理資源的開關；SQL 的 WITH 是替查詢命名。' },
+        { symbol: 'CREATE VIEW', diff: 'CREATE VIEW 存進資料庫，之後的查詢都能使用；WITH 只在這一句裡有效。' },
       ],
     },
     {
@@ -363,6 +371,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'GROUP BY', targetId: 'sql-group-by', diff: 'GROUP BY 每組只剩一列；OVER 保留所有列。' },
+        { symbol: 'ORDER BY', diff: '放在句尾的 ORDER BY 排列最後的結果；寫在 OVER 括號裡的，決定視窗內計算的先後。' },
       ],
     },
     {
