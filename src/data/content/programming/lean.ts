@@ -49,6 +49,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '# (註解)', diff: 'Lean 的註解是 -- 與 /- … -/，井號開頭的是指令。' },
+        { symbol: '#print', diff: '#eval 算出值，#check 顯示型別；#print 顯示定義的內容。' },
       ],
     },
     {
@@ -198,6 +199,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'let', diff: 'let 會記住值是怎麼算的；have 只記住「成立」，不記住過程。' },
+        { symbol: 'show', diff: 'show 用來寫明目前要證明的目標；have 是先證明一個新的事實，留著後面用。' },
       ],
     },
     {
@@ -271,6 +273,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '▸', targetId: 'lean-anon-ctor', diff: '▸ 直接用一個等式改寫；calc 把每一步都寫出來，比較好讀。' },
+        { symbol: 'rw [h]', targetId: 'lean-tactics', diff: 'rw [h] 直接改寫目標，讀者看不到中間的樣子；calc 把每一步的式子都列出來。' },
       ],
     },
   ],

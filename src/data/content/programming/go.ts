@@ -77,6 +77,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '*p (C++)', targetId: 'cpp-deref', diff: 'Go 也有指標，但沒有指標加減，取欄位一律用點，不用 ->。' },
+        { symbol: 'func Name(t *T)', diff: 'func Name(t *T) 是一般函式，不屬於 T 的方法集合，所以不能用來滿足介面。' },
       ],
       crossLang: [
         { lang: 'Rust', syntax: 'impl Counter { fn add(&mut self) { self.n += 1; } }' },
@@ -104,6 +105,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[a:b] (Python)', targetId: 'python-slice', diff: 'Python 的切片會複製出新串列；Go 的切片共用同一塊記憶體。' },
+        { symbol: '[...]T{1, 2}', diff: '[...]T{1, 2} 由編譯器數出長度，得到的是固定長度的陣列；[]T 才是切片。' },
       ],
     },
     {
@@ -127,6 +129,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '_', targetId: 'go-blank', diff: '只想知道有沒有這個鍵時寫 _, ok := m[key]。' },
+        { symbol: 'map.get(k)（Java）', diff: 'Java 的 map.get(k) 找不到鍵時回傳 null；Go 回傳該型別的零值，所以要看第二個結果 ok。' },
       ],
       crossLang: [
         { lang: 'Python', syntax: 'stock.get("咖啡")' },
@@ -154,6 +157,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'with (Python)', targetId: 'python-with', diff: 'with 在離開區塊時收尾；defer 在整個函式結束時才執行。' },
+        { symbol: 'finally', targetId: 'python-except', diff: 'finally 跟著一個 try 區塊；defer 寫在取得資源的下一行，有多個時後登記的先執行。' },
       ],
     },
     {
@@ -203,6 +207,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<- (R / Haskell)', diff: '在 R 中 <- 是一般賦值；在 Haskell do 區塊中 <- 是單子解包；在 Go 中專指並發通道收發。' },
+        { symbol: ':=', targetId: 'go-short-decl', diff: 'v := <-ch 裡有兩個記號：:= 負責宣告變數，箭頭負責從通道取值。' },
       ],
     },
     {
@@ -227,6 +232,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '...x (JS/TS)', targetId: 'typescript-spread', diff: 'JS/TS 展開寫在變數前面 (...arr)；Go 展開寫在切片後面 (arr...)。' },
+        { symbol: '[]T', targetId: 'go-slice', diff: '參數宣告成 []T 時，呼叫端一定要傳一個切片；宣告成 ...T 時，可以直接列出零個或多個值。' },
       ],
     },
     {
@@ -250,6 +256,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '%d (C)', targetId: 'cpp-printf', diff: '符號相近，但 C 的型別不符是未定義行為；Go 會印出提示。' },
+        { symbol: '{}（Rust / Python）', diff: 'Rust 的 println! 與 Python 的 format 用 {} 當空位，依值的型別決定寫法；Go 由百分號後面的字母決定。' },
       ],
     },
     {
@@ -273,6 +280,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'T: Trait (Rust)', targetId: 'rust-trait-bound', diff: 'Rust 必須明寫 impl Trait for Type；Go 自動符合。' },
+        { symbol: 'struct', targetId: 'go-struct-tag', diff: 'interface 列出要有哪些方法，不存資料；struct 列出有哪些欄位。' },
       ],
     },
     {
@@ -296,6 +304,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'as T (TS)', targetId: 'typescript-as-const', diff: 'TS 的 as 不做執行時檢查；Go 的斷言會真的檢查。' },
+        { symbol: 'T(x)', diff: 'T(x) 是轉換，在編譯時就確定可不可行；x.(T) 是問介面裡裝的是不是 T，執行時才知道。' },
       ],
     },
     {
@@ -369,6 +378,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<T>', targetId: 'prog-universal-generics', diff: '多數語言用角括號；Go 用中括號，避免和小於號混淆。' },
+        { symbol: 'any', targetId: 'go-interface', diff: '參數直接寫成 any 會忘記原本的型別，取出時要再斷言；型別參數 [T any] 從頭到尾記得是同一個 T。' },
       ],
     },
     {
@@ -392,6 +402,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'select (Shell / SQL)', targetId: 'sql-star', diff: 'SQL 的 SELECT 是查詢資料，和 Go 的 select 無關。' },
+        { symbol: 'switch', diff: 'switch 比較的是值，由上往下找第一個符合的；select 等的是通道，多個同時就緒時隨機挑一個。' },
       ],
     },
   ],

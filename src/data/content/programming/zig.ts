@@ -99,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'let mut (Rust)', targetId: 'rust-let-mut', diff: 'Zig 直接用 const 與 var 兩個關鍵字區分。' },
+        { symbol: 'comptime', targetId: 'zig-comptime', diff: 'const 只表示不能再改，值仍可以在執行時才算出；comptime 保證在編譯時就算好。' },
       ],
     },
     {
@@ -196,6 +197,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'defer (Go)', targetId: 'go-defer', diff: 'Go 等到整個函式結束；Zig 等到所在的大括號結束。' },
+        { symbol: 'catch', targetId: 'zig-try-catch', diff: 'catch 在出錯的當下處理錯誤；errdefer 不處理錯誤，只在函式帶著錯誤離開時做清理。' },
       ],
     },
     {
@@ -292,6 +294,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'unique_ptr (C++)', targetId: 'cpp-unique-ptr', diff: 'C++ 會自動釋放；Zig 要自己寫 defer gpa.free(out)。' },
+        { symbol: 'malloc（C）', diff: 'C 的 malloc 失敗時回傳空指標，容易忘記檢查；Zig 的 alloc 失敗時回傳錯誤，編譯器不允許直接忽略。' },
       ],
     },
     {

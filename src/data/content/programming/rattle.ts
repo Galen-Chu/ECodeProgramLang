@@ -73,6 +73,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ensures', targetId: 'rattle-ensures', diff: 'requires 是呼叫前要成立的條件，由呼叫端負責；ensures 是回傳後保證成立的結果，由函式負責。' },
+        { symbol: 'assert!', diff: 'assert! 在執行時才檢查，不成立就中止程式；requires 在編譯時就要求呼叫端證明成立。' },
       ],
     },
     {
@@ -97,6 +98,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'assert!', diff: 'assert! 在執行時檢查當下這一次；ensures 在編譯時對所有輸入證明。' },
+        { symbol: 'invariant', targetId: 'rattle-invariant', diff: 'ensures 說明函式回傳時的結果；invariant（迴圈不變量）說明每一輪迴圈都成立的事。' },
       ],
     },
     {
@@ -220,6 +222,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '==>', targetId: 'fol-double-implies', diff: '許多形式驗證語言用 ==> 代表蘊涵；Rattle 的合約直接寫 →。' },
+        { symbol: '∀ / ∃', targetId: 'lean-unicode-logic', diff: '→ 帶參數名稱時相當於 ∀，× 帶參數名稱時相當於 ∃；前者要對每個值成立，後者只要給出一個。' },
       ],
     },
     {
@@ -243,6 +246,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'while i < n', diff: '迴圈條件在離開迴圈時會變成假；不變量在離開時仍然成立。' },
+        { symbol: 'ensures', targetId: 'rattle-ensures', diff: 'ensures 只談函式結束時；迴圈不變量在每一輪都要成立，再由它推出最後的結果。' },
       ],
     },
     {

@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '// (C/JS/Rust)', diff: '在 C、JS、TS、Rust、Go 中 // 是「單行註解」，不是除法！Python 的註解是 #。' },
+        { symbol: '/', diff: '/ 一定得到浮點數，7 / 2 是 3.5；// 往下取整，-7 // 2 是 -4。' },
       ],
     },
     {
@@ -98,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '${x} (JS)', targetId: 'typescript-template', diff: 'JS / TS 用反引號與 ${x}；Python 用 f 前綴與 {x}，不加錢字號。' },
+        { symbol: '"{x}"', diff: '少了前面的 f，"{x}" 就只是普通文字，會照樣印出大括號。' },
       ],
     },
     {
@@ -145,6 +147,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∈', targetId: 'set-theory-in', diff: '數學的 x ∈ A 就是 Python 的 x in A；for x in A 的 in 則是走訪，不是檢查。' },
+        { symbol: '==', targetId: 'prog-universal-eq', diff: '== 比較兩個值是否相等；in 檢查容器裡有沒有這個元素，"a" in "cat" 會得到 True。' },
       ],
     },
     {
@@ -304,6 +307,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'x => expr', targetId: 'typescript-arrow', diff: 'JS / TS 箭頭函式可以有大括號與多行；Python 的 lambda 只能是單一運算式。' },
+        { symbol: 'def', diff: 'def 是敘述，函式有名字，可以寫很多行；lambda 是運算式，可以直接當參數傳入。' },
       ],
     },
     {
@@ -403,6 +407,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '=', targetId: 'prog-universal-assign', diff: '一般 = 是陳述句，不能寫在 if (...) 條件裡；:= 是運算式，可以回傳值。' },
+        { symbol: '==', targetId: 'prog-universal-eq', diff: '== 比較兩邊是否相等，只得到 True 或 False；:= 把值存進變數，再把那個值交出來。' },
       ],
     },
     {
@@ -426,6 +431,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'match (Rust)', targetId: 'rust-match', diff: 'Rust 的 match 必須涵蓋所有情況，漏掉會編譯失敗；Python 沒對上任何 case 就直接略過。' },
+        { symbol: 'switch（C / JS）', diff: 'C 與 JS 的 switch 只比較值，還要寫 break；match 能拆開串列與物件，而且不會往下掉。' },
       ],
     },
     {
@@ -449,6 +455,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'return', diff: 'return 結束函式；yield 只是暫停，區域變數會保留到下次繼續。' },
+        { symbol: 'return [..]', diff: 'return [..] 要先把整個串列做好才交出去；yield 一次只給一個，不必全部放進記憶體。' },
       ],
     },
     {

@@ -124,6 +124,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '@decorator (Python)', targetId: 'python-decorator', diff: 'Python 的 @ 是裝飾器，和變數無關。' },
+        { symbol: '$name', diff: '$name 是全域變數，整個程式都看得到；@name 屬於單一物件，@@count 由整個類別共用。' },
       ],
     },
     {
@@ -220,6 +221,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '*args (Python)', targetId: 'python-unpack', diff: '規則幾乎相同；Ruby 另外多了接收區塊的 &。' },
+        { symbol: '[1, 2]', diff: '傳入 [1, 2] 只算一個參數；前面加上星號會拆成兩個參數。' },
       ],
     },
     {

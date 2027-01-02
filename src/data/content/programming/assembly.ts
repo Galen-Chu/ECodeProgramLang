@@ -100,6 +100,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'LDR / STR (ARM)', targetId: 'assembly-asm-addr', diff: 'ARM 的 MOV 只能在暫存器之間搬；存取記憶體一定要用 LDR 與 STR。' },
+        { symbol: 'lea', targetId: 'assembly-lea', diff: 'mov 會到記憶體把值讀出來；lea 只算出位址，完全不碰記憶體。' },
       ],
     },
     {
@@ -123,6 +124,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '==', targetId: 'prog-universal-eq', diff: '高階語言的比較會得到真假值；cmp 的結果只存在 CPU 旗標裡。' },
+        { symbol: 'test', diff: 'cmp 用相減設定旗標；test 用逐位的 AND，常以 test eax, eax 檢查是不是 0。' },
       ],
     },
     {
@@ -197,6 +199,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '^', targetId: 'prog-universal-bit-xor', diff: '就是高階語言的 x ^ x。' },
+        { symbol: 'mov eax, 0', targetId: 'assembly-mov', diff: 'mov eax, 0 結果相同，但機器碼比較長，而且不會改動旗標；xor 會改動旗標。' },
       ],
     },
     {
@@ -220,6 +223,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'BL / BX LR (ARM)', targetId: 'assembly-asm-label', diff: 'ARM 呼叫時把返回位址放在 LR 暫存器，而不是直接推進堆疊。' },
+        { symbol: 'jmp', targetId: 'assembly-cmp-jump', diff: 'call 會先把返回位址推進堆疊，之後能用 ret 回來；jmp 直接跳走，不留下返回位址。' },
       ],
     },
     {

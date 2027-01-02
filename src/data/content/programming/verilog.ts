@@ -150,6 +150,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '{ ... } (C/JS)', diff: 'C 家族大括號包住程式區塊；Verilog 程式區塊寫 begin ... end，大括號專用來拼接導線！' },
+        { symbol: '[7:4]', targetId: 'verilog-slice', diff: '[7:4] 從一條匯流排取出一段；大括號把幾段接成一條。' },
       ],
     },
     {
@@ -270,6 +271,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'for (C)', diff: '軟體迴圈一次做一輪；這裡四份電路同時運作。' },
+        { symbol: 'always', targetId: 'verilog-posedge', diff: 'always 區塊裡的 for 描述同一段邏輯的步驟；generate 的 for 會複製出好幾個模組或區塊。' },
       ],
     },
     {

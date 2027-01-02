@@ -50,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'obj.prop (JS/Py)', diff: '在 PHP 中 . 是字串串接；物件取屬性務必寫 $obj->prop！' },
+        { symbol: '+', diff: '+ 一定當成數字相加，遇到不是數字的字串會出錯；. 一定當成字串相接。' },
       ],
     },
     {
@@ -123,6 +124,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '=== (JS)', targetId: 'typescript-strict-eq', diff: '用法相同。' },
+        { symbol: '==', targetId: 'prog-universal-eq', diff: '== 會先轉換型別再比，所以 "1" == 1 成立；=== 連型別也要相同。' },
       ],
     },
     {
@@ -220,6 +222,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '__init__ (Python)', diff: 'Python 要自己寫 self.x = x；用 @dataclass 才會自動產生。' },
+        { symbol: '$this->x = $x', targetId: 'php-obj-arrow', diff: '不用屬性提升，就要先宣告屬性，再於建構子裡寫 $this->x = $x。' },
       ],
     },
     {
@@ -243,6 +246,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '&x (C++)', targetId: 'cpp-addr', diff: 'C++ 的參考要標註在型別上，取址則得到指標；PHP 沒有指標。' },
+        { symbol: 'clone $x', diff: '$a = &$b 讓兩個名稱指向同一份內容；clone $x 複製出另一個物件。' },
       ],
     },
     {

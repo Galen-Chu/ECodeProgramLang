@@ -26,6 +26,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '==', targetId: 'prog-universal-eq', diff: '在 JS/TS 中應優先使用 === 而非 ==。' },
+        { symbol: 'Object.is()', diff: '=== 認為 NaN 不等於 NaN、0 等於 -0；Object.is() 在這兩種情況的結果都相反。' },
       ],
     },
     {
@@ -75,6 +76,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '??', targetId: 'typescript-nullish', diff: '?. 負責「安全往下讀」；?? 負責「空的時候補預設值」，兩者常成對使用。' },
+        { symbol: 'x!.y', targetId: 'typescript-non-null', diff: 'x!.y 只是叫編譯器別檢查，x 是空值時執行仍會出錯；?. 會真的檢查，空值時得到 undefined。' },
       ],
     },
     {
@@ -147,6 +149,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'name: string', targetId: 'typescript-optional', diff: '型別註記的冒號後面是型別；解構裡的冒號後面是新變數名稱。' },
+        { symbol: 'obj.a', diff: '一次取一個欄位用 obj.a；解構一次取出好幾個，還能改名或設定預設值。' },
       ],
       crossLang: [
         { lang: 'Python', syntax: 'head, *tail = items' },
@@ -199,6 +202,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '||', targetId: 'prog-universal-or', diff: '|| 會把 0、""、false、NaN 都視為假而替換；?? 只認 null 與 undefined。' },
+        { symbol: '??=', diff: 'a ?? b 只算出結果，不改變 a；a ??= b 在 a 是 null 或 undefined 時才存入 b。' },
       ],
     },
     {
@@ -223,6 +227,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'A & B', diff: '物件型別交叉 {a:number} & {b:string} 結果「同時擁有 a 與 b」，直覺上像是屬性合併（因同時滿足兩約束的值集合是交集）。' },
+        { symbol: '||', targetId: 'prog-universal-or', diff: '|| 在執行時對值做邏輯運算；型別之間的單一豎線表示「其中一種型別」。' },
       ],
     },
     {
@@ -300,6 +305,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '!x', diff: '驚嘆號放前面 (!x) 是執行期布林取反；放後面 (x!) 是 TS 編譯期非空斷言。' },
+        { symbol: 'x?.y', targetId: 'typescript-opt-chain', diff: 'x?.y 在執行時檢查，空值就得到 undefined；x! 編譯後會消失，不做任何檢查。' },
       ],
     },
     {
@@ -323,6 +329,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'is (Python)', targetId: 'python-is', diff: 'Python 的 is 是執行時的身分比較；TS 的 x is T 只是型別標註。' },
+        { symbol: 'as T', targetId: 'typescript-as-const', diff: 'as T 直接要求編譯器相信你；型別守衛有一段執行時的檢查，成立後才縮小型別。' },
       ],
     },
     {
@@ -346,6 +353,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '<T>', targetId: 'prog-universal-generics', diff: '<T> 是宣告型別參數；keyof T 是對型別做運算，得到另一個型別。' },
+        { symbol: 'Object.keys()', diff: 'Object.keys() 在執行時回傳鍵的字串陣列；keyof 只存在編譯時，得到的是型別。' },
       ],
     },
     {
@@ -369,6 +377,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '? :', targetId: 'prog-universal-ternary', diff: '三元運算子在執行時選「值」；條件型別在編譯期選「型別」。' },
+        { symbol: 'infer U', diff: 'extends 判斷是否符合；infer U 放在 extends 右邊的型別裡，順便把其中一部分取出來命名。' },
       ],
     },
     {

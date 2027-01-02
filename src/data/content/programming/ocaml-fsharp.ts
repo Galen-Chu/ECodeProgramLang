@@ -50,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: "'a (Rust)", targetId: 'rust-lifetime', diff: 'Rust 借用了 OCaml 的單引號造型，但在 Rust 中 \'a 專指「借用生命週期」，泛型型別則寫 <T>！' },
+        { symbol: '\'a\'', diff: '前後都有單引號的 \'a\' 是字元；只有前面一個單引號的是型別變數。' },
       ],
     },
     {
@@ -98,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'let (Rust)', targetId: 'rust-let-mut', diff: '兩者預設都不能修改；Rust 用 fn 定義函式，不需要 rec。' },
+        { symbol: 'let f x', diff: '只寫 let f x 時，本體裡的 f 指的是先前定義的 f；加上 rec 才能呼叫自己。' },
       ],
     },
     {
@@ -147,6 +149,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '!x (C/JS)', diff: 'C/JS 中 !x 是布林邏輯非；OCaml 中 !r 是讀取 ref 參考細胞的值（布林非寫 not）！' },
+        { symbol: '<-', targetId: 'ocaml-fsharp-record', diff: ':= 修改 ref 的內容；<- 修改標成 mutable 的欄位（F# 也用在 mutable 變數）。' },
       ],
     },
     {

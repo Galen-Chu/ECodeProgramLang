@@ -221,6 +221,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'select (Go)', targetId: 'go-select', diff: 'Go 等待的是通道；Elixir 等待的是自己的信箱，並用模式挑選訊息。' },
+        { symbol: 'GenServer.call', targetId: 'erlang-elixir-genserver', diff: 'receive 要自己寫收訊息的流程；GenServer.call 把送出、等待回覆與逾時都包裝好了。' },
       ],
     },
     {

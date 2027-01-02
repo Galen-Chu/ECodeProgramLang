@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '.. (Rust / Lua)', targetId: 'rust-range', diff: 'Rust 中 .. 是範圍；Lua 中 .. 是字串串接；Dart 中 .. 是對同物件連續操作的級聯符號！' },
+        { symbol: 'obj.a().b()', diff: 'obj.a().b() 的 b 是對 a() 的回傳值呼叫；級聯每一次都回到原本的物件。' },
       ],
     },
     {
@@ -123,6 +124,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '`${x}` (JS)', targetId: 'typescript-template', diff: 'JS 只有反引號字串能插值；Dart 的單、雙引號都可以。' },
+        { symbol: '+（字串相加）', diff: '用 + 串接時兩邊都必須是字串，數字要先 toString()；插值會自動轉換。' },
       ],
     },
     {
@@ -220,6 +222,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'async (TS)', targetId: 'typescript-async', diff: '用法幾乎相同，但 TS 的 async 寫在函式最前面。' },
+        { symbol: 'Stream<T>', targetId: 'dart-stream', diff: 'Future 只會完成一次，給一個值；Stream<T> 可以陸續給很多個值。' },
       ],
     },
     {
@@ -268,6 +271,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'switch (C#)', targetId: 'java-csharp-switch-expr', diff: 'C# 把要比對的值寫在 switch 前面；Dart 寫在後面的小括號裡。' },
+        { symbol: '[a, b]', diff: '[a, b] 是串列，長度可變、元素共用一個型別；紀錄的欄位數固定，每個欄位有自己的型別。' },
       ],
     },
     {
@@ -291,6 +295,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'yield (Python)', targetId: 'python-yield', diff: 'Python 的一般產生器相當於 Dart 的 sync*；async* 對應 Python 的非同步產生器。' },
+        { symbol: 'sync*', diff: 'sync* 產生 Iterable，需要時才同步算出下一個；async* 產生 Stream，中間可以 await。' },
       ],
     },
     {

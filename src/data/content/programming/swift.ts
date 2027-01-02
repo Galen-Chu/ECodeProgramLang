@@ -50,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '.. / ..= (Rust)', targetId: 'rust-range', diff: 'Rust 半開寫 ..、全閉寫 ..=；Swift 半開寫 ..<、全閉寫 ...。' },
+        { symbol: 'stride(from:to:by:)', diff: '區間每次只能加 1；要跳著走，就用 stride(from:to:by:)。' },
       ],
     },
     {
@@ -73,6 +74,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'val / var (Kotlin)', targetId: 'kotlin-val-var', diff: 'Kotlin 的 val 仍能修改串列內容；Swift 的 let 不行。' },
+        { symbol: 'const（JS）', diff: 'JS 的 const 只固定變數本身，陣列內容仍然能改；Swift 用 let 宣告的陣列，內容也不能改。' },
       ],
     },
     {
@@ -120,6 +122,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'if let (Rust)', targetId: 'rust-if-let', diff: 'Rust 要寫出 Some(x)；Swift 專門用在 Optional，可以省略。' },
+        { symbol: 'x!', targetId: 'swift-optional', diff: 'x! 強制取出，遇到 nil 會當掉；if let 在 nil 時只是不進入區塊。' },
       ],
     },
     {
@@ -193,6 +196,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '_ (Go)', targetId: 'go-blank', diff: 'Go 的底線用來丟棄值；這裡表示呼叫時省略名稱。' },
+        { symbol: 'func f(x: T)', diff: 'func f(x: T) 的呼叫寫成 f(x: v)；寫成 to x 時，呼叫用 to，函式裡面用 x。' },
       ],
     },
     {
@@ -216,6 +220,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'enum (Rust)', targetId: 'rust-match', diff: '概念相同；Rust 用 match 與 => 。' },
+        { symbol: 'struct', diff: 'struct 同時擁有所有欄位；enum 一次只會是其中一種情況。' },
       ],
     },
     {
@@ -239,6 +244,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'async (TS)', targetId: 'typescript-async', diff: 'TS 寫在函式最前面；Swift 寫在參數後面，並且要標示會不會失敗。' },
+        { symbol: 'completion: (T) -> Void', diff: 'completion: (T) -> Void 是較舊的回呼寫法，結果在閉包裡處理；await 讓程式由上往下寫。' },
       ],
     },
     {
@@ -262,6 +268,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'Box<dyn T> (Rust)', targetId: 'rust-box-dyn', diff: 'any 相當於 dyn，some 相當於 impl Trait。' },
+        { symbol: '<T: P>', diff: '<T: P> 的型別由呼叫的人決定；回傳 some P 時，型別由函式本身決定。' },
       ],
     },
     {

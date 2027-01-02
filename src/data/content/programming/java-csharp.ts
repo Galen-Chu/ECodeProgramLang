@@ -49,6 +49,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: ':= (Go)', targetId: 'go-short-decl', diff: 'Go 用 := 同時宣告並推斷型別；Java / C# 用 var 加上 =。' },
+        { symbol: 'dynamic（C#）', diff: 'var 在編譯時就定下型別；C# 的 dynamic 到執行時才檢查，寫錯成員名稱不會在編譯時發現。' },
       ],
     },
     {
@@ -125,6 +126,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '?. (TS)', targetId: 'typescript-opt-chain', diff: '用法幾乎相同；C# 遇到 null 得到 null，TS 得到 undefined。' },
+        { symbol: '? :', targetId: 'prog-universal-ternary', diff: '?? 只檢查左邊是不是 null；? : 需要自己寫出完整的條件。' },
       ],
     },
     {
@@ -149,6 +151,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: ':: (C++/Rust)', targetId: 'cpp-scope', diff: 'C++/Rust 的 :: 是靜態命名空間解析；Java 的 :: 專用來把方法轉成函式介面實例。' },
+        { symbol: 'x -> x.trim()', targetId: 'java-csharp-lambda', diff: 'x -> x.trim() 和 String::trim 作用相同；只是轉呼叫一個方法時，用方法參考比較短。' },
       ],
     },
     {
@@ -197,6 +200,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'struct (Go)', targetId: 'go-struct-tag', diff: 'Go 的 struct 也是純資料，但沒有自動產生的建構子。' },
+        { symbol: 'class', diff: '一般 class 的 equals 預設比較是不是同一個物件；record 比較各欄位的值。' },
       ],
     },
     {
@@ -220,6 +224,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '""" (Python)', diff: 'Python 的三引號不會去除縮排，常用來寫函式說明。' },
+        { symbol: '"\\n"', diff: '一般字串換行要寫 "\\n"；多行字串直接換行就好，縮排會依結尾引號的位置去除。' },
       ],
     },
     {
@@ -243,6 +248,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'is (Python)', targetId: 'python-is', diff: 'Python 的 is 比較是不是同一個物件；C# 的 is 檢查型別或模式。' },
+        { symbol: '(T) x', diff: '(T) x 是強制轉型，型別不符會丟出例外；型別模式先檢查，符合才取出變數。' },
       ],
     },
     {
@@ -266,6 +272,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'match (Rust)', targetId: 'rust-match', diff: '概念相同，Rust 用 match，並強制涵蓋所有情況。' },
+        { symbol: 'case x:', diff: '舊式的 case x: 要寫 break，否則會繼續往下執行；箭頭形式只執行對上的那一支。' },
       ],
     },
     {
@@ -289,6 +296,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'using (C++)', targetId: 'cpp-scope', diff: 'C++ 的 using 是引入名稱；C# 檔案開頭的 using 也是引入命名空間，和這裡的用法不同。' },
+        { symbol: 'finally', targetId: 'python-except', diff: '用 finally 要自己呼叫關閉方法；try (...) 與 using 在離開區塊時自動關閉。' },
       ],
       crossLang: [
         { lang: 'Python', syntax: 'with open(path) as f:' },
