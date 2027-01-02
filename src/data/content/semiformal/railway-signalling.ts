@@ -24,6 +24,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '上斜 45° 與下斜 45°', diff: '上斜三位式的 45° 是注意；臺鐵與日本下斜式的 45° 是平安。' },
+        { symbol: '🔴 🟡 🟢', targetId: 'railway-signalling-colors', diff: '臂木白天看角度，晚上靠燈光；🔴 🟡 🟢 色燈式不論日夜都只看顏色。' },
       ],
     },
     {
@@ -47,6 +48,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '公路紅綠燈 🟡', diff: '公路黃燈常表「即將轉紅」；鐵路黃燈表「前方區間受管制，減速備停」——語義繼承但場景不同。' },
+        { symbol: '速度標誌', targetId: 'railway-signalling-three-kinds', diff: '速度標誌是固定的牌子，內容不會改變；色燈會隨前方路線的狀況改變。' },
       ],
     },
     {
@@ -118,6 +120,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '🟡🟢', targetId: 'railway-signalling-aspects-jp', diff: '速度式的兩盞燈合起來是一個速度等級，不是告訴你往哪邊走。' },
+        { symbol: '聯鎖', targetId: 'railway-signalling-interlocking', diff: '聯鎖決定哪些進路可以同時成立；速度式與路徑式說的是，要把什麼資訊告訴司機員。' },
       ],
     },
     {
@@ -141,6 +144,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '軌道電路', targetId: 'railway-signalling-trackcircuit', diff: '聯鎖管的是進路能不能成立；有沒有車要靠軌道電路偵測。' },
+        { symbol: 'ATP', targetId: 'railway-signalling-atp', diff: 'ATP 裝在列車與路線上，超速時會自動煞車；聯鎖管的是轉轍器和號誌，防止排出衝突的進路。' },
       ],
       crossLang: [
         { lang: '程式設計', syntax: 'make illegal states unrepresentable', note: '型別系統的設計哲學，鐵路聯鎖在機械時代就實作了。' },
@@ -191,6 +195,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '停車臂木', targetId: 'railway-signalling-semaphore', diff: '停車臂木（紅色平頭）水平時必須停下；遠距號誌顯示注意時可以通過，但要準備停車。' },
+        { symbol: '進站號誌', targetId: 'railway-signalling-block-home', diff: '進站號誌決定能不能進站；遠距號誌在更前面，預告它目前顯示什麼，讓司機員提早減速。' },
       ],
     },
     {
@@ -214,6 +219,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '聯鎖', targetId: 'railway-signalling-interlocking', diff: '軌道電路偵測「區間有沒有車」；聯鎖防止「排出互相衝突的進路」。' },
+        { symbol: '計軸器', diff: '計軸器計算進出區間的車軸數，兩邊相等就是沒有車；軌道電路靠車輪把兩條鋼軌接通來偵測。' },
       ],
     },
     {
@@ -237,6 +243,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '🔴 🟡 🟢', targetId: 'railway-signalling-colors', diff: '三色系統只有一種黃燈；日本五燈式還分成單黃、雙黃與黃綠。' },
+        { symbol: '臂木', targetId: 'railway-signalling-semaphore', diff: '臂木靠角度表示，能分出的種類少；日本的色燈用顏色和亮燈的數目，分出五個等級。' },
       ],
     },
     {

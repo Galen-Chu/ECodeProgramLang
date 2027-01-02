@@ -214,7 +214,7 @@ export const content: LineContent = {
       category: '純文字圖表語言（DOT / Mermaid）',
       summary: '三種關係用三種箭頭：<|-- 繼承、*-- 組成（部分隨整體消失）、o-- 聚合（部分可獨立存在）。',
       explanation:
-        '三角形與菱形都畫在「父類別」或「整體」那一側。成員前的 + 是公開、- 是私有。',
+        '三角形與菱形都畫在「父類別」或「整體」那一側。成員前的 + 是公開、- 是私有。線上還可以標數量，例如 "1" 與 "*" 表示一對多。',
       example: {
         expr: 'classDiagram\n  Shape <|-- Circle\n  House *-- Room\n  Team o-- Player',
         renderMode: 'code',
@@ -310,7 +310,7 @@ export const content: LineContent = {
       category: '純文字圖表語言（DOT / Mermaid）',
       summary: '畫一個東西會處於哪些狀態、什麼事件讓它改變。[*] 同時代表起點與終點，看它在箭頭哪一側。',
       explanation:
-        '冒號後面寫觸發的事件。適合描述訂單、紅綠燈、連線等流程，也就是有限狀態機。',
+        '冒號後面寫觸發的事件。適合描述訂單、紅綠燈、連線等流程，也就是有限狀態機。起點只有箭頭指出去，終點只有箭頭指進來。',
       example: {
         expr: 'stateDiagram-v2\n  [*] --> 待付款\n  待付款 --> 已付款: 付款\n  已付款 --> [*]',
         renderMode: 'code',

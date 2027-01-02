@@ -25,6 +25,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '.a.b 與 .a .b', diff: '沒有空白是「同時有兩個類別」；有空白是「.a 裡面的 .b」。' },
+        { symbol: '[id="a"]', targetId: 'css-var-attr', diff: '#a 與 [id="a"] 選到同一個元素，但前者的優先權高很多；後者只和類別選擇器同級。' },
       ],
     },
     {
@@ -49,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[class~="a"]', targetId: 'css-var-attr', diff: '屬性選擇器的 ~= 比對以空白分隔的其中一個單字；A ~ B 是選後面的兄弟元素。' },
+        { symbol: ',', diff: '逗號 , 把兩個選擇器並列，兩邊都選；組合器描述兩個元素的位置關係，只選最右邊那個。' },
       ],
     },
     {
@@ -73,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: ':before', diff: '單冒號是 CSS2 的舊寫法，瀏覽器仍支援；現在偽元素一律用雙冒號。' },
+        { symbol: ':has()', targetId: 'css-has', diff: ':has() 依「裡面有什麼」選出元素；::before 不選現有的元素，而是多產生一個可以設定樣式的部分。' },
       ],
     },
     {
@@ -97,6 +100,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '$brand', diff: 'Sass 變數用 $，編譯時就換成固定值；CSS 變數用 --，在瀏覽器裡才取值，可以隨時改變。' },
+        { symbol: 'calc()', targetId: 'css-calc', diff: 'calc() 在算式裡計算長度；--gap 這種變數只負責存值，要用 var() 取出來，可以再放進算式裡。' },
       ],
     },
     {
@@ -144,6 +148,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'em 與 rem', diff: 'em 看自身的字級，巢狀時會累乘；rem 只看根元素，大小固定。' },
+        { symbol: 'vh', diff: 'vw 是視窗寬度的 1%；vh 是視窗高度的 1%。' },
       ],
     },
     {
@@ -167,6 +172,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '(min-width: 600px)', diff: '舊式寫法，意思完全相同；min-width 是「至少」，容易誤讀成「小於」。' },
+        { symbol: '@container', targetId: 'css-container', diff: '@media 看整個視窗的大小；@container 看外層容器的大小，同一個元件放在側欄和主欄可以有不同樣子。' },
       ],
     },
     {
@@ -190,6 +196,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'max(16px, 5vw)', diff: 'max() 取較大的值，效果是設「下限」；min() 才是設「上限」。' },
+        { symbol: 'minmax()', diff: 'minmax() 只能用在格線（grid）的欄列大小；clamp() 可以用在任何長度，還多了一個理想值。' },
       ],
     },
     {
@@ -238,6 +245,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'A > B', targetId: 'css-combinators', diff: 'A > B 選到的是 B；A:has(> B) 選到的是 A。' },
+        { symbol: ':not()', diff: ':not() 排除符合條件的元素；:is() 把好幾個選擇器合併成一個，符合其中一個就算。' },
       ],
       crossLang: [
         { lang: 'XPath', syntax: '//li[a[@class="active"]]', note: '同樣是「依子節點條件選父節點」，XPath 用述詞表達。' },

@@ -55,6 +55,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'π', diff: '小寫 π 是圓周率（約 3.14159）；大寫 ∏ 是連乘算子。' },
+        { symbol: '∑', targetId: 'analysis-sum', diff: '∑ 把各項加起來，空的時候是 0；∏ 把各項乘起來，空的時候是 1。' },
       ],
     },
     {
@@ -80,6 +81,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∮', diff: '帶圓圈的 ∮ 是「封閉曲線積分」（環積分），常見於電磁學與複分析。' },
+        { symbol: '∑', targetId: 'analysis-sum', diff: '∑ 把一項一項加起來；∫ 把連續變化的量累積起來，可以看成無限細分之後的加總。' },
       ],
     },
     {
@@ -105,6 +107,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'δ', diff: '希臘小寫 δ (delta) 常表微小變化或克羅內克函數，上端向右彎；∂ 上端向左彎。' },
+        { symbol: 'd', targetId: 'analysis-derivative', diff: 'd 用在只有一個變數的函數；∂ 用在有好幾個變數時，只讓其中一個變動，其餘固定。' },
       ],
     },
     {
@@ -130,6 +133,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'Δ', diff: '正三角形 Δ (Delta) 常表「變化量」(Δx) 或拉普拉斯算子 (Δf = ∇²f)。' },
+        { symbol: '∂', targetId: 'analysis-partial', diff: '∂f/∂x 只是一個方向的變化率；∇f 把每個變數的偏導數排成一個向量。' },
       ],
     },
     {
@@ -205,7 +209,7 @@ export const content: LineContent = {
       category: '線性代數與離散',
       summary: '從 n 個相異物中不計順序選出 k 個的方法數。',
       explanation:
-        '直式括號記法（上下排列、中間沒有分數線！）比台灣高中常見的 Cⁿₖ 更普及於大學與國際文獻。',
+        '直式括號記法（上下排列、中間沒有分數線！）比台灣高中常見的 Cⁿₖ 更普及於大學與國際文獻。從 n 個裡選 k 個，等於決定哪 n−k 個不選，所以 C(n,k) = C(n,n−k)。',
       example: {
         expr: '\\binom{n}{k} = \\frac{n!}{k!(n-k)!}',
         renderMode: 'katex',
@@ -213,6 +217,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '(n/k)', diff: '二項式係數中間「沒有」分數橫線，切勿當成分數約分。' },
+        { symbol: 'P(n,k)', diff: 'P(n,k) 在乎順序，選出同一組人、排法不同就算不同；C(n,k) 不在乎順序，兩者相差 k! 倍。' },
       ],
     },
     {
@@ -238,6 +243,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∈', targetId: 'set-theory-in', diff: '∈ 是集合「屬於」，字形較寬且對稱；ε 是希臘小寫字母。' },
+        { symbol: 'δ', diff: '在極限的定義裡，ε 是別人要求的誤差，δ 是你回答的距離；先給 ε，再找 δ。' },
       ],
     },
     {
@@ -419,6 +425,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∂y/∂x', targetId: 'analysis-partial', diff: '單變數用直的 d；多變數、其他變數固定時用 ∂。' },
+        { symbol: 'f⁻¹(x)', diff: 'f⁻¹(x) 是反函數，由結果找回輸入；f′(x) 是導數，說明變化有多快。' },
       ],
     },
     {
@@ -563,7 +570,7 @@ export const content: LineContent = {
       category: '級數與微積分',
       summary: '積分號的個數就是維度：兩個是面積分，三個是體積分。',
       explanation:
-        '實際計算時由內往外，一次積一個變數，內層把其他變數當常數。積分的範圍寫在下標。',
+        '實際計算時由內往外，一次積一個變數，內層把其他變數當常數。積分的範圍寫在下標。函數連續時，在矩形範圍內交換積分順序，結果不變。',
       example: {
         expr: '\\int_0^1\\!\\!\\int_0^2 x y\\;dy\\,dx = 1',
         renderMode: 'katex',
@@ -571,6 +578,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∮', targetId: 'geometry-oint-wedge', diff: '∮ 是沿封閉曲線的線積分，圈圈表示頭尾相連。' },
+        { symbol: '∫', targetId: 'analysis-int', diff: '單一個 ∫ 沿一條線累積；∬ 在一塊面積上累積，∭ 在一塊體積裡累積。' },
       ],
     },
   ],

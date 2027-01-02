@@ -24,6 +24,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '-as / -is / -os', targetId: 'esperanto-tense-endings', diff: '-i 是不定式，也就是字典上的原形，不帶時態。' },
+        { symbol: '-j', targetId: 'esperanto-j-n', diff: '-o 與 -a 說明詞類；-j 接在它們後面表示複數，例如 bonaj libroj「好書（複數）」。' },
       ],
       crossLang: [
         { lang: '英語', syntax: 'beautiful / beautifully', note: '英語靠 -ful/-ly 等多套後綴且充滿例外；世界語單一系統全適用。' },
@@ -50,6 +51,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '-us / -u', diff: '-us 是條件假設（我會…如果…）；-u 是意志命令（去…吧）。兩者都是非時制，別與 -os（未來）混淆。' },
+        { symbol: '-anta', targetId: 'esperanto-participles', diff: '-as 直接當句子的動詞；-anta 是分詞，像形容詞一樣說明名詞「正在做」。' },
       ],
     },
     {
@@ -73,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ĵ', targetId: 'esperanto-supersignoj', diff: '複數詞尾 -j 讀如英語的 y；戴帽的 ĵ 讀如 zh，是另一個字母。' },
+        { symbol: 'al', targetId: 'esperanto-direction-n', diff: '「給某人」要用介詞 al，名詞不加 -n；直接受到動作的對象才加 -n。' },
       ],
     },
     {
@@ -96,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ne', diff: 'ne 是否定，ne bona 是「不好」；mal- 是相反，malbona 是「壞」。' },
+        { symbol: 'sen-', diff: 'sen- 表示「沒有」，senkulpa 是無罪的；mal- 表示「相反」，malgranda 是小的。' },
       ],
     },
     {
@@ -120,6 +124,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '^（鍵盤符號）', diff: '世界語的帽子是字母的一部分（ĉ≠c），不是數學的次方或程式的 XOR。' },
+        { symbol: 'cx', diff: '沒有帽子字母可用時，可以寫成 cx、gx、ux 代替 ĉ、ĝ、ŭ；這是打字的替代方式，不是正式拼法。' },
       ],
     },
     {
@@ -143,6 +148,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'kiu 與 kio', diff: 'kiu 問「誰、哪一個」；kio 問「什麼東西」。' },
+        { symbol: 'ĉu', diff: 'ĉu 放在句首，問的是「是不是」；kiu 問「誰、哪一個」，要回答特定的對象。' },
       ],
     },
     {
@@ -166,6 +172,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '-ig 與 -iĝ', diff: '只差一頂帽子：beligi 是「把別的東西變美」，beliĝi 是「自己變美」。' },
+        { symbol: '-ebl', diff: '-ebl 表示「可以被…」，legebla 是讀得懂的；-ig 表示「使…」，會產生新的動詞。' },
       ],
     },
     {
@@ -189,6 +196,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'arboj', targetId: 'esperanto-j-n', diff: '-j 是複數，arboj 是「好幾棵樹」；-ar 是集合，arbaro 是「樹林」這一整體。' },
+        { symbol: '-in', diff: '-in 表示女性，patrino 是母親；-ul 表示具有某種特質的人，junulo 是年輕人。' },
       ],
     },
     {

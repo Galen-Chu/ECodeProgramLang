@@ -24,6 +24,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '弧線上的 3', targetId: 'jianpu-triplet', diff: '弧線上方的小 3 表示三連音，不是唱 mi。' },
+        { symbol: 'C D E', targetId: 'jianpu-key', diff: 'C D E 是固定的音高；1 2 3 是相對的音級，要看開頭的調號才知道實際是哪個音。' },
       ],
       crossLang: [
         { lang: '五線譜', syntax: '固定音高座標', note: '五線譜記「絕對音高」、簡譜記「調內音級」——互補的兩世界觀。' },
@@ -50,6 +51,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '5·', targetId: 'jianpu-duration', diff: '點在右邊是附點，時值加長一半；點在上下才是高低八度。' },
+        { symbol: '♯5', targetId: 'jianpu-accidentals', diff: '♯5 只升高半音；上方加一個點，升高整整一個八度，也就是十二個半音。' },
       ],
     },
     {
@@ -73,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '5̣', targetId: 'jianpu-octave-dots', diff: '下方加「點」是低八度；下方加「線」才是時值減半。' },
+        { symbol: '5⌒5', targetId: 'jianpu-slur', diff: '同一小節裡延長用「5 –」；跨過小節線時，要寫成 5⌒5。' },
       ],
     },
     {
@@ -96,6 +99,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '5 –', targetId: 'jianpu-duration', diff: '– 是前一個音繼續唱；0 是停下來不出聲。' },
+        { symbol: '1', targetId: 'jianpu-scale', diff: '1 是唱名 do，要唱出來；0 是休止，不發出聲音。' },
       ],
     },
     {
@@ -119,6 +123,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '6 = 主音', targetId: 'jianpu-minor', diff: '1 = C 只說 1 是哪個音；旋律以 6 為主音時，它是 A 小調而不是 C 大調。' },
+        { symbol: '4/4', targetId: 'staff-notation-time', diff: '開頭常寫「1 = C 4/4」：1 = C 決定音高，4/4 決定每小節有幾拍。' },
       ],
     },
     {
@@ -142,6 +147,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '五線譜♯♭', diff: '符號相同，但簡譜的升降是「音級偏移」、五線譜是「絕對音高偏移」；調號系統的隱含前提不同。' },
+        { symbol: '1 = D', targetId: 'jianpu-key', diff: '1 = D 改變所有數字的音高；♯4 只改變這一個音，到小節結束為止。' },
       ],
     },
     {
@@ -181,7 +187,7 @@ export const content: LineContent = {
       category: '簡譜進階',
       summary: '弧線連接兩個相同的數字，只唱一次、時值相加；連接不同的數字，就用一口氣、同一個字唱完。',
       explanation:
-        '同一小節內可以用「5 –」延長，跨過小節線時就要用連音線。歌詞中一個字對應好幾個音，也用弧線標出。',
+        '同一小節內可以用「5 –」延長，跨過小節線時就要用連音線。歌詞中一個字對應好幾個音，也用弧線標出。看到弧線時，先比較兩端的數字是否相同，就能分出是哪一種。',
       example: {
         expr: '5 – – 5⌒| 5 – 3 1 |',
         renderMode: 'code',
@@ -189,6 +195,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '弧線加 3', targetId: 'jianpu-triplet', diff: '弧線上寫了 3 是三連音；沒有數字的弧線才是連音線。' },
+        { symbol: '5 –', targetId: 'jianpu-duration', diff: '5 – 直接加長一拍；弧線連起來的兩個 5 也是延長，但通常用在跨過小節線的時候。' },
       ],
     },
     {
@@ -204,7 +211,7 @@ export const content: LineContent = {
       category: '簡譜進階',
       summary: '弧線上方寫 3，表示把原本兩個音的時間平分給三個音。',
       explanation:
-        '底線數量與平分兩份時相同：一拍的三連音，三個數字各畫一條底線。',
+        '底線數量與平分兩份時相同：一拍的三連音，三個數字各畫一條底線。三個音合起來仍然是一拍，不會讓小節變長，數拍子時照常打拍。',
       example: {
         expr: '5̲ 5̲ = 一拍唱兩個音\n5̲ 5̲ 5̲（弧線上標 3）= 一拍唱三個音',
         renderMode: 'code',
@@ -212,6 +219,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '5⌒5', targetId: 'jianpu-slur', diff: '沒有寫 3 的弧線是連音線：同音延長，不同音連著唱。' },
+        { symbol: '5· 3̲', targetId: 'jianpu-duration', diff: '5· 3̲ 是附點節奏，分成一拍半加半拍；三連音的三個音一樣長。' },
       ],
     },
     {

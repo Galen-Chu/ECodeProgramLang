@@ -79,6 +79,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '≈', targetId: 'set-theory-approx', diff: '≈ 是數值近似；≅（波浪下加等號）是嚴格結構同構或幾何全等。' },
+        { symbol: '=', targetId: 'fol-equality', diff: '= 說兩個是同一個東西；≅ 說兩個結構相同，只是元素的名稱不同。' },
       ],
     },
     {
@@ -181,6 +182,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'lcm', diff: 'lcm 是最小公倍數；兩個正整數的 gcd 乘以 lcm 等於兩數相乘。' },
+        { symbol: 'a ∣ b', targetId: 'algebra-divides', diff: 'a ∣ b 是一個對或錯的敘述；gcd(a, b) 算出來是一個數。a 整除 b 時，gcd 就是 a（取正值）。' },
       ],
     },
     {
@@ -222,7 +224,7 @@ export const content: LineContent = {
       category: '初等數論',
       summary: '在模 n 的世界裡，「除以 a」就是乘上 a 的反元素。',
       explanation:
-        '只有 a 與 n 互質時才存在，可以用擴展輾轉相除法求出。RSA 的私鑰就是公鑰指數的模反元素。',
+        '只有 a 與 n 互質時才存在，可以用擴展輾轉相除法求出。RSA 的私鑰就是公鑰指數的模反元素。例如 3 × 5 = 15，除以 7 餘 1，所以在模 7 的世界裡 3⁻¹ 就是 5。',
       example: {
         expr: '3 \\cdot 5 = 15 \\equiv 1 \\pmod 7 \\;\\Rightarrow\\; 3^{-1} \\equiv 5 \\pmod 7',
         renderMode: 'katex',
@@ -250,7 +252,7 @@ export const content: LineContent = {
       category: '群論與環論',
       summary: '括號裡每個數送到下一個，最後一個送回第一個；沒寫到的不動。',
       explanation:
-        '兩個循環相乘時，多數教材由右往左做，和函數合成相同；也有教材相反，要先看清楚約定。',
+        '兩個循環相乘時，多數教材由右往左做，和函數合成相同；也有教材相反，要先看清楚約定。只有兩個數的循環叫對換，任何置換都能拆成一連串對換。',
       example: {
         expr: '(1\\;2\\;3)(1\\;2) = (1\\;3)',
         renderMode: 'katex',
@@ -258,6 +260,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '(1, 2, 3)', targetId: 'set-theory-product', diff: '有逗號的是有序三元組，不是置換。' },
+        { symbol: '{1, 2, 3}', targetId: 'set-theory-builder', diff: '集合 {1, 2, 3} 不管順序；循環 (1 2 3) 的順序有意義，和 (1 3 2) 是不同的置換。' },
       ],
     },
     {
@@ -274,7 +277,7 @@ export const content: LineContent = {
       category: '群論與環論',
       summary: '⟨g⟩ 的元素個數就是 g 的階：最少乘幾次會回到單位元素。',
       explanation:
-        '能由一個元素生成的群稱為循環群。拉格朗日定理說：有限群中，子群的大小必定整除整個群的大小。',
+        '能由一個元素生成的群稱為循環群。拉格朗日定理說：有限群中，子群的大小必定整除整個群的大小。因此 6 個元素的群，不可能有 4 個元素的子群。',
       example: {
         expr: '\\langle 2 \\rangle = \\{1, 2, 4\\} \\subseteq (\\mathbb{Z}/7\\mathbb{Z})^{\\times}',
         renderMode: 'katex',
@@ -282,6 +285,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⟨u, v⟩', targetId: 'prob-stat-inner', diff: '尖括號裡有兩個向量時是內積。' },
+        { symbol: '|A|', targetId: 'set-theory-cardinality', diff: '集合的 |A| 是元素個數，和群的 |G| 意思相同；但元素 g 的階，是它生成的子群的大小。' },
       ],
     },
     {
@@ -306,6 +310,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'N ◁ G', targetId: 'algebra-normal-iso', diff: 'N 是正規子群，表示左右陪集永遠相同。' },
+        { symbol: 'G/H', targetId: 'algebra-quotient', diff: 'gH 是單獨一個陪集；G/H 是所有陪集組成的集合，它的個數就是指數 [G : H]。' },
       ],
     },
     {
@@ -330,6 +335,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ℤ/nℤ', targetId: 'algebra-quotient', diff: 'n 是質數時 ℤ/nℤ 才是體。' },
+        { symbol: '𝔽[[x]]', diff: '𝔽[x] 裡的多項式只有有限項；𝔽[[x]] 是形式冪級數，可以有無限多項。' },
       ],
     },
   ],

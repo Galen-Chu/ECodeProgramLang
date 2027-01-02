@@ -67,7 +67,7 @@ export const content: LineContent = {
       category: 'RFC 3986 網址結構',
       summary: '網址只允許有限 ASCII 安全字元，空白會編成 %20，中文字則轉成一串 UTF-8 位元組（常用中文字佔 3 組 %XX）。',
       explanation:
-        '如果參數值裡剛好含有 & 或 ? 本身，沒經過百分號編碼（如 %26）就會把網址參數整個切斷出錯！',
+        '如果參數值裡剛好含有 & 或 ? 本身，沒經過百分號編碼（如 %26）就會把網址參數整個切斷出錯！解碼只能做一次：%2526 解碼一次是 %26，再解一次就變成 & 了。',
       example: {
         expr: 'hello world  ==>  hello%20world\n中 (UTF-8)    ==>  %E4%B8%AD',
         renderMode: 'code',

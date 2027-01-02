@@ -201,7 +201,7 @@ export const content: LineContent = {
       category: '物理記號基礎',
       summary: 'M 是質量、L 是長度、T 是時間；等號兩邊的因次必須相同。',
       explanation:
-        '檢查公式最快的方法：因次不合就一定錯。不過因次相合也不保證正確，因為看不出像 1/2 這種常數。',
+        '檢查公式最快的方法：因次不合就一定錯。不過因次相合也不保證正確，因為看不出像 1/2 這種常數。例如 E = mc² 的右邊是質量乘速度的平方，正好是能量的因次。',
       example: {
         expr: '[E] = [mc^2] = \\mathsf{M}\\,\\mathsf{L}^2\\,\\mathsf{T}^{-2}',
         renderMode: 'katex',
@@ -209,6 +209,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[Â, B̂]', targetId: 'math-physics-commutator', diff: '方括號裡有兩個算符時是對易子。' },
+        { symbol: 'N（牛頓）', diff: 'N 是單位，換一套單位制數值就會變；因次 MLT⁻² 說明由哪些基本量組成，和用什麼單位無關。' },
       ],
     },
     {
@@ -225,7 +226,7 @@ export const content: LineContent = {
       category: '物理記號基礎',
       summary: '字母上的點專指「對時間」的導數：ẋ 是速度，ẍ 是加速度。',
       explanation:
-        '撇號 f′ 通常是對位置或一般變數微分，點則幾乎都是對時間。',
+        '撇號 f′ 通常是對位置或一般變數微分，點則幾乎都是對時間。兩個點是微分兩次，所以牛頓第二定律可以寫成 F = mẍ。',
       example: {
         expr: 'm\\ddot{x} = -kx',
         renderMode: 'katex',
@@ -233,6 +234,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'x′', targetId: 'analysis-derivative', diff: '撇號在微積分是導數；在相對論常表示另一個座標系裡的 x。' },
+        { symbol: 'dx/dt', targetId: 'analysis-derivative', diff: 'dx/dt 和 ẋ 意思相同；前者寫明對哪個變數微分，後者只能用在時間。' },
       ],
     },
     {
@@ -257,6 +259,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ℒ{f}', targetId: 'math-physics-laplace-delta', diff: '花體 ℒ 後面接函數是拉普拉斯變換；在場論中，ℒ 也常表示拉格朗日量密度。' },
+        { symbol: 'H = T + V', targetId: 'math-physics-hamiltonian', diff: 'L = T − V 是動能減位能；H = T + V 是動能加位能，在常見的情況下就是總能量。' },
       ],
     },
     {
@@ -306,6 +309,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'λ', targetId: 'analysis-lambda', diff: '特徵值在線性代數寫成 λ，在這裡就是能量 E。' },
+        { symbol: 'iħ ∂ψ/∂t', diff: 'Ĥψ = iħ ∂ψ/∂t 描述狀態怎麼隨時間變化；Ĥψ = Eψ 找的是能量固定的狀態。' },
       ],
     },
     {

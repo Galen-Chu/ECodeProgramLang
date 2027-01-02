@@ -153,6 +153,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '≡', diff: '≡ 常表示兩個公式在所有賦值下皆等價（元層次等價），↔ 則是命題內的雙條件連接詞。' },
+        { symbol: '→', targetId: 'fol-implies', diff: '→ 只有一個方向，Q 成立時 P 不一定成立；↔ 兩個方向都要成立。' },
       ],
     },
     {
@@ -171,7 +172,7 @@ export const content: LineContent = {
       category: '命題連接詞',
       summary: '恰有一者為真時才為真；兩者同真或同假皆為假。',
       explanation:
-        '對應日常語境中「魚與熊掌不可兼得」的二選一。在數位邏輯、密碼學與同餘模 2 加法中極為關鍵。',
+        '對應日常語境中「魚與熊掌不可兼得」的二選一。在數位邏輯、密碼學與同餘模 2 加法中極為關鍵。P ⊕ P 一定為假，所以同一個值 XOR 兩次就會還原。',
       example: {
         expr: 'P \\oplus Q \\equiv (P \\lor Q) \\land \\neg(P \\land Q)',
         renderMode: 'katex',
@@ -234,6 +235,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊥', diff: '在幾何與線性代數中，u ⊥ v 表示兩向量「互相垂直／正交」。' },
+        { symbol: '⊤', targetId: 'fol-top', diff: '⊤ 在任何情況下都為真；⊥ 在任何情況下都為假，兩者互為否定。' },
       ],
       crossLang: [
         { lang: 'TypeScript', syntax: 'never 型別' },
@@ -264,6 +266,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∃', targetId: 'fol-exists', diff: '∃ 只需「至少一個」成立；∀ 要求論域內「全部」成立。' },
+        { symbol: '∧', targetId: 'fol-and', diff: '論域只有 a、b 兩個元素時，∀x P(x) 等於 P(a) ∧ P(b)；論域無限時，就沒辦法用 ∧ 寫完。' },
       ],
       crossLang: [
         { lang: 'Python', syntax: 'all(P(x) for x in domain)' },
@@ -323,6 +326,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∃', targetId: 'fol-exists', diff: '∃ 不限制上限，可能有很多個；∃! 精確要求數量等於 1。' },
+        { symbol: '∀', targetId: 'fol-forall', diff: '∀ 要求每一個都成立；∃! 要求剛好一個成立，其他都不成立。' },
       ],
     },
     {
@@ -400,6 +404,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊢', targetId: 'fol-turnstile', diff: '單橫槓 ⊢ 看「證明步數（語法）」；雙橫槓 ⊨ 看「真值表／模型（語意）」。' },
+        { symbol: '→', targetId: 'fol-implies', diff: '→ 是公式裡的連接詞；⊨ 寫在公式外面，說的是公式之間的關係。P ⊨ Q 成立，等於 P → Q 永遠為真。' },
       ],
     },
     {
@@ -425,6 +430,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∵', diff: '倒三角形 ∵ 是「因為」(because)，通常寫在理由之前；正三角形 ∴ 是「所以」。' },
+        { symbol: '⊢', targetId: 'fol-turnstile', diff: '⊢ 表示在某個證明系統裡推得出來，有嚴格定義；∴ 只是書寫論證時的「所以」。' },
       ],
     },
     {
@@ -450,6 +456,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⌜φ⌝', targetId: 'proof-theory-godel', diff: '⟦φ⟧ 是 φ 的意義，例如真值或集合；⌜φ⌝ 是 φ 這串符號的編碼，是一個數。' },
+        { symbol: '[x]', targetId: 'set-theory-equivalence', diff: '單層的 [x] 常表示等價類；雙層的 ⟦φ⟧ 表示一個式子的意義。' },
       ],
     },
     {
@@ -474,6 +481,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'Q → P', targetId: 'fol-implies', diff: '逆命題：只對調、不否定，不等價於原句。' },
+        { symbol: '¬P → ¬Q', targetId: 'fol-neg', diff: '否命題 ¬P → ¬Q 只否定、不對調，和原句不等價；逆否命題既否定又對調，才等價。' },
       ],
     },
     {
@@ -625,6 +633,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '↓', diff: '↓ 是 NOR（兩者皆假才為真），單獨也是功能完備。' },
+        { symbol: '∧', targetId: 'fol-and', diff: 'P ∧ Q 在兩者皆真時為真；P ↑ Q 剛好相反，只有兩者皆真時為假。' },
       ],
     },
     {

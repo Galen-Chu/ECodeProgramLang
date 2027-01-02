@@ -53,6 +53,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∃', targetId: 'fol-exists', diff: '開口向左的 ∃ 是邏輯存在量詞；黑板粗體 𝔼[X] 是統計期望值。' },
+        { symbol: 'x̄', targetId: 'prob-stat-sample-mean', diff: 'x̄ 是手上這批資料的平均，每次抽樣都不同；E[X] 是理論上的平均，是固定的數。' },
       ],
     },
     {
@@ -78,6 +79,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '≈', targetId: 'set-theory-approx', diff: '雙波浪 ≈ 是數值「約等於」；單波浪 ~ 在統計表「服從分佈」，在邏輯有時表「否定」。' },
+        { symbol: '=', targetId: 'fol-equality', diff: 'X = 3 說 X 這次的值是 3；X ~ N(0, 1) 只說 X 的值依什麼規律出現。' },
       ],
     },
     {
@@ -103,6 +105,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊥', targetId: 'fol-bot', diff: '單個 ⊥ 在邏輯表矛盾、在幾何表向量垂直；雙重 ⊥⊥ 在機率論專表統計獨立。' },
+        { symbol: 'A ∩ B = ∅', targetId: 'set-theory-emptyset', diff: 'A ∩ B = ∅ 是互斥，一個發生另一個就不會發生；獨立是一個發生與否，不影響另一個的機率。' },
       ],
     },
     {
@@ -128,6 +131,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∞', diff: '無限大 ∞ 左右兩側都是封閉圓環；正比 ∝ 右側是開口的。' },
+        { symbol: '=', targetId: 'fol-equality', diff: 'y = 2x 寫明了倍數；y ∝ x 只說兩者同比例變化，倍數是多少沒有寫。' },
       ],
     },
     {
@@ -261,6 +265,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∑', targetId: 'analysis-sum', diff: '大寫 ∑ 是求和，小寫 σ 是標準差。' },
+        { symbol: 'σ', targetId: 'prob-stat-normal', diff: 'σ 是標準差，單位和資料相同；Var(X) 是它的平方，單位也跟著平方。' },
       ],
     },
     {
@@ -353,7 +358,7 @@ export const content: LineContent = {
       category: '矩陣與張量代數',
       summary: '2 × 2 時是 ad − bc；結果是 0 表示空間被壓扁，反矩陣不存在。',
       explanation:
-        '負號表示方向被翻轉，例如鏡射。也常寫成 |A|，用直線夾住矩陣。',
+        '負號表示方向被翻轉，例如鏡射。也常寫成 |A|，用直線夾住矩陣。絕對值是面積或體積的放大倍數，例如 det A = 3 的 2 × 2 矩陣會把面積變成 3 倍。',
       example: {
         expr: '\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc',
         renderMode: 'katex',
@@ -386,6 +391,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊥⊥', targetId: 'prob-stat-indep', diff: '獨立一定不相關，不相關不一定獨立。' },
+        { symbol: 'Var(X)', targetId: 'prob-stat-variance', diff: 'Var(X) 看一個變數自己的散布；Cov(X,Y) 看兩個變數是否一起變動，而 Cov(X,X) 就等於 Var(X)。' },
       ],
     },
     {
@@ -410,6 +416,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'P(H₀ | 資料)', targetId: 'prob-stat-cond-prob', diff: '這是貝氏統計的後驗機率；p 值的條件方向剛好相反。' },
+        { symbol: 'α', diff: 'α 是檢定之前就定好的門檻，例如 0.05；p 由資料算出來，小於門檻才拒絕 H₀。' },
       ],
     },
     {
@@ -434,6 +441,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'Â', targetId: 'math-physics-commutator', diff: '量子力學裡，帽子表示算符，不是估計值。' },
+        { symbol: 'θ', diff: 'θ 是未知但固定的真實參數；θ̂ 由樣本算出來，換一批樣本就會改變。' },
       ],
     },
     {
@@ -588,6 +596,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'H₀', targetId: 'prob-stat-hypothesis', diff: '加下標 0 的 H 是虛無假設。' },
+        { symbol: 'Var(X)', targetId: 'prob-stat-variance', diff: 'Var(X) 看數值離平均多遠；H(X) 只看各種結果的機率，把數值換成別的名稱也不會改變。' },
       ],
     },
   ],

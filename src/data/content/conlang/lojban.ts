@@ -24,6 +24,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊢ / ⊨（1番線）', diff: 'Lojban 把邏輯符號「口語化」：述詞結構對應 P(x,y)，但用讀音而非黑板符號表達。' },
+        { symbol: 'P(x)', targetId: 'fol-predicate', diff: '邏輯寫 P(x)，述詞放在最前面；Lojban 通常先說第一個論元，再說述詞。' },
       ],
     },
     {
@@ -47,6 +48,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ku', targetId: 'lojban-terminators', diff: 'cu 放在述詞前面；ku 放在描述詞的結尾，把它關起來。cu 讀如 shoo，ku 讀如 koo。' },
+        { symbol: 'se', targetId: 'lojban-se', diff: 'cu 只標出述詞從這裡開始，不改變意思；se 也放在述詞前面，但會把前兩個位置對調。' },
       ],
     },
     {
@@ -94,6 +96,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '.u\'i', diff: '.ui 是開心，.uʼi 是覺得好笑；撇號讀作 h，不能省略。' },
+        { symbol: 'xu', targetId: 'lojban-questions', diff: '.ui 表達說話者的心情，不影響句子的真假；xu 把整句變成是非問句。' },
       ],
     },
     {
@@ -141,6 +144,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'la', diff: 'la 後面接名字：la .djan. 是「叫 John 的那個人」。' },
+        { symbol: 'ro', targetId: 'lojban-quantifier', diff: 'ro 是「每一個」，說明數量；lo 只表示「符合這個描述的東西」，沒有說有幾個。' },
       ],
     },
     {
@@ -164,6 +168,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'se', targetId: 'lojban-se', diff: 'fa 系放在論元前面，指定它是第幾位；se 系放在述詞前面，把位置本身對調。' },
+        { symbol: 'cu', targetId: 'lojban-cu', diff: 'cu 放在述詞前面，標出它從哪裡開始；fa 放在論元前面，說明它填第幾個位置。' },
       ],
     },
     {
@@ -187,6 +192,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'fe', targetId: 'lojban-fa', diff: 'se 改變的是述詞的位置順序；fe 只是標出「這是第二位」，述詞不變。' },
+        { symbol: 'cu', targetId: 'lojban-cu', diff: 'cu 也放在述詞前面，但只標出述詞開始的位置；se 會把前兩個位置對調，改變誰對誰做。' },
       ],
     },
     {
@@ -258,6 +264,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'cu', targetId: 'lojban-cu', diff: 'ku 只關閉 le、lo 開頭的描述詞；cu 是直接標出述詞從這裡開始。' },
+        { symbol: '.i', diff: '.i 用來開始新的句子；ku 與 kei 只關閉句子裡的一段結構。' },
       ],
     },
     {
@@ -281,6 +288,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'nu 與 du\'u', diff: '看見一件事發生用 nu（事件）；知道一件事是真的用 duʼu（命題）。' },
+        { symbol: 'lo', targetId: 'lojban-lo-le', diff: 'lo 接述詞，指「符合描述的東西」；nu 先把整句話變成一個事件，前面再加上 lo 才能當論元。' },
       ],
     },
     {

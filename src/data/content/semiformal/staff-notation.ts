@@ -50,6 +50,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '# (井字號)', diff: 'CSS 的 #id 與 Markdown 的 # 標題是直橫正交的井字號；音樂升記號 ♯ 橫槓斜向上揚。' },
+        { symbol: '𝄪', diff: '♯ 升高半音；𝄪 是重升，升高兩個半音，也就是一個全音。' },
       ],
     },
     {
@@ -74,6 +75,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'CM7 / Cm7', diff: '大寫 M 是大七和弦（同 Cmaj7），小寫 m 是小三和弦加小七度，只差大小寫。' },
+        { symbol: 'C/E', diff: 'C/E 表示彈 C 和弦，但最低音是 E；斜線後面只寫低音，不是另一個和弦。' },
       ],
     },
     {
@@ -114,7 +116,7 @@ export const content: LineContent = {
       category: '節奏與時值',
       summary: '音符的「長相」決定長度：空心無桿是全音符，空心有桿是二分，實心是四分，加一條符尾是八分。每往下一級，長度減半。',
       explanation:
-        '音符後加一個點，長度變成 1.5 倍；所以附點四分音符等於三個八分音符。',
+        '音符後加一個點，長度變成 1.5 倍；所以附點四分音符等於三個八分音符。再加第二個點，就再加上四分之一，合計是原本的 1.75 倍。',
       example: {
         expr: '全音符 = 4 拍 | 二分 = 2 拍 | ♩ = 1 拍 | ♪ = 半拍\n♩.（附點）= 1.5 拍',
         renderMode: 'code',
@@ -146,6 +148,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '6/8 與 3/4', diff: '總長度相同，分組不同：6/8 是兩大拍，3/4 是三拍。' },
+        { symbol: '♩ = 120', targetId: 'staff-notation-tempo', diff: '♩ = 120 說明一拍有多快；4/4 說明一小節有幾拍，和快慢無關。' },
       ],
     },
     {
@@ -161,7 +164,7 @@ export const content: LineContent = {
       category: '節奏與時值',
       summary: '每種音符都有對應的休止符，表示「這段時間不發聲」。',
       explanation:
-        '全休止掛在第四線下方，二分休止坐在第三線上方。不論拍號為何，整小節休息通常都寫一個全休止。',
+        '全休止掛在第四線下方，二分休止坐在第三線上方。不論拍號為何，整小節休息通常都寫一個全休止。休止符也能加附點，算法和音符相同：附點四分休止等於三個八分音符的時間。',
       example: {
         expr: '𝄽 = 四分休止（1 拍） | 𝄾 = 八分休止（半拍）',
         renderMode: 'code',
@@ -169,6 +172,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '𝄻 與 𝄼', diff: '外形幾乎一樣：全休止掛在線的下方，二分休止坐在線的上方。' },
+        { symbol: '𝄐', targetId: 'staff-notation-fermata', diff: '𝄽 有固定的長度；𝄐 放在音符或休止符上，表示延長，長度由演奏者決定。' },
       ],
     },
     {
@@ -192,6 +196,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '>', diff: '寫在單一音符上方的小 > 是重音記號；拉長跨過好幾個音的才是漸弱。' },
+        { symbol: 'cresc.', diff: 'f 從這裡開始就是大聲；cresc. 是逐漸變大聲，需要一段過程。' },
       ],
     },
     {
@@ -215,6 +220,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'ff', targetId: 'staff-notation-dynamics', diff: '力度管大小聲，速度管快慢；Allegro（快）不代表要大聲。' },
+        { symbol: '4/4', targetId: 'staff-notation-time', diff: '4/4 只說明一小節有四個四分音符，不說明多快；♩ = 120 才決定每分鐘有幾拍。' },
       ],
     },
     {
@@ -238,6 +244,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '臨時記號 ♯', targetId: 'staff-notation-accidentals', diff: '臨時記號只管到這一小節結束；調號管整首。' },
+        { symbol: '1 = G', targetId: 'jianpu-key', diff: '簡譜直接寫 1 = G；五線譜在開頭放一個 ♯，讀的人要自己判斷是 G 大調或 e 小調。' },
       ],
     },
     {
@@ -253,7 +260,7 @@ export const content: LineContent = {
       category: '表情與速度',
       summary: '音符上下方的小點是斷奏（彈短）；弧線連接兩個「相同」音高是連結線，只發聲一次；跨過「不同」音高是圓滑線，要連貫演奏。',
       explanation:
-        '小點的位置決定意思：在音符正上方或下方是斷奏，在右側是附點（加長）。',
+        '小點的位置決定意思：在音符正上方或下方是斷奏，在右側是附點（加長）。圓滑線上同時有小點時，表示每個音稍微分開，但不像斷奏那麼短。',
       example: {
         expr: '♩⌒♩（同音高）= 唱一次、共 2 拍\n♩ 右側加點 = 1.5 拍 | ♩ 上方加點 = 短促',
         renderMode: 'code',
@@ -261,6 +268,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '♩.', targetId: 'staff-notation-values', diff: '點在音符右邊是附點，時值加長；點在上方或下方才是斷奏，要彈短。' },
+        { symbol: '𝄐', targetId: 'staff-notation-fermata', diff: '斷奏的點讓音變短；𝄐 也有一個點，但上面多了半圓弧，意思相反，是延長。' },
       ],
     },
     {

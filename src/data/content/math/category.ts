@@ -26,6 +26,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'O (義務邏輯)', targetId: 'modal-deontic-o', diff: '義務邏輯的 Oφ 表示「應當」；演算法中的 O(n log n) 是漸近上界。' },
+        { symbol: 'o(n)', targetId: 'category-little-o', diff: 'O(n) 允許成長得一樣快；o(n) 要求嚴格較慢，所以 n 屬於 O(n)，不屬於 o(n)。' },
       ],
     },
     {
@@ -106,6 +107,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '⊢', targetId: 'fol-turnstile', diff: '豎線在左的 ⊢ 是邏輯推導；豎線在右的 ⊣ 是範疇論左伴隨函子。' },
+        { symbol: '≅', targetId: 'algebra-normal-iso', diff: '𝒞 ≅ 𝒟 說兩邊的結構完全相同；F ⊣ G 條件弱得多，只要求兩邊的箭頭能自然地一一對應。' },
       ],
     },
     {
@@ -224,7 +226,7 @@ export const content: LineContent = {
       category: '圖論結構',
       summary: 'Kₙ 有 n(n−1)/2 條邊；Kₘ,ₙ 有 m × n 條邊。',
       explanation:
-        'K₅ 和 K₃,₃ 都無法畫在平面上而不讓邊交叉，庫拉托夫斯基定理用它們判斷一張圖是否為平面圖。',
+        'K₅ 和 K₃,₃ 都無法畫在平面上而不讓邊交叉，庫拉托夫斯基定理用它們判斷一張圖是否為平面圖。K₄ 則可以：把一個點放在另外三點圍成的三角形裡面就行。',
       example: {
         expr: '|E(K_n)| = \\binom{n}{2} = \\frac{n(n-1)}{2}',
         renderMode: 'katex',
@@ -332,6 +334,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'A × B（集合）', targetId: 'set-theory-product', diff: '集合的笛卡兒積是範疇論的積在集合範疇中的例子。' },
+        { symbol: 'A ⊔ B', diff: '在集合範疇裡，餘積就是不交聯集 A ⊔ B，相同的元素會分開計算；一般聯集會合併成一個。' },
       ],
     },
     {

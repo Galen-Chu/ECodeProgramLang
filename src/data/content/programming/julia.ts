@@ -165,7 +165,7 @@ export const content: LineContent = {
       category: 'Julia 科學計算特色',
       summary: '<: 支撐 Julia 招牌的「多重分派（Multiple Dispatch）」型別系統；A\' 則承襲 MATLAB 與數學慣例做延遲零拷貝轉置。',
       explanation:
-        '多重分派讓同一個運算子 + 能依據「所有參數的型別組合」自動編譯出最佳化機器碼，既抽象又極速！',
+        '多重分派讓同一個運算子 + 能依據「所有參數的型別組合」自動編譯出最佳化機器碼，既抽象又極速！只有具體型別能建立值；Real 這類抽象型別只用來分類，不能直接產生物件。',
       example: {
         expr: 'function norm2(v::Vector{T}) where {T <: Real}\n  sqrt(v\' * v)\nend',
         renderMode: 'code',

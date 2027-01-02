@@ -113,6 +113,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '∪', targetId: 'set-theory-cup', diff: '∩ 取共同部分；∪ 取合併全部。' },
+        { symbol: '∖', targetId: 'set-theory-setminus', diff: 'A ∩ B 留下兩邊都有的元素；A ∖ B 留下只在 A、不在 B 的元素，兩者合起來剛好是 A。' },
       ],
       crossLang: [
         { lang: 'Python', syntax: 'A & B 或 A.intersection(B)' },
@@ -160,7 +161,7 @@ export const content: LineContent = {
       category: '集合運算',
       summary: '屬於 A 但不屬於 B 的所有元素。',
       explanation:
-        '讀作「A 扣除 B」（A without B），寫作反斜線 ∖ 以避免與一般數字減號 - 混淆。',
+        '讀作「A 扣除 B」（A without B），寫作反斜線 ∖ 以避免與一般數字減號 - 混淆。順序不能對調：{1, 2} ∖ {2, 3} 是 {1}，反過來則是 {3}。',
       example: {
         expr: '\\mathbb{R} \\setminus \\{0\\}',
         renderMode: 'katex',
@@ -168,6 +169,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '/', diff: '正斜線 / 在群論與拓撲中表示「商結構」（如 ℤ/nℤ），與反斜線差集 ∖ 意義完全不同。' },
+        { symbol: '△', targetId: 'set-theory-symdiff', diff: 'A ∖ B 只扣一邊；A △ B 是「只在其中一邊」的全部元素，也就是兩個方向的差集合起來。' },
       ],
     },
     {
@@ -238,7 +240,7 @@ export const content: LineContent = {
       category: '標準數系（黑板粗體）',
       summary: '包含正整數、零與負整數的集合 {…, -2, -1, 0, 1, 2, …}。',
       explanation:
-        '字母 Z 來自德文 Zahlen（「數字」之意）。加上上標可表示子集，如 ℤ⁺（正整數）。',
+        '字母 Z 來自德文 Zahlen（「數字」之意）。加上上標可表示子集，如 ℤ⁺（正整數）。整數相加、相減、相乘都還是整數，相除就不一定。',
       example: {
         expr: '\\mathbb{Z} = \\{\\dots, -2, -1, 0, 1, 2, \\dots\\}',
         renderMode: 'katex',
@@ -264,7 +266,7 @@ export const content: LineContent = {
       category: '標準數系（黑板粗體）',
       summary: '所有能寫成兩整數之比 p/q（q ≠ 0）的數。',
       explanation:
-        '字母 Q 來自英文 Quotient（商），代表分數商的集合。所有有限小數與循環小數都屬於 ℚ。',
+        '字母 Q 來自英文 Quotient（商），代表分數商的集合。所有有限小數與循環小數都屬於 ℚ。有理數雖然密集，仍然有空隙，例如 √2 就不在裡面。',
       example: {
         expr: '\\mathbb{Q} = \\left\\{\\frac{p}{q} \\;\\middle|\\; p, q \\in \\mathbb{Z},\\; q \\neq 0\\right\\}',
         renderMode: 'katex',
@@ -290,7 +292,7 @@ export const content: LineContent = {
       category: '標準數系（黑板粗體）',
       summary: '數線上所有的點（包含有理數與如 √2、π 的無理數）。',
       explanation:
-        'ℝⁿ 表示 n 維歐幾里得實數空間（例如 ℝ² 是平面、ℝ³ 是三維空間）。ℝ⁺ 通常表示正實數。',
+        'ℝⁿ 表示 n 維歐幾里得實數空間（例如 ℝ² 是平面、ℝ³ 是三維空間）。ℝ⁺ 通常表示正實數。實數填滿了有理數之間的空隙，所以極限與微積分都在 ℝ 上進行。',
       example: {
         expr: '\\sqrt{2} \\in \\mathbb{R} \\setminus \\mathbb{Q}',
         renderMode: 'katex',
@@ -316,7 +318,7 @@ export const content: LineContent = {
       category: '標準數系（黑板粗體）',
       summary: '形如 a + bi（其中 a, b ∈ ℝ 且 i² = -1）的所有數。',
       explanation:
-        '代數基本定理指出：任何非常數複係數多項式在 ℂ 中必有根，因此 ℂ 是代數封閉體。',
+        '代數基本定理指出：任何非常數複係數多項式在 ℂ 中必有根，因此 ℂ 是代數封閉體。複數可以畫成平面上的點，但沒有和加法、乘法相容的大小順序。',
       example: {
         expr: 'e^{i\\pi} + 1 = 0,\\quad i \\in \\mathbb{C}',
         renderMode: 'katex',
@@ -350,6 +352,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '→', targetId: 'fol-implies', diff: '→ 寫在集合之間（A → B）；↦ 寫在具體元素之間（x ↦ x²）。' },
+        { symbol: '=', targetId: 'fol-equality', diff: 'f(x) = x² 直接寫出函數值；x ↦ x² 不必先替函數取名字。' },
       ],
     },
     {
@@ -431,6 +434,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '≅', diff: '≅（波浪加等號）在幾何與代數中表示「全等」或「同構」(isomorphic)。' },
+        { symbol: '∼', targetId: 'set-theory-equivalence', diff: '≈ 說兩個數值很接近；∼ 常表示等價關係，或兩個函數的比值趨近 1。' },
       ],
     },
     {
@@ -505,6 +509,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'A ∖ B', targetId: 'set-theory-setminus', diff: '差集不需要全集：A ∖ B 是在 A 裡扣掉 B；補集就是 U ∖ A。' },
+        { symbol: '¬', targetId: 'fol-neg', diff: '¬ 否定一個命題；Aᶜ 是一個集合，x ∈ Aᶜ 的意思就是 ¬(x ∈ A)。' },
       ],
     },
     {
@@ -529,6 +534,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: 'u × v', targetId: 'geometry-cross', diff: '向量之間的 × 是外積，結果是向量，不是集合。' },
+        { symbol: 'A ∩ B', targetId: 'set-theory-cap', diff: 'A ∩ B 的元素就是原本的元素；A × B 的元素是有序對 (a, b)，個數是兩邊相乘。' },
       ],
     },
     {
@@ -553,6 +559,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '(a, b)', diff: '(a, b) 可能是開區間，也可能是有序對，要看上下文。' },
+        { symbol: '{a, b}', targetId: 'set-theory-builder', diff: '{a, b} 只有 a 和 b 兩個元素；[a, b) 包含兩點之間所有的實數，含 a、不含 b。' },
       ],
     },
     {
@@ -628,6 +635,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '↦', targetId: 'set-theory-mapsto', diff: '↦ 說明單一元素對應到哪裡；↪ 說明整個函數是單射。' },
+        { symbol: 'f⁻¹', diff: '只有雙射才有反函數 f⁻¹；只是 ↪ 或只是 ↠，都無法讓每個元素剛好送得回去。' },
       ],
     },
     {
@@ -652,6 +660,7 @@ export const content: LineContent = {
       },
       confusables: [
         { symbol: '[a, b]', targetId: 'set-theory-interval', diff: '有兩個端點的方括號是閉區間；只有一個元素的 [x] 是等價類。' },
+        { symbol: '≡', targetId: 'set-theory-congruent', diff: 'a ≡ b (mod n) 是一種特定的等價關係；∼ 是一般寫法，[x] 收集所有和 x 等價的元素。' },
       ],
     },
     {
