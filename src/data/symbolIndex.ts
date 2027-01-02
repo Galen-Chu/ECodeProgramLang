@@ -265,12 +265,12 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'staff-notation': {
     L1: ["staff-notation-clefs","staff-notation-accidentals","staff-notation-values","staff-notation-time","staff-notation-rests","staff-notation-dynamics","staff-notation-tempo"],
     L2: ["staff-notation-chords","staff-notation-repeat","staff-notation-keysig","staff-notation-artic","staff-notation-ornaments","staff-notation-fermata"],
-    L3: ["staff-notation-figured-bass","staff-notation-roman"],
+    L3: ["staff-notation-figured-bass","staff-notation-roman","staff-notation-tuplet","staff-notation-transposing"],
   },
   'chemistry': {
     L1: ["chemistry-equil","chemistry-bonds","chemistry-gas-ppt","chemistry-periodic","chemistry-coef","chemistry-hydrate"],
     L2: ["chemistry-nuclide","chemistry-alchemy","chemistry-redox","chemistry-keq","chemistry-skeletal","chemistry-functional-groups"],
-    L3: ["chemistry-smiles","chemistry-chirality"],
+    L3: ["chemistry-smiles","chemistry-chirality","chemistry-ez","chemistry-cell"],
   },
   'braille': {
     L1: ["braille-cell","braille-letters","braille-decades"],
@@ -280,7 +280,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'morse': {
     L1: ["morse-dot-dash","morse-spacing","morse-sos"],
     L2: ["morse-frequency-design","morse-digits","morse-chinese-telegraph","morse-legacy","morse-prosign","morse-qcode"],
-    L3: ["morse-wpm","morse-tree"],
+    L3: ["morse-wpm","morse-tree","morse-cut-numbers","morse-rst"],
   },
   'railway-signalling': {
     L1: ["railway-signalling-semaphore","railway-signalling-colors","railway-signalling-three-kinds"],
@@ -290,12 +290,12 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'chess-notation': {
     L1: ["chess-notation-move","chess-notation-special","chess-notation-pgn-result"],
     L2: ["chess-notation-eval","chess-notation-disambig","chess-notation-go-coord","chess-notation-fen","chess-notation-uci","chess-notation-advantage"],
-    L3: ["chess-notation-variation","chess-notation-chess960"],
+    L3: ["chess-notation-variation","chess-notation-chess960","chess-notation-descriptive","chess-notation-iccf"],
   },
   'ipa': {
     L1: ["ipa-brackets","ipa-stress-len","ipa-plosives","ipa-vowels"],
     L2: ["ipa-consonants","ipa-tone-bars","ipa-affricates","ipa-fricatives","ipa-rhotics"],
-    L3: ["ipa-diacritics","ipa-nonpulmonic"],
+    L3: ["ipa-diacritics","ipa-nonpulmonic","ipa-secondary","ipa-boundary"],
   },
   'labanotation': {
     L1: ["labanotation-staff","labanotation-directions","labanotation-levels","labanotation-columns","labanotation-start"],
@@ -305,7 +305,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'jianpu': {
     L1: ["jianpu-scale","jianpu-octave-dots","jianpu-duration","jianpu-rest","jianpu-key"],
     L2: ["jianpu-accidentals","jianpu-barlines","jianpu-slur","jianpu-triplet","jianpu-minor"],
-    L3: ["jianpu-modulation","jianpu-grace"],
+    L3: ["jianpu-modulation","jianpu-grace","jianpu-chord","jianpu-cadenza"],
   },
   'xiangqi': {
     L1: ["xiangqi-pieces","xiangqi-files","xiangqi-moves","xiangqi-opening-read","xiangqi-board","xiangqi-cannon"],
@@ -315,7 +315,7 @@ export const SYMBOL_INDEX: Record<string, Record<DifficultyLevel, string[]>> = {
   'esperanto': {
     L1: ["esperanto-word-classes","esperanto-tense-endings","esperanto-j-n","esperanto-mal","esperanto-supersignoj"],
     L2: ["esperanto-correlatives","esperanto-ig-igh","esperanto-deriv-suffix","esperanto-compound"],
-    L3: ["esperanto-participles","esperanto-direction-n"],
+    L3: ["esperanto-participles","esperanto-direction-n","esperanto-reflexive","esperanto-quantity"],
   },
   'lojban': {
     L1: ["lojban-bridi","lojban-cu","lojban-connectives","lojban-attitudinal","lojban-questions"],
