@@ -9,6 +9,7 @@ export const LAB_TABS = {
   regex: 'Regex 測試器',
   'confusable-duel': '易混淆對決',
   typing: '符號打字練習',
+  morse: '摩斯電碼收發',
 } as const;
 export const CLASSROOM_TABS = {
   home: '',

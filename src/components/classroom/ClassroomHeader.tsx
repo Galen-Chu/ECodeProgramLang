@@ -2,7 +2,7 @@ import { BookOpen, FlaskConical, Gamepad2, Grid2x2, Home, Layers, TrainFront } f
 import type { LineConfig } from '../../types/learning';
 import { ACCENT_STYLES } from '../../utils/accent';
 import type { ClassroomTab } from '../../utils/routes';
-import { LAB_LABEL, PLATFORM_LABS } from './platformLab';
+import { LAB_LABEL, labsForLine } from './platformLab';
 
 interface ClassroomHeaderProps {
   line: LineConfig;
@@ -26,7 +26,7 @@ export function ClassroomHeader({
   onBackToHub,
 }: ClassroomHeaderProps) {
   const accent = ACCENT_STYLES[line.accent];
-  const labs = PLATFORM_LABS[line.platformId];
+  const labs = labsForLine(line);
   const tabs: { id: ClassroomTab; label: string; icon: typeof Home; badge?: number }[] = [
     { id: 'home', label: '首頁導覽', icon: Home },
     { id: 'symbols', label: '符號總表', icon: Grid2x2, badge: symbolCount },

@@ -1,4 +1,4 @@
-import { Code2, FlaskConical, Swords, Table2 } from 'lucide-react';
+import { Code2, FlaskConical, Radio, Swords, Table2 } from 'lucide-react';
 import type { LabTabId } from '../../utils/routes';
 
 interface LabStripProps {
@@ -16,7 +16,7 @@ export function LabStrip({ onOpenLabs }: LabStripProps) {
         <span className="text-xs text-slate-500">邊玩邊驗證符號語意</span>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <button
           type="button"
           onClick={() => onOpenLabs('truth-table')}
@@ -67,6 +67,24 @@ export function LabStrip({ onOpenLabs }: LabStripProps) {
             </div>
             <p className="mt-0.5 text-xs text-slate-600">
               直球對決 ⊢ vs ⊨、∈ vs ⊆、?? vs ||、** vs ^ 等經典陷阱。
+            </p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenLabs('morse')}
+          className="group flex items-start gap-3.5 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50/70 to-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md"
+        >
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-xs">
+            <Radio className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="text-sm font-extrabold text-slate-900">
+              摩斯電碼收發
+            </div>
+            <p className="mt-0.5 text-xs text-slate-600">
+              聽長短音抄收字母，或按住電鍵自己發報。
             </p>
           </div>
         </button>

@@ -2,9 +2,10 @@ import { Suspense, useState } from 'react';
 import type { LineConfig } from '../../types/learning';
 import { ACCENT_STYLES } from '../../utils/accent';
 import { ConfusableDuelLab } from '../labs/ConfusableDuelLab';
+import { MorseLab } from '../labs/MorseLab';
 import { RegexTesterLab } from '../labs/RegexTesterLab';
 import { TruthTableLab } from '../labs/TruthTableLab';
-import { LAB_LABEL, PLATFORM_LABS } from './platformLab';
+import { LAB_LABEL, labsForLine } from './platformLab';
 
 interface ClassroomLabsProps {
   line: LineConfig;
@@ -12,7 +13,7 @@ interface ClassroomLabsProps {
 }
 
 export function ClassroomLabs({ line, onEarnXp }: ClassroomLabsProps) {
-  const labs = PLATFORM_LABS[line.platformId];
+  const labs = labsForLine(line);
   const [lab, setLab] = useState(labs[0]);
 
   return (
@@ -39,6 +40,7 @@ export function ClassroomLabs({ line, onEarnXp }: ClassroomLabsProps) {
 
       {lab === 'truth-table' && <TruthTableLab />}
       {lab === 'regex' && <RegexTesterLab />}
+      {lab === 'morse' && <MorseLab onEarnXp={onEarnXp} />}
       {lab === 'confusable-duel' && (
         <Suspense
           fallback={
