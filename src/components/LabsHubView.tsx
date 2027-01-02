@@ -1,14 +1,16 @@
 import type { LabTabId } from '../utils/routes';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import {
   Code2,
   FlaskConical,
   Keyboard,
+  Radio,
   Swords,
   Table2,
   TrainFront,
 } from 'lucide-react';
 import { ConfusableDuelLab } from './labs/ConfusableDuelLab';
+import { MorseLab } from './labs/MorseLab';
 import { RegexTesterLab } from './labs/RegexTesterLab';
 import { TruthTableLab } from './labs/TruthTableLab';
 import { TypingLab } from './labs/TypingLab';
@@ -26,6 +28,14 @@ export function LabsHubView({
   onBackToHub,
   onEarnXp,
 }: LabsHubViewProps) {
+  const navRef = useRef<HTMLElement>(null);
+
+  // 手機上分頁列放不下，把目前的分頁捲到看得見的位置
+  useEffect(() => {
+    const nav = navRef.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current]');
+    if (nav && active) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.clientWidth) / 2;
+  }, [tab]);
 
   const tabs: { id: LabTabId; label: string; desc: string; icon: typeof Table2 }[] = [
     {
@@ -51,6 +61,12 @@ export function LabsHubView({
       label: '符號打字練習室',
       desc: '打 Unicode 符號或 LaTeX 指令',
       icon: Keyboard,
+    },
+    {
+      id: 'morse',
+      label: '摩斯電碼收發',
+      desc: '聽電碼抄收，或自己按鍵發報',
+      icon: Radio,
     },
   ];
 
@@ -78,7 +94,7 @@ export function LabsHubView({
             </div>
           </div>
 
-          <nav className="flex items-center gap-2 overflow-x-auto pb-0.5">
+          <nav ref={navRef} className="relative flex items-center gap-2 overflow-x-auto pb-0.5">
             {tabs.map((t) => {
               const Icon = t.icon;
               const active = tab === t.id;
@@ -106,6 +122,7 @@ export function LabsHubView({
       <main className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
         {tab === 'truth-table' && <TruthTableLab />}
         {tab === 'regex' && <RegexTesterLab />}
+        {tab === 'morse' && <MorseLab onEarnXp={onEarnXp} />}
         {(tab === 'confusable-duel' || tab === 'typing') && (
           <Suspense
             fallback={

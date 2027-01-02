@@ -48,6 +48,13 @@ describe('路線教室', () => {
     expect(screen.getByRole('main').querySelectorAll('button').length).toBeGreaterThan(0);
   });
 
+  it('摩斯電碼線先給收發練習，也保留易混淆對決', async () => {
+    await setup('morse', 'lab');
+    expect(screen.getByRole('region', { name: '摩斯電碼收發' })).toBeTruthy();
+    await act(async () => fireEvent.click(button('易混淆對決')));
+    expect(await screen.findByText(`${LINE_MAP.morse.name}・易混淆對決`)).toBeTruthy();
+  });
+
   it('程式語言線預設出本線的對決題，也能切換到 Regex 測試器', async () => {
     await setup('rust', 'lab');
     expect(button('互動實驗室').getAttribute('aria-current')).toBe('page');

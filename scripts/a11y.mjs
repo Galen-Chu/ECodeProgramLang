@@ -32,8 +32,23 @@ const jobs = [
   '#/', '#/tracks', '#/progress',
   '#/atlas/spectrum', '#/atlas/lineage', '#/atlas/domain-formal', '#/atlas/compare',
   '#/labs/truth-table', '#/labs/regex', '#/labs/confusable-duel', '#/labs/typing',
+  '#/labs/morse',
 ].map((hash) => ({ hash, name: hash, steps: [] }));
 jobs.push({ hash: '#/labs/confusable-duel', name: '易混淆對決（作答後）', steps: [answerFirstOption] });
+jobs.push({
+  hash: '#/labs/morse',
+  name: '摩斯電碼（收報看答案與對照表）',
+  steps: [tab('看答案'), (page) => page.getByText('電碼對照表').click()],
+});
+jobs.push({
+  hash: '#/labs/morse',
+  name: '摩斯電碼（發錯後）',
+  steps: [
+    tab('發報'),
+    ...Array.from({ length: 7 }, () => tab('短音')),
+    tab('字母結束'),
+  ],
+});
 for (const id of lineIds) {
   const hash = `#/line/${id}`;
   jobs.push({ hash, name: hash, steps: [] });
